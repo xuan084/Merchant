@@ -1,0 +1,36 @@
+{
+  "command": "python town.py --months 12 --seed 1 --output-dir C:\\Users\\wjtoh\\Desktop\\Merchant\\小镇\\town_agentopia_prototype\\outputs\\evolution_qwen3_12m\\base_hold_s1 --quiet --env-style descriptive --env-kind rule_env --role-model Qwen/Qwen3-8B --env-model Qwen/Qwen3-8B --timeout 300 --role-policy hold --mode mock --history-months 6",
+  "commands": [
+    "python town.py --months 12 --seed 1 --output-dir C:\\Users\\wjtoh\\Desktop\\Merchant\\小镇\\town_agentopia_prototype\\outputs\\evolution_qwen3_12m\\base_hold_s1 --quiet --env-style descriptive --env-kind rule_env --role-model Qwen/Qwen3-8B --env-model Qwen/Qwen3-8B --timeout 300 --role-policy hold --mode mock --history-months 6"
+  ],
+  "segments": [
+    12
+  ],
+  "started_at_utc": "2026-11-11T03:21:56.749351+00:00",
+  "finished_at_utc": "2026-11-11T03:21:57.010038+00:00",
+  "duration_seconds": 0.26,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.6.5",
+  "mode": "mock",
+  "env_kind": "rule_env",
+  "scenario": "baseline",
+  "seed": 1,
+  "months": 12,
+  "role_model": "policy:hold",
+  "env_model": null,
+  "base_url": null,
+  "llm_stats": {
+    "role_model": null,
+    "environment_model": null
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "descriptive",
+  "mechanism_disclosure": "hidden",
+  "market_channels_enabled": true,
+  "role_policy": "hold",
+  "reflection_enabled": false,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0
+}

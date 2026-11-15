@@ -1,0 +1,14 @@
+# Mapper evaluation: Qwen_Qwen2.5-7B-Instruct
+
+73 labelled plans x 1 repeat(s) = 73 judgements; 15 environment calls; validation issues in 1 calls. 'raw' = the model's effects as validated; 'guarded' = what the engine would execute (basis guard, bounds, duplicate-spend rule). A price equal to the current price counts as no effect.
+
+- **raw**: 42/73 plans interpreted exactly as labelled (58%); invented effects 23, missed effects 18, wrong value/district 0.
+- **guarded**: 50/73 plans interpreted exactly as labelled (68%); invented effects 9, missed effects 22, wrong value/district 0.
+- No-channel plans (10): explicitly rejected 6, approved with zero effect 2, translated into something else after the guard 2 (before the guard: 3).
+- Hold-like plans (7): zero effects after the guard in 7, before the guard in 7.
+
+| effect | expected | found (raw) | invented (raw) | invented (guarded) | missed (guarded) |
+|---|---|---|---|---|---|
+| price | 14 | 10 | 0 | 0 | 4 |
+
+... written to C:\Users\wjtoh\Desktop\Merchant\小镇\town_agentopia_prototype\eval\mapper_eval_Qwen_Qwen2.5-7B-Instruct.md

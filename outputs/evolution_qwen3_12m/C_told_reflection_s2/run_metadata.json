@@ -1,0 +1,52 @@
+{
+  "command": "python town.py --months 12 --seed 2 --output-dir C:\\Users\\wjtoh\\Desktop\\Merchant\\小镇\\town_agentopia_prototype\\outputs\\evolution_qwen3_12m\\C_told_reflection_s2 --quiet --mode llm --disclosure told --env-style descriptive --env-kind hybrid_env --role-model Qwen/Qwen3-8B --env-model Qwen/Qwen3-8B --timeout 300 --history-months 6 --reflection",
+  "commands": [
+    "python town.py --months 12 --seed 2 --output-dir C:\\Users\\wjtoh\\Desktop\\Merchant\\小镇\\town_agentopia_prototype\\outputs\\evolution_qwen3_12m\\C_told_reflection_s2 --quiet --mode llm --disclosure told --env-style descriptive --env-kind hybrid_env --role-model Qwen/Qwen3-8B --env-model Qwen/Qwen3-8B --timeout 300 --history-months 6 --reflection"
+  ],
+  "segments": [
+    12
+  ],
+  "started_at_utc": "2026-11-11T08:52:00.484022+00:00",
+  "finished_at_utc": "2026-11-11T09:38:37.496683+00:00",
+  "duration_seconds": 2796.986,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.6.7",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "baseline",
+  "seed": 2,
+  "months": 12,
+  "role_model": "Qwen/Qwen3-8B",
+  "env_model": "Qwen/Qwen3-8B",
+  "base_url": "http://127.0.0.1:8008/v1",
+  "llm_stats": {
+    "role_model": {
+      "calls": 120,
+      "attempts": 120,
+      "successes": 120,
+      "failures": 0,
+      "prompt_tokens": 1035681,
+      "completion_tokens": 18966,
+      "latency_seconds": 1876.252
+    },
+    "environment_model": {
+      "calls": 12,
+      "attempts": 12,
+      "successes": 12,
+      "failures": 0,
+      "prompt_tokens": 131592,
+      "completion_tokens": 10174,
+      "latency_seconds": 919.655
+    }
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "descriptive",
+  "mechanism_disclosure": "told",
+  "market_channels_enabled": true,
+  "role_policy": null,
+  "reflection_enabled": true,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0
+}

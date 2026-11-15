@@ -1,0 +1,178 @@
+{
+  "version": "0.6.7",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "baseline",
+  "seed": 1,
+  "months": 12,
+  "segments": [
+    12
+  ],
+  "economic_index": 1.331,
+  "final_total_population": 5017,
+  "population_by_district": {
+    "North": 903,
+    "East": 1054,
+    "South": 853,
+    "West": 953,
+    "Central": 1254
+  },
+  "population_by_age": {
+    "age_0_4": 262,
+    "age_5_14": 500,
+    "age_15_64": 3475,
+    "age_65_plus": 780
+  },
+  "customer_equivalents": 4115.0,
+  "population_accounting": {
+    "initial_total": 5000,
+    "exogenous_delta_cumulative": 0,
+    "environment_delta_cumulative": 0,
+    "baseline_demographics_delta_cumulative": 17,
+    "current_total": 5017
+  },
+  "total_market_revenue_last_month": 186983.22,
+  "ledger_totals": {
+    "revenue": 2226716.55,
+    "variable_cost": 846152.28,
+    "wages": 638749.96,
+    "rent": 132000.0,
+    "investment": 285000.0,
+    "net_profit": 324814.31
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "status": "open",
+      "cash": 103370.91,
+      "price": 19.5,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 1.02,
+      "reputation": 0.9992,
+      "cumulative_profit": 53370.91
+    },
+    {
+      "id": "MCD-2",
+      "status": "open",
+      "cash": 68364.7,
+      "price": 13.0,
+      "employees": 17,
+      "opening_hours": 14,
+      "quality": 1.0,
+      "reputation": 0.9999,
+      "cumulative_profit": 18364.7
+    },
+    {
+      "id": "MCD-3",
+      "status": "open",
+      "cash": 71930.63,
+      "price": 19.5,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 1.24,
+      "reputation": 1.0,
+      "cumulative_profit": 21930.63
+    },
+    {
+      "id": "MCD-4",
+      "status": "open",
+      "cash": 136292.1,
+      "price": 13.0,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 1.0,
+      "reputation": 0.926,
+      "cumulative_profit": 86292.1
+    },
+    {
+      "id": "MCD-5",
+      "status": "open",
+      "cash": 194855.97,
+      "price": 13.0,
+      "employees": 7,
+      "opening_hours": 14,
+      "quality": 1.0,
+      "reputation": 0.8903,
+      "cumulative_profit": 144855.97
+    }
+  ],
+  "owners": {
+    "MCD-1": {
+      "stores": [
+        "MCD-1"
+      ],
+      "cash": 103370.91,
+      "cumulative_profit": 53370.91
+    },
+    "MCD-2": {
+      "stores": [
+        "MCD-2"
+      ],
+      "cash": 68364.7,
+      "cumulative_profit": 18364.7
+    },
+    "MCD-3": {
+      "stores": [
+        "MCD-3"
+      ],
+      "cash": 71930.63,
+      "cumulative_profit": 21930.63
+    },
+    "MCD-4": {
+      "stores": [
+        "MCD-4"
+      ],
+      "cash": 136292.1,
+      "cumulative_profit": 86292.1
+    },
+    "MCD-5": {
+      "stores": [
+        "MCD-5"
+      ],
+      "cash": 194855.97,
+      "cumulative_profit": 144855.97
+    }
+  },
+  "contracts": {},
+  "owner_exits": [],
+  "counts": {
+    "proposals": 60,
+    "manual_proposals": 0,
+    "executed": 58,
+    "no_effect": 0,
+    "rejected_by_environment": 0,
+    "rejected_by_engine": 2,
+    "fallback_holds": 0,
+    "environment_fallbacks": 0,
+    "bankruptcies": 0,
+    "entries": 0,
+    "reflections": 60,
+    "reflection_failures": 0,
+    "acquisition_offers": 0,
+    "acquisitions": 0,
+    "contracts_awarded": 0
+  },
+  "llm_stats": {
+    "role_model": {
+      "calls": 120,
+      "attempts": 120,
+      "successes": 120,
+      "failures": 0,
+      "prompt_tokens": 973855,
+      "completion_tokens": 17014,
+      "latency_seconds": 1709.027
+    },
+    "environment_model": {
+      "calls": 12,
+      "attempts": 12,
+      "successes": 12,
+      "failures": 0,
+      "prompt_tokens": 125173,
+      "completion_tokens": 8981,
+      "latency_seconds": 831.291
+    }
+  },
+  "final_world_hash": "e1b9ada193bfc43cabb42ab08ae4941cdfbb72c79db20efc7f3323e448bc215d",
+  "disclaimer": "Synthetic toy simulation. Mock-mode results only verify the pipeline; they are not model-performance findings. No real McDonald's data is used."
+}

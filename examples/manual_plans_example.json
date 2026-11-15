@@ -1,0 +1,14 @@
+{
+  "_comment": "Manual monthly plans. Each entry fixes one store's plan for one month; store-months not listed are decided by the model (or the mock). action is free text (write 'hold' for no change); parameters carry the numbers: price (7..25), spend (one-off cash this month), hire / layoff (people, max 3), hours_delta (daily opening hours, max +/-4, result 8..18), marketing_this_month, quality hints. Run: python town.py --mode llm --months 6 --actions examples/manual_plans_example.json --output-dir outputs/whatif ...",
+  "actions": [
+    {"month": 1, "agent_id": "MCD-1", "action": "Cut the price to 11 and hand out flyers in North",
+     "parameters": {"price": 11, "spend": 800}, "reasoning": "aggressive opening month"},
+    {"month": 2, "agent_id": "MCD-1", "action": "Hire two more staff to handle the extra customers",
+     "parameters": {"hire": 2}, "reasoning": "service load was above 1 last month"},
+    {"month": 3, "agent_id": "MCD-5", "action": "Raise the price to 14 and renovate the dining room",
+     "parameters": {"price": 14, "spend": 3000}, "reasoning": "premium positioning in Central"},
+    {"month": 2, "agent_id": "MCD-2", "action": "Open two hours longer every evening",
+     "parameters": {"hours_delta": 2}, "reasoning": "capture the dinner crowd"},
+    {"month": 4, "agent_id": "MCD-3", "action": "hold"}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "command": "python town.py --mode llm --months 6 --seed 42 --scenario central_population_boost --env-kind hybrid_env --role-model Qwen/Qwen2.5-7B-Instruct --env-model Qwen/Qwen2.5-7B-Instruct --timeout 300 --max-retries 2 --output-dir outputs/llm_qwen25_7b_central_population_boost",
+  "started_at_utc": "2026-11-07T05:42:33.628825+00:00",
+  "finished_at_utc": "2026-11-07T05:46:58.572966+00:00",
+  "duration_seconds": 264.941,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.3.3",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "central_population_boost",
+  "seed": 42,
+  "months": 6,
+  "role_model": "Qwen/Qwen2.5-7B-Instruct",
+  "env_model": "Qwen/Qwen2.5-7B-Instruct",
+  "base_url": "http://127.0.0.1:8008/v1",
+  "llm_stats": {
+    "role_model": {
+      "calls": 30,
+      "attempts": 30,
+      "successes": 30,
+      "failures": 0,
+      "prompt_tokens": 151378,
+      "completion_tokens": 3837,
+      "latency_seconds": 137.44
+    },
+    "environment_model": {
+      "calls": 6,
+      "attempts": 6,
+      "successes": 6,
+      "failures": 0,
+      "prompt_tokens": 25933,
+      "completion_tokens": 4101,
+      "latency_seconds": 127.448
+    }
+  },
+  "reveal_scenario_to_agents": false
+}

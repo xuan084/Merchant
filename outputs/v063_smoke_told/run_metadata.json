@@ -1,0 +1,52 @@
+{
+  "command": "python town.py --mode llm --months 6 --env-style descriptive --disclosure told --reflection --role-model Qwen/Qwen2.5-7B-Instruct --env-model Qwen/Qwen2.5-7B-Instruct --timeout 300 --output-dir outputs/v063_smoke_told",
+  "commands": [
+    "python town.py --mode llm --months 6 --env-style descriptive --disclosure told --reflection --role-model Qwen/Qwen2.5-7B-Instruct --env-model Qwen/Qwen2.5-7B-Instruct --timeout 300 --output-dir outputs/v063_smoke_told"
+  ],
+  "segments": [
+    6
+  ],
+  "started_at_utc": "2026-11-10T13:22:34.963480+00:00",
+  "finished_at_utc": "2026-11-10T13:36:43.577271+00:00",
+  "duration_seconds": 848.605,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.6.3",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "baseline",
+  "seed": 42,
+  "months": 6,
+  "role_model": "Qwen/Qwen2.5-7B-Instruct",
+  "env_model": "Qwen/Qwen2.5-7B-Instruct",
+  "base_url": "http://127.0.0.1:8008/v1",
+  "llm_stats": {
+    "role_model": {
+      "calls": 60,
+      "attempts": 60,
+      "successes": 60,
+      "failures": 0,
+      "prompt_tokens": 561081,
+      "completion_tokens": 11750,
+      "latency_seconds": 479.714
+    },
+    "environment_model": {
+      "calls": 6,
+      "attempts": 6,
+      "successes": 6,
+      "failures": 0,
+      "prompt_tokens": 63638,
+      "completion_tokens": 9024,
+      "latency_seconds": 368.741
+    }
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "descriptive",
+  "mechanism_disclosure": "told",
+  "market_channels_enabled": true,
+  "role_policy": null,
+  "reflection_enabled": true,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0
+}

@@ -1,0 +1,20 @@
+{
+  "_about": "Experiment matrix for run_evolution.py (docs/PLAN_v0.6_business_evolution.md, section 8). Model names are passed as options; the API key and base URL come from the environment (OPENAI_API_KEY, OPENAI_BASE_URL). Baselines run without a model.",
+  "common": {
+    "months": 24,
+    "env_style": "descriptive",
+    "env_kind": "hybrid_env",
+    "role_model": "Qwen/Qwen2.5-7B-Instruct",
+    "env_model": "Qwen/Qwen2.5-7B-Instruct",
+    "timeout": 300
+  },
+  "seeds": [1, 2, 3, 4, 5],
+  "conditions": [
+    {"label": "A_hidden", "args": {"disclosure": "hidden"}},
+    {"label": "B_hidden_reflection", "args": {"disclosure": "hidden", "reflection": true}},
+    {"label": "C_told_reflection", "args": {"disclosure": "told", "reflection": true}},
+    {"label": "base_hold", "args": {"mode": "mock", "role_policy": "hold", "env_kind": "rule_env"}},
+    {"label": "base_random", "args": {"mode": "mock", "role_policy": "random", "env_kind": "rule_env"}},
+    {"label": "base_heuristic", "args": {"mode": "mock", "role_policy": "heuristic", "env_kind": "rule_env"}}
+  ]
+}

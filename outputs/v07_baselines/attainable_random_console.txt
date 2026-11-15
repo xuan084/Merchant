@@ -1,0 +1,9 @@
+base_random_r0_s1          MCD-1 recorded    70,896  actual    70,896  hold    55,147  oracle   117,133  gain  +61,986  share +25%
+base_random_r0_s1          MCD-2 recorded    76,767  actual    76,767  hold    62,891  oracle   103,840  gain  +40,949  share +34%
+base_random_r0_s1          MCD-3 recorded    52,702  actual    52,702  hold    15,439  oracle    85,104  gain  +69,665  share +53%
+base_random_r0_s1          MCD-4 recorded    35,095  actual    35,095  hold    59,723  oracle   122,707  gain  +62,983  share -39%
+base_random_r0_s1          MCD-5 recorded    54,323  actual    54,323  hold    52,277  oracle    90,718  gain  +38,442  share +5%
+base_random_r0_s1          town  recorded   289,783  actual   289,783  hold   245,478  oracle   519,503  gain +274,025  share +16%
+base_random_r0_s1            actual     289,783  all-hold     322,027  actions     -32,245 (-10.0%)  index 1.0
+base_heuristic_r0_s1         actual     289,885  all-hold     322,027  actions     -32,142 (-10.0%)  index 1.0
+base_oracle_r0_s1            actual     382,601  all-hold     322,027  actions     +60,574 (+18.8%)  index 1.0

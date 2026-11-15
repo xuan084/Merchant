@@ -1,0 +1,12 @@
+{
+  "name": "v07_demand_expansion",
+  "description": "Competition stimulus 3 (v0.7): at the start of month 3 the fast-food demand of the Central district rises by 20% (a scripted district demand change, applied by the engine and listed in exogenous_events); it stays at that level. Owners see the effect in the town report and in their own books. No environment shocks (scripted world).",
+  "events": [
+    {"month": 3, "type": "district_demand_change", "district": "Central", "multiplier": 1.20,
+     "note": "Residents of Central began spending more on fast food at the start of month 3 (+20%)."}
+  ],
+  "overrides": {
+    "bankruptcy_limit": null,
+    "rules": {"env_shocks_source": "scripted"}
+  }
+}

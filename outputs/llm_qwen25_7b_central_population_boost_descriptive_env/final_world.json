@@ -1,0 +1,1444 @@
+{
+  "version": "0.5.1",
+  "month": 6,
+  "seed": 42,
+  "scenario": {
+    "name": "central_population_boost",
+    "description": "Identical to baseline except that at the START of month 3 the Central district population is increased once by +30% (exogenous in-migration from outside the town). Town total population = sum of the five districts, so the total rises by the same amount. The environment model is told the event is already applied and must not re-apply it; its own shocks remain bounded (max +/-2% per district per month).",
+    "events": [
+      {
+        "month": 3,
+        "type": "population_change",
+        "district": "Central",
+        "relative_change": 0.3,
+        "age_band": "age_15_64",
+        "note": "New residents moved into the Central district at the start of month 3 (+30% population)."
+      }
+    ]
+  },
+  "rules": {
+    "budget_per_person": 27.0,
+    "distance_decay": 0.95,
+    "price_elasticity": 1.35,
+    "reference_price": 13.0,
+    "price_min": 7.0,
+    "price_max": 25.0,
+    "spend_max": 10000.0,
+    "marketing_min": 0.0,
+    "marketing_max": 4000.0,
+    "hire_min": 1,
+    "hire_max": 3,
+    "hire_cash_floor": 10000.0,
+    "layoff_min": 1,
+    "layoff_max": 3,
+    "employees_delta_max": 3,
+    "employees_min": 3,
+    "employees_max": 20,
+    "renovate_min": 1000.0,
+    "renovate_max": 10000.0,
+    "quality_step": 0.03,
+    "quality_max": 1.4,
+    "quality_spend_floor": 1000.0,
+    "variable_cost_rate": 0.38,
+    "operating_days_per_month": 25,
+    "daily_wage_per_employee": 50.0,
+    "daily_rent": 88.0,
+    "meals_per_employee_per_day": 13.2,
+    "wage_per_employee": 1250.0,
+    "rent": 2200.0,
+    "capacity_per_employee": 330.0,
+    "opening_hours_default": 12,
+    "opening_hours_min": 8,
+    "opening_hours_max": 18,
+    "hours_delta_max": 4,
+    "hours_appeal_elasticity": 0.25,
+    "demographics_enabled": true,
+    "age_bands": [
+      "age_0_4",
+      "age_5_14",
+      "age_15_64",
+      "age_65_plus"
+    ],
+    "age_band_labels": {
+      "age_0_4": "0-4 years",
+      "age_5_14": "5-14 years",
+      "age_15_64": "15-64 years",
+      "age_65_plus": "65 years and older"
+    },
+    "age_band_shares": {
+      "age_0_4": 0.05,
+      "age_5_14": 0.1,
+      "age_15_64": 0.7,
+      "age_65_plus": 0.15
+    },
+    "age_band_budget_weight": {
+      "age_0_4": 0.0,
+      "age_5_14": 0.5,
+      "age_15_64": 1.0,
+      "age_65_plus": 0.5
+    },
+    "budget_per_customer_equivalent": 32.735209,
+    "birth_rate_per_month": 0.001,
+    "death_rate_per_month": {
+      "age_0_4": 0.0001,
+      "age_5_14": 0.0001,
+      "age_15_64": 0.0002,
+      "age_65_plus": 0.004
+    },
+    "aging_months": {
+      "age_0_4": 60,
+      "age_5_14": 120,
+      "age_15_64": 600
+    },
+    "environment_birth_death_shock_max_multiple": 2.0,
+    "reputation_min": 0.7,
+    "reputation_max": 1.3,
+    "reputation_speed": 0.25,
+    "overload_penalty": 0.3,
+    "attractiveness_adj_min": -0.2,
+    "attractiveness_adj_max": 0.2,
+    "econ_index_min": 0.6,
+    "econ_index_max": 1.5,
+    "econ_index_step": 0.2,
+    "district_index_min": 0.7,
+    "district_index_max": 1.3,
+    "district_demand_step": 0.1,
+    "district_shock_pct": 0.02,
+    "population_cap_multiplier": 3.0,
+    "public_history_months": 12,
+    "reveal_scenario_to_agents": false,
+    "environment_announcement_style": "descriptive",
+    "initial_cash": 50000.0,
+    "initial_price": 13.0,
+    "initial_employees": 7
+  },
+  "bankruptcy_limit": null,
+  "economic_index": 1.0,
+  "districts": {
+    "North": {
+      "name": "North",
+      "population": 904,
+      "initial_population": 900,
+      "max_population": 2700,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 51,
+        "age_5_14": 90,
+        "age_15_64": 628,
+        "age_65_plus": 135
+      },
+      "carry": {
+        "aging_age_15_64": 0.289999,
+        "aging_age_5_14": 0.5,
+        "aging_age_0_4": 0.683333,
+        "deaths_age_0_4": 0.0277,
+        "deaths_age_5_14": 0.054,
+        "deaths_age_15_64": 0.7544,
+        "deaths_age_65_plus": 0.276,
+        "births": 0.408
+      }
+    },
+    "East": {
+      "name": "East",
+      "population": 1057,
+      "initial_population": 1050,
+      "max_population": 3150,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 60,
+        "age_5_14": 105,
+        "age_15_64": 734,
+        "age_65_plus": 158
+      },
+      "carry": {
+        "aging_age_15_64": 0.339999,
+        "aging_age_5_14": 0.25,
+        "aging_age_0_4": 0.633333,
+        "deaths_age_0_4": 0.0333,
+        "deaths_age_5_14": 0.063,
+        "deaths_age_15_64": 0.8804,
+        "deaths_age_65_plus": 0.804,
+        "births": 0.316
+      }
+    },
+    "South": {
+      "name": "South",
+      "population": 854,
+      "initial_population": 850,
+      "max_population": 2550,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 49,
+        "age_5_14": 85,
+        "age_15_64": 594,
+        "age_65_plus": 126
+      },
+      "carry": {
+        "aging_age_15_64": 0.946668,
+        "aging_age_5_14": 0.249998,
+        "aging_age_0_4": 0.5,
+        "deaths_age_0_4": 0.0266,
+        "deaths_age_5_14": 0.051,
+        "deaths_age_15_64": 0.7134,
+        "deaths_age_65_plus": 0.06,
+        "births": 0.108
+      }
+    },
+    "West": {
+      "name": "West",
+      "population": 954,
+      "initial_population": 950,
+      "max_population": 2850,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 54,
+        "age_5_14": 95,
+        "age_15_64": 663,
+        "age_65_plus": 142
+      },
+      "carry": {
+        "aging_age_15_64": 0.640001,
+        "aging_age_5_14": 0.758335,
+        "aging_age_0_4": 0.966667,
+        "deaths_age_0_4": 0.0294,
+        "deaths_age_5_14": 0.0571,
+        "deaths_age_15_64": 0.7964,
+        "deaths_age_65_plus": 0.444,
+        "births": 0.708
+      }
+    },
+    "Central": {
+      "name": "Central",
+      "population": 1639,
+      "initial_population": 1250,
+      "max_population": 3750,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 73,
+        "age_5_14": 126,
+        "age_15_64": 1251,
+        "age_65_plus": 189
+      },
+      "carry": {
+        "aging_age_15_64": 0.635,
+        "aging_age_5_14": 0.291667,
+        "aging_age_0_4": 0.65,
+        "deaths_age_0_4": 0.0393,
+        "deaths_age_5_14": 0.0755,
+        "deaths_age_15_64": 0.2754,
+        "deaths_age_65_plus": 0.556,
+        "births": 0.664
+      }
+    }
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "name": "McDonald's North",
+      "district": "North",
+      "status": "open",
+      "price": 13.0,
+      "employees": 7,
+      "opening_hours": 14,
+      "cash": 76915.12,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 26540.44,
+      "last_units": 2041.57,
+      "last_profit": 4046.74,
+      "cumulative_profit": 26915.12,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Increase opening hours to 14 hours to attract more customers and boost sales.",
+            "parameters": {
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will extend its operating hours to 14 daily.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will extend its operating hours to 14 daily. [hours +2]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 27060.41,
+          "units_sold": 2081.57,
+          "net_profit": 4369.12,
+          "cash": 54369.12,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup to stabilize and monitor performance.",
+            "parameters": {}
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "McDonald's North will maintain its current pricing and operational setup.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will maintain its current pricing and operational setup. [no change]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 26852.57,
+          "units_sold": 2065.58,
+          "net_profit": 4240.26,
+          "cash": 58609.38,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup to capitalize on recent improvements and monitor performance.",
+            "parameters": {}
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "McDonald's North will maintain its current pricing and operational setup.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will maintain its current pricing and operational setup. [no change]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 28282.29,
+          "units_sold": 2175.56,
+          "net_profit": 5126.69,
+          "cash": 63736.07,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup to capitalize on recent improvements and monitor performance.",
+            "parameters": {}
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "McDonald's North will maintain its current pricing and operational setup.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will maintain its current pricing and operational setup. [no change]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 27852.4,
+          "units_sold": 2142.49,
+          "net_profit": 4860.16,
+          "cash": 68596.23,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup to capitalize on recent improvements and monitor performance.",
+            "parameters": {}
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "McDonald's North will maintain its current pricing and operational setup.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will maintain its current pricing and operational setup. [no change]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 26904.0,
+          "units_sold": 2069.54,
+          "net_profit": 4272.15,
+          "cash": 72868.38,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup to capitalize on recent improvements and monitor performance.",
+            "parameters": {}
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "McDonald's North will maintain its current pricing and operational setup.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will maintain its current pricing and operational setup. [no change]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 26540.44,
+          "units_sold": 2041.57,
+          "net_profit": 4046.74,
+          "cash": 76915.12,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-2",
+      "name": "McDonald's East",
+      "district": "East",
+      "status": "open",
+      "price": 13.0,
+      "employees": 7,
+      "opening_hours": 14,
+      "cash": 71160.15,
+      "quality": 1.04,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 26219.0,
+      "last_units": 2016.85,
+      "last_profit": 2847.45,
+      "cumulative_profit": 21160.15,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Increase opening hours to 14 to attract more customers and improve service capacity.",
+            "parameters": {
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will extend its operating hours to 14 daily.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will extend its operating hours to 14 daily. [hours +2]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 27064.07,
+          "units_sold": 2081.85,
+          "net_profit": 4371.39,
+          "cash": 54371.39,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup to focus on maximizing efficiency and customer satisfaction.",
+            "parameters": {}
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "McDonald's East will maintain its current pricing and operational setup.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will maintain its current pricing and operational setup. [no change]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 26885.65,
+          "units_sold": 2068.13,
+          "net_profit": 4260.77,
+          "cash": 58632.16,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Focus on quality improvements and customer satisfaction.",
+            "parameters": {
+              "quality_delta": 0.01,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will spend $1,000 to improve quality.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will spend $1,000 to improve quality. [spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.01,
+          "revenue": 27228.07,
+          "units_sold": 2094.47,
+          "net_profit": 3473.07,
+          "cash": 62105.23,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup while focusing on quality improvements.",
+            "parameters": {
+              "quality_delta": 0.01,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will maintain its current pricing and operational setup while focusing on quality improvements.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will maintain its current pricing and operational setup while focusing on quality improvements. [spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.02,
+          "revenue": 26987.41,
+          "units_sold": 2075.95,
+          "net_profit": 3323.86,
+          "cash": 65429.09,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup while focusing on quality improvements.",
+            "parameters": {
+              "quality_delta": 0.01,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will maintain its current pricing and operational setup while focusing on quality improvements.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will maintain its current pricing and operational setup while focusing on quality improvements. [spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.03,
+          "revenue": 26277.32,
+          "units_sold": 2021.33,
+          "net_profit": 2883.61,
+          "cash": 68312.7,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup while focusing on quality improvements.",
+            "parameters": {
+              "quality_delta": 0.01,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will maintain its current pricing and operational setup while focusing on quality improvements.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will maintain its current pricing and operational setup while focusing on quality improvements. [spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.04,
+          "revenue": 26219.0,
+          "units_sold": 2016.85,
+          "net_profit": 2847.45,
+          "cash": 71160.15,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-3",
+      "name": "McDonald's South",
+      "district": "South",
+      "status": "open",
+      "price": 13.0,
+      "employees": 10,
+      "opening_hours": 18,
+      "cash": 46348.4,
+      "quality": 1.08,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 26717.12,
+      "last_units": 2055.16,
+      "last_profit": -4385.39,
+      "cumulative_profit": -3651.6,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Adjust pricing to match competitors and slightly improve quality.",
+            "parameters": {
+              "price": 13,
+              "quality": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will keep its prices at 13 and slightly improve quality.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will keep its prices at 13 and slightly improve quality. [price -> 13.0, spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 12,
+          "quality": 1.01,
+          "revenue": 25031.37,
+          "units_sold": 1925.49,
+          "net_profit": 3569.45,
+          "cash": 53569.45,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and opening hours while slightly enhancing quality.",
+            "parameters": {
+              "price": 13,
+              "quality": 0.01,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will maintain its current pricing and opening hours while slightly enhancing quality.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will maintain its current pricing and opening hours while slightly enhancing quality. [spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 12,
+          "quality": 1.02,
+          "revenue": 25066.11,
+          "units_sold": 1928.16,
+          "net_profit": 3590.99,
+          "cash": 57160.44,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Enhance quality and attract more customers in the growing Central district.",
+            "parameters": {
+              "spend": 1500,
+              "quality": 0.02,
+              "hours": 2,
+              "hire": 1
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will spend $1,500 to improve quality and extend hours.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 1,
+              "hours_delta": 2,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will spend $1,500 to improve quality and extend hours. [spend 1500, staff +1, hours +2, quality +0.02]",
+          "price": 13.0,
+          "employees": 8,
+          "opening_hours": 14,
+          "quality": 1.04,
+          "revenue": 26440.59,
+          "units_sold": 2033.89,
+          "net_profit": 1026.5,
+          "cash": 58186.94,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Enhance quality and attract more customers in the growing Central district.",
+            "parameters": {
+              "spend": 1500,
+              "quality": 0.02,
+              "hours": 2,
+              "hire": 1
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will enhance quality and attract more customers in the growing Central district.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 1,
+              "hours_delta": 2,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will enhance quality and attract more customers in the growing Central district. [spend 1500, staff +1, hours +2, quality +0.02]",
+          "price": 13.0,
+          "employees": 9,
+          "opening_hours": 16,
+          "quality": 1.06,
+          "revenue": 27211.39,
+          "units_sold": 2093.18,
+          "net_profit": -1828.94,
+          "cash": 56358.0,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Enhance quality and attract more customers in the growing Central district.",
+            "parameters": {
+              "spend": 1500,
+              "quality": 0.02,
+              "hours": 2,
+              "hire": 1
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will enhance quality and attract more customers in the growing Central district.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 1,
+              "hours_delta": 2,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will enhance quality and attract more customers in the growing Central district. [spend 1500, staff +1, hours +2, quality +0.02]",
+          "price": 13.0,
+          "employees": 10,
+          "opening_hours": 18,
+          "quality": 1.08,
+          "revenue": 27138.37,
+          "units_sold": 2087.57,
+          "net_profit": -5624.21,
+          "cash": 50733.79,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Enhance quality and attract more customers in the growing Central district.",
+            "parameters": {
+              "spend": 1500,
+              "quality": 0.02,
+              "hours": 2,
+              "hire": 1
+            }
+          },
+          "status": "rejected_by_engine",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "rejected_by_engine: Enhance quality and attract more customers in the growing Central district.",
+          "price": 13.0,
+          "employees": 10,
+          "opening_hours": 18,
+          "quality": 1.08,
+          "revenue": 26717.12,
+          "units_sold": 2055.16,
+          "net_profit": -4385.39,
+          "cash": 46348.4,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-4",
+      "name": "McDonald's West",
+      "district": "West",
+      "status": "open",
+      "price": 13.0,
+      "employees": 8,
+      "opening_hours": 18,
+      "cash": 68451.14,
+      "quality": 1.08,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 32049.32,
+      "last_units": 2465.33,
+      "last_profit": 1170.58,
+      "cumulative_profit": 18451.14,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Hold the current pricing and operational setup to maintain stability while observing competitors.",
+            "parameters": {}
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will keep its current pricing and operational setup.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will keep its current pricing and operational setup. [price -> 13.0]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 12,
+          "quality": 1.0,
+          "revenue": 26200.18,
+          "units_sold": 2015.4,
+          "net_profit": 5294.11,
+          "cash": 55294.11,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup, but focus on improving quality through minor enhancements.",
+            "parameters": {
+              "quality_delta": 0.01,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will maintain its current pricing and operational setup while focusing on improving quality.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will maintain its current pricing and operational setup while focusing on improving quality. [spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 12,
+          "quality": 1.01,
+          "revenue": 26193.75,
+          "units_sold": 2014.9,
+          "net_profit": 4290.13,
+          "cash": 59584.24,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Focus on improving quality and reputation by enhancing the dining experience.",
+            "parameters": {
+              "spend": 1500,
+              "quality_delta": 0.02,
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will spend $1,500 to improve quality and extend hours.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 1,
+              "hours_delta": 2,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will spend $1,500 to improve quality and extend hours. [spend 1500, staff +1, hours +2, quality +0.02]",
+          "price": 13.0,
+          "employees": 8,
+          "opening_hours": 14,
+          "quality": 1.03,
+          "revenue": 28871.28,
+          "units_sold": 2220.87,
+          "net_profit": 2533.52,
+          "cash": 62117.76,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operational setup while focusing on improving quality and reputation.",
+            "parameters": {
+              "quality_delta": 0.01,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will maintain its current pricing and operational setup while focusing on improving quality.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will maintain its current pricing and operational setup while focusing on improving quality. [spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 8,
+          "opening_hours": 14,
+          "quality": 1.04,
+          "revenue": 28581.6,
+          "units_sold": 2198.58,
+          "net_profit": 2853.92,
+          "cash": 64971.68,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Enhance quality and reputation by offering a limited-time special menu.",
+            "parameters": {
+              "spend": 1500,
+              "quality_delta": 0.02,
+              "hours_delta": 2,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will enhance quality and reputation by offering a limited-time special menu.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "action_text": "McDonald's West will enhance quality and reputation by offering a limited-time special menu. [spend 1500, hours +2, quality +0.02, attractiveness +0.10]",
+          "price": 13.0,
+          "employees": 8,
+          "opening_hours": 16,
+          "quality": 1.06,
+          "revenue": 31197.12,
+          "units_sold": 2399.78,
+          "net_profit": 2308.88,
+          "cash": 67280.56,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Enhance quality and reputation by offering a limited-time special menu.",
+            "parameters": {
+              "spend": 1500,
+              "quality_delta": 0.02,
+              "hours_delta": 2,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will enhance quality and reputation by offering a limited-time special menu.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "action_text": "McDonald's West will enhance quality and reputation by offering a limited-time special menu. [spend 1500, hours +2, quality +0.02, attractiveness +0.10]",
+          "price": 13.0,
+          "employees": 8,
+          "opening_hours": 18,
+          "quality": 1.08,
+          "revenue": 32049.32,
+          "units_sold": 2465.33,
+          "net_profit": 1170.58,
+          "cash": 68451.14,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-5",
+      "name": "McDonald's Central",
+      "district": "Central",
+      "status": "open",
+      "price": 13.0,
+      "employees": 11,
+      "opening_hours": 16,
+      "cash": 72023.27,
+      "quality": 1.1,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 35635.25,
+      "last_units": 2741.17,
+      "last_profit": 60.52,
+      "cumulative_profit": 22023.27,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Increase opening hours to 14 to attract more customers and boost sales.",
+            "parameters": {
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will extend its operating hours to 14 daily.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will extend its operating hours to 14 daily. [hours +2]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 29676.71,
+          "units_sold": 2282.82,
+          "net_profit": 5991.23,
+          "cash": 55991.23,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operating hours, but focus on improving quality and reputation through customer feedback and minor renovations.",
+            "parameters": {
+              "quality_delta": 0.02,
+              "spend": 1500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will maintain its current pricing and operating hours while focusing on improving quality and reputation.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will maintain its current pricing and operating hours while focusing on improving quality and reputation. [spend 1500, quality +0.02]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.02,
+          "revenue": 29952.82,
+          "units_sold": 2304.06,
+          "net_profit": 4662.42,
+          "cash": 60653.65,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Focus on quality improvements and attract more customers with extended hours.",
+            "parameters": {
+              "quality_delta": 0.02,
+              "spend": 1500,
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will spend $1,500 to improve quality and extend hours.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 1,
+              "hours_delta": 2,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will spend $1,500 to improve quality and extend hours. [spend 1500, staff +1, hours +2, quality +0.02]",
+          "price": 13.0,
+          "employees": 8,
+          "opening_hours": 16,
+          "quality": 1.04,
+          "revenue": 36502.58,
+          "units_sold": 2807.89,
+          "net_profit": 5598.27,
+          "cash": 66251.92,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operating hours, but focus on improving quality and reputation.",
+            "parameters": {
+              "quality_delta": 0.02,
+              "spend": 1500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Maintain current pricing and operating hours, but focus on improving quality and reputation.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 1,
+              "hours_delta": 0,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "Maintain current pricing and operating hours, but focus on improving quality and reputation. [spend 1500, staff +1, quality +0.02]",
+          "price": 13.0,
+          "employees": 9,
+          "opening_hours": 16,
+          "quality": 1.06,
+          "revenue": 36593.81,
+          "units_sold": 2814.91,
+          "net_profit": 3988.16,
+          "cash": 70240.08,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operating hours, but focus on improving quality and reputation.",
+            "parameters": {
+              "quality_delta": 0.02,
+              "spend": 1500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Maintain current pricing and operating hours, but focus on improving quality and reputation.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 1,
+              "hours_delta": 0,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "Maintain current pricing and operating hours, but focus on improving quality and reputation. [spend 1500, staff +1, quality +0.02]",
+          "price": 13.0,
+          "employees": 10,
+          "opening_hours": 16,
+          "quality": 1.08,
+          "revenue": 35627.96,
+          "units_sold": 2740.61,
+          "net_profit": 1722.67,
+          "cash": 71962.75,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and operating hours, but focus on improving quality and reputation.",
+            "parameters": {
+              "quality_delta": 0.02,
+              "spend": 1500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Maintain current pricing and operating hours, but focus on improving quality and reputation.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1500.0,
+              "employees_delta": 1,
+              "hours_delta": 0,
+              "quality_delta": 0.02,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "Maintain current pricing and operating hours, but focus on improving quality and reputation. [spend 1500, staff +1, quality +0.02]",
+          "price": 13.0,
+          "employees": 11,
+          "opening_hours": 16,
+          "quality": 1.1,
+          "revenue": 35635.25,
+          "units_sold": 2741.17,
+          "net_profit": 60.52,
+          "cash": 72023.27,
+          "reputation": 1.0
+        }
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "month": 1,
+      "economic_index": 1.0,
+      "total_population": 5007,
+      "public_explanation": "Month 1 status report. MCD-1 (North): opening hours 12 h/day -> 14 h/day. Now price 13.0, 14 h/day, 7 staff, quality 1.00, reputation 1.000, open. MCD-2 (East): opening hours 12 h/day -> 14 h/day. Now price 13.0, 14 h/day, 7 staff, quality 1.00, reputation 1.000, open. MCD-3 (South): quality 1.00 -> 1.01; spent 1,000. Now price 13.0, 12 h/day, 7 staff, quality 1.01, reputation 1.000, open. MCD-4 (West): no changes. Now price 13.0, 12 h/day, 7 staff, quality 1.00, reputation 1.000, open. MCD-5 (Central): opening hours 12 h/day -> 14 h/day. Now price 13.0, 14 h/day, 7 staff, quality 1.00, reputation 1.000, open. No new restaurants opened; 5 of 5 restaurants are operating. North: population 900 -> 900 (unchanged); customer-equivalents 742.5 -> 742.0. East: population 1050 -> 1052 (2 births); customer-equivalents 866.0 -> 865.5. South: population 850 -> 850 (unchanged); customer-equivalents 701.0 -> 701.0. West: population 950 -> 950 (unchanged); customer-equivalents 783.5 -> 783.0. Central: population 1250 -> 1255 (2 births, +3 other migration); customer-equivalents 1031.0 -> 1033.5. Town: economic index 1.0; market budget 135,033; total population 5000 -> 5007. Environment note: All restaurants have proposed changes aimed at increasing their market presence and customer satisfaction. We will evaluate each proposal based on its feasibility and potential impact."
+    },
+    {
+      "month": 2,
+      "economic_index": 1.0,
+      "total_population": 5007,
+      "public_explanation": "Month 2 status report. MCD-1 (North): no changes. Now price 13.0, 14 h/day, 7 staff, quality 1.00, reputation 1.000, open. MCD-2 (East): no changes. Now price 13.0, 14 h/day, 7 staff, quality 1.00, reputation 1.000, open. MCD-3 (South): quality 1.01 -> 1.02; spent 1,000. Now price 13.0, 12 h/day, 7 staff, quality 1.02, reputation 1.000, open. MCD-4 (West): quality 1.00 -> 1.01; spent 1,000. Now price 13.0, 12 h/day, 7 staff, quality 1.01, reputation 1.000, open. MCD-5 (Central): quality 1.00 -> 1.02; spent 1,500. Now price 13.0, 14 h/day, 7 staff, quality 1.02, reputation 1.000, open. No new restaurants opened; 5 of 5 restaurants are operating. North: population 900 -> 900 (2 births, 2 deaths); customer-equivalents 742.0 -> 741.5. East: population 1052 -> 1052 (2 births, 2 deaths); customer-equivalents 865.5 -> 865.0. South: population 850 -> 850 (2 births, 2 deaths); customer-equivalents 701.0 -> 700.5. West: population 950 -> 950 (2 births, 2 deaths); customer-equivalents 783.0 -> 782.5. Central: population 1255 -> 1255 (2 births, 2 deaths); customer-equivalents 1033.5 -> 1033.0. Town: economic index 1.0; market budget 134,951; total population 5007 -> 5007."
+    },
+    {
+      "month": 3,
+      "economic_index": 1.0,
+      "total_population": 5392,
+      "public_explanation": "Month 3 status report. MCD-1 (North): no changes. Now price 13.0, 14 h/day, 7 staff, quality 1.00, reputation 1.000, open. MCD-2 (East): quality 1.00 -> 1.01; spent 1,000. Now price 13.0, 14 h/day, 7 staff, quality 1.01, reputation 1.000, open. MCD-3 (South): opening hours 12 h/day -> 14 h/day; staff 7 people -> 8 people; quality 1.02 -> 1.04; spent 1,500. Now price 13.0, 14 h/day, 8 staff, quality 1.04, reputation 1.000, open. MCD-4 (West): opening hours 12 h/day -> 14 h/day; staff 7 people -> 8 people; quality 1.01 -> 1.03; spent 1,500. Now price 13.0, 14 h/day, 8 staff, quality 1.03, reputation 1.000, open. MCD-5 (Central): opening hours 14 h/day -> 16 h/day; staff 7 people -> 8 people; quality 1.02 -> 1.04; spent 1,500. Now price 13.0, 16 h/day, 8 staff, quality 1.04, reputation 1.000, open. No new restaurants opened; 5 of 5 restaurants are operating. North: population 900 -> 902 (2 births); customer-equivalents 741.5 -> 742.0. East: population 1052 -> 1054 (2 births); customer-equivalents 865.0 -> 865.5. South: population 850 -> 852 (2 births); customer-equivalents 700.5 -> 701.0. West: population 950 -> 952 (2 births); customer-equivalents 782.5 -> 783.0. Central: population 1255 -> 1632 (2 births, 2 deaths, +377 residents moved in from outside the town); customer-equivalents 1033.0 -> 1409.0. Town: economic index 1.0; market budget 147,325; total population 5007 -> 5392. Environment note: All restaurants have proposed plans focused on quality improvements, extended hours, and hiring additional staff. We will evaluate each proposal based on feasibility and potential impact."
+    },
+    {
+      "month": 4,
+      "economic_index": 1.0,
+      "total_population": 5395,
+      "public_explanation": "Month 4 status report. MCD-1 (North): no changes. Now price 13.0, 14 h/day, 7 staff, quality 1.00, reputation 1.000, open. MCD-2 (East): quality 1.01 -> 1.02; spent 1,000. Now price 13.0, 14 h/day, 7 staff, quality 1.02, reputation 1.000, open. MCD-3 (South): opening hours 14 h/day -> 16 h/day; staff 8 people -> 9 people; quality 1.04 -> 1.06; spent 1,500. Now price 13.0, 16 h/day, 9 staff, quality 1.06, reputation 1.000, open. MCD-4 (West): quality 1.03 -> 1.04; spent 1,000. Now price 13.0, 14 h/day, 8 staff, quality 1.04, reputation 1.000, open. MCD-5 (Central): staff 8 people -> 9 people; quality 1.04 -> 1.06; spent 1,500. Now price 13.0, 16 h/day, 9 staff, quality 1.06, reputation 1.000, open. No new restaurants opened; 5 of 5 restaurants are operating. North: population 902 -> 902 (2 births, 2 deaths); customer-equivalents 742.0 -> 741.5. East: population 1054 -> 1054 (2 births, 2 deaths); customer-equivalents 865.5 -> 865.0. South: population 852 -> 852 (2 births, 2 deaths); customer-equivalents 701.0 -> 699.5. West: population 952 -> 952 (2 births, 2 deaths); customer-equivalents 783.0 -> 782.5. Central: population 1632 -> 1635 (4 births, 2 deaths, +1 other migration); customer-equivalents 1409.0 -> 1409.0. Town: economic index 1.0; market budget 147,227; total population 5392 -> 5395. Environment note: This month, all restaurants have proposed plans to maintain or slightly improve their operations. We will evaluate each proposal based on its feasibility and potential impact."
+    },
+    {
+      "month": 5,
+      "economic_index": 1.0,
+      "total_population": 5403,
+      "public_explanation": "Month 5 status report. MCD-1 (North): no changes. Now price 13.0, 14 h/day, 7 staff, quality 1.00, reputation 1.000, open. MCD-2 (East): quality 1.02 -> 1.03; spent 1,000. Now price 13.0, 14 h/day, 7 staff, quality 1.03, reputation 1.000, open. MCD-3 (South): opening hours 16 h/day -> 18 h/day; staff 9 people -> 10 people; quality 1.06 -> 1.08; spent 1,500. Now price 13.0, 18 h/day, 10 staff, quality 1.08, reputation 1.000, open. MCD-4 (West): opening hours 14 h/day -> 16 h/day; quality 1.04 -> 1.06; spent 1,500; ran a promotion. Now price 13.0, 16 h/day, 8 staff, quality 1.06, reputation 1.000, open. MCD-5 (Central): staff 9 people -> 10 people; quality 1.06 -> 1.08; spent 1,500. Now price 13.0, 16 h/day, 10 staff, quality 1.08, reputation 1.000, open. No new restaurants opened; 5 of 5 restaurants are operating. North: population 902 -> 904 (2 births); customer-equivalents 741.5 -> 741.0. East: population 1054 -> 1054 (2 births, 2 deaths); customer-equivalents 865.0 -> 864.0. South: population 852 -> 854 (2 births); customer-equivalents 699.5 -> 700.0. West: population 952 -> 954 (2 births); customer-equivalents 782.5 -> 782.5. Central: population 1635 -> 1637 (4 births, 2 deaths); customer-equivalents 1409.0 -> 1407.5. Town: economic index 1.0; market budget 147,145; total population 5395 -> 5403. Environment note: All restaurants have proposed plans to maintain or slightly improve their operations. We will evaluate each proposal based on its feasibility and potential impact."
+    },
+    {
+      "month": 6,
+      "economic_index": 1.0,
+      "total_population": 5408,
+      "public_explanation": "Month 6 status report. MCD-1 (North): no changes. Now price 13.0, 14 h/day, 7 staff, quality 1.00, reputation 1.000, open. MCD-2 (East): quality 1.03 -> 1.04; spent 1,000. Now price 13.0, 14 h/day, 7 staff, quality 1.04, reputation 1.000, open. MCD-3 (South): no changes. Now price 13.0, 18 h/day, 10 staff, quality 1.08, reputation 1.000, open. MCD-4 (West): opening hours 16 h/day -> 18 h/day; quality 1.06 -> 1.08; spent 1,500; ran a promotion. Now price 13.0, 18 h/day, 8 staff, quality 1.08, reputation 1.000, open. MCD-5 (Central): staff 10 people -> 11 people; quality 1.08 -> 1.10; spent 1,500. Now price 13.0, 16 h/day, 11 staff, quality 1.10, reputation 1.000, open. No new restaurants opened; 5 of 5 restaurants are operating. North: population 904 -> 904 (2 births, 2 deaths); customer-equivalents 741.0 -> 740.5. East: population 1054 -> 1057 (2 births, +1 other migration); customer-equivalents 864.0 -> 865.5. South: population 854 -> 854 (2 births, 2 deaths); customer-equivalents 700.0 -> 699.5. West: population 954 -> 954 (2 births, 2 deaths); customer-equivalents 782.5 -> 781.5. Central: population 1637 -> 1639 (2 births, 2 deaths, +2 other migration); customer-equivalents 1407.5 -> 1408.5. Town: economic index 1.0; market budget 147,161; total population 5403 -> 5408. Environment note: All restaurants have proposed plans to maintain or slightly improve their operations. We will evaluate each proposal based on its feasibility and potential impact."
+    }
+  ],
+  "history": [
+    {
+      "month": 1,
+      "total_revenue": 135032.74,
+      "economic_index": 1.0,
+      "total_population": 5007,
+      "customer_equivalents": 4125.0
+    },
+    {
+      "month": 2,
+      "total_revenue": 134950.9,
+      "economic_index": 1.0,
+      "total_population": 5007,
+      "customer_equivalents": 4122.5
+    },
+    {
+      "month": 3,
+      "total_revenue": 147324.81,
+      "economic_index": 1.0,
+      "total_population": 5392,
+      "customer_equivalents": 4500.5
+    },
+    {
+      "month": 4,
+      "total_revenue": 147226.61,
+      "economic_index": 1.0,
+      "total_population": 5395,
+      "customer_equivalents": 4497.5
+    },
+    {
+      "month": 5,
+      "total_revenue": 147144.77,
+      "economic_index": 1.0,
+      "total_population": 5403,
+      "customer_equivalents": 4495.0
+    },
+    {
+      "month": 6,
+      "total_revenue": 147161.13,
+      "economic_index": 1.0,
+      "total_population": 5408,
+      "customer_equivalents": 4495.5
+    }
+  ],
+  "ledger_totals": {
+    "revenue": 858840.96,
+    "variable_cost": 326359.59,
+    "wages": 357083.29,
+    "rent": 66000.0,
+    "investment": 24500.0,
+    "net_profit": 84898.08
+  },
+  "population_accounting": {
+    "initial_total": 5000,
+    "exogenous_delta_cumulative": 377,
+    "environment_delta_cumulative": 19,
+    "baseline_demographics_delta_cumulative": 12,
+    "current_total": 5408
+  }
+}

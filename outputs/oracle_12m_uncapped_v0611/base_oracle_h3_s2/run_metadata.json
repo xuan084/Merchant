@@ -1,0 +1,37 @@
+{
+  "command": "python town.py --months 12 --seed 2 --output-dir C:\\Users\\wjtoh\\Desktop\\Merchant\\小镇\\town_agentopia_prototype\\outputs\\oracle_12m\\base_oracle_h3_s2 --quiet --env-style descriptive --env-kind rule_env --role-policy oracle --mode mock --history-months 6 --oracle-horizon 3",
+  "commands": [
+    "python town.py --months 12 --seed 2 --output-dir C:\\Users\\wjtoh\\Desktop\\Merchant\\小镇\\town_agentopia_prototype\\outputs\\oracle_12m\\base_oracle_h3_s2 --quiet --env-style descriptive --env-kind rule_env --role-policy oracle --mode mock --history-months 6 --oracle-horizon 3"
+  ],
+  "segments": [
+    12
+  ],
+  "started_at_utc": "2026-11-12T11:44:59.375369+00:00",
+  "finished_at_utc": "2026-11-12T11:45:19.109339+00:00",
+  "duration_seconds": 19.734,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.6.11",
+  "mode": "mock",
+  "env_kind": "rule_env",
+  "scenario": "baseline",
+  "seed": 2,
+  "months": 12,
+  "role_model": "policy:oracle",
+  "env_model": null,
+  "base_url": null,
+  "llm_stats": {
+    "role_model": null,
+    "environment_model": null
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "descriptive",
+  "mechanism_disclosure": "hidden",
+  "market_channels_enabled": true,
+  "role_policy": "oracle",
+  "oracle_horizon": 3,
+  "reflection_enabled": false,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0
+}

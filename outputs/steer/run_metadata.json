@@ -1,0 +1,53 @@
+{
+  "command": "python town.py --mode llm --months 1 --actions my_plans.json --role-model Qwen/Qwen2.5-7B-Instruct --env-model Qwen/Qwen2.5-7B-Instruct --timeout 300 --output-dir outputs/steer --resume",
+  "commands": [
+    "python town.py --mode llm --months 1 --env-style descriptive --actions my_plans.json --role-model Qwen/Qwen2.5-7B-Instruct --env-model Qwen/Qwen2.5-7B-Instruct --timeout 300 --output-dir outputs/steer",
+    "python town.py --mode llm --months 1 --actions my_plans.json --role-model Qwen/Qwen2.5-7B-Instruct --env-model Qwen/Qwen2.5-7B-Instruct --timeout 300 --output-dir outputs/steer --resume",
+    "python town.py --mode llm --months 1 --actions my_plans.json --role-model Qwen/Qwen2.5-7B-Instruct --env-model Qwen/Qwen2.5-7B-Instruct --timeout 300 --output-dir outputs/steer --resume",
+    "python town.py --mode llm --months 1 --actions my_plans.json --role-model Qwen/Qwen2.5-7B-Instruct --env-model Qwen/Qwen2.5-7B-Instruct --timeout 300 --output-dir outputs/steer --resume"
+  ],
+  "segments": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "started_at_utc": "2026-11-09T12:28:57.214585+00:00",
+  "finished_at_utc": "2026-11-09T13:10:20.805048+00:00",
+  "duration_seconds": 275.53,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.5.2",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "baseline",
+  "seed": 42,
+  "months": 4,
+  "role_model": "Qwen/Qwen2.5-7B-Instruct",
+  "env_model": "Qwen/Qwen2.5-7B-Instruct",
+  "base_url": "http://127.0.0.1:8008/v1",
+  "llm_stats": {
+    "role_model": {
+      "calls": 14,
+      "attempts": 14,
+      "successes": 14,
+      "failures": 0,
+      "prompt_tokens": 131730,
+      "completion_tokens": 1703,
+      "latency_seconds": 86.148
+    },
+    "environment_model": {
+      "calls": 4,
+      "attempts": 4,
+      "successes": 4,
+      "failures": 0,
+      "prompt_tokens": 28305,
+      "completion_tokens": 5086,
+      "latency_seconds": 189.328
+    }
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "descriptive",
+  "actions_file": "my_plans.json",
+  "manual_plans": 6
+}

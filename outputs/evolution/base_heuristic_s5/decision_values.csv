@@ -1,0 +1,121 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,Shorten daily opening hours by 2,hours -2,6940.33,6071.75,868.58,-637.15,4,
+1,MCD-2,executed,Shorten daily opening hours by 2,hours -2,6914.71,6034.55,880.16,-610.18,4,
+1,MCD-3,executed,Shorten daily opening hours by 2,hours -2,6032.35,5133.38,898.97,-444.91,4,
+1,MCD-4,executed,Shorten daily opening hours by 2,hours -2,6900.19,6026.59,873.6,-619.93,4,
+1,MCD-5,executed,Shorten daily opening hours by 2,hours -2,8469.42,7633.04,836.38,-2820.5,4,
+2,MCD-1,executed,Hire 1 employee,staff +1,5892.94,6934.6,-1041.66,-4729.01,4,
+2,MCD-2,executed,Hire 1 employee,staff +1,5856.64,6898.3,-1041.66,-4788.15,4,
+2,MCD-3,executed,Hire 1 employee,staff +1,5037.73,6079.39,-1041.66,-5060.98,4,
+2,MCD-4,executed,Hire 1 employee,staff +1,5852.21,6893.87,-1041.66,-4756.11,4,
+2,MCD-5,executed,Hire 1 employee,staff +1,7299.13,8340.79,-1041.66,-7478.18,4,
+3,MCD-1,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5108.64,5731.1,-622.46,-749.53,4,
+3,MCD-2,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5044.3,5674.33,-630.03,-422.77,4,
+3,MCD-3,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4201.69,4843.23,-641.54,-540.27,4,
+3,MCD-4,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5069.25,5694.8,-625.55,-381.99,4,
+3,MCD-5,executed,Hire 1 employee,staff +1,6024.2,7065.87,-1041.67,-4864.19,4,
+4,MCD-1,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5226.24,5857.62,-631.38,-2212.97,4,
+4,MCD-2,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5162.18,5801.01,-638.83,-879.49,4,
+4,MCD-3,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4295.38,4945.67,-650.29,-609.47,4,
+4,MCD-4,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5184.87,5819.33,-634.46,-844.11,4,
+4,MCD-5,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5187.58,5795.83,-608.25,-194.39,4,
+5,MCD-1,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5333.73,5973.7,-639.97,-3667.92,4,
+5,MCD-2,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5272.97,5920.23,-647.26,-2327.63,4,
+5,MCD-3,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4398.38,5056.81,-658.43,-678.82,4,
+5,MCD-4,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5299.11,5942.0,-642.89,-2297.27,4,
+5,MCD-5,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5339.48,5956.68,-617.2,-273.07,4,
+6,MCD-1,executed,Hire 1 employee,staff +1,5047.02,6088.69,-1041.67,-5114.5,4,
+6,MCD-2,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5460.27,6114.41,-654.14,-3767.51,4,
+6,MCD-3,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4539.5,5204.92,-665.42,-748.31,4,
+6,MCD-4,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5446.31,6096.58,-650.27,-3741.47,4,
+6,MCD-5,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5548.5,6173.39,-624.89,-351.65,4,
+7,MCD-1,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4276.58,4926.73,-650.15,-616.83,4,
+7,MCD-2,executed,Hire 1 employee,staff +1,5219.71,6261.38,-1041.67,-5199.21,4,
+7,MCD-3,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4769.94,5440.83,-670.89,-817.55,4,
+7,MCD-4,executed,Hire 1 employee,staff +1,5207.06,6248.73,-1041.67,-5177.19,4,
+7,MCD-5,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5801.32,6432.72,-631.4,-429.88,4,
+8,MCD-1,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4370.8,5028.81,-658.01,-689.6,4,
+8,MCD-2,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4319.83,4984.69,-664.86,-755.33,4,
+8,MCD-3,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4851.2,5529.44,-678.24,-885.95,4,
+8,MCD-4,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4304.57,4965.73,-661.16,-719.53,4,
+8,MCD-5,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5918.51,6558.13,-639.62,-507.15,4,
+9,MCD-1,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4464.81,5130.31,-665.5,-758.78,4,
+9,MCD-2,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4413.51,5085.77,-672.26,-823.46,4,
+9,MCD-3,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4929.67,5614.9,-685.23,-950.9,4,
+9,MCD-4,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4403.13,5071.63,-668.5,-788.77,4,
+9,MCD-5,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",6032.88,6680.33,-647.45,-581.36,4,
+10,MCD-1,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4559.59,5232.18,-672.59,-822.85,4,
+10,MCD-2,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4505.84,5185.13,-679.29,-885.48,4,
+10,MCD-3,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5009.59,5701.48,-691.89,-302.5,4,
+10,MCD-4,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4495.0,5170.57,-675.57,-851.33,4,
+10,MCD-5,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",6141.74,6796.68,-654.94,-649.93,4,
+11,MCD-1,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4650.18,5329.57,-679.39,-178.19,4,
+11,MCD-2,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4596.95,5282.94,-685.99,-234.19,4,
+11,MCD-3,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5082.49,5780.83,-698.34,72.46,4,
+11,MCD-4,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4580.24,5262.65,-682.41,-202.98,4,
+11,MCD-5,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",6240.07,6902.31,-662.24,-1067.37,4,
+12,MCD-1,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4744.17,5429.98,-685.81,174.39,4,
+12,MCD-2,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4693.74,5386.02,-692.28,130.85,4,
+12,MCD-3,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",5161.68,5866.02,-704.34,173.67,4,
+12,MCD-4,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4668.82,5357.68,-688.86,155.47,4,
+12,MCD-5,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",6333.53,7002.73,-669.2,-1792.53,4,
+13,MCD-1,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4863.44,5554.97,-691.53,233.78,4,
+13,MCD-2,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4844.86,5542.51,-697.65,208.86,4,
+13,MCD-3,executed,hold,no change,5952.51,5952.51,0.0,0.0,4,no action to value
+13,MCD-4,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",4824.95,5519.1,-694.15,223.08,4,
+13,MCD-5,executed,Invest 1000 in kitchen equipment and staff training to raise quality,"spend 1000, quality +0.03",6471.74,7146.96,-675.22,-2825.83,4,
+14,MCD-1,executed,hold,no change,5864.38,5864.38,0.0,0.0,4,no action to value
+14,MCD-2,executed,hold,no change,5830.85,5830.85,0.0,0.0,4,no action to value
+14,MCD-3,executed,hold,no change,5942.0,5942.0,0.0,0.0,4,no action to value
+14,MCD-4,executed,hold,no change,5824.05,5824.05,0.0,0.0,4,no action to value
+14,MCD-5,executed,Hire 1 employee,staff +1,6434.72,7476.39,-1041.67,-4166.68,4,
+15,MCD-1,executed,hold,no change,5866.07,5866.07,0.0,0.0,4,no action to value
+15,MCD-2,executed,hold,no change,5835.8,5835.8,0.0,0.0,4,no action to value
+15,MCD-3,executed,hold,no change,5943.83,5943.83,0.0,0.0,4,no action to value
+15,MCD-4,executed,hold,no change,5824.5,5824.5,0.0,0.0,4,no action to value
+15,MCD-5,executed,hold,no change,6436.89,6436.89,0.0,0.0,4,no action to value
+16,MCD-1,executed,hold,no change,5857.08,5857.08,0.0,0.0,4,no action to value
+16,MCD-2,executed,hold,no change,5831.31,5831.31,0.0,0.0,4,no action to value
+16,MCD-3,executed,hold,no change,5938.12,5938.12,0.0,0.0,4,no action to value
+16,MCD-4,executed,hold,no change,5811.13,5811.13,0.0,0.0,4,no action to value
+16,MCD-5,executed,hold,no change,6427.18,6427.18,0.0,0.0,4,no action to value
+17,MCD-1,executed,hold,no change,5848.08,5848.08,0.0,0.0,4,no action to value
+17,MCD-2,executed,hold,no change,5821.24,5821.24,0.0,0.0,4,no action to value
+17,MCD-3,executed,hold,no change,5928.03,5928.03,0.0,0.0,4,no action to value
+17,MCD-4,executed,hold,no change,5802.13,5802.13,0.0,0.0,4,no action to value
+17,MCD-5,executed,hold,no change,6423.06,6423.06,0.0,0.0,4,no action to value
+18,MCD-1,executed,hold,no change,5840.94,5840.94,0.0,0.0,4,no action to value
+18,MCD-2,executed,hold,no change,5821.64,5821.64,0.0,0.0,4,no action to value
+18,MCD-3,executed,hold,no change,5924.56,5924.56,0.0,0.0,4,no action to value
+18,MCD-4,executed,hold,no change,5801.31,5801.31,0.0,0.0,4,no action to value
+18,MCD-5,executed,hold,no change,6412.76,6412.76,0.0,0.0,4,no action to value
+19,MCD-1,executed,hold,no change,5843.33,5843.33,0.0,0.0,4,no action to value
+19,MCD-2,executed,hold,no change,5816.48,5816.48,0.0,0.0,4,no action to value
+19,MCD-3,executed,hold,no change,5918.2,5918.2,0.0,0.0,4,no action to value
+19,MCD-4,executed,hold,no change,5799.32,5799.32,0.0,0.0,4,no action to value
+19,MCD-5,executed,hold,no change,6413.21,6413.21,0.0,0.0,4,no action to value
+20,MCD-1,executed,hold,no change,5843.33,5843.33,0.0,0.0,4,no action to value
+20,MCD-2,executed,hold,no change,5817.7,5817.7,0.0,0.0,4,no action to value
+20,MCD-3,executed,hold,no change,5921.35,5921.35,0.0,0.0,4,no action to value
+20,MCD-4,executed,hold,no change,5796.16,5796.16,0.0,0.0,4,no action to value
+20,MCD-5,executed,hold,no change,6411.99,6411.99,0.0,0.0,4,no action to value
+21,MCD-1,executed,hold,no change,5838.58,5838.58,0.0,0.0,4,no action to value
+21,MCD-2,executed,hold,no change,5809.8,5809.8,0.0,0.0,4,no action to value
+21,MCD-3,executed,hold,no change,5913.45,5913.45,0.0,0.0,4,no action to value
+21,MCD-4,executed,hold,no change,5791.41,5791.41,0.0,0.0,4,no action to value
+21,MCD-5,executed,hold,no change,6405.31,6405.31,0.0,0.0,4,no action to value
+22,MCD-1,executed,hold,no change,5839.35,5839.35,0.0,0.0,3,no action to value
+22,MCD-2,executed,hold,no change,5811.79,5811.79,0.0,0.0,3,no action to value
+22,MCD-3,executed,hold,no change,5918.59,5918.59,0.0,0.0,3,no action to value
+22,MCD-4,executed,hold,no change,5793.4,5793.4,0.0,0.0,3,no action to value
+22,MCD-5,executed,hold,no change,6406.08,6406.08,0.0,0.0,3,no action to value
+23,MCD-1,executed,hold,no change,5830.67,5830.67,0.0,0.0,2,no action to value
+23,MCD-2,executed,hold,no change,5803.11,5803.11,0.0,0.0,2,no action to value
+23,MCD-3,executed,hold,no change,5911.85,5911.85,0.0,0.0,2,no action to value
+23,MCD-4,executed,hold,no change,5781.58,5781.58,0.0,0.0,2,no action to value
+23,MCD-5,executed,hold,no change,6399.34,6399.34,0.0,0.0,2,no action to value
+24,MCD-1,executed,hold,no change,5820.39,5820.39,0.0,0.0,1,no action to value
+24,MCD-2,executed,hold,no change,5799.12,5799.12,0.0,0.0,1,no action to value
+24,MCD-3,executed,hold,no change,5910.31,5910.31,0.0,0.0,1,no action to value
+24,MCD-4,executed,hold,no change,5780.04,5780.04,0.0,0.0,1,no action to value
+24,MCD-5,executed,hold,no change,6395.35,6395.35,0.0,0.0,1,no action to value

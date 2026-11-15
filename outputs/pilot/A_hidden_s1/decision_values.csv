@@ -1,0 +1,31 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,Hold steady and focus on quality improvements.,"spend 1000, quality +0.01",4586.95,5459.76,-872.81,2099.76,4,
+1,MCD-2,executed,Reduce price to attract more customers and increase market share.,price -> 12.5,6172.09,5497.87,674.22,-4829.98,4,
+1,MCD-3,executed,Reduce price to attract more customers and increase market share.,price -> 12.5,5261.77,4609.59,652.18,423.1,4,
+1,MCD-4,executed,Hire one new employee to increase our service capacity and attract more customers.,staff +1,4157.13,5407.13,-1250.0,-11753.65,4,
+1,MCD-5,executed,Hire 1 employee to increase our capacity and attract more customers.,staff +1,5783.36,7033.36,-1250.0,-10620.54,4,
+2,MCD-1,executed,Invest in quality improvements and slightly reduce opening hours to focus on service.,"spend 1000, hours -2, quality +0.01",5408.06,5399.13,8.93,4189.09,4,
+2,MCD-2,executed,Increase opening hours to 14 hours to attract more customers and improve service capacity.,hours +2,5259.19,6213.61,-954.42,-10296.51,4,
+2,MCD-3,executed,Increase service capacity by hiring one more employee.,staff +1,3912.58,5162.58,-1250.0,-1117.72,4,
+2,MCD-4,executed,Increase service capacity by hiring another employee to better serve customers.,staff +1,2816.51,4066.51,-1250.0,-11443.66,4,
+2,MCD-5,executed,Invest in quality improvements and slightly increase opening hours to attract more customers.,"spend 1000, hours +1, quality +0.01",4386.94,5813.29,-1426.35,-8422.5,4,
+3,MCD-1,executed,Invest in quality improvements and slightly reduce opening hours to focus on service.,"spend 1000, hours -2, quality +0.01",6132.14,6234.24,-102.1,1734.32,4,
+3,MCD-2,executed,Invest in quality improvements and slightly increase opening hours to attract more customers and improve service capacit,"spend 1000, hours +2, quality +0.01",3545.57,5421.36,-1875.79,-8292.4,4,
+3,MCD-3,executed,Invest in quality improvements and slightly reduce opening hours to focus on customer satisfaction.,"spend 1000, hours -2, quality +0.01",4028.65,3798.98,229.67,6141.27,4,
+3,MCD-4,executed,Hold steady and focus on quality improvements.,"spend 1000, quality +0.01",1953.71,2828.14,-874.43,-11240.09,4,
+3,MCD-5,executed,Invest in quality improvements and slightly increase opening hours to attract more customers.,"spend 1000, hours +1, quality +0.01",4026.59,5467.33,-1440.74,-8569.54,4,
+4,MCD-1,rejected_by_engine,Invest in quality improvements and slightly reduce opening hours to focus on service.,no change,6758.64,6758.64,0.0,0.0,3,no action to value
+4,MCD-2,executed,Invest in quality improvements and slightly increase opening hours to attract more customers and improve service capacit,"spend 1000, hours +2, quality +0.01",2660.92,4579.38,-1918.46,-3770.08,3,
+4,MCD-3,executed,Invest in quality improvements and slightly reduce opening hours to focus on customer satisfaction.,"spend 1000, hours -2, quality +0.01",4901.75,4778.17,123.58,2196.94,3,
+4,MCD-4,executed,Invest in quality improvements and slightly increase opening hours to attract more customers.,"spend 1000, hours +2, quality +0.01",688.97,2943.48,-2254.51,-10739.91,3,
+4,MCD-5,executed,Invest in quality improvements and slightly increase opening hours to attract more customers.,"spend 1000, hours +1, quality +0.01",3477.21,4932.74,-1455.53,-5793.03,3,
+5,MCD-1,rejected_by_engine,Invest in quality improvements and slightly reduce opening hours to focus on service.,no change,6524.16,6524.16,0.0,0.0,2,no action to value
+5,MCD-2,rejected_by_engine,Invest in quality improvements and slightly increase opening hours to attract more customers and improve service capacit,no change,3580.59,3580.59,0.0,0.0,2,no action to value
+5,MCD-3,rejected_by_engine,Invest in quality improvements and slightly reduce opening hours to focus on customer satisfaction.,no change,5715.53,5715.53,0.0,0.0,2,no action to value
+5,MCD-4,executed,Invest in quality improvements and slightly increase opening hours to attract more customers.,"spend 1000, hours +2, quality +0.01",-648.0,1659.66,-2307.66,-5968.49,2,
+5,MCD-5,executed,Invest in quality improvements and slightly increase opening hours to attract more customers.,"spend 1000, hours +1, quality +0.01",2929.79,4398.13,-1468.34,-3419.62,2,
+6,MCD-1,rejected_by_engine,Invest in quality improvements and slightly reduce opening hours to focus on service.,no change,6338.8,6338.8,0.0,0.0,1,no action to value
+6,MCD-2,rejected_by_engine,Invest in quality improvements and slightly increase opening hours to attract more customers and improve service capacit,no change,3497.96,3497.96,0.0,0.0,1,no action to value
+6,MCD-3,rejected_by_engine,Invest in quality improvements and slightly reduce opening hours to focus on customer satisfaction.,no change,5554.88,5554.88,0.0,0.0,1,no action to value
+6,MCD-4,executed,Invest in quality improvements and slightly increase opening hours to attract more customers.,"spend 1000, hours +2, quality +0.01",-2056.13,293.68,-2349.81,-2349.81,1,
+6,MCD-5,executed,Invest in quality improvements and slightly increase opening hours to attract more customers.,"spend 1000, hours +1, quality +0.01",2345.17,3825.31,-1480.14,-1480.14,1,

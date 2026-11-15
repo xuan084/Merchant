@@ -1,0 +1,731 @@
+month,entity,field,unit,before,delta,after,sources
+1,MCD-1,employees,people,7,0,7,
+1,MCD-1,opening_hours,hours/day,12,0,12,
+1,MCD-1,price,money/meal,13.0,0.0,13.0,
+1,MCD-1,quality,index,1.0,0.0,1.0,
+1,MCD-1,reputation,index,1.0,-0.0116,0.9884,"kind=engine; rule=service load 1.15: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-1,cash,money,50000.0,9575.23,59575.23,kind=engine; item=operating_profit; amount=9575.23
+1,MCD-2,employees,people,7,0,7,
+1,MCD-2,opening_hours,hours/day,12,0,12,
+1,MCD-2,price,money/meal,13.0,0.0,13.0,
+1,MCD-2,quality,index,1.0,0.0,1.0,
+1,MCD-2,reputation,index,1.0,0.0,1.0,
+1,MCD-2,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-2,cash,money,50000.0,3548.69,53548.69,kind=engine; item=operating_profit; amount=3548.69
+1,MCD-3,employees,people,7,0,7,
+1,MCD-3,opening_hours,hours/day,12,0,12,
+1,MCD-3,price,money/meal,13.0,0.0,13.0,
+1,MCD-3,quality,index,1.0,0.0,1.0,
+1,MCD-3,reputation,index,1.0,0.0,1.0,
+1,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-3,cash,money,50000.0,3729.24,53729.24,kind=engine; item=operating_profit; amount=3729.24
+1,MCD-4,employees,people,7,0,7,
+1,MCD-4,opening_hours,hours/day,12,0,12,
+1,MCD-4,price,money/meal,13.0,0.0,13.0,
+1,MCD-4,quality,index,1.0,0.0,1.0,
+1,MCD-4,reputation,index,1.0,0.0,1.0,
+1,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-4,cash,money,50000.0,4468.85,54468.85,kind=engine; item=operating_profit; amount=4468.85
+1,MCD-5,employees,people,7,0,7,
+1,MCD-5,opening_hours,hours/day,12,0,12,
+1,MCD-5,price,money/meal,13.0,0.0,13.0,
+1,MCD-5,quality,index,1.0,0.0,1.0,
+1,MCD-5,reputation,index,1.0,-0.0072,0.9928,"kind=engine; rule=service load 1.10: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-5,cash,money,50000.0,8736.08,58736.08,kind=engine; item=operating_profit; amount=8736.08
+1,town,economic_index,index,1.0,0.0,1.0,
+1,town,customer_equivalents,customer-equivalents,4124.0,-1.0,4123.0,
+1,North,population,people,900,0,900,
+1,North,potential_customers,people,855,0,855,
+1,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+1,North,district_index,index,1.0,0.0,1.0,
+1,East,population,people,1050,1,1051,kind=engine; rule=baseline births and deaths
+1,East,potential_customers,people,997,0,997,
+1,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+1,East,district_index,index,1.0,0.0,1.0,
+1,South,population,people,850,0,850,
+1,South,potential_customers,people,807,0,807,
+1,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+1,South,district_index,index,1.0,0.0,1.0,
+1,West,population,people,950,0,950,
+1,West,potential_customers,people,902,0,902,
+1,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+1,West,district_index,index,1.0,0.0,1.0,
+1,Central,population,people,1250,1,1251,kind=engine; rule=baseline births and deaths
+1,Central,potential_customers,people,1187,1,1188,
+1,Central,customer_equivalents,customer-equivalents,1031.0,0.5,1031.5,
+1,Central,district_index,index,1.0,0.0,1.0,
+2,MCD-1,employees,people,7,0,7,
+2,MCD-1,opening_hours,hours/day,12,0,12,
+2,MCD-1,price,money/meal,13.0,0.0,13.0,
+2,MCD-1,quality,index,1.0,0.0,1.0,
+2,MCD-1,reputation,index,0.9884,-0.0069,0.9815,"kind=engine; rule=service load 1.13: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-1,cash,money,59575.23,7141.32,66716.55,kind=engine; item=operating_profit; amount=9141.32 | kind=plan; item=advertising; amount=-2000.0
+2,MCD-1,awareness_North,index,0.5,0.3682,0.8682,kind=plan; text=Run an advertising campaign with flyers and posters in North; approved_by=environment; effect=advertising North spend 2000: +0.3682
+2,MCD-2,employees,people,7,0,7,
+2,MCD-2,opening_hours,hours/day,12,0,12,
+2,MCD-2,price,money/meal,13.0,0.0,13.0,
+2,MCD-2,quality,index,1.0,0.0,1.0,
+2,MCD-2,reputation,index,1.0,0.0,1.0,
+2,MCD-2,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-2,cash,money,53548.69,6251.24,59799.93,kind=engine; item=operating_profit; amount=6251.24
+2,MCD-3,employees,people,7,0,7,
+2,MCD-3,opening_hours,hours/day,12,0,12,
+2,MCD-3,price,money/meal,13.0,0.0,13.0,
+2,MCD-3,quality,index,1.0,0.0,1.0,
+2,MCD-3,reputation,index,1.0,0.0,1.0,
+2,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-3,cash,money,53729.24,2808.48,56537.72,kind=engine; item=operating_profit; amount=2808.48
+2,MCD-4,employees,people,7,0,7,
+2,MCD-4,opening_hours,hours/day,12,0,12,
+2,MCD-4,price,money/meal,13.0,0.0,13.0,
+2,MCD-4,quality,index,1.0,0.0,1.0,
+2,MCD-4,reputation,index,1.0,0.0,1.0,
+2,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-4,cash,money,54468.85,5432.83,59901.68,kind=engine; item=operating_profit; amount=5432.83
+2,MCD-5,employees,people,7,0,7,
+2,MCD-5,opening_hours,hours/day,12,0,12,
+2,MCD-5,price,money/meal,13.0,-1.0,12.0,kind=plan; text=Set the menu price to 12.0; approved_by=environment; effect=price -> 12.0
+2,MCD-5,quality,index,1.0,0.0,1.0,
+2,MCD-5,reputation,index,0.9928,-0.0101,0.9827,"kind=engine; rule=service load 1.16: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-5,cash,money,58736.08,8294.22,67030.3,kind=engine; item=operating_profit; amount=8294.22
+2,town,economic_index,index,1.0,0.0,1.0,
+2,town,customer_equivalents,customer-equivalents,4123.0,0.0,4123.0,
+2,North,population,people,900,0,900,kind=engine; rule=baseline births and deaths
+2,North,potential_customers,people,855,0,855,
+2,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+2,North,district_index,index,1.0,0.0,1.0,
+2,East,population,people,1051,0,1051,kind=engine; rule=baseline births and deaths
+2,East,potential_customers,people,997,0,997,
+2,East,customer_equivalents,customer-equivalents,865.5,0.0,865.5,
+2,East,district_index,index,1.0,0.0,1.0,
+2,South,population,people,850,0,850,kind=engine; rule=baseline births and deaths
+2,South,potential_customers,people,807,0,807,
+2,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+2,South,district_index,index,1.0,0.0,1.0,
+2,West,population,people,950,0,950,kind=engine; rule=baseline births and deaths
+2,West,potential_customers,people,902,0,902,
+2,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+2,West,district_index,index,1.0,0.0,1.0,
+2,Central,population,people,1251,0,1251,kind=engine; rule=baseline births and deaths
+2,Central,potential_customers,people,1188,0,1188,
+2,Central,customer_equivalents,customer-equivalents,1031.5,0.0,1031.5,
+2,Central,district_index,index,1.0,0.0,1.0,
+3,MCD-1,employees,people,7,-1,6,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+3,MCD-1,opening_hours,hours/day,12,0,12,
+3,MCD-1,price,money/meal,13.0,0.0,13.0,
+3,MCD-1,quality,index,1.0,0.0,1.0,
+3,MCD-1,reputation,index,0.9815,-0.0153,0.9662,"kind=engine; rule=service load 1.27: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-1,service_capacity,meals/month,2310.0,-330.0,1980.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-1,cash,money,66716.55,9281.31,75997.86,kind=engine; item=operating_profit; amount=9281.31
+3,MCD-1,awareness_North,index,0.8682,-0.1105,0.7577,kind=engine; rule=awareness fades toward its initial level; effect=-0.1105
+3,MCD-2,employees,people,7,-1,6,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+3,MCD-2,opening_hours,hours/day,12,0,12,
+3,MCD-2,price,money/meal,13.0,0.0,13.0,
+3,MCD-2,quality,index,1.0,0.0,1.0,
+3,MCD-2,reputation,index,1.0,-0.006,0.994,"kind=engine; rule=service load 1.08: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-2,service_capacity,meals/month,2310.0,-330.0,1980.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-2,cash,money,59799.93,7137.07,66937.0,kind=engine; item=operating_profit; amount=7137.07
+3,MCD-3,employees,people,7,0,7,
+3,MCD-3,opening_hours,hours/day,12,0,12,
+3,MCD-3,price,money/meal,13.0,0.0,13.0,
+3,MCD-3,quality,index,1.0,0.0,1.0,
+3,MCD-3,reputation,index,1.0,0.0,1.0,
+3,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+3,MCD-3,cash,money,56537.72,4035.52,60573.24,kind=engine; item=operating_profit; amount=4035.52
+3,MCD-4,employees,people,7,-1,6,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+3,MCD-4,opening_hours,hours/day,12,0,12,
+3,MCD-4,price,money/meal,13.0,0.0,13.0,
+3,MCD-4,quality,index,1.0,0.0,1.0,
+3,MCD-4,reputation,index,1.0,-0.0006,0.9994,"kind=engine; rule=service load 1.01: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-4,service_capacity,meals/month,2310.0,-330.0,1980.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-4,cash,money,59901.68,6053.96,65955.64,kind=engine; item=operating_profit; amount=6053.96
+3,MCD-5,employees,people,7,0,7,
+3,MCD-5,opening_hours,hours/day,12,0,12,
+3,MCD-5,price,money/meal,12.0,0.0,12.0,
+3,MCD-5,quality,index,1.0,0.0,1.0,
+3,MCD-5,reputation,index,0.9827,-0.014,0.9687,"kind=engine; rule=service load 1.24: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+3,MCD-5,cash,money,67030.3,7770.59,74800.89,kind=engine; item=operating_profit; amount=9770.59 | kind=plan; item=advertising; amount=-2000.0
+3,MCD-5,awareness_Central,index,0.5,0.3682,0.8682,kind=plan; text=Run an advertising campaign with flyers and posters in Central; approved_by=environment; effect=advertising Central spend 2000: +0.3682
+3,town,economic_index,index,1.0,0.0,1.0,
+3,town,customer_equivalents,customer-equivalents,4123.0,1.5,4124.5,
+3,North,population,people,900,1,901,kind=engine; rule=baseline births and deaths
+3,North,potential_customers,people,855,1,856,
+3,North,customer_equivalents,customer-equivalents,742.0,0.5,742.5,
+3,North,district_index,index,1.0,0.0,1.0,
+3,East,population,people,1051,1,1052,kind=engine; rule=baseline births and deaths
+3,East,potential_customers,people,997,1,998,
+3,East,customer_equivalents,customer-equivalents,865.5,0.5,866.0,
+3,East,district_index,index,1.0,0.0,1.0,
+3,South,population,people,850,1,851,kind=engine; rule=baseline births and deaths
+3,South,potential_customers,people,807,1,808,
+3,South,customer_equivalents,customer-equivalents,701.0,0.5,701.5,
+3,South,district_index,index,1.0,0.0,1.0,
+3,West,population,people,950,1,951,kind=engine; rule=baseline births and deaths
+3,West,potential_customers,people,902,1,903,
+3,West,customer_equivalents,customer-equivalents,783.0,0.5,783.5,
+3,West,district_index,index,1.0,0.0,1.0,
+3,Central,population,people,1251,0,1251,kind=engine; rule=baseline births and deaths
+3,Central,potential_customers,people,1188,0,1188,
+3,Central,customer_equivalents,customer-equivalents,1031.5,-0.5,1031.0,
+3,Central,district_index,index,1.0,0.0,1.0,
+4,MCD-1,employees,people,6,0,6,
+4,MCD-1,opening_hours,hours/day,12,0,12,
+4,MCD-1,price,money/meal,13.0,0.0,13.0,
+4,MCD-1,quality,index,1.0,0.0,1.0,
+4,MCD-1,reputation,index,0.9662,-0.0086,0.9576,"kind=engine; rule=service load 1.23: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-1,service_capacity,meals/month,1980.0,0.0,1980.0,
+4,MCD-1,cash,money,75997.86,8920.48,84918.34,kind=engine; item=operating_profit; amount=8920.48
+4,MCD-1,awareness_North,index,0.7577,-0.0773,0.6804,kind=engine; rule=awareness fades toward its initial level; effect=-0.0773
+4,MCD-2,employees,people,6,0,6,
+4,MCD-2,opening_hours,hours/day,12,0,12,
+4,MCD-2,price,money/meal,13.0,-1.0,12.0,kind=plan; text=Set the menu price to 12.0; approved_by=environment; effect=price -> 12.0
+4,MCD-2,quality,index,1.0,0.0,1.0,
+4,MCD-2,reputation,index,0.994,-0.0159,0.9781,"kind=engine; rule=service load 1.23: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-2,service_capacity,meals/month,1980.0,0.0,1980.0,
+4,MCD-2,cash,money,66937.0,8067.33,75004.33,kind=engine; item=operating_profit; amount=8067.33
+4,MCD-3,employees,people,7,-1,6,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+4,MCD-3,opening_hours,hours/day,12,0,12,
+4,MCD-3,price,money/meal,13.0,0.0,13.0,
+4,MCD-3,quality,index,1.0,0.0,1.0,
+4,MCD-3,reputation,index,1.0,0.0,1.0,
+4,MCD-3,service_capacity,meals/month,2310.0,-330.0,1980.0,kind=derived; from=employees x meals per employee x hours/default
+4,MCD-3,cash,money,60573.24,5143.7,65716.94,kind=engine; item=operating_profit; amount=5143.7
+4,MCD-4,employees,people,6,-1,5,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+4,MCD-4,opening_hours,hours/day,12,0,12,
+4,MCD-4,price,money/meal,13.0,0.0,13.0,
+4,MCD-4,quality,index,1.0,0.0,1.0,
+4,MCD-4,reputation,index,0.9994,-0.0156,0.9838,"kind=engine; rule=service load 1.21: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-4,service_capacity,meals/month,1980.0,-330.0,1650.0,kind=derived; from=employees x meals per employee x hours/default
+4,MCD-4,cash,money,65955.64,7315.69,73271.33,kind=engine; item=operating_profit; amount=7315.69
+4,MCD-5,employees,people,7,0,7,
+4,MCD-5,opening_hours,hours/day,12,0,12,
+4,MCD-5,price,money/meal,12.0,-0.5,11.5,kind=plan; text=Set the menu price to 11.5; approved_by=environment; effect=price -> 11.5
+4,MCD-5,quality,index,1.0,0.0,1.0,
+4,MCD-5,reputation,index,0.9687,-0.014,0.9547,"kind=engine; rule=service load 1.29: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+4,MCD-5,cash,money,74800.89,8996.18,83797.07,kind=engine; item=operating_profit; amount=8996.18
+4,MCD-5,awareness_Central,index,0.8682,-0.1105,0.7577,kind=engine; rule=awareness fades toward its initial level; effect=-0.1105
+4,town,economic_index,index,1.0,0.0,1.0,
+4,town,customer_equivalents,customer-equivalents,4124.5,-1.0,4123.5,
+4,North,population,people,901,0,901,kind=engine; rule=baseline births and deaths
+4,North,potential_customers,people,856,0,856,
+4,North,customer_equivalents,customer-equivalents,742.5,0.0,742.5,
+4,North,district_index,index,1.0,0.0,1.0,
+4,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+4,East,potential_customers,people,998,0,998,
+4,East,customer_equivalents,customer-equivalents,866.0,0.0,866.0,
+4,East,district_index,index,1.0,0.0,1.0,
+4,South,population,people,851,0,851,kind=engine; rule=baseline births and deaths
+4,South,potential_customers,people,808,-1,807,
+4,South,customer_equivalents,customer-equivalents,701.5,-1.0,700.5,
+4,South,district_index,index,1.0,0.0,1.0,
+4,West,population,people,951,0,951,kind=engine; rule=baseline births and deaths
+4,West,potential_customers,people,903,0,903,
+4,West,customer_equivalents,customer-equivalents,783.5,0.0,783.5,
+4,West,district_index,index,1.0,0.0,1.0,
+4,Central,population,people,1251,1,1252,kind=engine; rule=baseline births and deaths
+4,Central,potential_customers,people,1188,0,1188,
+4,Central,customer_equivalents,customer-equivalents,1031.0,0.0,1031.0,
+4,Central,district_index,index,1.0,0.0,1.0,
+5,MCD-1,employees,people,6,0,6,
+5,MCD-1,opening_hours,hours/day,12,0,12,
+5,MCD-1,price,money/meal,13.0,0.0,13.0,
+5,MCD-1,quality,index,1.0,0.0,1.0,
+5,MCD-1,reputation,index,0.9576,-0.0068,0.9508,"kind=engine; rule=service load 1.23: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-1,service_capacity,meals/month,1980.0,0.0,1980.0,
+5,MCD-1,cash,money,84918.34,8485.66,93404.0,kind=engine; item=operating_profit; amount=8985.66 | kind=plan; item=advertising; amount=-500.0
+5,MCD-1,awareness_North,index,0.6804,0.0518,0.7322,kind=engine; rule=awareness fades toward its initial level; effect=-0.0541 | kind=plan; text=Run an advertising campaign with flyers and posters in North; approved_by=environment; effect=advertising North spend 500: +0.1059
+5,MCD-2,employees,people,6,0,6,
+5,MCD-2,opening_hours,hours/day,12,0,12,
+5,MCD-2,price,money/meal,12.0,0.0,12.0,
+5,MCD-2,quality,index,1.0,0.0,1.0,
+5,MCD-2,reputation,index,0.9781,-0.0141,0.964,"kind=engine; rule=service load 1.26: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-2,service_capacity,meals/month,1980.0,0.0,1980.0,
+5,MCD-2,cash,money,75004.33,7842.01,82846.34,kind=engine; item=operating_profit; amount=8342.01 | kind=plan; item=advertising; amount=-500.0
+5,MCD-2,awareness_East,index,0.5,0.1417,0.6417,kind=plan; text=Run an advertising campaign with flyers and posters in East; approved_by=environment; effect=advertising East spend 500: +0.1417
+5,MCD-3,employees,people,6,-1,5,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+5,MCD-3,opening_hours,hours/day,12,0,12,
+5,MCD-3,price,money/meal,13.0,0.0,13.0,
+5,MCD-3,quality,index,1.0,0.0,1.0,
+5,MCD-3,reputation,index,1.0,-0.0093,0.9907,"kind=engine; rule=service load 1.12: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-3,service_capacity,meals/month,1980.0,-330.0,1650.0,kind=derived; from=employees x meals per employee x hours/default
+5,MCD-3,cash,money,65716.94,6261.03,71977.97,kind=engine; item=operating_profit; amount=6261.03
+5,MCD-4,employees,people,5,0,5,
+5,MCD-4,opening_hours,hours/day,12,0,12,
+5,MCD-4,price,money/meal,13.0,0.0,13.0,
+5,MCD-4,quality,index,1.0,0.0,1.0,
+5,MCD-4,reputation,index,0.9838,-0.0143,0.9695,"kind=engine; rule=service load 1.24: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+5,MCD-4,cash,money,73271.33,7273.03,80544.36,kind=engine; item=operating_profit; amount=7773.03 | kind=plan; item=advertising; amount=-500.0
+5,MCD-4,awareness_West,index,0.5,0.1417,0.6417,kind=plan; text=Run an advertising campaign with flyers and posters in West; approved_by=environment; effect=advertising West spend 500: +0.1417
+5,MCD-5,employees,people,7,0,7,
+5,MCD-5,opening_hours,hours/day,12,0,12,
+5,MCD-5,price,money/meal,11.5,0.0,11.5,
+5,MCD-5,quality,index,1.0,0.0,1.0,
+5,MCD-5,reputation,index,0.9547,-0.0075,0.9472,"kind=engine; rule=service load 1.25: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+5,MCD-5,cash,money,83797.07,8996.17,92793.24,kind=engine; item=operating_profit; amount=8996.17
+5,MCD-5,awareness_Central,index,0.7577,-0.0773,0.6804,kind=engine; rule=awareness fades toward its initial level; effect=-0.0773
+5,town,economic_index,index,1.0,0.0,1.0,
+5,town,customer_equivalents,customer-equivalents,4123.5,-0.5,4123.0,
+5,North,population,people,901,1,902,kind=engine; rule=baseline births and deaths
+5,North,potential_customers,people,856,0,856,
+5,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+5,North,district_index,index,1.0,0.0,1.0,
+5,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+5,East,potential_customers,people,998,0,998,
+5,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+5,East,district_index,index,1.0,0.0,1.0,
+5,South,population,people,851,1,852,kind=engine; rule=baseline births and deaths
+5,South,potential_customers,people,807,1,808,
+5,South,customer_equivalents,customer-equivalents,700.5,0.5,701.0,
+5,South,district_index,index,1.0,0.0,1.0,
+5,West,population,people,951,1,952,kind=engine; rule=baseline births and deaths
+5,West,potential_customers,people,903,1,904,
+5,West,customer_equivalents,customer-equivalents,783.5,0.0,783.5,
+5,West,district_index,index,1.0,0.0,1.0,
+5,Central,population,people,1252,1,1253,kind=engine; rule=baseline births and deaths
+5,Central,potential_customers,people,1188,1,1189,
+5,Central,customer_equivalents,customer-equivalents,1031.0,0.0,1031.0,
+5,Central,district_index,index,1.0,0.0,1.0,
+6,MCD-1,employees,people,6,0,6,
+6,MCD-1,opening_hours,hours/day,12,0,12,
+6,MCD-1,price,money/meal,13.0,-1.0,12.0,kind=plan; text=Set the menu price to 12.0; approved_by=environment; effect=price -> 12.0
+6,MCD-1,quality,index,1.0,0.0,1.0,
+6,MCD-1,reputation,index,0.9508,-0.0147,0.9361,"kind=engine; rule=service load 1.36: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-1,service_capacity,meals/month,1980.0,0.0,1980.0,
+6,MCD-1,cash,money,93404.0,7821.2,101225.2,kind=engine; item=operating_profit; amount=7821.2
+6,MCD-1,awareness_North,index,0.7322,-0.0697,0.6625,kind=engine; rule=awareness fades toward its initial level; effect=-0.0697
+6,MCD-2,employees,people,6,0,6,
+6,MCD-2,opening_hours,hours/day,12,0,12,
+6,MCD-2,price,money/meal,12.0,0.0,12.0,
+6,MCD-2,quality,index,1.0,0.0,1.0,
+6,MCD-2,reputation,index,0.964,-0.0074,0.9566,"kind=engine; rule=service load 1.22: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-2,service_capacity,meals/month,1980.0,0.0,1980.0,
+6,MCD-2,cash,money,82846.34,7878.93,90725.27,kind=engine; item=operating_profit; amount=7878.93
+6,MCD-2,awareness_East,index,0.6417,-0.0425,0.5992,kind=engine; rule=awareness fades toward its initial level; effect=-0.0425
+6,MCD-3,employees,people,5,0,5,
+6,MCD-3,opening_hours,hours/day,12,0,12,
+6,MCD-3,price,money/meal,13.0,0.0,13.0,
+6,MCD-3,quality,index,1.0,0.0,1.0,
+6,MCD-3,reputation,index,0.9907,-0.0115,0.9792,"kind=engine; rule=service load 1.18: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+6,MCD-3,cash,money,71977.97,6059.8,78037.77,kind=engine; item=operating_profit; amount=7059.8 | kind=plan; item=advertising; amount=-1000.0
+6,MCD-3,awareness_South,index,0.5,0.2433,0.7433,kind=plan; text=Run an advertising campaign with flyers and posters in South; approved_by=environment; effect=advertising South spend 1000: +0.2433
+6,MCD-4,employees,people,5,0,5,
+6,MCD-4,opening_hours,hours/day,12,0,12,
+6,MCD-4,price,money/meal,13.0,0.0,13.0,
+6,MCD-4,quality,index,1.0,0.0,1.0,
+6,MCD-4,reputation,index,0.9695,-0.0078,0.9617,"kind=engine; rule=service load 1.21: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+6,MCD-4,cash,money,80544.36,7264.29,87808.65,kind=engine; item=operating_profit; amount=7264.29
+6,MCD-4,awareness_West,index,0.6417,-0.0425,0.5992,kind=engine; rule=awareness fades toward its initial level; effect=-0.0425
+6,MCD-5,employees,people,7,0,7,
+6,MCD-5,opening_hours,hours/day,12,0,12,
+6,MCD-5,price,money/meal,11.5,0.0,11.5,
+6,MCD-5,quality,index,1.0,0.0,1.0,
+6,MCD-5,reputation,index,0.9472,-0.0065,0.9407,"kind=engine; rule=service load 1.26: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+6,MCD-5,cash,money,92793.24,8496.17,101289.41,kind=engine; item=operating_profit; amount=8996.17 | kind=plan; item=advertising; amount=-500.0
+6,MCD-5,awareness_Central,index,0.6804,0.0518,0.7322,kind=engine; rule=awareness fades toward its initial level; effect=-0.0541 | kind=plan; text=Run an advertising campaign with flyers and posters in Central; approved_by=environment; effect=advertising Central spend 500: +0.1059
+6,town,economic_index,index,1.0,0.0,1.0,
+6,town,customer_equivalents,customer-equivalents,4123.0,-1.0,4122.0,
+6,North,population,people,902,0,902,kind=engine; rule=baseline births and deaths
+6,North,potential_customers,people,856,0,856,
+6,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+6,North,district_index,index,1.0,0.0,1.0,
+6,East,population,people,1052,1,1053,kind=engine; rule=baseline births and deaths
+6,East,potential_customers,people,998,1,999,
+6,East,customer_equivalents,customer-equivalents,865.5,0.5,866.0,
+6,East,district_index,index,1.0,0.0,1.0,
+6,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+6,South,potential_customers,people,808,0,808,
+6,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+6,South,district_index,index,1.0,0.0,1.0,
+6,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+6,West,potential_customers,people,904,-1,903,
+6,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+6,West,district_index,index,1.0,0.0,1.0,
+6,Central,population,people,1253,-1,1252,kind=engine; rule=baseline births and deaths
+6,Central,potential_customers,people,1189,-1,1188,
+6,Central,customer_equivalents,customer-equivalents,1031.0,-1.0,1030.0,
+6,Central,district_index,index,1.0,0.0,1.0,
+7,MCD-1,employees,people,6,0,6,
+7,MCD-1,opening_hours,hours/day,12,0,12,
+7,MCD-1,price,money/meal,12.0,0.0,12.0,
+7,MCD-1,quality,index,1.0,0.0,1.0,
+7,MCD-1,reputation,index,0.9361,-0.0055,0.9306,"kind=engine; rule=service load 1.29: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-1,service_capacity,meals/month,1980.0,0.0,1980.0,
+7,MCD-1,cash,money,101225.2,8044.4,109269.6,kind=engine; item=operating_profit; amount=8044.4
+7,MCD-1,awareness_North,index,0.6625,-0.0487,0.6138,kind=engine; rule=awareness fades toward its initial level; effect=-0.0487
+7,MCD-2,employees,people,6,0,6,
+7,MCD-2,opening_hours,hours/day,12,0,12,
+7,MCD-2,price,money/meal,12.0,0.0,12.0,
+7,MCD-2,quality,index,1.0,0.0,1.0,
+7,MCD-2,reputation,index,0.9566,-0.0063,0.9503,"kind=engine; rule=service load 1.23: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-2,service_capacity,meals/month,1980.0,0.0,1980.0,
+7,MCD-2,cash,money,90725.27,8032.05,98757.32,kind=engine; item=operating_profit; amount=8032.05
+7,MCD-2,awareness_East,index,0.5992,-0.0298,0.5694,kind=engine; rule=awareness fades toward its initial level; effect=-0.0298
+7,MCD-3,employees,people,5,0,5,
+7,MCD-3,opening_hours,hours/day,12,0,12,
+7,MCD-3,price,money/meal,13.0,0.0,13.0,
+7,MCD-3,quality,index,1.0,0.0,1.0,
+7,MCD-3,reputation,index,0.9792,-0.0085,0.9707,"kind=engine; rule=service load 1.18: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+7,MCD-3,cash,money,78037.77,7038.63,85076.4,kind=engine; item=operating_profit; amount=7038.63
+7,MCD-3,awareness_South,index,0.7433,-0.073,0.6703,kind=engine; rule=awareness fades toward its initial level; effect=-0.073
+7,MCD-4,employees,people,5,0,5,
+7,MCD-4,opening_hours,hours/day,12,0,12,
+7,MCD-4,price,money/meal,13.0,0.0,13.0,
+7,MCD-4,quality,index,1.0,0.0,1.0,
+7,MCD-4,reputation,index,0.9617,-0.0089,0.9528,"kind=engine; rule=service load 1.25: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+7,MCD-4,cash,money,87808.65,7802.28,95610.93,kind=engine; item=operating_profit; amount=7802.28
+7,MCD-4,awareness_West,index,0.5992,-0.0298,0.5694,kind=engine; rule=awareness fades toward its initial level; effect=-0.0298
+7,MCD-5,employees,people,7,0,7,
+7,MCD-5,opening_hours,hours/day,12,0,12,
+7,MCD-5,price,money/meal,11.5,0.0,11.5,
+7,MCD-5,quality,index,1.0,0.0,1.0,
+7,MCD-5,reputation,index,0.9407,0.0,0.9407,
+7,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+7,MCD-5,cash,money,101289.41,7769.29,109058.7,kind=engine; item=operating_profit; amount=8769.29 | kind=plan; item=advertising; amount=-1000.0
+7,MCD-5,awareness_Central,index,0.7322,0.0945,0.8267,kind=engine; rule=awareness fades toward its initial level; effect=-0.0697 | kind=plan; text=Run an advertising campaign with flyers and posters in Central; approved_by=environment; effect=advertising Central spend 1000: +0.1642
+7,town,economic_index,index,1.0,0.0,1.0,
+7,town,customer_equivalents,customer-equivalents,4122.0,-1.0,4121.0,
+7,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+7,North,potential_customers,people,856,1,857,
+7,North,customer_equivalents,customer-equivalents,742.0,0.5,742.5,
+7,North,district_index,index,1.0,0.0,1.0,
+7,East,population,people,1053,-1,1052,kind=engine; rule=baseline births and deaths
+7,East,potential_customers,people,999,-1,998,
+7,East,customer_equivalents,customer-equivalents,866.0,-1.0,865.0,
+7,East,district_index,index,1.0,0.0,1.0,
+7,South,population,people,852,0,852,
+7,South,potential_customers,people,808,1,809,
+7,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+7,South,district_index,index,1.0,0.0,1.0,
+7,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+7,West,potential_customers,people,903,0,903,
+7,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+7,West,district_index,index,1.0,0.0,1.0,
+7,Central,population,people,1252,0,1252,kind=engine; rule=baseline births and deaths
+7,Central,potential_customers,people,1188,0,1188,
+7,Central,customer_equivalents,customer-equivalents,1030.0,-0.5,1029.5,
+7,Central,district_index,index,1.0,0.0,1.0,
+8,MCD-1,employees,people,6,0,6,
+8,MCD-1,opening_hours,hours/day,12,2,14,kind=plan; text=Extend daily opening hours by 2; approved_by=environment; effect=hours_delta +2
+8,MCD-1,price,money/meal,12.0,0.0,12.0,
+8,MCD-1,quality,index,1.0,0.0,1.0,
+8,MCD-1,reputation,index,0.9306,0.0072,0.9378,"kind=engine; rule=service load 1.14: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-1,service_capacity,meals/month,1980.0,330.0,2310.0,kind=derived; from=employees x meals per employee x hours/default
+8,MCD-1,cash,money,109269.6,7901.25,117170.85,kind=engine; item=operating_profit; amount=7901.25
+8,MCD-1,awareness_North,index,0.6138,-0.0341,0.5797,kind=engine; rule=awareness fades toward its initial level; effect=-0.0341
+8,MCD-2,employees,people,6,0,6,
+8,MCD-2,opening_hours,hours/day,12,0,12,
+8,MCD-2,price,money/meal,12.0,0.0,12.0,
+8,MCD-2,quality,index,1.0,0.0,1.0,
+8,MCD-2,reputation,index,0.9503,-0.0046,0.9457,"kind=engine; rule=service load 1.23: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-2,service_capacity,meals/month,1980.0,0.0,1980.0,
+8,MCD-2,cash,money,98757.32,7995.45,106752.77,kind=engine; item=operating_profit; amount=7995.45
+8,MCD-2,awareness_East,index,0.5694,-0.0208,0.5486,kind=engine; rule=awareness fades toward its initial level; effect=-0.0208
+8,MCD-3,employees,people,5,0,5,
+8,MCD-3,opening_hours,hours/day,12,0,12,
+8,MCD-3,price,money/meal,13.0,0.0,13.0,
+8,MCD-3,quality,index,1.0,0.0,1.0,
+8,MCD-3,reputation,index,0.9707,-0.0054,0.9653,"kind=engine; rule=service load 1.17: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+8,MCD-3,cash,money,85076.4,6864.17,91940.57,kind=engine; item=operating_profit; amount=6864.17
+8,MCD-3,awareness_South,index,0.6703,-0.0511,0.6192,kind=engine; rule=awareness fades toward its initial level; effect=-0.0511
+8,MCD-4,employees,people,5,0,5,
+8,MCD-4,opening_hours,hours/day,12,0,12,
+8,MCD-4,price,money/meal,13.0,0.0,13.0,
+8,MCD-4,quality,index,1.0,0.0,1.0,
+8,MCD-4,reputation,index,0.9528,0.0116,0.9644,"kind=engine; rule=service load 1.00: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+8,MCD-4,cash,money,95610.93,4880.37,100491.3,kind=engine; item=operating_profit; amount=4880.37
+8,MCD-4,awareness_West,index,0.5694,-0.0208,0.5486,kind=engine; rule=awareness fades toward its initial level; effect=-0.0208
+8,MCD-5,employees,people,7,0,7,
+8,MCD-5,opening_hours,hours/day,12,0,12,
+8,MCD-5,price,money/meal,11.5,0.0,11.5,
+8,MCD-5,quality,index,1.0,0.0,1.0,
+8,MCD-5,reputation,index,0.9407,-0.0109,0.9298,"kind=engine; rule=service load 1.34: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+8,MCD-5,cash,money,109058.7,9352.67,118411.37,kind=engine; item=operating_profit; amount=9352.67
+8,MCD-5,awareness_Central,index,0.8267,-0.098,0.7287,kind=engine; rule=awareness fades toward its initial level; effect=-0.098
+8,town,economic_index,index,1.0,0.0,1.0,
+8,town,customer_equivalents,customer-equivalents,4121.0,-2.0,4119.0,
+8,North,population,people,903,-1,902,kind=engine; rule=baseline births and deaths
+8,North,potential_customers,people,857,-1,856,
+8,North,customer_equivalents,customer-equivalents,742.5,-1.0,741.5,
+8,North,district_index,index,1.0,0.0,1.0,
+8,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+8,East,potential_customers,people,998,0,998,
+8,East,customer_equivalents,customer-equivalents,865.0,0.0,865.0,
+8,East,district_index,index,1.0,0.0,1.0,
+8,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+8,South,potential_customers,people,809,-1,808,
+8,South,customer_equivalents,customer-equivalents,701.0,-0.5,700.5,
+8,South,district_index,index,1.0,0.0,1.0,
+8,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+8,West,potential_customers,people,903,0,903,
+8,West,customer_equivalents,customer-equivalents,783.0,-0.5,782.5,
+8,West,district_index,index,1.0,0.0,1.0,
+8,Central,population,people,1252,1,1253,kind=engine; rule=baseline births and deaths
+8,Central,potential_customers,people,1188,0,1188,
+8,Central,customer_equivalents,customer-equivalents,1029.5,0.0,1029.5,
+8,Central,district_index,index,1.0,0.0,1.0,
+9,MCD-1,employees,people,6,0,6,
+9,MCD-1,opening_hours,hours/day,14,0,14,
+9,MCD-1,price,money/meal,12.0,0.0,12.0,
+9,MCD-1,quality,index,1.0,0.0,1.0,
+9,MCD-1,reputation,index,0.9378,-0.0015,0.9363,"kind=engine; rule=service load 1.23: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+9,MCD-1,cash,money,117170.85,9246.81,126417.66,kind=engine; item=operating_profit; amount=9246.81
+9,MCD-1,awareness_North,index,0.5797,-0.0239,0.5558,kind=engine; rule=awareness fades toward its initial level; effect=-0.0239
+9,MCD-2,employees,people,6,0,6,
+9,MCD-2,opening_hours,hours/day,12,0,12,
+9,MCD-2,price,money/meal,12.0,0.0,12.0,
+9,MCD-2,quality,index,1.0,0.0,1.0,
+9,MCD-2,reputation,index,0.9457,-0.0106,0.9351,"kind=engine; rule=service load 1.32: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-2,service_capacity,meals/month,1980.0,0.0,1980.0,
+9,MCD-2,cash,money,106752.77,8342.0,115094.77,kind=engine; item=operating_profit; amount=8342.0
+9,MCD-2,awareness_East,index,0.5486,-0.0146,0.534,kind=engine; rule=awareness fades toward its initial level; effect=-0.0146
+9,MCD-3,employees,people,5,0,5,
+9,MCD-3,opening_hours,hours/day,12,0,12,
+9,MCD-3,price,money/meal,13.0,0.0,13.0,
+9,MCD-3,quality,index,1.0,0.0,1.0,
+9,MCD-3,reputation,index,0.9653,0.0082,0.9735,"kind=engine; rule=service load 1.01: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+9,MCD-3,cash,money,91940.57,4928.47,96869.04,kind=engine; item=operating_profit; amount=4928.47
+9,MCD-3,awareness_South,index,0.6192,-0.0358,0.5834,kind=engine; rule=awareness fades toward its initial level; effect=-0.0358
+9,MCD-4,employees,people,5,0,5,
+9,MCD-4,opening_hours,hours/day,12,0,12,
+9,MCD-4,price,money/meal,13.0,0.0,13.0,
+9,MCD-4,quality,index,1.0,0.0,1.0,
+9,MCD-4,reputation,index,0.9644,-0.0041,0.9603,"kind=engine; rule=service load 1.17: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+9,MCD-4,cash,money,100491.3,6906.49,107397.79,kind=engine; item=operating_profit; amount=6906.49
+9,MCD-4,awareness_West,index,0.5486,-0.0146,0.534,kind=engine; rule=awareness fades toward its initial level; effect=-0.0146
+9,MCD-5,employees,people,7,0,7,
+9,MCD-5,opening_hours,hours/day,12,0,12,
+9,MCD-5,price,money/meal,11.5,0.5,12.0,kind=plan; text=Set the menu price to 12.0; approved_by=environment; effect=price -> 12.0
+9,MCD-5,quality,index,1.0,0.0,1.0,
+9,MCD-5,reputation,index,0.9298,0.0105,0.9403,"kind=engine; rule=service load 1.09: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+9,MCD-5,cash,money,118411.37,7551.15,125962.52,kind=engine; item=operating_profit; amount=7551.15
+9,MCD-5,awareness_Central,index,0.7287,-0.0686,0.6601,kind=engine; rule=awareness fades toward its initial level; effect=-0.0686
+9,town,economic_index,index,1.0,0.0,1.0,
+9,town,customer_equivalents,customer-equivalents,4119.0,-1.5,4117.5,
+9,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+9,North,potential_customers,people,856,0,856,
+9,North,customer_equivalents,customer-equivalents,741.5,-0.5,741.0,
+9,North,district_index,index,1.0,0.0,1.0,
+9,East,population,people,1052,1,1053,kind=engine; rule=baseline births and deaths
+9,East,potential_customers,people,998,1,999,
+9,East,customer_equivalents,customer-equivalents,865.0,-0.5,864.5,
+9,East,district_index,index,1.0,0.0,1.0,
+9,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+9,South,potential_customers,people,808,0,808,
+9,South,customer_equivalents,customer-equivalents,700.5,-0.5,700.0,
+9,South,district_index,index,1.0,0.0,1.0,
+9,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+9,West,potential_customers,people,903,0,903,
+9,West,customer_equivalents,customer-equivalents,782.5,0.0,782.5,
+9,West,district_index,index,1.0,0.0,1.0,
+9,Central,population,people,1253,1,1254,kind=engine; rule=baseline births and deaths
+9,Central,potential_customers,people,1188,1,1189,
+9,Central,customer_equivalents,customer-equivalents,1029.5,0.0,1029.5,
+9,Central,district_index,index,1.0,0.0,1.0,
+10,MCD-1,employees,people,6,0,6,
+10,MCD-1,opening_hours,hours/day,14,0,14,
+10,MCD-1,price,money/meal,12.0,0.0,12.0,
+10,MCD-1,quality,index,1.0,0.0,1.0,
+10,MCD-1,reputation,index,0.9363,-0.0025,0.9338,"kind=engine; rule=service load 1.25: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+10,MCD-1,cash,money,126417.66,9070.53,135488.19,kind=engine; item=operating_profit; amount=9570.53 | kind=plan; item=advertising; amount=-500.0
+10,MCD-1,awareness_North,index,0.5558,0.114,0.6698,kind=engine; rule=awareness fades toward its initial level; effect=-0.0167 | kind=plan; text=Run an advertising campaign with flyers and posters in North; approved_by=environment; effect=advertising North spend 500: +0.1307
+10,MCD-2,employees,people,6,0,6,
+10,MCD-2,opening_hours,hours/day,12,0,12,
+10,MCD-2,price,money/meal,12.0,0.5,12.5,kind=plan; text=Set the menu price to 12.5; approved_by=environment; effect=price -> 12.5
+10,MCD-2,quality,index,1.0,0.0,1.0,
+10,MCD-2,reputation,index,0.9351,0.0006,0.9357,"kind=engine; rule=service load 1.21: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-2,service_capacity,meals/month,1980.0,0.0,1980.0,
+10,MCD-2,cash,money,115094.77,8447.24,123542.01,kind=engine; item=operating_profit; amount=8447.24
+10,MCD-2,awareness_East,index,0.534,-0.0102,0.5238,kind=engine; rule=awareness fades toward its initial level; effect=-0.0102
+10,MCD-3,employees,people,5,-1,4,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+10,MCD-3,opening_hours,hours/day,12,0,12,
+10,MCD-3,price,money/meal,13.0,0.0,13.0,
+10,MCD-3,quality,index,1.0,0.0,1.0,
+10,MCD-3,reputation,index,0.9735,-0.0119,0.9616,"kind=engine; rule=service load 1.25: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-3,service_capacity,meals/month,1650.0,-330.0,1320.0,kind=derived; from=employees x meals per employee x hours/default
+10,MCD-3,cash,money,96869.04,6073.49,102942.53,kind=engine; item=operating_profit; amount=6073.49
+10,MCD-3,awareness_South,index,0.5834,-0.025,0.5584,kind=engine; rule=awareness fades toward its initial level; effect=-0.025
+10,MCD-4,employees,people,5,0,5,
+10,MCD-4,opening_hours,hours/day,12,0,12,
+10,MCD-4,price,money/meal,13.0,-0.5,12.5,kind=plan; text=Set the menu price to 12.5; approved_by=environment; effect=price -> 12.5
+10,MCD-4,quality,index,1.0,0.0,1.0,
+10,MCD-4,reputation,index,0.9603,-0.0073,0.953,"kind=engine; rule=service load 1.23: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+10,MCD-4,cash,money,107397.79,7050.23,114448.02,kind=engine; item=operating_profit; amount=7050.23
+10,MCD-4,awareness_West,index,0.534,-0.0102,0.5238,kind=engine; rule=awareness fades toward its initial level; effect=-0.0102
+10,MCD-5,employees,people,7,0,7,
+10,MCD-5,opening_hours,hours/day,12,0,12,
+10,MCD-5,price,money/meal,12.0,-1.0,11.0,kind=plan; text=Set the menu price to 11.0; approved_by=environment; effect=price -> 11.0
+10,MCD-5,quality,index,1.0,0.0,1.0,
+10,MCD-5,reputation,index,0.9403,-0.0042,0.9361,"kind=engine; rule=service load 1.25: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+10,MCD-5,cash,money,125962.52,8469.95,134432.47,kind=engine; item=operating_profit; amount=8469.95
+10,MCD-5,awareness_Central,index,0.6601,-0.048,0.6121,kind=engine; rule=awareness fades toward its initial level; effect=-0.048
+10,town,economic_index,index,1.0,0.0,1.0,
+10,town,customer_equivalents,customer-equivalents,4117.5,-1.0,4116.5,
+10,North,population,people,903,0,903,kind=engine; rule=baseline births and deaths
+10,North,potential_customers,people,856,0,856,
+10,North,customer_equivalents,customer-equivalents,741.0,0.0,741.0,
+10,North,district_index,index,1.0,0.0,1.0,
+10,East,population,people,1053,0,1053,kind=engine; rule=baseline births and deaths
+10,East,potential_customers,people,999,-1,998,
+10,East,customer_equivalents,customer-equivalents,864.5,-0.5,864.0,
+10,East,district_index,index,1.0,0.0,1.0,
+10,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+10,South,potential_customers,people,808,0,808,
+10,South,customer_equivalents,customer-equivalents,700.0,0.0,700.0,
+10,South,district_index,index,1.0,0.0,1.0,
+10,West,population,people,952,1,953,kind=engine; rule=baseline births and deaths
+10,West,potential_customers,people,903,1,904,
+10,West,customer_equivalents,customer-equivalents,782.5,-0.5,782.0,
+10,West,district_index,index,1.0,0.0,1.0,
+10,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+10,Central,potential_customers,people,1189,0,1189,
+10,Central,customer_equivalents,customer-equivalents,1029.5,0.0,1029.5,
+10,Central,district_index,index,1.0,0.0,1.0,
+11,MCD-1,employees,people,6,0,6,
+11,MCD-1,opening_hours,hours/day,14,0,14,
+11,MCD-1,price,money/meal,12.0,0.0,12.0,
+11,MCD-1,quality,index,1.0,0.0,1.0,
+11,MCD-1,reputation,index,0.9338,-0.002,0.9318,"kind=engine; rule=service load 1.25: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+11,MCD-1,cash,money,135488.19,9093.91,144582.1,kind=engine; item=operating_profit; amount=9593.91 | kind=plan; item=advertising; amount=-500.0
+11,MCD-1,awareness_North,index,0.6698,-0.0509,0.6189,kind=engine; rule=awareness fades toward its initial level; effect=-0.0509
+11,MCD-1,awareness_East,index,0.5,0.1417,0.6417,kind=plan; text=Run an advertising campaign with flyers and posters in East; approved_by=environment; effect=advertising East spend 500: +0.1417
+11,MCD-2,employees,people,6,0,6,
+11,MCD-2,opening_hours,hours/day,12,0,12,
+11,MCD-2,price,money/meal,12.5,0.0,12.5,
+11,MCD-2,quality,index,1.0,0.0,1.0,
+11,MCD-2,reputation,index,0.9357,-0.0018,0.9339,"kind=engine; rule=service load 1.24: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-2,service_capacity,meals/month,1980.0,0.0,1980.0,
+11,MCD-2,cash,money,123542.01,8406.03,131948.04,kind=engine; item=operating_profit; amount=8906.03 | kind=plan; item=advertising; amount=-500.0
+11,MCD-2,awareness_East,index,0.5238,0.1299,0.6537,kind=engine; rule=awareness fades toward its initial level; effect=-0.0071 | kind=plan; text=Run an advertising campaign with flyers and posters in East; approved_by=environment; effect=advertising East spend 500: +0.137
+11,MCD-3,employees,people,4,0,4,
+11,MCD-3,opening_hours,hours/day,12,0,12,
+11,MCD-3,price,money/meal,13.0,0.0,13.0,
+11,MCD-3,quality,index,1.0,0.0,1.0,
+11,MCD-3,reputation,index,0.9616,-0.0091,0.9525,"kind=engine; rule=service load 1.25: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-3,service_capacity,meals/month,1320.0,0.0,1320.0,
+11,MCD-3,cash,money,102942.53,5593.72,108536.25,kind=engine; item=operating_profit; amount=6093.72 | kind=plan; item=advertising; amount=-500.0
+11,MCD-3,awareness_South,index,0.5584,0.1126,0.671,kind=engine; rule=awareness fades toward its initial level; effect=-0.0175 | kind=plan; text=Run an advertising campaign with flyers and posters in South; approved_by=environment; effect=advertising South spend 500: +0.1301
+11,MCD-4,employees,people,5,0,5,
+11,MCD-4,opening_hours,hours/day,12,0,12,
+11,MCD-4,price,money/meal,12.5,0.0,12.5,
+11,MCD-4,quality,index,1.0,0.0,1.0,
+11,MCD-4,reputation,index,0.953,-0.0074,0.9456,"kind=engine; rule=service load 1.26: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+11,MCD-4,cash,money,114448.02,6801.88,121249.9,kind=engine; item=operating_profit; amount=7301.88 | kind=plan; item=advertising; amount=-500.0
+11,MCD-4,awareness_West,index,0.5238,0.1299,0.6537,kind=engine; rule=awareness fades toward its initial level; effect=-0.0071 | kind=plan; text=Run an advertising campaign with flyers and posters in West; approved_by=environment; effect=advertising West spend 500: +0.137
+11,MCD-5,employees,people,7,0,7,
+11,MCD-5,opening_hours,hours/day,12,0,12,
+11,MCD-5,price,money/meal,11.0,0.0,11.0,
+11,MCD-5,quality,index,1.0,0.0,1.0,
+11,MCD-5,reputation,index,0.9361,-0.0013,0.9348,"kind=engine; rule=service load 1.23: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+11,MCD-5,cash,money,134432.47,8153.87,142586.34,kind=engine; item=operating_profit; amount=8153.87
+11,MCD-5,awareness_Central,index,0.6121,-0.0336,0.5785,kind=engine; rule=awareness fades toward its initial level; effect=-0.0336
+11,town,economic_index,index,1.0,0.0,1.0,
+11,town,customer_equivalents,customer-equivalents,4116.5,-1.5,4115.0,
+11,North,population,people,903,-1,902,kind=engine; rule=baseline births and deaths
+11,North,potential_customers,people,856,0,856,
+11,North,customer_equivalents,customer-equivalents,741.0,0.0,741.0,
+11,North,district_index,index,1.0,0.0,1.0,
+11,East,population,people,1053,0,1053,kind=engine; rule=baseline births and deaths
+11,East,potential_customers,people,998,0,998,
+11,East,customer_equivalents,customer-equivalents,864.0,0.0,864.0,
+11,East,district_index,index,1.0,0.0,1.0,
+11,South,population,people,852,1,853,kind=engine; rule=baseline births and deaths
+11,South,potential_customers,people,808,0,808,
+11,South,customer_equivalents,customer-equivalents,700.0,-0.5,699.5,
+11,South,district_index,index,1.0,0.0,1.0,
+11,West,population,people,953,0,953,kind=engine; rule=baseline births and deaths
+11,West,potential_customers,people,904,-1,903,
+11,West,customer_equivalents,customer-equivalents,782.0,-0.5,781.5,
+11,West,district_index,index,1.0,0.0,1.0,
+11,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+11,Central,potential_customers,people,1189,0,1189,
+11,Central,customer_equivalents,customer-equivalents,1029.5,-0.5,1029.0,
+11,Central,district_index,index,1.0,0.0,1.0,
+12,MCD-1,employees,people,6,0,6,
+12,MCD-1,opening_hours,hours/day,14,0,14,
+12,MCD-1,price,money/meal,12.0,0.0,12.0,
+12,MCD-1,quality,index,1.0,0.0,1.0,
+12,MCD-1,reputation,index,0.9318,0.0002,0.932,"kind=engine; rule=service load 1.22: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+12,MCD-1,cash,money,144582.1,9195.08,153777.18,kind=engine; item=operating_profit; amount=9195.08
+12,MCD-1,awareness_North,index,0.6189,-0.0357,0.5832,kind=engine; rule=awareness fades toward its initial level; effect=-0.0357
+12,MCD-1,awareness_East,index,0.6417,-0.0425,0.5992,kind=engine; rule=awareness fades toward its initial level; effect=-0.0425
+12,MCD-2,employees,people,6,0,6,
+12,MCD-2,opening_hours,hours/day,12,0,12,
+12,MCD-2,price,money/meal,12.5,0.0,12.5,
+12,MCD-2,quality,index,1.0,0.0,1.0,
+12,MCD-2,reputation,index,0.9339,-0.0034,0.9305,"kind=engine; rule=service load 1.27: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-2,service_capacity,meals/month,1980.0,0.0,1980.0,
+12,MCD-2,cash,money,131948.04,8593.75,140541.79,kind=engine; item=operating_profit; amount=9093.75 | kind=plan; item=advertising; amount=-500.0
+12,MCD-2,awareness_East,index,0.6537,0.0651,0.7188,kind=engine; rule=awareness fades toward its initial level; effect=-0.0461 | kind=plan; text=Run an advertising campaign with flyers and posters in East; approved_by=environment; effect=advertising East spend 500: +0.1112
+12,MCD-3,employees,people,4,0,4,
+12,MCD-3,opening_hours,hours/day,12,0,12,
+12,MCD-3,price,money/meal,13.0,0.0,13.0,
+12,MCD-3,quality,index,1.0,0.0,1.0,
+12,MCD-3,reputation,index,0.9525,-0.0048,0.9477,"kind=engine; rule=service load 1.22: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-3,service_capacity,meals/month,1320.0,0.0,1320.0,
+12,MCD-3,cash,money,108536.25,5810.14,114346.39,kind=engine; item=operating_profit; amount=5810.14
+12,MCD-3,awareness_South,index,0.671,-0.0513,0.6197,kind=engine; rule=awareness fades toward its initial level; effect=-0.0513
+12,MCD-4,employees,people,5,0,5,
+12,MCD-4,opening_hours,hours/day,12,0,12,
+12,MCD-4,price,money/meal,12.5,0.0,12.5,
+12,MCD-4,quality,index,1.0,0.0,1.0,
+12,MCD-4,reputation,index,0.9456,-0.0038,0.9418,"kind=engine; rule=service load 1.23: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+12,MCD-4,cash,money,121249.9,7077.02,128326.92,kind=engine; item=operating_profit; amount=7077.02
+12,MCD-4,awareness_West,index,0.6537,-0.0461,0.6076,kind=engine; rule=awareness fades toward its initial level; effect=-0.0461
+12,MCD-5,employees,people,7,0,7,
+12,MCD-5,opening_hours,hours/day,12,0,12,
+12,MCD-5,price,money/meal,11.0,0.0,11.0,
+12,MCD-5,quality,index,1.0,0.0,1.0,
+12,MCD-5,reputation,index,0.9348,-0.0037,0.9311,"kind=engine; rule=service load 1.27: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+12,MCD-5,cash,money,142586.34,7969.95,150556.29,kind=engine; item=operating_profit; amount=8469.95 | kind=plan; item=advertising; amount=-500.0
+12,MCD-5,awareness_Central,index,0.5785,0.1026,0.6811,kind=engine; rule=awareness fades toward its initial level; effect=-0.0235 | kind=plan; text=Run an advertising campaign with flyers and posters in Central; approved_by=environment; effect=advertising Central spend 500: +0.1261
+12,town,economic_index,index,1.0,0.0,1.0,
+12,town,customer_equivalents,customer-equivalents,4115.0,0.0,4115.0,
+12,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+12,North,potential_customers,people,856,1,857,
+12,North,customer_equivalents,customer-equivalents,741.0,0.5,741.5,
+12,North,district_index,index,1.0,0.0,1.0,
+12,East,population,people,1053,1,1054,kind=engine; rule=baseline births and deaths
+12,East,potential_customers,people,998,1,999,
+12,East,customer_equivalents,customer-equivalents,864.0,0.5,864.5,
+12,East,district_index,index,1.0,0.0,1.0,
+12,South,population,people,853,0,853,kind=engine; rule=baseline births and deaths
+12,South,potential_customers,people,808,0,808,
+12,South,customer_equivalents,customer-equivalents,699.5,0.0,699.5,
+12,South,district_index,index,1.0,0.0,1.0,
+12,West,population,people,953,0,953,kind=engine; rule=baseline births and deaths
+12,West,potential_customers,people,903,0,903,
+12,West,customer_equivalents,customer-equivalents,781.5,0.0,781.5,
+12,West,district_index,index,1.0,0.0,1.0,
+12,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+12,Central,potential_customers,people,1189,-1,1188,
+12,Central,customer_equivalents,customer-equivalents,1029.0,-1.0,1028.0,
+12,Central,district_index,index,1.0,0.0,1.0,

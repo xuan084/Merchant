@@ -1,0 +1,39 @@
+Month 01 | pop 5008 | idx 1.000 | market $135,425 | MCD-1 $+5,544 MCD-2 $+6,339 MCD-3 $+3,375 MCD-4 $+4,305 MCD-5 $+7,150
+    MCD-1: 'Hold the current strategy to establish a baseline and gather initial d' -> executed [no change]
+    MCD-2: 'Reduce price to attract more customers and increase market share.' -> executed [price -> 12.5]
+    MCD-3: 'Hire 1 employee to increase our service capacity and attract more cust' -> executed [staff +1]
+    MCD-4: 'Hire one new employee to increase our service capacity and attract mor' -> executed [staff +1]
+    MCD-5: 'Hold the current strategy and focus on building a strong reputation.' -> executed [no change]
+  settlement:
+    MCD-1: staff 7 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 50,000->55,544 | load 0.89
+    MCD-2: staff 7 | hours 12 | price 13.0->12.5 | quality 1.000 | reputation 1.000 | cash 50,000->56,339 | load 0.97
+    MCD-3: staff 7->8 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 50,000->53,375 | load 0.73
+    MCD-4: staff 7->8 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 50,000->54,305 | load 0.78
+    MCD-5: staff 7 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 50,000->57,150 | load 0.97
+    town: population 5000->5008 (births 4, deaths 0, external +0, environment +4) | customer-equivalents 4,124.0->4,126.0 | market budget 180,087 (restaurants 135,425, elsewhere 44,662) | index 1.0->1.0 | conservation ok
+Month 02 | pop 5008 | idx 1.000 | market $135,679 | MCD-1 $+5,440 MCD-2 $+6,211 MCD-3 $+2,712 MCD-4 $+3,315 MCD-5 $+6,193
+    MCD-1: 'Hold the current strategy to establish a baseline and gather initial d' -> executed [no change]
+    MCD-2: 'Maintain current price and service capacity to stabilize market positi' -> executed [no change]
+    MCD-3: 'Maintain current operations and slightly increase marketing efforts to' -> executed [spend 500, advertising all 500]
+    MCD-4: 'Maintain current operations and focus on quality improvements.' -> executed [spend 1000, quality +0.01]
+    MCD-5: 'Maintain current operations and slightly improve quality to enhance re' -> executed [spend 1000, quality +0.01]
+  settlement:
+    MCD-1: staff 7 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 55,544->60,984 | load 0.88
+    MCD-2: staff 7 | hours 12 | price 12.5 | quality 1.000 | reputation 1.000 | cash 56,339->62,550 | load 0.96
+    MCD-3: staff 8 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 53,375->56,087 | load 0.75 | ads 500
+    MCD-4: staff 8 | hours 12 | price 13.0 | quality 1.000->1.010 | reputation 1.000 | cash 54,305->57,620 | load 0.78
+    MCD-5: staff 7 | hours 12 | price 13.0 | quality 1.000->1.010 | reputation 1.000 | cash 57,150->63,343 | load 0.97
+    town: population 5008->5008 (births 10, deaths 10, external +0, environment +0) | customer-equivalents 4,126.0->4,123.5 | market budget 179,978 (restaurants 135,679, elsewhere 44,299) | index 1.0->1.0 | conservation ok
+Month 03 | pop 5015 | idx 1.000 | market $136,026 | MCD-1 $+5,340 MCD-2 $+5,260 MCD-3 $+2,902 MCD-4 $+3,347 MCD-5 $+6,238
+    MCD-1: 'Hold the current strategy to establish a baseline and gather initial d' -> executed [no change]
+    MCD-2: 'Maintain current operations and slightly improve quality to enhance ou' -> executed [spend 1000, quality +0.01]
+    MCD-3: 'Maintain current operations and slightly increase marketing efforts to' -> executed [spend 500, advertising all 500]
+    MCD-4: 'Maintain current operations and focus on quality improvements.' -> executed [spend 1000, quality +0.01]
+    MCD-5: 'Maintain current operations and slightly improve quality to enhance re' -> executed [spend 1000, quality +0.01]
+  settlement:
+    MCD-1: staff 7 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 60,984->66,324 | load 0.87
+    MCD-2: staff 7 | hours 12 | price 12.5 | quality 1.000->1.010 | reputation 1.000 | cash 62,550->67,810 | load 0.96
+    MCD-3: staff 8 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 56,087->58,988 | load 0.76 | ads 500
+    MCD-4: staff 8 | hours 12 | price 13.0 | quality 1.010->1.020 | reputation 1.000 | cash 57,620->60,968 | load 0.78
+    MCD-5: staff 7 | hours 12 | price 13.0 | quality 1.010->1.020 | reputation 1.000 | cash 63,343->69,581 | load 0.98
+    town: population 5008->5015 (births 10, deaths 2, external +0, environment -1) | customer-equivalents 4,123.5->4,124.0 | market budget 180,000 (restaurants 136,026, elsewhere 43,974) | index 1.0->1.0 | conservation ok

@@ -1,0 +1,18 @@
+{
+  "name": "central_population_boost",
+  "description": "Identical to baseline except that at the START of month 3 the Central district population is increased once by +30% (exogenous in-migration from outside the town). Town total population = sum of the five districts, so the total rises by the same amount. The environment model is told the event is already applied and must not re-apply it; its own shocks remain bounded (max +/-2% per district per month).",
+  "events": [
+    {
+      "month": 3,
+      "type": "population_change",
+      "district": "Central",
+      "relative_change": 0.30,
+      "age_band": "age_15_64",
+      "note": "New residents moved into the Central district at the start of month 3 (+30% population)."
+    }
+  ],
+  "overrides": {
+    "bankruptcy_limit": null,
+    "rules": {}
+  }
+}

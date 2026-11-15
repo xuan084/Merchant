@@ -1,0 +1,685 @@
+month,entity,field,unit,before,delta,after,sources
+1,MCD-1,employees,people,7,0,7,
+1,MCD-1,opening_hours,hours/day,12,0,12,
+1,MCD-1,price,money/meal,13.0,0.0,13.0,
+1,MCD-1,quality,index,1.0,0.0,1.0,
+1,MCD-1,reputation,index,1.0,-0.0116,0.9884,"kind=engine; rule=service load 1.15: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-1,cash,money,50000.0,9575.23,59575.23,kind=engine; item=operating_profit; amount=9575.23
+1,MCD-2,employees,people,7,0,7,
+1,MCD-2,opening_hours,hours/day,12,0,12,
+1,MCD-2,price,money/meal,13.0,0.0,13.0,
+1,MCD-2,quality,index,1.0,0.0,1.0,
+1,MCD-2,reputation,index,1.0,0.0,1.0,
+1,MCD-2,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-2,cash,money,50000.0,3548.69,53548.69,kind=engine; item=operating_profit; amount=3548.69
+1,MCD-3,employees,people,7,0,7,
+1,MCD-3,opening_hours,hours/day,12,0,12,
+1,MCD-3,price,money/meal,13.0,0.0,13.0,
+1,MCD-3,quality,index,1.0,0.0,1.0,
+1,MCD-3,reputation,index,1.0,0.0,1.0,
+1,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-3,cash,money,50000.0,3729.24,53729.24,kind=engine; item=operating_profit; amount=3729.24
+1,MCD-4,employees,people,7,0,7,
+1,MCD-4,opening_hours,hours/day,12,0,12,
+1,MCD-4,price,money/meal,13.0,0.0,13.0,
+1,MCD-4,quality,index,1.0,0.0,1.0,
+1,MCD-4,reputation,index,1.0,0.0,1.0,
+1,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-4,cash,money,50000.0,4468.85,54468.85,kind=engine; item=operating_profit; amount=4468.85
+1,MCD-5,employees,people,7,0,7,
+1,MCD-5,opening_hours,hours/day,12,0,12,
+1,MCD-5,price,money/meal,13.0,0.0,13.0,
+1,MCD-5,quality,index,1.0,0.0,1.0,
+1,MCD-5,reputation,index,1.0,-0.0072,0.9928,"kind=engine; rule=service load 1.10: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-5,cash,money,50000.0,8736.08,58736.08,kind=engine; item=operating_profit; amount=8736.08
+1,town,economic_index,index,1.0,0.0,1.0,
+1,town,customer_equivalents,customer-equivalents,4124.0,-1.0,4123.0,
+1,North,population,people,900,0,900,
+1,North,potential_customers,people,855,0,855,
+1,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+1,North,district_index,index,1.0,0.0,1.0,
+1,East,population,people,1050,1,1051,kind=engine; rule=baseline births and deaths
+1,East,potential_customers,people,997,0,997,
+1,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+1,East,district_index,index,1.0,0.0,1.0,
+1,South,population,people,850,0,850,
+1,South,potential_customers,people,807,0,807,
+1,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+1,South,district_index,index,1.0,0.0,1.0,
+1,West,population,people,950,0,950,
+1,West,potential_customers,people,902,0,902,
+1,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+1,West,district_index,index,1.0,0.0,1.0,
+1,Central,population,people,1250,1,1251,kind=engine; rule=baseline births and deaths
+1,Central,potential_customers,people,1187,1,1188,
+1,Central,customer_equivalents,customer-equivalents,1031.0,0.5,1031.5,
+1,Central,district_index,index,1.0,0.0,1.0,
+2,MCD-1,employees,people,7,-1,6,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+2,MCD-1,opening_hours,hours/day,12,0,12,
+2,MCD-1,price,money/meal,13.0,0.0,13.0,
+2,MCD-1,quality,index,1.0,0.0,1.0,
+2,MCD-1,reputation,index,0.9884,-0.0161,0.9723,"kind=engine; rule=service load 1.25: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-1,service_capacity,meals/month,2310.0,-330.0,1980.0,kind=derived; from=employees x meals per employee x hours/default
+2,MCD-1,cash,money,59575.23,9333.89,68909.12,kind=engine; item=operating_profit; amount=9333.89
+2,MCD-2,employees,people,7,0,7,
+2,MCD-2,opening_hours,hours/day,12,0,12,
+2,MCD-2,price,money/meal,13.0,0.0,13.0,
+2,MCD-2,quality,index,1.0,0.0,1.0,
+2,MCD-2,reputation,index,1.0,0.0,1.0,
+2,MCD-2,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-2,cash,money,53548.69,6541.48,60090.17,kind=engine; item=operating_profit; amount=6541.48
+2,MCD-3,employees,people,7,0,7,
+2,MCD-3,opening_hours,hours/day,12,0,12,
+2,MCD-3,price,money/meal,13.0,0.0,13.0,
+2,MCD-3,quality,index,1.0,0.0,1.0,
+2,MCD-3,reputation,index,1.0,0.0,1.0,
+2,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-3,cash,money,53729.24,3016.64,56745.88,kind=engine; item=operating_profit; amount=3016.64
+2,MCD-4,employees,people,7,0,7,
+2,MCD-4,opening_hours,hours/day,12,0,12,
+2,MCD-4,price,money/meal,13.0,0.0,13.0,
+2,MCD-4,quality,index,1.0,0.0,1.0,
+2,MCD-4,reputation,index,1.0,0.0,1.0,
+2,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-4,cash,money,54468.85,5770.1,60238.95,kind=engine; item=operating_profit; amount=5770.1
+2,MCD-5,employees,people,7,-1,6,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+2,MCD-5,opening_hours,hours/day,12,0,12,
+2,MCD-5,price,money/meal,13.0,0.0,13.0,
+2,MCD-5,quality,index,1.0,0.0,1.0,
+2,MCD-5,reputation,index,0.9928,-0.0141,0.9787,"kind=engine; rule=service load 1.21: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-5,service_capacity,meals/month,2310.0,-330.0,1980.0,kind=derived; from=employees x meals per employee x hours/default
+2,MCD-5,cash,money,58736.08,8918.02,67654.1,kind=engine; item=operating_profit; amount=8918.02
+2,town,economic_index,index,1.0,0.0,1.0,
+2,town,customer_equivalents,customer-equivalents,4123.0,0.0,4123.0,
+2,North,population,people,900,0,900,kind=engine; rule=baseline births and deaths
+2,North,potential_customers,people,855,0,855,
+2,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+2,North,district_index,index,1.0,0.0,1.0,
+2,East,population,people,1051,0,1051,kind=engine; rule=baseline births and deaths
+2,East,potential_customers,people,997,0,997,
+2,East,customer_equivalents,customer-equivalents,865.5,0.0,865.5,
+2,East,district_index,index,1.0,0.0,1.0,
+2,South,population,people,850,0,850,kind=engine; rule=baseline births and deaths
+2,South,potential_customers,people,807,0,807,
+2,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+2,South,district_index,index,1.0,0.0,1.0,
+2,West,population,people,950,0,950,kind=engine; rule=baseline births and deaths
+2,West,potential_customers,people,902,0,902,
+2,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+2,West,district_index,index,1.0,0.0,1.0,
+2,Central,population,people,1251,0,1251,kind=engine; rule=baseline births and deaths
+2,Central,potential_customers,people,1188,0,1188,
+2,Central,customer_equivalents,customer-equivalents,1031.5,0.0,1031.5,
+2,Central,district_index,index,1.0,0.0,1.0,
+3,MCD-1,employees,people,6,-1,5,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+3,MCD-1,opening_hours,hours/day,12,0,12,
+3,MCD-1,price,money/meal,13.0,0.0,13.0,
+3,MCD-1,quality,index,1.0,0.0,1.0,
+3,MCD-1,reputation,index,0.9723,-0.0294,0.9429,"kind=engine; rule=service load 1.48: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-1,service_capacity,meals/month,1980.0,-330.0,1650.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-1,cash,money,68909.12,10322.63,79231.75,kind=engine; item=operating_profit; amount=10322.63
+3,MCD-2,employees,people,7,-1,6,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+3,MCD-2,opening_hours,hours/day,12,0,12,
+3,MCD-2,price,money/meal,13.0,0.0,13.0,
+3,MCD-2,quality,index,1.0,0.0,1.0,
+3,MCD-2,reputation,index,1.0,-0.0078,0.9922,"kind=engine; rule=service load 1.10: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-2,service_capacity,meals/month,2310.0,-330.0,1980.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-2,cash,money,60090.17,7515.77,67605.94,kind=engine; item=operating_profit; amount=7515.77
+3,MCD-3,employees,people,7,0,7,
+3,MCD-3,opening_hours,hours/day,12,0,12,
+3,MCD-3,price,money/meal,13.0,0.0,13.0,
+3,MCD-3,quality,index,1.0,0.0,1.0,
+3,MCD-3,reputation,index,1.0,0.0,1.0,
+3,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+3,MCD-3,cash,money,56745.88,4366.21,61112.09,kind=engine; item=operating_profit; amount=4366.21
+3,MCD-4,employees,people,7,-1,6,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+3,MCD-4,opening_hours,hours/day,12,0,12,
+3,MCD-4,price,money/meal,13.0,0.0,13.0,
+3,MCD-4,quality,index,1.0,0.0,1.0,
+3,MCD-4,reputation,index,1.0,-0.0038,0.9962,"kind=engine; rule=service load 1.05: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-4,service_capacity,meals/month,2310.0,-330.0,1980.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-4,cash,money,60238.95,6742.07,66981.02,kind=engine; item=operating_profit; amount=6742.07
+3,MCD-5,employees,people,6,-1,5,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+3,MCD-5,opening_hours,hours/day,12,0,12,
+3,MCD-5,price,money/meal,13.0,0.0,13.0,
+3,MCD-5,quality,index,1.0,0.0,1.0,
+3,MCD-5,reputation,index,0.9787,-0.0274,0.9513,"kind=engine; rule=service load 1.44: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-5,service_capacity,meals/month,1980.0,-330.0,1650.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-5,cash,money,67654.1,9920.42,77574.52,kind=engine; item=operating_profit; amount=9920.42
+3,town,economic_index,index,1.0,0.0,1.0,
+3,town,customer_equivalents,customer-equivalents,4123.0,1.5,4124.5,
+3,North,population,people,900,1,901,kind=engine; rule=baseline births and deaths
+3,North,potential_customers,people,855,1,856,
+3,North,customer_equivalents,customer-equivalents,742.0,0.5,742.5,
+3,North,district_index,index,1.0,0.0,1.0,
+3,East,population,people,1051,1,1052,kind=engine; rule=baseline births and deaths
+3,East,potential_customers,people,997,1,998,
+3,East,customer_equivalents,customer-equivalents,865.5,0.5,866.0,
+3,East,district_index,index,1.0,0.0,1.0,
+3,South,population,people,850,1,851,kind=engine; rule=baseline births and deaths
+3,South,potential_customers,people,807,1,808,
+3,South,customer_equivalents,customer-equivalents,701.0,0.5,701.5,
+3,South,district_index,index,1.0,0.0,1.0,
+3,West,population,people,950,1,951,kind=engine; rule=baseline births and deaths
+3,West,potential_customers,people,902,1,903,
+3,West,customer_equivalents,customer-equivalents,783.0,0.5,783.5,
+3,West,district_index,index,1.0,0.0,1.0,
+3,Central,population,people,1251,0,1251,kind=engine; rule=baseline births and deaths
+3,Central,potential_customers,people,1188,0,1188,
+3,Central,customer_equivalents,customer-equivalents,1031.5,-0.5,1031.0,
+3,Central,district_index,index,1.0,0.0,1.0,
+4,MCD-1,employees,people,5,0,5,
+4,MCD-1,opening_hours,hours/day,12,0,12,
+4,MCD-1,price,money/meal,13.0,-1.0,12.0,kind=plan; text=Set the menu price to 12.0; approved_by=environment; effect=price -> 12.0
+4,MCD-1,quality,index,1.0,0.0,1.0,
+4,MCD-1,reputation,index,0.9429,-0.033,0.9099,"kind=engine; rule=service load 1.63: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-1,service_capacity,meals/month,1650.0,0.0,1650.0,
+4,MCD-1,cash,money,79231.75,10674.93,89906.68,kind=engine; item=operating_profit; amount=10674.93
+4,MCD-2,employees,people,6,-1,5,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+4,MCD-2,opening_hours,hours/day,12,0,12,
+4,MCD-2,price,money/meal,13.0,0.0,13.0,
+4,MCD-2,quality,index,1.0,0.0,1.0,
+4,MCD-2,reputation,index,0.9922,-0.0213,0.9709,"kind=engine; rule=service load 1.31: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-2,service_capacity,meals/month,1980.0,-330.0,1650.0,kind=derived; from=employees x meals per employee x hours/default
+4,MCD-2,cash,money,67605.94,8570.4,76176.34,kind=engine; item=operating_profit; amount=8570.4
+4,MCD-3,employees,people,7,-1,6,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+4,MCD-3,opening_hours,hours/day,12,0,12,
+4,MCD-3,price,money/meal,13.0,0.0,13.0,
+4,MCD-3,quality,index,1.0,0.0,1.0,
+4,MCD-3,reputation,index,1.0,0.0,1.0,
+4,MCD-3,service_capacity,meals/month,2310.0,-330.0,1980.0,kind=derived; from=employees x meals per employee x hours/default
+4,MCD-3,cash,money,61112.09,5497.84,66609.93,kind=engine; item=operating_profit; amount=5497.84
+4,MCD-4,employees,people,6,-1,5,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+4,MCD-4,opening_hours,hours/day,12,0,12,
+4,MCD-4,price,money/meal,13.0,0.0,13.0,
+4,MCD-4,quality,index,1.0,0.0,1.0,
+4,MCD-4,reputation,index,0.9962,-0.0173,0.9789,"kind=engine; rule=service load 1.24: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-4,service_capacity,meals/month,1980.0,-330.0,1650.0,kind=derived; from=employees x meals per employee x hours/default
+4,MCD-4,cash,money,66981.02,7760.29,74741.31,kind=engine; item=operating_profit; amount=7760.29
+4,MCD-5,employees,people,5,0,5,
+4,MCD-5,opening_hours,hours/day,12,0,12,
+4,MCD-5,price,money/meal,13.0,-1.0,12.0,kind=plan; text=Set the menu price to 12.0; approved_by=environment; effect=price -> 12.0
+4,MCD-5,quality,index,1.0,0.0,1.0,
+4,MCD-5,reputation,index,0.9513,-0.0328,0.9185,"kind=engine; rule=service load 1.60: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-5,service_capacity,meals/month,1650.0,0.0,1650.0,
+4,MCD-5,cash,money,77574.52,10523.11,88097.63,kind=engine; item=operating_profit; amount=10523.11
+4,town,economic_index,index,1.0,0.0,1.0,
+4,town,customer_equivalents,customer-equivalents,4124.5,-1.0,4123.5,
+4,North,population,people,901,0,901,kind=engine; rule=baseline births and deaths
+4,North,potential_customers,people,856,0,856,
+4,North,customer_equivalents,customer-equivalents,742.5,0.0,742.5,
+4,North,district_index,index,1.0,0.0,1.0,
+4,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+4,East,potential_customers,people,998,0,998,
+4,East,customer_equivalents,customer-equivalents,866.0,0.0,866.0,
+4,East,district_index,index,1.0,0.0,1.0,
+4,South,population,people,851,0,851,kind=engine; rule=baseline births and deaths
+4,South,potential_customers,people,808,-1,807,
+4,South,customer_equivalents,customer-equivalents,701.5,-1.0,700.5,
+4,South,district_index,index,1.0,0.0,1.0,
+4,West,population,people,951,0,951,kind=engine; rule=baseline births and deaths
+4,West,potential_customers,people,903,0,903,
+4,West,customer_equivalents,customer-equivalents,783.5,0.0,783.5,
+4,West,district_index,index,1.0,0.0,1.0,
+4,Central,population,people,1251,1,1252,kind=engine; rule=baseline births and deaths
+4,Central,potential_customers,people,1188,0,1188,
+4,Central,customer_equivalents,customer-equivalents,1031.0,0.0,1031.0,
+4,Central,district_index,index,1.0,0.0,1.0,
+5,MCD-1,employees,people,5,0,5,
+5,MCD-1,opening_hours,hours/day,12,0,12,
+5,MCD-1,price,money/meal,12.0,-1.0,11.0,kind=plan; text=Set the menu price to 11.0; approved_by=environment; effect=price -> 11.0
+5,MCD-1,quality,index,1.0,0.0,1.0,
+5,MCD-1,reputation,index,0.9099,-0.0366,0.8733,"kind=engine; rule=service load 1.79: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-1,service_capacity,meals/month,1650.0,0.0,1650.0,
+5,MCD-1,cash,money,89906.68,10851.03,100757.71,kind=engine; item=operating_profit; amount=10851.03
+5,MCD-2,employees,people,5,0,5,
+5,MCD-2,opening_hours,hours/day,12,0,12,
+5,MCD-2,price,money/meal,13.0,-1.0,12.0,kind=plan; text=Set the menu price to 12.0; approved_by=environment; effect=price -> 12.0
+5,MCD-2,quality,index,1.0,0.0,1.0,
+5,MCD-2,reputation,index,0.9709,-0.0264,0.9445,"kind=engine; rule=service load 1.45: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-2,service_capacity,meals/month,1650.0,0.0,1650.0,
+5,MCD-2,cash,money,76176.34,8973.85,85150.19,kind=engine; item=operating_profit; amount=8973.85
+5,MCD-3,employees,people,6,-1,5,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+5,MCD-3,opening_hours,hours/day,12,0,12,
+5,MCD-3,price,money/meal,13.0,0.0,13.0,
+5,MCD-3,quality,index,1.0,0.0,1.0,
+5,MCD-3,reputation,index,1.0,-0.0095,0.9905,"kind=engine; rule=service load 1.13: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-3,service_capacity,meals/month,1980.0,-330.0,1650.0,kind=derived; from=employees x meals per employee x hours/default
+5,MCD-3,cash,money,66609.93,6291.83,72901.76,kind=engine; item=operating_profit; amount=6291.83
+5,MCD-4,employees,people,5,0,5,
+5,MCD-4,opening_hours,hours/day,12,0,12,
+5,MCD-4,price,money/meal,13.0,-1.0,12.0,kind=plan; text=Set the menu price to 12.0; approved_by=environment; effect=price -> 12.0
+5,MCD-4,quality,index,1.0,0.0,1.0,
+5,MCD-4,reputation,index,0.9789,-0.0237,0.9552,"kind=engine; rule=service load 1.39: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+5,MCD-4,cash,money,74741.31,8271.46,83012.77,kind=engine; item=operating_profit; amount=8271.46
+5,MCD-5,employees,people,5,0,5,
+5,MCD-5,opening_hours,hours/day,12,0,12,
+5,MCD-5,price,money/meal,12.0,-1.0,11.0,kind=plan; text=Set the menu price to 11.0; approved_by=environment; effect=price -> 11.0
+5,MCD-5,quality,index,1.0,0.0,1.0,
+5,MCD-5,reputation,index,0.9185,-0.0376,0.8809,"kind=engine; rule=service load 1.77: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-5,service_capacity,meals/month,1650.0,0.0,1650.0,
+5,MCD-5,cash,money,88097.63,10891.13,98988.76,kind=engine; item=operating_profit; amount=10891.13
+5,town,economic_index,index,1.0,0.0,1.0,
+5,town,customer_equivalents,customer-equivalents,4123.5,-0.5,4123.0,
+5,North,population,people,901,1,902,kind=engine; rule=baseline births and deaths
+5,North,potential_customers,people,856,0,856,
+5,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+5,North,district_index,index,1.0,0.0,1.0,
+5,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+5,East,potential_customers,people,998,0,998,
+5,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+5,East,district_index,index,1.0,0.0,1.0,
+5,South,population,people,851,1,852,kind=engine; rule=baseline births and deaths
+5,South,potential_customers,people,807,1,808,
+5,South,customer_equivalents,customer-equivalents,700.5,0.5,701.0,
+5,South,district_index,index,1.0,0.0,1.0,
+5,West,population,people,951,1,952,kind=engine; rule=baseline births and deaths
+5,West,potential_customers,people,903,1,904,
+5,West,customer_equivalents,customer-equivalents,783.5,0.0,783.5,
+5,West,district_index,index,1.0,0.0,1.0,
+5,Central,population,people,1252,1,1253,kind=engine; rule=baseline births and deaths
+5,Central,potential_customers,people,1188,1,1189,
+5,Central,customer_equivalents,customer-equivalents,1031.0,0.0,1031.0,
+5,Central,district_index,index,1.0,0.0,1.0,
+6,MCD-1,employees,people,5,0,5,
+6,MCD-1,opening_hours,hours/day,12,0,12,
+6,MCD-1,price,money/meal,11.0,-1.0,10.0,kind=plan; text=Set the menu price to 10.0; approved_by=environment; effect=price -> 10.0
+6,MCD-1,quality,index,1.0,0.0,1.0,
+6,MCD-1,reputation,index,0.8733,-0.041,0.8323,"kind=engine; rule=service load 1.97: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-1,service_capacity,meals/month,1650.0,0.0,1650.0,
+6,MCD-1,cash,money,100757.71,10946.19,111703.9,kind=engine; item=operating_profit; amount=10946.19
+6,MCD-2,employees,people,5,0,5,
+6,MCD-2,opening_hours,hours/day,12,0,12,
+6,MCD-2,price,money/meal,12.0,-1.0,11.0,kind=plan; text=Set the menu price to 11.0; approved_by=environment; effect=price -> 11.0
+6,MCD-2,quality,index,1.0,0.0,1.0,
+6,MCD-2,reputation,index,0.9445,-0.0312,0.9133,"kind=engine; rule=service load 1.60: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-2,service_capacity,meals/month,1650.0,0.0,1650.0,
+6,MCD-2,cash,money,85150.19,9221.8,94371.99,kind=engine; item=operating_profit; amount=9221.8
+6,MCD-3,employees,people,5,0,5,
+6,MCD-3,opening_hours,hours/day,12,0,12,
+6,MCD-3,price,money/meal,13.0,-1.0,12.0,kind=plan; text=Set the menu price to 12.0; approved_by=environment; effect=price -> 12.0
+6,MCD-3,quality,index,1.0,0.0,1.0,
+6,MCD-3,reputation,index,0.9905,-0.0164,0.9741,"kind=engine; rule=service load 1.25: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+6,MCD-3,cash,money,72901.76,6667.88,79569.64,kind=engine; item=operating_profit; amount=6667.88
+6,MCD-4,employees,people,5,0,5,
+6,MCD-4,opening_hours,hours/day,12,0,12,
+6,MCD-4,price,money/meal,12.0,-1.0,11.0,kind=plan; text=Set the menu price to 11.0; approved_by=environment; effect=price -> 11.0
+6,MCD-4,quality,index,1.0,0.0,1.0,
+6,MCD-4,reputation,index,0.9552,-0.0293,0.9259,"kind=engine; rule=service load 1.54: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+6,MCD-4,cash,money,83012.77,8606.06,91618.83,kind=engine; item=operating_profit; amount=8606.06
+6,MCD-5,employees,people,5,0,5,
+6,MCD-5,opening_hours,hours/day,12,0,12,
+6,MCD-5,price,money/meal,11.0,-1.0,10.0,kind=plan; text=Set the menu price to 10.0; approved_by=environment; effect=price -> 10.0
+6,MCD-5,quality,index,1.0,0.0,1.0,
+6,MCD-5,reputation,index,0.8809,-0.043,0.8379,"kind=engine; rule=service load 1.97: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-5,service_capacity,meals/month,1650.0,0.0,1650.0,
+6,MCD-5,cash,money,98988.76,11145.8,110134.56,kind=engine; item=operating_profit; amount=11145.8
+6,town,economic_index,index,1.0,0.0,1.0,
+6,town,customer_equivalents,customer-equivalents,4123.0,-1.0,4122.0,
+6,North,population,people,902,0,902,kind=engine; rule=baseline births and deaths
+6,North,potential_customers,people,856,0,856,
+6,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+6,North,district_index,index,1.0,0.0,1.0,
+6,East,population,people,1052,1,1053,kind=engine; rule=baseline births and deaths
+6,East,potential_customers,people,998,1,999,
+6,East,customer_equivalents,customer-equivalents,865.5,0.5,866.0,
+6,East,district_index,index,1.0,0.0,1.0,
+6,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+6,South,potential_customers,people,808,0,808,
+6,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+6,South,district_index,index,1.0,0.0,1.0,
+6,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+6,West,potential_customers,people,904,-1,903,
+6,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+6,West,district_index,index,1.0,0.0,1.0,
+6,Central,population,people,1253,-1,1252,kind=engine; rule=baseline births and deaths
+6,Central,potential_customers,people,1189,-1,1188,
+6,Central,customer_equivalents,customer-equivalents,1031.0,-1.0,1030.0,
+6,Central,district_index,index,1.0,0.0,1.0,
+7,MCD-1,employees,people,5,0,5,
+7,MCD-1,opening_hours,hours/day,12,0,12,
+7,MCD-1,price,money/meal,10.0,0.0,10.0,
+7,MCD-1,quality,index,1.0,0.0,1.0,
+7,MCD-1,reputation,index,0.8323,-0.0288,0.8035,"kind=engine; rule=service load 1.94: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-1,service_capacity,meals/month,1650.0,0.0,1650.0,
+7,MCD-1,cash,money,111703.9,10685.15,122389.05,kind=engine; item=operating_profit; amount=10685.15
+7,MCD-2,employees,people,5,0,5,
+7,MCD-2,opening_hours,hours/day,12,0,12,
+7,MCD-2,price,money/meal,11.0,0.0,11.0,
+7,MCD-2,quality,index,1.0,0.0,1.0,
+7,MCD-2,reputation,index,0.9133,-0.0227,0.8906,"kind=engine; rule=service load 1.59: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-2,service_capacity,meals/month,1650.0,0.0,1650.0,
+7,MCD-2,cash,money,94371.99,9125.01,103497.0,kind=engine; item=operating_profit; amount=9125.01
+7,MCD-3,employees,people,5,0,5,
+7,MCD-3,opening_hours,hours/day,12,0,12,
+7,MCD-3,price,money/meal,12.0,0.0,12.0,
+7,MCD-3,quality,index,1.0,0.0,1.0,
+7,MCD-3,reputation,index,0.9741,-0.0129,0.9612,"kind=engine; rule=service load 1.26: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+7,MCD-3,cash,money,79569.64,6777.66,86347.3,kind=engine; item=operating_profit; amount=6777.66
+7,MCD-4,employees,people,5,0,5,
+7,MCD-4,opening_hours,hours/day,12,0,12,
+7,MCD-4,price,money/meal,11.0,0.0,11.0,
+7,MCD-4,quality,index,1.0,0.0,1.0,
+7,MCD-4,reputation,index,0.9259,-0.0216,0.9043,"kind=engine; rule=service load 1.54: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+7,MCD-4,cash,money,91618.83,8551.49,100170.32,kind=engine; item=operating_profit; amount=8551.49
+7,MCD-5,employees,people,5,0,5,
+7,MCD-5,opening_hours,hours/day,12,0,12,
+7,MCD-5,price,money/meal,10.0,0.0,10.0,
+7,MCD-5,quality,index,1.0,0.0,1.0,
+7,MCD-5,reputation,index,0.8379,-0.0299,0.808,"kind=engine; rule=service load 1.94: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-5,service_capacity,meals/month,1650.0,0.0,1650.0,
+7,MCD-5,cash,money,110134.56,10832.29,120966.85,kind=engine; item=operating_profit; amount=10832.29
+7,town,economic_index,index,1.0,0.0,1.0,
+7,town,customer_equivalents,customer-equivalents,4122.0,-1.0,4121.0,
+7,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+7,North,potential_customers,people,856,1,857,
+7,North,customer_equivalents,customer-equivalents,742.0,0.5,742.5,
+7,North,district_index,index,1.0,0.0,1.0,
+7,East,population,people,1053,-1,1052,kind=engine; rule=baseline births and deaths
+7,East,potential_customers,people,999,-1,998,
+7,East,customer_equivalents,customer-equivalents,866.0,-1.0,865.0,
+7,East,district_index,index,1.0,0.0,1.0,
+7,South,population,people,852,0,852,
+7,South,potential_customers,people,808,1,809,
+7,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+7,South,district_index,index,1.0,0.0,1.0,
+7,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+7,West,potential_customers,people,903,0,903,
+7,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+7,West,district_index,index,1.0,0.0,1.0,
+7,Central,population,people,1252,0,1252,kind=engine; rule=baseline births and deaths
+7,Central,potential_customers,people,1188,0,1188,
+7,Central,customer_equivalents,customer-equivalents,1030.0,-0.5,1029.5,
+7,Central,district_index,index,1.0,0.0,1.0,
+8,MCD-1,employees,people,5,0,5,
+8,MCD-1,opening_hours,hours/day,12,0,12,
+8,MCD-1,price,money/meal,10.0,-1.0,9.0,kind=plan; text=Set the menu price to 9.0; approved_by=environment; effect=price -> 9.0
+8,MCD-1,quality,index,1.0,0.0,1.0,
+8,MCD-1,reputation,index,0.8035,-0.0259,0.7776,"kind=engine; rule=service load 2.23: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-1,service_capacity,meals/month,1650.0,0.0,1650.0,
+8,MCD-1,cash,money,122389.05,11456.48,133845.53,kind=engine; item=operating_profit; amount=11456.48
+8,MCD-2,employees,people,5,0,5,
+8,MCD-2,opening_hours,hours/day,12,0,12,
+8,MCD-2,price,money/meal,11.0,0.0,11.0,
+8,MCD-2,quality,index,1.0,0.0,1.0,
+8,MCD-2,reputation,index,0.8906,-0.0138,0.8768,"kind=engine; rule=service load 1.55: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-2,service_capacity,meals/month,1650.0,0.0,1650.0,
+8,MCD-2,cash,money,103497.0,8639.68,112136.68,kind=engine; item=operating_profit; amount=8639.68
+8,MCD-3,employees,people,5,0,5,
+8,MCD-3,opening_hours,hours/day,12,0,12,
+8,MCD-3,price,money/meal,12.0,0.0,12.0,
+8,MCD-3,quality,index,1.0,0.0,1.0,
+8,MCD-3,reputation,index,0.9612,-0.008,0.9532,"kind=engine; rule=service load 1.24: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+8,MCD-3,cash,money,86347.3,6499.13,92846.43,kind=engine; item=operating_profit; amount=6499.13
+8,MCD-4,employees,people,5,0,5,
+8,MCD-4,opening_hours,hours/day,12,0,12,
+8,MCD-4,price,money/meal,11.0,0.0,11.0,
+8,MCD-4,quality,index,1.0,0.0,1.0,
+8,MCD-4,reputation,index,0.9043,-0.0125,0.8918,"kind=engine; rule=service load 1.49: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+8,MCD-4,cash,money,100170.32,7989.68,108160.0,kind=engine; item=operating_profit; amount=7989.68
+8,MCD-5,employees,people,5,0,5,
+8,MCD-5,opening_hours,hours/day,12,0,12,
+8,MCD-5,price,money/meal,10.0,-1.0,9.0,kind=plan; text=Set the menu price to 9.0; approved_by=environment; effect=price -> 9.0
+8,MCD-5,quality,index,1.0,0.0,1.0,
+8,MCD-5,reputation,index,0.808,-0.027,0.781,"kind=engine; rule=service load 2.26: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-5,service_capacity,meals/month,1650.0,0.0,1650.0,
+8,MCD-5,cash,money,120966.85,11841.35,132808.2,kind=engine; item=operating_profit; amount=11841.35
+8,town,economic_index,index,1.0,0.0,1.0,
+8,town,customer_equivalents,customer-equivalents,4121.0,-2.0,4119.0,
+8,North,population,people,903,-1,902,kind=engine; rule=baseline births and deaths
+8,North,potential_customers,people,857,-1,856,
+8,North,customer_equivalents,customer-equivalents,742.5,-1.0,741.5,
+8,North,district_index,index,1.0,0.0,1.0,
+8,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+8,East,potential_customers,people,998,0,998,
+8,East,customer_equivalents,customer-equivalents,865.0,0.0,865.0,
+8,East,district_index,index,1.0,0.0,1.0,
+8,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+8,South,potential_customers,people,809,-1,808,
+8,South,customer_equivalents,customer-equivalents,701.0,-0.5,700.5,
+8,South,district_index,index,1.0,0.0,1.0,
+8,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+8,West,potential_customers,people,903,0,903,
+8,West,customer_equivalents,customer-equivalents,783.0,-0.5,782.5,
+8,West,district_index,index,1.0,0.0,1.0,
+8,Central,population,people,1252,1,1253,kind=engine; rule=baseline births and deaths
+8,Central,potential_customers,people,1188,0,1188,
+8,Central,customer_equivalents,customer-equivalents,1029.5,0.0,1029.5,
+8,Central,district_index,index,1.0,0.0,1.0,
+9,MCD-1,employees,people,5,0,5,
+9,MCD-1,opening_hours,hours/day,12,0,12,
+9,MCD-1,price,money/meal,9.0,-1.0,8.0,kind=plan; text=Set the menu price to 8.0; approved_by=environment; effect=price -> 8.0
+9,MCD-1,quality,index,1.0,0.0,1.0,
+9,MCD-1,reputation,index,0.7776,-0.0194,0.7582,"kind=engine; rule=service load 2.57: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-1,service_capacity,meals/month,1650.0,0.0,1650.0,
+9,MCD-1,cash,money,133845.53,11976.71,145822.24,kind=engine; item=operating_profit; amount=11976.71
+9,MCD-2,employees,people,5,0,5,
+9,MCD-2,opening_hours,hours/day,12,0,12,
+9,MCD-2,price,money/meal,11.0,-1.0,10.0,kind=plan; text=Set the menu price to 10.0; approved_by=environment; effect=price -> 10.0
+9,MCD-2,quality,index,1.0,0.0,1.0,
+9,MCD-2,reputation,index,0.8768,-0.0252,0.8516,"kind=engine; rule=service load 1.75: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-2,service_capacity,meals/month,1650.0,0.0,1650.0,
+9,MCD-2,cash,money,112136.68,9105.53,121242.21,kind=engine; item=operating_profit; amount=9105.53
+9,MCD-3,employees,people,5,0,5,
+9,MCD-3,opening_hours,hours/day,12,0,12,
+9,MCD-3,price,money/meal,12.0,0.0,12.0,
+9,MCD-3,quality,index,1.0,0.0,1.0,
+9,MCD-3,reputation,index,0.9532,-0.001,0.9522,"kind=engine; rule=service load 1.17: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+9,MCD-3,cash,money,92846.43,5684.0,98530.43,kind=engine; item=operating_profit; amount=5684.0
+9,MCD-4,employees,people,5,0,5,
+9,MCD-4,opening_hours,hours/day,12,0,12,
+9,MCD-4,price,money/meal,11.0,-1.0,10.0,kind=plan; text=Set the menu price to 10.0; approved_by=environment; effect=price -> 10.0
+9,MCD-4,quality,index,1.0,0.0,1.0,
+9,MCD-4,reputation,index,0.8918,-0.0243,0.8675,"kind=engine; rule=service load 1.68: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+9,MCD-4,cash,money,108160.0,8532.63,116692.63,kind=engine; item=operating_profit; amount=8532.63
+9,MCD-5,employees,people,5,0,5,
+9,MCD-5,opening_hours,hours/day,12,0,12,
+9,MCD-5,price,money/meal,9.0,-1.0,8.0,kind=plan; text=Set the menu price to 8.0; approved_by=environment; effect=price -> 8.0
+9,MCD-5,quality,index,1.0,0.0,1.0,
+9,MCD-5,reputation,index,0.781,-0.0202,0.7608,"kind=engine; rule=service load 2.62: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-5,service_capacity,meals/month,1650.0,0.0,1650.0,
+9,MCD-5,cash,money,132808.2,12549.64,145357.84,kind=engine; item=operating_profit; amount=12549.64
+9,town,economic_index,index,1.0,0.0,1.0,
+9,town,customer_equivalents,customer-equivalents,4119.0,-1.5,4117.5,
+9,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+9,North,potential_customers,people,856,0,856,
+9,North,customer_equivalents,customer-equivalents,741.5,-0.5,741.0,
+9,North,district_index,index,1.0,0.0,1.0,
+9,East,population,people,1052,1,1053,kind=engine; rule=baseline births and deaths
+9,East,potential_customers,people,998,1,999,
+9,East,customer_equivalents,customer-equivalents,865.0,-0.5,864.5,
+9,East,district_index,index,1.0,0.0,1.0,
+9,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+9,South,potential_customers,people,808,0,808,
+9,South,customer_equivalents,customer-equivalents,700.5,-0.5,700.0,
+9,South,district_index,index,1.0,0.0,1.0,
+9,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+9,West,potential_customers,people,903,0,903,
+9,West,customer_equivalents,customer-equivalents,782.5,0.0,782.5,
+9,West,district_index,index,1.0,0.0,1.0,
+9,Central,population,people,1253,1,1254,kind=engine; rule=baseline births and deaths
+9,Central,potential_customers,people,1188,1,1189,
+9,Central,customer_equivalents,customer-equivalents,1029.5,0.0,1029.5,
+9,Central,district_index,index,1.0,0.0,1.0,
+10,MCD-1,employees,people,5,0,5,
+10,MCD-1,opening_hours,hours/day,12,0,12,
+10,MCD-1,price,money/meal,8.0,-1.0,7.0,kind=plan; text=Set the menu price to 7.0; approved_by=environment; effect=price -> 7.0
+10,MCD-1,quality,index,1.0,0.0,1.0,
+10,MCD-1,reputation,index,0.7582,-0.0146,0.7436,"kind=engine; rule=service load 3.01: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-1,service_capacity,meals/month,1650.0,0.0,1650.0,
+10,MCD-1,cash,money,145822.24,12602.01,158424.25,kind=engine; item=operating_profit; amount=12602.01
+10,MCD-2,employees,people,5,0,5,
+10,MCD-2,opening_hours,hours/day,12,0,12,
+10,MCD-2,price,money/meal,10.0,-1.0,9.0,kind=plan; text=Set the menu price to 9.0; approved_by=environment; effect=price -> 9.0
+10,MCD-2,quality,index,1.0,0.0,1.0,
+10,MCD-2,reputation,index,0.8516,-0.0339,0.8177,"kind=engine; rule=service load 1.95: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-2,service_capacity,meals/month,1650.0,0.0,1650.0,
+10,MCD-2,cash,money,121242.21,9190.56,130432.77,kind=engine; item=operating_profit; amount=9190.56
+10,MCD-3,employees,people,5,0,5,
+10,MCD-3,opening_hours,hours/day,12,0,12,
+10,MCD-3,price,money/meal,12.0,-1.0,11.0,kind=plan; text=Set the menu price to 11.0; approved_by=environment; effect=price -> 11.0
+10,MCD-3,quality,index,1.0,0.0,1.0,
+10,MCD-3,reputation,index,0.9522,-0.0099,0.9423,"kind=engine; rule=service load 1.29: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+10,MCD-3,cash,money,98530.43,5870.83,104401.26,kind=engine; item=operating_profit; amount=5870.83
+10,MCD-4,employees,people,5,0,5,
+10,MCD-4,opening_hours,hours/day,12,0,12,
+10,MCD-4,price,money/meal,10.0,-1.0,9.0,kind=plan; text=Set the menu price to 9.0; approved_by=environment; effect=price -> 9.0
+10,MCD-4,quality,index,1.0,0.0,1.0,
+10,MCD-4,reputation,index,0.8675,-0.0333,0.8342,"kind=engine; rule=service load 1.89: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+10,MCD-4,cash,money,116692.63,8688.6,125381.23,kind=engine; item=operating_profit; amount=8688.6
+10,MCD-5,employees,people,5,0,5,
+10,MCD-5,opening_hours,hours/day,12,0,12,
+10,MCD-5,price,money/meal,8.0,-1.0,7.0,kind=plan; text=Set the menu price to 7.0; approved_by=environment; effect=price -> 7.0
+10,MCD-5,quality,index,1.0,0.0,1.0,
+10,MCD-5,reputation,index,0.7608,-0.0152,0.7456,"kind=engine; rule=service load 3.10: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-5,service_capacity,meals/month,1650.0,0.0,1650.0,
+10,MCD-5,cash,money,145357.84,13371.68,158729.52,kind=engine; item=operating_profit; amount=13371.68
+10,town,economic_index,index,1.0,0.0,1.0,
+10,town,customer_equivalents,customer-equivalents,4117.5,-1.0,4116.5,
+10,North,population,people,903,0,903,kind=engine; rule=baseline births and deaths
+10,North,potential_customers,people,856,0,856,
+10,North,customer_equivalents,customer-equivalents,741.0,0.0,741.0,
+10,North,district_index,index,1.0,0.0,1.0,
+10,East,population,people,1053,0,1053,kind=engine; rule=baseline births and deaths
+10,East,potential_customers,people,999,-1,998,
+10,East,customer_equivalents,customer-equivalents,864.5,-0.5,864.0,
+10,East,district_index,index,1.0,0.0,1.0,
+10,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+10,South,potential_customers,people,808,0,808,
+10,South,customer_equivalents,customer-equivalents,700.0,0.0,700.0,
+10,South,district_index,index,1.0,0.0,1.0,
+10,West,population,people,952,1,953,kind=engine; rule=baseline births and deaths
+10,West,potential_customers,people,903,1,904,
+10,West,customer_equivalents,customer-equivalents,782.5,-0.5,782.0,
+10,West,district_index,index,1.0,0.0,1.0,
+10,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+10,Central,potential_customers,people,1189,0,1189,
+10,Central,customer_equivalents,customer-equivalents,1029.5,0.0,1029.5,
+10,Central,district_index,index,1.0,0.0,1.0,
+11,MCD-1,employees,people,5,-1,4,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+11,MCD-1,opening_hours,hours/day,12,0,12,
+11,MCD-1,price,money/meal,7.0,0.0,7.0,
+11,MCD-1,quality,index,1.0,0.0,1.0,
+11,MCD-1,reputation,index,0.7436,-0.0109,0.7327,"kind=engine; rule=service load 3.62: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-1,service_capacity,meals/month,1650.0,-330.0,1320.0,kind=derived; from=employees x meals per employee x hours/default
+11,MCD-1,cash,money,158424.25,13039.93,171464.18,kind=engine; item=operating_profit; amount=13039.93
+11,MCD-2,employees,people,5,0,5,
+11,MCD-2,opening_hours,hours/day,12,0,12,
+11,MCD-2,price,money/meal,9.0,-1.0,8.0,kind=plan; text=Set the menu price to 8.0; approved_by=environment; effect=price -> 8.0
+11,MCD-2,quality,index,1.0,0.0,1.0,
+11,MCD-2,reputation,index,0.8177,-0.0294,0.7883,"kind=engine; rule=service load 2.28: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-2,service_capacity,meals/month,1650.0,0.0,1650.0,
+11,MCD-2,cash,money,130432.77,9992.8,140425.57,kind=engine; item=operating_profit; amount=9992.8
+11,MCD-3,employees,people,5,0,5,
+11,MCD-3,opening_hours,hours/day,12,0,12,
+11,MCD-3,price,money/meal,11.0,-1.0,10.0,kind=plan; text=Set the menu price to 10.0; approved_by=environment; effect=price -> 10.0
+11,MCD-3,quality,index,1.0,0.0,1.0,
+11,MCD-3,reputation,index,0.9423,-0.0218,0.9205,"kind=engine; rule=service load 1.48: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+11,MCD-3,cash,money,104401.26,6530.52,110931.78,kind=engine; item=operating_profit; amount=6530.52
+11,MCD-4,employees,people,5,0,5,
+11,MCD-4,opening_hours,hours/day,12,0,12,
+11,MCD-4,price,money/meal,9.0,-1.0,8.0,kind=plan; text=Set the menu price to 8.0; approved_by=environment; effect=price -> 8.0
+11,MCD-4,quality,index,1.0,0.0,1.0,
+11,MCD-4,reputation,index,0.8342,-0.0335,0.8007,"kind=engine; rule=service load 2.24: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+11,MCD-4,cash,money,125381.23,9675.01,135056.24,kind=engine; item=operating_profit; amount=9675.01
+11,MCD-5,employees,people,5,-1,4,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+11,MCD-5,opening_hours,hours/day,12,0,12,
+11,MCD-5,price,money/meal,7.0,0.0,7.0,
+11,MCD-5,quality,index,1.0,0.0,1.0,
+11,MCD-5,reputation,index,0.7456,-0.0114,0.7342,"kind=engine; rule=service load 3.72: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-5,service_capacity,meals/month,1650.0,-330.0,1320.0,kind=derived; from=employees x meals per employee x hours/default
+11,MCD-5,cash,money,158729.52,13714.97,172444.49,kind=engine; item=operating_profit; amount=13714.97
+11,town,economic_index,index,1.0,0.0,1.0,
+11,town,customer_equivalents,customer-equivalents,4116.5,-1.5,4115.0,
+11,North,population,people,903,-1,902,kind=engine; rule=baseline births and deaths
+11,North,potential_customers,people,856,0,856,
+11,North,customer_equivalents,customer-equivalents,741.0,0.0,741.0,
+11,North,district_index,index,1.0,0.0,1.0,
+11,East,population,people,1053,0,1053,kind=engine; rule=baseline births and deaths
+11,East,potential_customers,people,998,0,998,
+11,East,customer_equivalents,customer-equivalents,864.0,0.0,864.0,
+11,East,district_index,index,1.0,0.0,1.0,
+11,South,population,people,852,1,853,kind=engine; rule=baseline births and deaths
+11,South,potential_customers,people,808,0,808,
+11,South,customer_equivalents,customer-equivalents,700.0,-0.5,699.5,
+11,South,district_index,index,1.0,0.0,1.0,
+11,West,population,people,953,0,953,kind=engine; rule=baseline births and deaths
+11,West,potential_customers,people,904,-1,903,
+11,West,customer_equivalents,customer-equivalents,782.0,-0.5,781.5,
+11,West,district_index,index,1.0,0.0,1.0,
+11,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+11,Central,potential_customers,people,1189,0,1189,
+11,Central,customer_equivalents,customer-equivalents,1029.5,-0.5,1029.0,
+11,Central,district_index,index,1.0,0.0,1.0,
+12,MCD-1,employees,people,4,-1,3,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+12,MCD-1,opening_hours,hours/day,12,0,12,
+12,MCD-1,price,money/meal,7.0,0.0,7.0,
+12,MCD-1,quality,index,1.0,0.0,1.0,
+12,MCD-1,reputation,index,0.7327,-0.0082,0.7245,"kind=engine; rule=service load 4.62: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-1,service_capacity,meals/month,1320.0,-330.0,990.0,kind=derived; from=employees x meals per employee x hours/default
+12,MCD-1,cash,money,171464.18,13397.53,184861.71,kind=engine; item=operating_profit; amount=13397.53
+12,MCD-2,employees,people,5,0,5,
+12,MCD-2,opening_hours,hours/day,12,0,12,
+12,MCD-2,price,money/meal,8.0,-1.0,7.0,kind=plan; text=Set the menu price to 7.0; approved_by=environment; effect=price -> 7.0
+12,MCD-2,quality,index,1.0,0.0,1.0,
+12,MCD-2,reputation,index,0.7883,-0.0221,0.7662,"kind=engine; rule=service load 2.76: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-2,service_capacity,meals/month,1650.0,0.0,1650.0,
+12,MCD-2,cash,money,140425.57,11077.76,151503.33,kind=engine; item=operating_profit; amount=11077.76
+12,MCD-3,employees,people,5,0,5,
+12,MCD-3,opening_hours,hours/day,12,0,12,
+12,MCD-3,price,money/meal,10.0,-1.0,9.0,kind=plan; text=Set the menu price to 9.0; approved_by=environment; effect=price -> 9.0
+12,MCD-3,quality,index,1.0,0.0,1.0,
+12,MCD-3,reputation,index,0.9205,-0.033,0.8875,"kind=engine; rule=service load 1.70: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-3,service_capacity,meals/month,1650.0,0.0,1650.0,
+12,MCD-3,cash,money,110931.78,7076.21,118007.99,kind=engine; item=operating_profit; amount=7076.21
+12,MCD-4,employees,people,5,0,5,
+12,MCD-4,opening_hours,hours/day,12,0,12,
+12,MCD-4,price,money/meal,8.0,-1.0,7.0,kind=plan; text=Set the menu price to 7.0; approved_by=environment; effect=price -> 7.0
+12,MCD-4,quality,index,1.0,0.0,1.0,
+12,MCD-4,reputation,index,0.8007,-0.0252,0.7755,"kind=engine; rule=service load 2.72: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-4,service_capacity,meals/month,1650.0,0.0,1650.0,
+12,MCD-4,cash,money,135056.24,10873.6,145929.84,kind=engine; item=operating_profit; amount=10873.6
+12,MCD-5,employees,people,4,-1,3,kind=plan; text=Lay off 1 employee; approved_by=environment; effect=employees_delta -1
+12,MCD-5,opening_hours,hours/day,12,0,12,
+12,MCD-5,price,money/meal,7.0,0.0,7.0,
+12,MCD-5,quality,index,1.0,0.0,1.0,
+12,MCD-5,reputation,index,0.7342,-0.0086,0.7256,"kind=engine; rule=service load 4.73: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-5,service_capacity,meals/month,1320.0,-330.0,990.0,kind=derived; from=employees x meals per employee x hours/default
+12,MCD-5,cash,money,172444.49,13973.52,186418.01,kind=engine; item=operating_profit; amount=13973.52
+12,town,economic_index,index,1.0,0.0,1.0,
+12,town,customer_equivalents,customer-equivalents,4115.0,0.0,4115.0,
+12,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+12,North,potential_customers,people,856,1,857,
+12,North,customer_equivalents,customer-equivalents,741.0,0.5,741.5,
+12,North,district_index,index,1.0,0.0,1.0,
+12,East,population,people,1053,1,1054,kind=engine; rule=baseline births and deaths
+12,East,potential_customers,people,998,1,999,
+12,East,customer_equivalents,customer-equivalents,864.0,0.5,864.5,
+12,East,district_index,index,1.0,0.0,1.0,
+12,South,population,people,853,0,853,kind=engine; rule=baseline births and deaths
+12,South,potential_customers,people,808,0,808,
+12,South,customer_equivalents,customer-equivalents,699.5,0.0,699.5,
+12,South,district_index,index,1.0,0.0,1.0,
+12,West,population,people,953,0,953,kind=engine; rule=baseline births and deaths
+12,West,potential_customers,people,903,0,903,
+12,West,customer_equivalents,customer-equivalents,781.5,0.0,781.5,
+12,West,district_index,index,1.0,0.0,1.0,
+12,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+12,Central,potential_customers,people,1189,-1,1188,
+12,Central,customer_equivalents,customer-equivalents,1029.0,-1.0,1028.0,
+12,Central,district_index,index,1.0,0.0,1.0,

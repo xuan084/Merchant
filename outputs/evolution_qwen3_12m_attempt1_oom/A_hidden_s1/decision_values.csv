@@ -1,0 +1,61 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,"Increase menu price to attract more customers and improve profitability, while investing in staff training to enhance se","price -> 14.5, spend 5000, quality +0.02",-712.5,5883.74,-6596.24,-24184.42,4,
+1,MCD-2,executed,"Increase menu price to attract more customers and improve profitability, and invest in quality improvements to enhance r","price -> 14.5, spend 5000, quality +0.02",-668.57,5900.76,-6569.33,-21176.23,4,
+1,MCD-3,executed,Increase staffing and improve customer appeal through marketing,"spend 2000, staff +2",703.83,5203.83,-4500.0,-15785.21,4,
+1,MCD-4,rejected_by_engine,Increase opening hours and invest in quality improvements to attract more customers and improve reputation,no change,5924.41,5924.41,0.0,0.0,4,no action to value
+1,MCD-5,executed,Increase opening hours to attract more customers and improve service capacity,hours +2,6867.85,7785.18,-917.33,-15560.4,4,
+2,MCD-1,executed,Increase menu price to improve profitability and invest in quality improvements to enhance customer satisfaction and rep,"price -> 15.5, spend 5000, quality +0.03",-2850.08,2802.44,-5652.52,-17060.6,4,
+2,MCD-2,executed,Increase staff to improve service capacity and invest in marketing to boost customer appeal.,"staff +2, advertising East 3000",82.81,3604.58,-3521.77,-13573.09,4,
+2,MCD-3,executed,Increase marketing spend to boost customer awareness and attract more customers from neighboring districts,advertising South 3000,130.94,1484.67,-1353.73,-4994.66,4,
+2,MCD-4,executed,Increase marketing efforts and invest in staff training to improve reputation and attract more customers,advertising West 5000,1538.01,4531.62,-2993.61,-11867.32,4,
+2,MCD-5,executed,Invest in quality improvements and increase marketing efforts to boost reputation and customer appeal,"attractiveness +0.10, advertising Central 8000",2349.5,6233.53,-3884.03,-15798.25,4,
+3,MCD-1,executed,"Increase marketing spend to boost customer awareness and attract more customers from neighboring districts, while also i",advertising North 5000,-1055.75,2120.96,-3176.71,-8105.54,4,
+3,MCD-2,executed,"Increase marketing spend to boost customer awareness and attract more customers from neighboring districts, while also i",advertising East 3000,-120.64,2178.88,-2299.52,-4715.92,4,
+3,MCD-3,executed,"Increase marketing spend to boost customer awareness and attract more customers from neighboring districts, and invest i",advertising South 3000,79.81,2502.09,-2422.28,-5456.04,4,
+3,MCD-4,executed,Increase marketing efforts and invest in staff training to improve reputation and attract more customers,advertising West 5000,1400.12,5820.51,-4420.39,-11191.35,4,
+3,MCD-5,executed,Invest in quality improvements and increase marketing efforts to boost reputation and customer appeal,"attractiveness +0.10, advertising Central 8000",1810.46,7747.26,-5936.8,-15128.94,4,
+4,MCD-1,executed,Increase marketing spend to boost customer awareness in the North district and invest in quality improvements to enhance,advertising North 5000,-1019.13,3447.63,-4466.76,-7393.31,4,
+4,MCD-2,executed,"Increase marketing spend to boost customer awareness and attract more customers from neighboring districts, while also i",advertising East 3000,-117.09,2290.1,-2407.19,-3046.58,4,
+4,MCD-3,executed,"Increase marketing spend to boost customer awareness and attract more customers from neighboring districts, and invest i",advertising South 3000,74.18,2586.34,-2512.16,-3556.36,4,
+4,MCD-4,executed,Increase marketing efforts and invest in staff training to improve reputation and attract more customers,advertising West 5000,1393.06,5844.93,-4451.87,-7236.15,4,
+4,MCD-5,executed,Invest in quality improvements and increase marketing efforts to boost reputation and customer appeal,"attractiveness +0.10, advertising Central 8000",1784.88,7729.3,-5944.42,-9735.84,4,
+5,MCD-1,executed,Increase marketing spend to boost customer awareness in the North district and invest in quality improvements to enhance,advertising North 5000,-1023.5,3472.41,-4495.91,-3632.02,4,
+5,MCD-2,executed,"Increase marketing spend to boost customer awareness and attract more customers from neighboring districts, while also i",advertising East 3000,-121.38,2296.42,-2417.8,-1419.86,4,
+5,MCD-3,executed,"Increase marketing spend to boost customer awareness and attract more customers from neighboring districts, and invest i",advertising South 3000,79.54,2599.84,-2520.3,-1691.45,4,
+5,MCD-4,executed,Increase marketing efforts and invest in staff training to improve reputation and attract more customers,advertising West 5000,1394.59,5847.22,-4452.63,-3505.4,4,
+5,MCD-5,executed,Invest in quality improvements and increase marketing efforts to boost reputation and customer appeal,"attractiveness +0.10, advertising Central 8000",1775.29,7720.19,-5944.9,-4724.16,4,
+6,MCD-1,executed,hold,no change,4048.43,4048.43,0.0,0.0,4,no action to value
+6,MCD-2,executed,hold,no change,2745.8,2745.8,0.0,0.0,4,no action to value
+6,MCD-3,executed,hold,no change,3115.5,3115.5,0.0,0.0,4,no action to value
+6,MCD-4,executed,hold,no change,6503.14,6503.14,0.0,0.0,4,no action to value
+6,MCD-5,executed,hold,no change,8024.81,8024.81,0.0,0.0,4,no action to value
+7,MCD-1,executed,hold,no change,3909.99,3909.99,0.0,0.0,4,no action to value
+7,MCD-2,executed,hold,no change,2517.91,2517.91,0.0,0.0,4,no action to value
+7,MCD-3,executed,hold,no change,3021.24,3021.24,0.0,0.0,4,no action to value
+7,MCD-4,executed,hold,no change,6363.0,6363.0,0.0,0.0,4,no action to value
+7,MCD-5,executed,hold,no change,7738.83,7738.83,0.0,0.0,4,no action to value
+8,MCD-1,executed,hold,no change,3783.18,3783.18,0.0,0.0,4,no action to value
+8,MCD-2,executed,hold,no change,2340.62,2340.62,0.0,0.0,4,no action to value
+8,MCD-3,executed,hold,no change,2933.52,2933.52,0.0,0.0,4,no action to value
+8,MCD-4,executed,hold,no change,6240.29,6240.29,0.0,0.0,4,no action to value
+8,MCD-5,executed,hold,no change,7509.8,7509.8,0.0,0.0,4,no action to value
+9,MCD-1,executed,hold,no change,3702.86,3702.86,0.0,0.0,4,no action to value
+9,MCD-2,executed,hold,no change,2215.98,2215.98,0.0,0.0,4,no action to value
+9,MCD-3,executed,hold,no change,2876.2,2876.2,0.0,0.0,4,no action to value
+9,MCD-4,executed,hold,no change,6161.8,6161.8,0.0,0.0,4,no action to value
+9,MCD-5,executed,hold,no change,7353.22,7353.22,0.0,0.0,4,no action to value
+10,MCD-1,executed,hold,no change,3641.59,3641.59,0.0,0.0,3,no action to value
+10,MCD-2,executed,hold,no change,2122.78,2122.78,0.0,0.0,3,no action to value
+10,MCD-3,executed,hold,no change,2829.94,2829.94,0.0,0.0,3,no action to value
+10,MCD-4,executed,hold,no change,6097.19,6097.19,0.0,0.0,3,no action to value
+10,MCD-5,executed,hold,no change,7231.52,7231.52,0.0,0.0,3,no action to value
+11,MCD-1,executed,hold,no change,3598.55,3598.55,0.0,0.0,2,no action to value
+11,MCD-2,executed,hold,no change,2060.71,2060.71,0.0,0.0,2,no action to value
+11,MCD-3,executed,hold,no change,2802.88,2802.88,0.0,0.0,2,no action to value
+11,MCD-4,executed,hold,no change,6056.04,6056.04,0.0,0.0,2,no action to value
+11,MCD-5,executed,hold,no change,7144.23,7144.23,0.0,0.0,2,no action to value
+12,MCD-1,executed,hold,no change,3574.32,3574.32,0.0,0.0,1,no action to value
+12,MCD-2,executed,hold,no change,2018.19,2018.19,0.0,0.0,1,no action to value
+12,MCD-3,executed,hold,no change,2779.88,2779.88,0.0,0.0,1,no action to value
+12,MCD-4,executed,hold,no change,6025.13,6025.13,0.0,0.0,1,no action to value
+12,MCD-5,executed,hold,no change,7083.99,7083.99,0.0,0.0,1,no action to value

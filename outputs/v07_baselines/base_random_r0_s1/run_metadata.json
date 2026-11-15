@@ -1,0 +1,68 @@
+{
+  "command": "calibrate_v07 random",
+  "commands": [
+    "calibrate_v07 random"
+  ],
+  "segments": [
+    12
+  ],
+  "started_at_utc": "2026-11-15T08:45:56.100789+00:00",
+  "finished_at_utc": "2026-11-15T08:45:56.430213+00:00",
+  "duration_seconds": 0.33,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.7.0",
+  "mode": "mock",
+  "env_kind": "rule_env",
+  "scenario": "baseline",
+  "seed": 1,
+  "months": 12,
+  "role_model": "policy:random",
+  "env_model": null,
+  "base_url": null,
+  "llm_stats": {
+    "role_model": null,
+    "environment_model": null
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "free",
+  "mechanism_disclosure": "hidden",
+  "market_channels_enabled": true,
+  "role_policy": "random",
+  "oracle_horizon": null,
+  "reflection_enabled": false,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0,
+  "status": "complete",
+  "endpoints": null,
+  "env_api": null,
+  "env_reasoning_effort": null,
+  "env_fallback": "rule",
+  "api_budget_usd": null,
+  "api_cost_usd_estimate": null,
+  "restaurant_profiles": "C:\\Users\\wjtoh\\Desktop\\Merchant\\小镇\\town_agentopia_prototype\\profiles\\restaurants_v07.json",
+  "profile_set": {
+    "name": "competitive_burger_town_v07",
+    "rotation": 0,
+    "assignment": {
+      "MCD-1": "leader",
+      "MCD-2": "value",
+      "MCD-3": "premium",
+      "MCD-4": "efficient",
+      "MCD-5": "challenger"
+    }
+  },
+  "owner_assignment": {
+    "mode": "neutral",
+    "rotation": 0,
+    "assignment": {},
+    "owner_profiles": null
+  },
+  "brand_stories_shown": false,
+  "feedback_mode": "basic",
+  "distance_decay": 0.7,
+  "quality_investment_mode": "diminishing",
+  "env_shocks_source": "scripted",
+  "scripted_plans": 0
+}

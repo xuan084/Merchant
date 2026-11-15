@@ -1,0 +1,765 @@
+month,entity,field,unit,before,delta,after,sources
+1,MCD-1,employees,people,7,0,7,
+1,MCD-1,opening_hours,hours/day,12,2,14,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+1,MCD-1,price,money/meal,13.0,0.0,13.0,
+1,MCD-1,quality,index,1.0,0.0,1.0,
+1,MCD-1,reputation,index,1.0,0.0,1.0,
+1,MCD-1,service_capacity,meals/month,2310.0,385.0,2695.0,kind=derived; from=employees x meals per employee x hours/default
+1,MCD-1,cash,money,50000.0,4508.6,54508.6,kind=engine; item=operating_profit; amount=6008.6 | kind=plan; item=advertising; amount=-1500.0
+1,MCD-1,awareness_Central,index,0.5,0.3161,0.8161,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising Central spend 1500: +0.3161
+1,MCD-2,employees,people,7,0,7,
+1,MCD-2,opening_hours,hours/day,12,2,14,kind=plan; text=Launch a targeted advertising campaign in the East district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+1,MCD-2,price,money/meal,13.0,0.0,13.0,
+1,MCD-2,quality,index,1.0,0.0,1.0,
+1,MCD-2,reputation,index,1.0,0.0,1.0,
+1,MCD-2,service_capacity,meals/month,2310.0,385.0,2695.0,kind=derived; from=employees x meals per employee x hours/default
+1,MCD-2,cash,money,50000.0,5547.43,55547.43,kind=engine; item=operating_profit; amount=7047.43 | kind=plan; item=advertising; amount=-1500.0
+1,MCD-2,awareness_East,index,0.5,0.3161,0.8161,kind=plan; text=Launch a targeted advertising campaign in the East district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising East spend 1500: +0.3161
+1,MCD-3,employees,people,7,0,7,
+1,MCD-3,opening_hours,hours/day,12,2,14,kind=plan; text=Launch a targeted advertising campaign in the South district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+1,MCD-3,price,money/meal,13.0,0.0,13.0,
+1,MCD-3,quality,index,1.0,0.0,1.0,
+1,MCD-3,reputation,index,1.0,0.0,1.0,
+1,MCD-3,service_capacity,meals/month,2310.0,385.0,2695.0,kind=derived; from=employees x meals per employee x hours/default
+1,MCD-3,cash,money,50000.0,3953.76,53953.76,kind=engine; item=operating_profit; amount=5453.76 | kind=plan; item=advertising; amount=-1500.0
+1,MCD-3,awareness_South,index,0.5,0.3161,0.8161,kind=plan; text=Launch a targeted advertising campaign in the South district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising South spend 1500: +0.3161
+1,MCD-4,employees,people,7,0,7,
+1,MCD-4,opening_hours,hours/day,12,2,14,kind=plan; text=Launch a targeted advertising campaign in the West district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+1,MCD-4,price,money/meal,13.0,0.0,13.0,
+1,MCD-4,quality,index,1.0,0.0,1.0,
+1,MCD-4,reputation,index,1.0,0.0,1.0,
+1,MCD-4,service_capacity,meals/month,2310.0,385.0,2695.0,kind=derived; from=employees x meals per employee x hours/default
+1,MCD-4,cash,money,50000.0,4988.67,54988.67,kind=engine; item=operating_profit; amount=6488.67 | kind=plan; item=advertising; amount=-1500.0
+1,MCD-4,awareness_West,index,0.5,0.3161,0.8161,kind=plan; text=Launch a targeted advertising campaign in the West district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising West spend 1500: +0.3161
+1,MCD-5,employees,people,7,0,7,
+1,MCD-5,opening_hours,hours/day,12,2,14,kind=plan; text=Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+1,MCD-5,price,money/meal,13.0,0.0,13.0,
+1,MCD-5,quality,index,1.0,0.0,1.0,
+1,MCD-5,reputation,index,1.0,0.0,1.0,
+1,MCD-5,service_capacity,meals/month,2310.0,385.0,2695.0,kind=derived; from=employees x meals per employee x hours/default
+1,MCD-5,cash,money,50000.0,7173.24,57173.24,kind=engine; item=operating_profit; amount=8673.24 | kind=plan; item=advertising; amount=-1500.0
+1,MCD-5,awareness_Central,index,0.5,0.3161,0.8161,kind=plan; text=Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.; approved_by=environment; effect=advertising Central spend 1500: +0.3161
+1,town,economic_index,index,1.0,0.1,1.1,kind=environment; effect=macro multiplier 1.1
+1,town,customer_equivalents,customer-equivalents,4124.0,-1.0,4123.0,
+1,North,population,people,900,0,900,
+1,North,potential_customers,people,855,0,855,
+1,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+1,North,district_index,index,1.0,0.0,1.0,
+1,East,population,people,1050,1,1051,kind=engine; rule=baseline births and deaths
+1,East,potential_customers,people,997,0,997,
+1,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+1,East,district_index,index,1.0,0.0,1.0,
+1,South,population,people,850,0,850,
+1,South,potential_customers,people,807,0,807,
+1,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+1,South,district_index,index,1.0,0.0,1.0,
+1,West,population,people,950,0,950,
+1,West,potential_customers,people,902,0,902,
+1,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+1,West,district_index,index,1.0,0.0,1.0,
+1,Central,population,people,1250,1,1251,kind=engine; rule=baseline births and deaths
+1,Central,potential_customers,people,1187,1,1188,
+1,Central,customer_equivalents,customer-equivalents,1031.0,0.5,1031.5,
+1,Central,district_index,index,1.0,0.0,1.0,
+2,MCD-1,employees,people,7,0,7,
+2,MCD-1,opening_hours,hours/day,14,2,16,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+2,MCD-1,price,money/meal,13.0,0.0,13.0,
+2,MCD-1,quality,index,1.0,0.0,1.0,
+2,MCD-1,reputation,index,1.0,0.0,1.0,
+2,MCD-1,service_capacity,meals/month,2695.0,385.0,3080.0,kind=derived; from=employees x meals per employee x hours/default
+2,MCD-1,cash,money,54508.6,4888.02,59396.62,kind=engine; item=operating_profit; amount=6388.02 | kind=plan; item=advertising; amount=-1500.0
+2,MCD-1,awareness_Central,index,0.8161,0.0814,0.8975,kind=engine; rule=awareness fades toward its initial level; effect=-0.0948 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising Central spend 1500: +0.1762
+2,MCD-2,employees,people,7,0,7,
+2,MCD-2,opening_hours,hours/day,14,2,16,kind=plan; text=Launch a targeted advertising campaign in the East district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+2,MCD-2,price,money/meal,13.0,0.0,13.0,
+2,MCD-2,quality,index,1.0,0.0,1.0,
+2,MCD-2,reputation,index,1.0,0.0,1.0,
+2,MCD-2,service_capacity,meals/month,2695.0,385.0,3080.0,kind=derived; from=employees x meals per employee x hours/default
+2,MCD-2,cash,money,55547.43,6614.23,62161.66,kind=engine; item=operating_profit; amount=8114.23 | kind=plan; item=advertising; amount=-1500.0
+2,MCD-2,awareness_East,index,0.8161,0.0814,0.8975,kind=engine; rule=awareness fades toward its initial level; effect=-0.0948 | kind=plan; text=Launch a targeted advertising campaign in the East district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising East spend 1500: +0.1762
+2,MCD-3,employees,people,7,0,7,
+2,MCD-3,opening_hours,hours/day,14,2,16,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+2,MCD-3,price,money/meal,13.0,0.0,13.0,
+2,MCD-3,quality,index,1.0,0.0,1.0,
+2,MCD-3,reputation,index,1.0,0.0,1.0,
+2,MCD-3,service_capacity,meals/month,2695.0,385.0,3080.0,kind=derived; from=employees x meals per employee x hours/default
+2,MCD-3,cash,money,53953.76,4348.59,58302.35,kind=engine; item=operating_profit; amount=5848.59 | kind=plan; item=advertising; amount=-1500.0
+2,MCD-3,awareness_South,index,0.8161,-0.0948,0.7213,kind=engine; rule=awareness fades toward its initial level; effect=-0.0948
+2,MCD-3,awareness_Central,index,0.5,0.3161,0.8161,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising Central spend 1500: +0.3161
+2,MCD-4,employees,people,7,0,7,
+2,MCD-4,opening_hours,hours/day,14,2,16,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+2,MCD-4,price,money/meal,13.0,0.0,13.0,
+2,MCD-4,quality,index,1.0,0.0,1.0,
+2,MCD-4,reputation,index,1.0,0.0,1.0,
+2,MCD-4,service_capacity,meals/month,2695.0,385.0,3080.0,kind=derived; from=employees x meals per employee x hours/default
+2,MCD-4,cash,money,54988.67,6020.5,61009.17,kind=engine; item=operating_profit; amount=7520.5 | kind=plan; item=advertising; amount=-1500.0
+2,MCD-4,awareness_West,index,0.8161,-0.0948,0.7213,kind=engine; rule=awareness fades toward its initial level; effect=-0.0948
+2,MCD-4,awareness_Central,index,0.5,0.3161,0.8161,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising Central spend 1500: +0.3161
+2,MCD-5,employees,people,7,0,7,
+2,MCD-5,opening_hours,hours/day,14,2,16,kind=plan; text=Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+2,MCD-5,price,money/meal,13.0,0.0,13.0,
+2,MCD-5,quality,index,1.0,0.0,1.0,
+2,MCD-5,reputation,index,1.0,0.0,1.0,
+2,MCD-5,service_capacity,meals/month,2695.0,385.0,3080.0,kind=derived; from=employees x meals per employee x hours/default
+2,MCD-5,cash,money,57173.24,7736.3,64909.54,kind=engine; item=operating_profit; amount=9236.3 | kind=plan; item=advertising; amount=-1500.0
+2,MCD-5,awareness_Central,index,0.8161,0.0814,0.8975,kind=engine; rule=awareness fades toward its initial level; effect=-0.0948 | kind=plan; text=Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.; approved_by=environment; effect=advertising Central spend 1500: +0.1762
+2,town,economic_index,index,1.1,0.11,1.21,kind=environment; effect=macro multiplier 1.1
+2,town,customer_equivalents,customer-equivalents,4123.0,0.0,4123.0,
+2,North,population,people,900,0,900,kind=engine; rule=baseline births and deaths
+2,North,potential_customers,people,855,0,855,
+2,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+2,North,district_index,index,1.0,0.0,1.0,
+2,East,population,people,1051,0,1051,kind=engine; rule=baseline births and deaths
+2,East,potential_customers,people,997,0,997,
+2,East,customer_equivalents,customer-equivalents,865.5,0.0,865.5,
+2,East,district_index,index,1.0,0.0,1.0,
+2,South,population,people,850,0,850,kind=engine; rule=baseline births and deaths
+2,South,potential_customers,people,807,0,807,
+2,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+2,South,district_index,index,1.0,0.0,1.0,
+2,West,population,people,950,0,950,kind=engine; rule=baseline births and deaths
+2,West,potential_customers,people,902,0,902,
+2,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+2,West,district_index,index,1.0,0.0,1.0,
+2,Central,population,people,1251,0,1251,kind=engine; rule=baseline births and deaths
+2,Central,potential_customers,people,1188,0,1188,
+2,Central,customer_equivalents,customer-equivalents,1031.5,0.0,1031.5,
+2,Central,district_index,index,1.0,0.0,1.0,
+3,MCD-1,employees,people,7,0,7,
+3,MCD-1,opening_hours,hours/day,16,2,18,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+3,MCD-1,price,money/meal,13.0,0.0,13.0,
+3,MCD-1,quality,index,1.0,0.0,1.0,
+3,MCD-1,reputation,index,1.0,0.0,1.0,
+3,MCD-1,service_capacity,meals/month,3080.0,385.0,3465.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-1,cash,money,59396.62,7575.3,66971.92,kind=engine; item=operating_profit; amount=9075.3 | kind=plan; item=advertising; amount=-1500.0
+3,MCD-1,awareness_Central,index,0.8975,0.0209,0.9184,kind=engine; rule=awareness fades toward its initial level; effect=-0.1193 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising Central spend 1500: +0.1402
+3,MCD-2,employees,people,7,0,7,
+3,MCD-2,opening_hours,hours/day,16,2,18,kind=plan; text=Launch a targeted advertising campaign in the East district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+3,MCD-2,price,money/meal,13.0,0.0,13.0,
+3,MCD-2,quality,index,1.0,0.0,1.0,
+3,MCD-2,reputation,index,1.0,0.0,1.0,
+3,MCD-2,service_capacity,meals/month,3080.0,385.0,3465.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-2,cash,money,62161.66,9671.72,71833.38,kind=engine; item=operating_profit; amount=11171.72 | kind=plan; item=advertising; amount=-1500.0
+3,MCD-2,awareness_East,index,0.8975,0.0209,0.9184,kind=engine; rule=awareness fades toward its initial level; effect=-0.1193 | kind=plan; text=Launch a targeted advertising campaign in the East district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising East spend 1500: +0.1402
+3,MCD-3,employees,people,7,0,7,
+3,MCD-3,opening_hours,hours/day,16,2,18,kind=plan; text=Launch a targeted advertising campaign in the South district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+3,MCD-3,price,money/meal,13.0,0.0,13.0,
+3,MCD-3,quality,index,1.0,0.0,1.0,
+3,MCD-3,reputation,index,1.0,0.0,1.0,
+3,MCD-3,service_capacity,meals/month,3080.0,385.0,3465.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-3,cash,money,58302.35,7640.4,65942.75,kind=engine; item=operating_profit; amount=9140.4 | kind=plan; item=advertising; amount=-1500.0
+3,MCD-3,awareness_South,index,0.7213,0.1517,0.873,kind=engine; rule=awareness fades toward its initial level; effect=-0.0664 | kind=plan; text=Launch a targeted advertising campaign in the South district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising South spend 1500: +0.2181
+3,MCD-3,awareness_Central,index,0.8161,-0.0948,0.7213,kind=engine; rule=awareness fades toward its initial level; effect=-0.0948
+3,MCD-4,employees,people,7,0,7,
+3,MCD-4,opening_hours,hours/day,16,2,18,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+3,MCD-4,price,money/meal,13.0,0.0,13.0,
+3,MCD-4,quality,index,1.0,0.0,1.0,
+3,MCD-4,reputation,index,1.0,0.0,1.0,
+3,MCD-4,service_capacity,meals/month,3080.0,385.0,3465.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-4,cash,money,61009.17,8671.92,69681.09,kind=engine; item=operating_profit; amount=10171.92 | kind=plan; item=advertising; amount=-1500.0
+3,MCD-4,awareness_West,index,0.7213,-0.0664,0.6549,kind=engine; rule=awareness fades toward its initial level; effect=-0.0664
+3,MCD-4,awareness_Central,index,0.8161,0.0814,0.8975,kind=engine; rule=awareness fades toward its initial level; effect=-0.0948 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.; approved_by=environment; effect=advertising Central spend 1500: +0.1762
+3,MCD-5,employees,people,7,0,7,
+3,MCD-5,opening_hours,hours/day,16,2,18,kind=plan; text=Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.; approved_by=environment; effect=hours_delta +2
+3,MCD-5,price,money/meal,13.0,0.0,13.0,
+3,MCD-5,quality,index,1.0,0.0,1.0,
+3,MCD-5,reputation,index,1.0,0.0,1.0,
+3,MCD-5,service_capacity,meals/month,3080.0,385.0,3465.0,kind=derived; from=employees x meals per employee x hours/default
+3,MCD-5,cash,money,64909.54,11083.13,75992.67,kind=engine; item=operating_profit; amount=12583.13 | kind=plan; item=advertising; amount=-1500.0
+3,MCD-5,awareness_Central,index,0.8975,0.0209,0.9184,kind=engine; rule=awareness fades toward its initial level; effect=-0.1193 | kind=plan; text=Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.; approved_by=environment; effect=advertising Central spend 1500: +0.1402
+3,town,economic_index,index,1.21,0.242,1.452,kind=environment; effect=macro multiplier 1.2
+3,town,customer_equivalents,customer-equivalents,4123.0,-1.0,4122.0,
+3,North,population,people,900,1,901,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+3,North,potential_customers,people,855,0,855,
+3,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+3,North,district_index,index,1.0,0.0,1.0,
+3,East,population,people,1051,1,1052,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+3,East,potential_customers,people,997,0,997,
+3,East,customer_equivalents,customer-equivalents,865.5,0.0,865.5,
+3,East,district_index,index,1.0,0.0,1.0,
+3,South,population,people,850,1,851,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+3,South,potential_customers,people,807,0,807,
+3,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+3,South,district_index,index,1.0,0.0,1.0,
+3,West,population,people,950,1,951,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+3,West,potential_customers,people,902,0,902,
+3,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+3,West,district_index,index,1.0,0.0,1.0,
+3,Central,population,people,1251,0,1251,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+3,Central,potential_customers,people,1188,-1,1187,
+3,Central,customer_equivalents,customer-equivalents,1031.5,-1.0,1030.5,
+3,Central,district_index,index,1.0,0.0,1.0,
+4,MCD-1,employees,people,7,0,7,
+4,MCD-1,opening_hours,hours/day,18,0,18,
+4,MCD-1,price,money/meal,13.0,0.0,13.0,
+4,MCD-1,quality,index,1.0,0.0,1.0,
+4,MCD-1,reputation,index,1.0,0.0,1.0,
+4,MCD-1,service_capacity,meals/month,3465.0,0.0,3465.0,
+4,MCD-1,cash,money,66971.92,9176.59,76148.51,kind=engine; item=operating_profit; amount=9176.59
+4,MCD-1,awareness_Central,index,0.9184,-0.1255,0.7929,kind=engine; rule=awareness fades toward its initial level; effect=-0.1255
+4,MCD-2,employees,people,7,0,7,
+4,MCD-2,opening_hours,hours/day,18,0,18,
+4,MCD-2,price,money/meal,13.0,0.0,13.0,
+4,MCD-2,quality,index,1.0,0.0,1.0,
+4,MCD-2,reputation,index,1.0,0.0,1.0,
+4,MCD-2,service_capacity,meals/month,3465.0,0.0,3465.0,
+4,MCD-2,cash,money,71833.38,10671.43,82504.81,kind=engine; item=operating_profit; amount=10671.43
+4,MCD-2,awareness_East,index,0.9184,-0.1255,0.7929,kind=engine; rule=awareness fades toward its initial level; effect=-0.1255
+4,MCD-3,employees,people,7,0,7,
+4,MCD-3,opening_hours,hours/day,18,0,18,
+4,MCD-3,price,money/meal,13.0,0.0,13.0,
+4,MCD-3,quality,index,1.0,0.0,1.0,
+4,MCD-3,reputation,index,1.0,0.0,1.0,
+4,MCD-3,service_capacity,meals/month,3465.0,0.0,3465.0,
+4,MCD-3,cash,money,65942.75,8821.64,74764.39,kind=engine; item=operating_profit; amount=8821.64
+4,MCD-3,awareness_South,index,0.873,-0.1119,0.7611,kind=engine; rule=awareness fades toward its initial level; effect=-0.1119
+4,MCD-3,awareness_Central,index,0.7213,-0.0664,0.6549,kind=engine; rule=awareness fades toward its initial level; effect=-0.0664
+4,MCD-4,employees,people,7,0,7,
+4,MCD-4,opening_hours,hours/day,18,0,18,
+4,MCD-4,price,money/meal,13.0,0.0,13.0,
+4,MCD-4,quality,index,1.0,0.0,1.0,
+4,MCD-4,reputation,index,1.0,0.0,1.0,
+4,MCD-4,service_capacity,meals/month,3465.0,0.0,3465.0,
+4,MCD-4,cash,money,69681.09,9934.98,79616.07,kind=engine; item=operating_profit; amount=9934.98
+4,MCD-4,awareness_West,index,0.6549,-0.0465,0.6084,kind=engine; rule=awareness fades toward its initial level; effect=-0.0465
+4,MCD-4,awareness_Central,index,0.8975,-0.1193,0.7782,kind=engine; rule=awareness fades toward its initial level; effect=-0.1193
+4,MCD-5,employees,people,7,0,7,
+4,MCD-5,opening_hours,hours/day,18,0,18,
+4,MCD-5,price,money/meal,13.0,0.0,13.0,
+4,MCD-5,quality,index,1.0,0.0,1.0,
+4,MCD-5,reputation,index,1.0,0.0,1.0,
+4,MCD-5,service_capacity,meals/month,3465.0,0.0,3465.0,
+4,MCD-5,cash,money,75992.67,12378.0,88370.67,kind=engine; item=operating_profit; amount=12378.0
+4,MCD-5,awareness_Central,index,0.9184,-0.1255,0.7929,kind=engine; rule=awareness fades toward its initial level; effect=-0.1255
+4,town,economic_index,index,1.452,0.0,1.452,
+4,town,customer_equivalents,customer-equivalents,4122.0,-1.0,4121.0,
+4,North,population,people,901,0,901,kind=engine; rule=baseline births and deaths
+4,North,potential_customers,people,855,0,855,
+4,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+4,North,district_index,index,1.0,0.0,1.0,
+4,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+4,East,potential_customers,people,997,0,997,
+4,East,customer_equivalents,customer-equivalents,865.5,0.0,865.5,
+4,East,district_index,index,1.0,0.0,1.0,
+4,South,population,people,851,0,851,kind=engine; rule=baseline births and deaths
+4,South,potential_customers,people,807,-1,806,
+4,South,customer_equivalents,customer-equivalents,701.0,-1.0,700.0,
+4,South,district_index,index,1.0,0.0,1.0,
+4,West,population,people,951,0,951,kind=engine; rule=baseline births and deaths
+4,West,potential_customers,people,902,0,902,
+4,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+4,West,district_index,index,1.0,0.0,1.0,
+4,Central,population,people,1251,1,1252,kind=engine; rule=baseline births and deaths
+4,Central,potential_customers,people,1187,0,1187,
+4,Central,customer_equivalents,customer-equivalents,1030.5,0.0,1030.5,
+4,Central,district_index,index,1.0,0.0,1.0,
+5,MCD-1,employees,people,7,1,8,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+5,MCD-1,opening_hours,hours/day,18,0,18,
+5,MCD-1,price,money/meal,13.0,0.0,13.0,
+5,MCD-1,quality,index,1.0,0.0,1.0,
+5,MCD-1,reputation,index,1.0,0.0,1.0,
+5,MCD-1,service_capacity,meals/month,3465.0,495.0,3960.0,kind=derived; from=employees x meals per employee x hours/default
+5,MCD-1,cash,money,76148.51,6377.67,82526.18,kind=engine; item=operating_profit; amount=7877.67 | kind=plan; item=advertising; amount=-1500.0
+5,MCD-1,awareness_Central,index,0.7929,0.0986,0.8915,kind=engine; rule=awareness fades toward its initial level; effect=-0.0879 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.18
+5,MCD-2,employees,people,7,0,7,
+5,MCD-2,opening_hours,hours/day,18,0,18,
+5,MCD-2,price,money/meal,13.0,0.0,13.0,
+5,MCD-2,quality,index,1.0,0.0,1.0,
+5,MCD-2,reputation,index,1.0,0.0,1.0,
+5,MCD-2,service_capacity,meals/month,3465.0,0.0,3465.0,
+5,MCD-2,cash,money,82504.81,9948.64,92453.45,kind=engine; item=operating_profit; amount=11448.64 | kind=plan; item=advertising; amount=-1500.0
+5,MCD-2,awareness_East,index,0.7929,0.0986,0.8915,kind=engine; rule=awareness fades toward its initial level; effect=-0.0879 | kind=plan; text=Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and awareness.; approved_by=environment; effect=advertising East spend 1500: +0.1865
+5,MCD-3,employees,people,7,0,7,
+5,MCD-3,opening_hours,hours/day,18,0,18,
+5,MCD-3,price,money/meal,13.0,0.0,13.0,
+5,MCD-3,quality,index,1.0,0.0,1.0,
+5,MCD-3,reputation,index,1.0,0.0,1.0,
+5,MCD-3,service_capacity,meals/month,3465.0,0.0,3465.0,
+5,MCD-3,cash,money,74764.39,8278.07,83042.46,kind=engine; item=operating_profit; amount=8278.07
+5,MCD-3,awareness_South,index,0.7611,-0.0783,0.6828,kind=engine; rule=awareness fades toward its initial level; effect=-0.0783
+5,MCD-3,awareness_Central,index,0.6549,-0.0465,0.6084,kind=engine; rule=awareness fades toward its initial level; effect=-0.0465
+5,MCD-4,employees,people,7,0,7,
+5,MCD-4,opening_hours,hours/day,18,0,18,
+5,MCD-4,price,money/meal,13.0,0.0,13.0,
+5,MCD-4,quality,index,1.0,0.0,1.0,
+5,MCD-4,reputation,index,1.0,0.0,1.0,
+5,MCD-4,service_capacity,meals/month,3465.0,0.0,3465.0,
+5,MCD-4,cash,money,79616.07,9520.32,89136.39,kind=engine; item=operating_profit; amount=9520.32
+5,MCD-4,awareness_West,index,0.6084,-0.0325,0.5759,kind=engine; rule=awareness fades toward its initial level; effect=-0.0325
+5,MCD-4,awareness_Central,index,0.7782,-0.0835,0.6947,kind=engine; rule=awareness fades toward its initial level; effect=-0.0835
+5,MCD-5,employees,people,7,0,7,
+5,MCD-5,opening_hours,hours/day,18,0,18,
+5,MCD-5,price,money/meal,13.0,0.0,13.0,
+5,MCD-5,quality,index,1.0,0.0,1.0,
+5,MCD-5,reputation,index,1.0,0.0,1.0,
+5,MCD-5,service_capacity,meals/month,3465.0,0.0,3465.0,
+5,MCD-5,cash,money,88370.67,11734.92,100105.59,kind=engine; item=operating_profit; amount=11734.92
+5,MCD-5,awareness_Central,index,0.7929,-0.0879,0.705,kind=engine; rule=awareness fades toward its initial level; effect=-0.0879
+5,town,economic_index,index,1.452,0.0,1.452,
+5,town,customer_equivalents,customer-equivalents,4121.0,-0.5,4120.5,
+5,North,population,people,901,1,902,kind=engine; rule=baseline births and deaths
+5,North,potential_customers,people,855,0,855,
+5,North,customer_equivalents,customer-equivalents,742.0,-0.5,741.5,
+5,North,district_index,index,1.0,0.0,1.0,
+5,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+5,East,potential_customers,people,997,0,997,
+5,East,customer_equivalents,customer-equivalents,865.5,-0.5,865.0,
+5,East,district_index,index,1.0,0.0,1.0,
+5,South,population,people,851,1,852,kind=engine; rule=baseline births and deaths
+5,South,potential_customers,people,806,1,807,
+5,South,customer_equivalents,customer-equivalents,700.0,0.5,700.5,
+5,South,district_index,index,1.0,0.0,1.0,
+5,West,population,people,951,1,952,kind=engine; rule=baseline births and deaths
+5,West,potential_customers,people,902,1,903,
+5,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+5,West,district_index,index,1.0,0.0,1.0,
+5,Central,population,people,1252,1,1253,kind=engine; rule=baseline births and deaths
+5,Central,potential_customers,people,1187,1,1188,
+5,Central,customer_equivalents,customer-equivalents,1030.5,0.0,1030.5,
+5,Central,district_index,index,1.0,0.0,1.0,
+6,MCD-1,employees,people,8,1,9,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+6,MCD-1,opening_hours,hours/day,18,0,18,
+6,MCD-1,price,money/meal,13.0,0.0,13.0,
+6,MCD-1,quality,index,1.0,0.0,1.0,
+6,MCD-1,reputation,index,1.0,0.0,1.0,
+6,MCD-1,service_capacity,meals/month,3960.0,495.0,4455.0,kind=derived; from=employees x meals per employee x hours/default
+6,MCD-1,cash,money,82526.18,4544.62,87070.8,kind=engine; item=operating_profit; amount=6044.62 | kind=plan; item=advertising; amount=-1500.0
+6,MCD-1,awareness_Central,index,0.8915,0.0254,0.9169,kind=engine; rule=awareness fades toward its initial level; effect=-0.1175 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.14
+6,MCD-2,employees,people,7,0,7,
+6,MCD-2,opening_hours,hours/day,18,0,18,
+6,MCD-2,price,money/meal,13.0,0.0,13.0,
+6,MCD-2,quality,index,1.0,0.0,1.0,
+6,MCD-2,reputation,index,1.0,0.0,1.0,
+6,MCD-2,service_capacity,meals/month,3465.0,0.0,3465.0,
+6,MCD-2,cash,money,92453.45,9796.81,102250.26,kind=engine; item=operating_profit; amount=11296.81 | kind=plan; item=advertising; amount=-1500.0
+6,MCD-2,awareness_East,index,0.8915,0.0254,0.9169,kind=engine; rule=awareness fades toward its initial level; effect=-0.1175 | kind=plan; text=Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and awareness.; approved_by=environment; effect=advertising East spend 1500: +0.1429
+6,MCD-3,employees,people,7,1,8,kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+6,MCD-3,opening_hours,hours/day,18,0,18,
+6,MCD-3,price,money/meal,13.0,0.0,13.0,
+6,MCD-3,quality,index,1.0,0.0,1.0,
+6,MCD-3,reputation,index,1.0,0.0,1.0,
+6,MCD-3,service_capacity,meals/month,3465.0,495.0,3960.0,kind=derived; from=employees x meals per employee x hours/default
+6,MCD-3,cash,money,83042.46,5445.29,88487.75,kind=engine; item=operating_profit; amount=6945.29 | kind=plan; item=advertising; amount=-1500.0
+6,MCD-3,awareness_South,index,0.6828,0.1803,0.8631,kind=engine; rule=awareness fades toward its initial level; effect=-0.0548 | kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=advertising South spend 1500: +0.2351
+6,MCD-3,awareness_Central,index,0.6084,-0.0325,0.5759,kind=engine; rule=awareness fades toward its initial level; effect=-0.0325
+6,MCD-4,employees,people,7,1,8,kind=plan; text=Launch a targeted advertising campaign in the West district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+6,MCD-4,opening_hours,hours/day,18,0,18,
+6,MCD-4,price,money/meal,13.0,0.0,13.0,
+6,MCD-4,quality,index,1.0,0.0,1.0,
+6,MCD-4,reputation,index,1.0,0.0,1.0,
+6,MCD-4,service_capacity,meals/month,3465.0,495.0,3960.0,kind=derived; from=employees x meals per employee x hours/default
+6,MCD-4,cash,money,89136.39,7368.41,96504.8,kind=engine; item=operating_profit; amount=8868.41 | kind=plan; item=advertising; amount=-1500.0
+6,MCD-4,awareness_West,index,0.5759,0.2597,0.8356,kind=engine; rule=awareness fades toward its initial level; effect=-0.0228 | kind=plan; text=Launch a targeted advertising campaign in the West district and increase staff to improve service capacity; approved_by=environment; effect=advertising West spend 1500: +0.2825
+6,MCD-4,awareness_Central,index,0.6947,-0.0584,0.6363,kind=engine; rule=awareness fades toward its initial level; effect=-0.0584
+6,MCD-5,employees,people,7,0,7,
+6,MCD-5,opening_hours,hours/day,18,0,18,
+6,MCD-5,price,money/meal,13.0,0.0,13.0,
+6,MCD-5,quality,index,1.0,0.0,1.0,
+6,MCD-5,reputation,index,1.0,0.0,1.0,
+6,MCD-5,service_capacity,meals/month,3465.0,0.0,3465.0,
+6,MCD-5,cash,money,100105.59,10841.69,110947.28,kind=engine; item=operating_profit; amount=10841.69
+6,MCD-5,awareness_Central,index,0.705,-0.0615,0.6435,kind=engine; rule=awareness fades toward its initial level; effect=-0.0615
+6,town,economic_index,index,1.452,0.0,1.452,
+6,town,customer_equivalents,customer-equivalents,4120.5,-1.0,4119.5,
+6,North,population,people,902,0,902,kind=engine; rule=baseline births and deaths
+6,North,potential_customers,people,855,0,855,
+6,North,customer_equivalents,customer-equivalents,741.5,0.0,741.5,
+6,North,district_index,index,1.0,0.0,1.0,
+6,East,population,people,1052,1,1053,kind=engine; rule=baseline births and deaths
+6,East,potential_customers,people,997,1,998,
+6,East,customer_equivalents,customer-equivalents,865.0,0.5,865.5,
+6,East,district_index,index,1.0,0.0,1.0,
+6,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+6,South,potential_customers,people,807,0,807,
+6,South,customer_equivalents,customer-equivalents,700.5,0.0,700.5,
+6,South,district_index,index,1.0,0.0,1.0,
+6,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+6,West,potential_customers,people,903,-1,902,
+6,West,customer_equivalents,customer-equivalents,783.0,-0.5,782.5,
+6,West,district_index,index,1.0,0.0,1.0,
+6,Central,population,people,1253,-1,1252,kind=engine; rule=baseline births and deaths
+6,Central,potential_customers,people,1188,-1,1187,
+6,Central,customer_equivalents,customer-equivalents,1030.5,-1.0,1029.5,
+6,Central,district_index,index,1.0,0.0,1.0,
+7,MCD-1,employees,people,9,1,10,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+7,MCD-1,opening_hours,hours/day,18,0,18,
+7,MCD-1,price,money/meal,13.0,0.0,13.0,
+7,MCD-1,quality,index,1.0,0.0,1.0,
+7,MCD-1,reputation,index,1.0,0.0,1.0,
+7,MCD-1,service_capacity,meals/month,4455.0,495.0,4950.0,kind=derived; from=employees x meals per employee x hours/default
+7,MCD-1,cash,money,87070.8,2633.35,89704.15,kind=engine; item=operating_profit; amount=4133.35 | kind=plan; item=advertising; amount=-1500.0
+7,MCD-1,awareness_Central,index,0.9169,0.0065,0.9234,kind=engine; rule=awareness fades toward its initial level; effect=-0.1251 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.13
+7,MCD-2,employees,people,7,0,7,
+7,MCD-2,opening_hours,hours/day,18,0,18,
+7,MCD-2,price,money/meal,13.0,0.0,13.0,
+7,MCD-2,quality,index,1.0,0.0,1.0,
+7,MCD-2,reputation,index,1.0,0.0,1.0,
+7,MCD-2,service_capacity,meals/month,3465.0,0.0,3465.0,
+7,MCD-2,cash,money,102250.26,9794.51,112044.77,kind=engine; item=operating_profit; amount=11294.51 | kind=plan; item=advertising; amount=-1500.0
+7,MCD-2,awareness_East,index,0.9169,0.0065,0.9234,kind=engine; rule=awareness fades toward its initial level; effect=-0.1251 | kind=plan; text=Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and awareness.; approved_by=environment; effect=advertising East spend 1500: +0.1316
+7,MCD-3,employees,people,8,1,9,kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+7,MCD-3,opening_hours,hours/day,18,0,18,
+7,MCD-3,price,money/meal,13.0,0.0,13.0,
+7,MCD-3,quality,index,1.0,0.0,1.0,
+7,MCD-3,reputation,index,1.0,0.0,1.0,
+7,MCD-3,service_capacity,meals/month,3960.0,495.0,4455.0,kind=derived; from=employees x meals per employee x hours/default
+7,MCD-3,cash,money,88487.75,3848.69,92336.44,kind=engine; item=operating_profit; amount=5348.69 | kind=plan; item=advertising; amount=-1500.0
+7,MCD-3,awareness_South,index,0.8631,0.0465,0.9096,kind=engine; rule=awareness fades toward its initial level; effect=-0.1089 | kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=advertising South spend 1500: +0.1554
+7,MCD-3,awareness_Central,index,0.5759,-0.0228,0.5531,kind=engine; rule=awareness fades toward its initial level; effect=-0.0228
+7,MCD-4,employees,people,8,1,9,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+7,MCD-4,opening_hours,hours/day,18,0,18,
+7,MCD-4,price,money/meal,13.0,0.0,13.0,
+7,MCD-4,quality,index,1.0,0.0,1.0,
+7,MCD-4,reputation,index,1.0,0.0,1.0,
+7,MCD-4,service_capacity,meals/month,3960.0,495.0,4455.0,kind=derived; from=employees x meals per employee x hours/default
+7,MCD-4,cash,money,96504.8,5852.67,102357.47,kind=engine; item=operating_profit; amount=7352.67 | kind=plan; item=advertising; amount=-1500.0
+7,MCD-4,awareness_West,index,0.8356,-0.1007,0.7349,kind=engine; rule=awareness fades toward its initial level; effect=-0.1007
+7,MCD-4,awareness_Central,index,0.6363,0.2149,0.8512,kind=engine; rule=awareness fades toward its initial level; effect=-0.0409 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity; approved_by=environment; effect=advertising Central spend 1500: +0.2558
+7,MCD-5,employees,people,7,0,7,
+7,MCD-5,opening_hours,hours/day,18,0,18,
+7,MCD-5,price,money/meal,13.0,0.0,13.0,
+7,MCD-5,quality,index,1.0,0.0,1.0,
+7,MCD-5,reputation,index,1.0,0.0,1.0,
+7,MCD-5,service_capacity,meals/month,3465.0,0.0,3465.0,
+7,MCD-5,cash,money,110947.28,10195.19,121142.47,kind=engine; item=operating_profit; amount=10195.19
+7,MCD-5,awareness_Central,index,0.6435,-0.0431,0.6004,kind=engine; rule=awareness fades toward its initial level; effect=-0.0431
+7,town,economic_index,index,1.452,0.0,1.452,
+7,town,customer_equivalents,customer-equivalents,4119.5,-1.0,4118.5,
+7,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+7,North,potential_customers,people,855,1,856,
+7,North,customer_equivalents,customer-equivalents,741.5,0.5,742.0,
+7,North,district_index,index,1.0,0.0,1.0,
+7,East,population,people,1053,-1,1052,kind=engine; rule=baseline births and deaths
+7,East,potential_customers,people,998,-1,997,
+7,East,customer_equivalents,customer-equivalents,865.5,-1.0,864.5,
+7,East,district_index,index,1.0,0.0,1.0,
+7,South,population,people,852,0,852,
+7,South,potential_customers,people,807,1,808,
+7,South,customer_equivalents,customer-equivalents,700.5,0.0,700.5,
+7,South,district_index,index,1.0,0.0,1.0,
+7,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+7,West,potential_customers,people,902,0,902,
+7,West,customer_equivalents,customer-equivalents,782.5,0.0,782.5,
+7,West,district_index,index,1.0,0.0,1.0,
+7,Central,population,people,1252,0,1252,kind=engine; rule=baseline births and deaths
+7,Central,potential_customers,people,1187,0,1187,
+7,Central,customer_equivalents,customer-equivalents,1029.5,-0.5,1029.0,
+7,Central,district_index,index,1.0,0.0,1.0,
+8,MCD-1,employees,people,10,1,11,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+8,MCD-1,opening_hours,hours/day,18,0,18,
+8,MCD-1,price,money/meal,13.0,0.0,13.0,
+8,MCD-1,quality,index,1.0,0.0,1.0,
+8,MCD-1,reputation,index,1.0,0.0,1.0,
+8,MCD-1,service_capacity,meals/month,4950.0,495.0,5445.0,kind=derived; from=employees x meals per employee x hours/default
+8,MCD-1,cash,money,89704.15,224.79,89928.94,kind=engine; item=operating_profit; amount=1724.79 | kind=plan; item=advertising; amount=-1500.0
+8,MCD-1,awareness_Central,index,0.9234,0.0017,0.9251,kind=engine; rule=awareness fades toward its initial level; effect=-0.127 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.128
+8,MCD-2,employees,people,7,0,7,
+8,MCD-2,opening_hours,hours/day,18,0,18,
+8,MCD-2,price,money/meal,13.0,0.0,13.0,
+8,MCD-2,quality,index,1.0,0.0,1.0,
+8,MCD-2,reputation,index,1.0,0.0,1.0,
+8,MCD-2,service_capacity,meals/month,3465.0,0.0,3465.0,
+8,MCD-2,cash,money,112044.77,9669.9,121714.67,kind=engine; item=operating_profit; amount=11169.9 | kind=plan; item=advertising; amount=-1500.0
+8,MCD-2,awareness_East,index,0.9234,0.0017,0.9251,kind=engine; rule=awareness fades toward its initial level; effect=-0.127 | kind=plan; text=Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and awareness.; approved_by=environment; effect=advertising East spend 1500: +0.1287
+8,MCD-3,employees,people,9,1,10,kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+8,MCD-3,opening_hours,hours/day,18,0,18,
+8,MCD-3,price,money/meal,13.0,0.0,13.0,
+8,MCD-3,quality,index,1.0,0.0,1.0,
+8,MCD-3,reputation,index,1.0,0.0,1.0,
+8,MCD-3,service_capacity,meals/month,4455.0,495.0,4950.0,kind=derived; from=employees x meals per employee x hours/default
+8,MCD-3,cash,money,92336.44,1927.19,94263.63,kind=engine; item=operating_profit; amount=3427.19 | kind=plan; item=advertising; amount=-1500.0
+8,MCD-3,awareness_South,index,0.9096,0.0119,0.9215,kind=engine; rule=awareness fades toward its initial level; effect=-0.1229 | kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=advertising South spend 1500: +0.1348
+8,MCD-3,awareness_Central,index,0.5531,-0.0159,0.5372,kind=engine; rule=awareness fades toward its initial level; effect=-0.0159
+8,MCD-4,employees,people,9,1,10,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+8,MCD-4,opening_hours,hours/day,18,0,18,
+8,MCD-4,price,money/meal,13.0,0.0,13.0,
+8,MCD-4,quality,index,1.0,0.0,1.0,
+8,MCD-4,reputation,index,1.0,0.0,1.0,
+8,MCD-4,service_capacity,meals/month,4455.0,495.0,4950.0,kind=derived; from=employees x meals per employee x hours/default
+8,MCD-4,cash,money,102357.47,3241.52,105598.99,kind=engine; item=operating_profit; amount=4741.52 | kind=plan; item=advertising; amount=-1500.0
+8,MCD-4,awareness_West,index,0.7349,-0.0705,0.6644,kind=engine; rule=awareness fades toward its initial level; effect=-0.0705
+8,MCD-4,awareness_Central,index,0.8512,0.0553,0.9065,kind=engine; rule=awareness fades toward its initial level; effect=-0.1054 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity; approved_by=environment; effect=advertising Central spend 1500: +0.1607
+8,MCD-5,employees,people,7,1,8,kind=plan; text=Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+8,MCD-5,opening_hours,hours/day,18,0,18,
+8,MCD-5,price,money/meal,13.0,0.0,13.0,
+8,MCD-5,quality,index,1.0,0.0,1.0,
+8,MCD-5,reputation,index,1.0,0.0,1.0,
+8,MCD-5,service_capacity,meals/month,3465.0,495.0,3960.0,kind=derived; from=employees x meals per employee x hours/default
+8,MCD-5,cash,money,121142.47,8694.0,129836.47,kind=engine; item=operating_profit; amount=10194.0 | kind=plan; item=advertising; amount=-1500.0
+8,MCD-5,awareness_Central,index,0.6004,0.2415,0.8419,kind=engine; rule=awareness fades toward its initial level; effect=-0.0301 | kind=plan; text=Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.2716
+8,town,economic_index,index,1.452,0.0,1.452,
+8,town,customer_equivalents,customer-equivalents,4118.5,-2.0,4116.5,
+8,North,population,people,903,-1,902,kind=engine; rule=baseline births and deaths
+8,North,potential_customers,people,856,-1,855,
+8,North,customer_equivalents,customer-equivalents,742.0,-1.0,741.0,
+8,North,district_index,index,1.0,0.0,1.0,
+8,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+8,East,potential_customers,people,997,0,997,
+8,East,customer_equivalents,customer-equivalents,864.5,0.0,864.5,
+8,East,district_index,index,1.0,0.0,1.0,
+8,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+8,South,potential_customers,people,808,-1,807,
+8,South,customer_equivalents,customer-equivalents,700.5,-0.5,700.0,
+8,South,district_index,index,1.0,0.0,1.0,
+8,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+8,West,potential_customers,people,902,0,902,
+8,West,customer_equivalents,customer-equivalents,782.5,-0.5,782.0,
+8,West,district_index,index,1.0,0.0,1.0,
+8,Central,population,people,1252,1,1253,kind=engine; rule=baseline births and deaths
+8,Central,potential_customers,people,1187,0,1187,
+8,Central,customer_equivalents,customer-equivalents,1029.0,0.0,1029.0,
+8,Central,district_index,index,1.0,0.0,1.0,
+9,MCD-1,employees,people,11,1,12,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+9,MCD-1,opening_hours,hours/day,18,0,18,
+9,MCD-1,price,money/meal,13.0,0.0,13.0,
+9,MCD-1,quality,index,1.0,0.0,1.0,
+9,MCD-1,reputation,index,1.0,0.0,1.0,
+9,MCD-1,service_capacity,meals/month,5445.0,495.0,5940.0,kind=derived; from=employees x meals per employee x hours/default
+9,MCD-1,cash,money,89928.94,-1760.37,88168.57,kind=engine; item=operating_profit; amount=-260.37 | kind=plan; item=advertising; amount=-1500.0
+9,MCD-1,awareness_Central,index,0.9251,0.0004,0.9255,kind=engine; rule=awareness fades toward its initial level; effect=-0.1275 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.12
+9,MCD-2,employees,people,7,0,7,
+9,MCD-2,opening_hours,hours/day,18,0,18,
+9,MCD-2,price,money/meal,13.0,0.0,13.0,
+9,MCD-2,quality,index,1.0,0.0,1.0,
+9,MCD-2,reputation,index,1.0,0.0,1.0,
+9,MCD-2,service_capacity,meals/month,3465.0,0.0,3465.0,
+9,MCD-2,cash,money,121714.67,9648.19,131362.86,kind=engine; item=operating_profit; amount=11148.19 | kind=plan; item=advertising; amount=-1500.0
+9,MCD-2,awareness_East,index,0.9251,0.0004,0.9255,kind=engine; rule=awareness fades toward its initial level; effect=-0.1275 | kind=plan; text=Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and awareness.; approved_by=environment; effect=advertising East spend 1500: +0.1279
+9,MCD-3,employees,people,10,1,11,kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+9,MCD-3,opening_hours,hours/day,18,0,18,
+9,MCD-3,price,money/meal,13.0,0.0,13.0,
+9,MCD-3,quality,index,1.0,0.0,1.0,
+9,MCD-3,reputation,index,1.0,0.0,1.0,
+9,MCD-3,service_capacity,meals/month,4950.0,495.0,5445.0,kind=derived; from=employees x meals per employee x hours/default
+9,MCD-3,cash,money,94263.63,71.18,94334.81,kind=engine; item=operating_profit; amount=1571.18 | kind=plan; item=advertising; amount=-1500.0
+9,MCD-3,awareness_South,index,0.9215,0.0031,0.9246,kind=engine; rule=awareness fades toward its initial level; effect=-0.1264 | kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=advertising South spend 1500: +0.1295
+9,MCD-3,awareness_Central,index,0.5372,-0.0112,0.526,kind=engine; rule=awareness fades toward its initial level; effect=-0.0112
+9,MCD-4,employees,people,10,1,11,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+9,MCD-4,opening_hours,hours/day,18,0,18,
+9,MCD-4,price,money/meal,13.0,0.0,13.0,
+9,MCD-4,quality,index,1.0,0.0,1.0,
+9,MCD-4,reputation,index,1.0,0.0,1.0,
+9,MCD-4,service_capacity,meals/month,4950.0,495.0,5445.0,kind=derived; from=employees x meals per employee x hours/default
+9,MCD-4,cash,money,105598.99,977.68,106576.67,kind=engine; item=operating_profit; amount=2477.68 | kind=plan; item=advertising; amount=-1500.0
+9,MCD-4,awareness_West,index,0.6644,-0.0493,0.6151,kind=engine; rule=awareness fades toward its initial level; effect=-0.0493
+9,MCD-4,awareness_Central,index,0.9065,0.0142,0.9207,kind=engine; rule=awareness fades toward its initial level; effect=-0.122 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity; approved_by=environment; effect=advertising Central spend 1500: +0.1362
+9,MCD-5,employees,people,8,1,9,kind=plan; text=Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+9,MCD-5,opening_hours,hours/day,18,0,18,
+9,MCD-5,price,money/meal,13.0,0.0,13.0,
+9,MCD-5,quality,index,1.0,0.0,1.0,
+9,MCD-5,reputation,index,1.0,0.0,1.0,
+9,MCD-5,service_capacity,meals/month,3960.0,495.0,4455.0,kind=derived; from=employees x meals per employee x hours/default
+9,MCD-5,cash,money,129836.47,7307.58,137144.05,kind=engine; item=operating_profit; amount=8807.58 | kind=plan; item=advertising; amount=-1500.0
+9,MCD-5,awareness_Central,index,0.8419,0.0622,0.9041,kind=engine; rule=awareness fades toward its initial level; effect=-0.1026 | kind=plan; text=Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.1648
+9,town,economic_index,index,1.452,0.0,1.452,
+9,town,customer_equivalents,customer-equivalents,4116.5,-1.5,4115.0,
+9,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+9,North,potential_customers,people,855,0,855,
+9,North,customer_equivalents,customer-equivalents,741.0,-0.5,740.5,
+9,North,district_index,index,1.0,0.0,1.0,
+9,East,population,people,1052,1,1053,kind=engine; rule=baseline births and deaths
+9,East,potential_customers,people,997,1,998,
+9,East,customer_equivalents,customer-equivalents,864.5,-0.5,864.0,
+9,East,district_index,index,1.0,0.0,1.0,
+9,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+9,South,potential_customers,people,807,0,807,
+9,South,customer_equivalents,customer-equivalents,700.0,-0.5,699.5,
+9,South,district_index,index,1.0,0.0,1.0,
+9,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+9,West,potential_customers,people,902,0,902,
+9,West,customer_equivalents,customer-equivalents,782.0,0.0,782.0,
+9,West,district_index,index,1.0,0.0,1.0,
+9,Central,population,people,1253,1,1254,kind=engine; rule=baseline births and deaths
+9,Central,potential_customers,people,1187,1,1188,
+9,Central,customer_equivalents,customer-equivalents,1029.0,0.0,1029.0,
+9,Central,district_index,index,1.0,0.0,1.0,
+10,MCD-1,employees,people,12,1,13,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+10,MCD-1,opening_hours,hours/day,18,0,18,
+10,MCD-1,price,money/meal,13.0,0.0,13.0,
+10,MCD-1,quality,index,1.0,0.0,1.0,
+10,MCD-1,reputation,index,1.0,0.0,1.0,
+10,MCD-1,service_capacity,meals/month,5940.0,495.0,6435.0,kind=derived; from=employees x meals per employee x hours/default
+10,MCD-1,cash,money,88168.57,-3695.38,84473.19,kind=engine; item=operating_profit; amount=-2195.38 | kind=plan; item=advertising; amount=-1500.0
+10,MCD-1,awareness_Central,index,0.9255,0.0001,0.9256,kind=engine; rule=awareness fades toward its initial level; effect=-0.1277 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.12
+10,MCD-2,employees,people,7,0,7,
+10,MCD-2,opening_hours,hours/day,18,0,18,
+10,MCD-2,price,money/meal,13.0,0.0,13.0,
+10,MCD-2,quality,index,1.0,0.0,1.0,
+10,MCD-2,reputation,index,1.0,0.0,1.0,
+10,MCD-2,service_capacity,meals/month,3465.0,0.0,3465.0,
+10,MCD-2,cash,money,131362.86,9540.67,140903.53,kind=engine; item=operating_profit; amount=11040.67 | kind=plan; item=advertising; amount=-1500.0
+10,MCD-2,awareness_East,index,0.9255,0.0001,0.9256,kind=engine; rule=awareness fades toward its initial level; effect=-0.1277 | kind=plan; text=Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and awareness.; approved_by=environment; effect=advertising East spend 1500: +0.1278
+10,MCD-3,employees,people,11,1,12,kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+10,MCD-3,opening_hours,hours/day,18,0,18,
+10,MCD-3,price,money/meal,13.0,0.0,13.0,
+10,MCD-3,quality,index,1.0,0.0,1.0,
+10,MCD-3,reputation,index,1.0,0.0,1.0,
+10,MCD-3,service_capacity,meals/month,5445.0,495.0,5940.0,kind=derived; from=employees x meals per employee x hours/default
+10,MCD-3,cash,money,94334.81,-2118.73,92216.08,kind=engine; item=operating_profit; amount=-618.73 | kind=plan; item=advertising; amount=-1500.0
+10,MCD-3,awareness_South,index,0.9246,0.0008,0.9254,kind=engine; rule=awareness fades toward its initial level; effect=-0.1274 | kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=advertising South spend 1500: +0.1282
+10,MCD-3,awareness_Central,index,0.526,-0.0078,0.5182,kind=engine; rule=awareness fades toward its initial level; effect=-0.0078
+10,MCD-4,employees,people,11,1,12,kind=plan; text=Launch a targeted advertising campaign in the West district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+10,MCD-4,opening_hours,hours/day,18,0,18,
+10,MCD-4,price,money/meal,13.0,0.0,13.0,
+10,MCD-4,quality,index,1.0,0.0,1.0,
+10,MCD-4,reputation,index,1.0,0.0,1.0,
+10,MCD-4,service_capacity,meals/month,5445.0,495.0,5940.0,kind=derived; from=employees x meals per employee x hours/default
+10,MCD-4,cash,money,106576.67,-17.67,106559.0,kind=engine; item=operating_profit; amount=1482.33 | kind=plan; item=advertising; amount=-1500.0
+10,MCD-4,awareness_West,index,0.6151,0.2306,0.8457,kind=engine; rule=awareness fades toward its initial level; effect=-0.0345 | kind=plan; text=Launch a targeted advertising campaign in the West district and increase staff to improve service capacity; approved_by=environment; effect=advertising West spend 1500: +0.2651
+10,MCD-4,awareness_Central,index,0.9207,-0.1262,0.7945,kind=engine; rule=awareness fades toward its initial level; effect=-0.1262
+10,MCD-5,employees,people,9,1,10,kind=plan; text=Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+10,MCD-5,opening_hours,hours/day,18,0,18,
+10,MCD-5,price,money/meal,13.0,0.0,13.0,
+10,MCD-5,quality,index,1.0,0.0,1.0,
+10,MCD-5,reputation,index,1.0,0.0,1.0,
+10,MCD-5,service_capacity,meals/month,4455.0,495.0,4950.0,kind=derived; from=employees x meals per employee x hours/default
+10,MCD-5,cash,money,137144.05,5464.95,142609.0,kind=engine; item=operating_profit; amount=6964.95 | kind=plan; item=advertising; amount=-1500.0
+10,MCD-5,awareness_Central,index,0.9041,0.016,0.9201,kind=engine; rule=awareness fades toward its initial level; effect=-0.1212 | kind=plan; text=Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.1372
+10,town,economic_index,index,1.452,0.0,1.452,
+10,town,customer_equivalents,customer-equivalents,4115.0,-0.5,4114.5,
+10,North,population,people,903,0,903,kind=engine; rule=baseline births and deaths
+10,North,potential_customers,people,855,0,855,
+10,North,customer_equivalents,customer-equivalents,740.5,0.0,740.5,
+10,North,district_index,index,1.0,0.0,1.0,
+10,East,population,people,1053,0,1053,kind=engine; rule=baseline births and deaths
+10,East,potential_customers,people,998,0,998,
+10,East,customer_equivalents,customer-equivalents,864.0,0.0,864.0,
+10,East,district_index,index,1.0,0.0,1.0,
+10,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+10,South,potential_customers,people,807,0,807,
+10,South,customer_equivalents,customer-equivalents,699.5,0.0,699.5,
+10,South,district_index,index,1.0,0.0,1.0,
+10,West,population,people,952,1,953,kind=engine; rule=baseline births and deaths
+10,West,potential_customers,people,902,1,903,
+10,West,customer_equivalents,customer-equivalents,782.0,-0.5,781.5,
+10,West,district_index,index,1.0,0.0,1.0,
+10,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+10,Central,potential_customers,people,1188,0,1188,
+10,Central,customer_equivalents,customer-equivalents,1029.0,0.0,1029.0,
+10,Central,district_index,index,1.0,0.0,1.0,
+11,MCD-1,employees,people,13,1,14,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+11,MCD-1,opening_hours,hours/day,18,0,18,
+11,MCD-1,price,money/meal,13.0,0.0,13.0,
+11,MCD-1,quality,index,1.0,0.0,1.0,
+11,MCD-1,reputation,index,1.0,0.0,1.0,
+11,MCD-1,service_capacity,meals/month,6435.0,495.0,6930.0,kind=derived; from=employees x meals per employee x hours/default
+11,MCD-1,cash,money,84473.19,-5598.38,78874.81,kind=engine; item=operating_profit; amount=-4098.38 | kind=plan; item=advertising; amount=-1500.0
+11,MCD-1,awareness_Central,index,0.9256,0.0001,0.9257,kind=engine; rule=awareness fades toward its initial level; effect=-0.1277 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.12
+11,MCD-2,employees,people,7,0,7,
+11,MCD-2,opening_hours,hours/day,18,0,18,
+11,MCD-2,price,money/meal,13.0,0.0,13.0,
+11,MCD-2,quality,index,1.0,0.0,1.0,
+11,MCD-2,reputation,index,1.0,0.0,1.0,
+11,MCD-2,service_capacity,meals/month,3465.0,0.0,3465.0,
+11,MCD-2,cash,money,140903.53,9572.2,150475.73,kind=engine; item=operating_profit; amount=11072.2 | kind=plan; item=advertising; amount=-1500.0
+11,MCD-2,awareness_East,index,0.9256,0.0001,0.9257,kind=engine; rule=awareness fades toward its initial level; effect=-0.1277 | kind=plan; text=Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and awareness.; approved_by=environment; effect=advertising East spend 1500: +0.1278
+11,MCD-3,employees,people,12,1,13,kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+11,MCD-3,opening_hours,hours/day,18,0,18,
+11,MCD-3,price,money/meal,13.0,0.0,13.0,
+11,MCD-3,quality,index,1.0,0.0,1.0,
+11,MCD-3,reputation,index,1.0,0.0,1.0,
+11,MCD-3,service_capacity,meals/month,5940.0,495.0,6435.0,kind=derived; from=employees x meals per employee x hours/default
+11,MCD-3,cash,money,92216.08,-3887.37,88328.71,kind=engine; item=operating_profit; amount=-2387.37 | kind=plan; item=advertising; amount=-1500.0
+11,MCD-3,awareness_South,index,0.9254,0.0002,0.9256,kind=engine; rule=awareness fades toward its initial level; effect=-0.1276 | kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=advertising South spend 1500: +0.1278
+11,MCD-3,awareness_Central,index,0.5182,-0.0055,0.5127,kind=engine; rule=awareness fades toward its initial level; effect=-0.0055
+11,MCD-4,employees,people,12,1,13,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+11,MCD-4,opening_hours,hours/day,18,0,18,
+11,MCD-4,price,money/meal,13.0,0.0,13.0,
+11,MCD-4,quality,index,1.0,0.0,1.0,
+11,MCD-4,reputation,index,1.0,0.0,1.0,
+11,MCD-4,service_capacity,meals/month,5940.0,495.0,6435.0,kind=derived; from=employees x meals per employee x hours/default
+11,MCD-4,cash,money,106559.0,-2128.63,104430.37,kind=engine; item=operating_profit; amount=-628.63 | kind=plan; item=advertising; amount=-1500.0
+11,MCD-4,awareness_West,index,0.8457,-0.1037,0.742,kind=engine; rule=awareness fades toward its initial level; effect=-0.1037
+11,MCD-4,awareness_Central,index,0.7945,0.0974,0.8919,kind=engine; rule=awareness fades toward its initial level; effect=-0.0884 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity; approved_by=environment; effect=advertising Central spend 1500: +0.1858
+11,MCD-5,employees,people,10,1,11,kind=plan; text=Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+11,MCD-5,opening_hours,hours/day,18,0,18,
+11,MCD-5,price,money/meal,13.0,0.0,13.0,
+11,MCD-5,quality,index,1.0,0.0,1.0,
+11,MCD-5,reputation,index,1.0,0.0,1.0,
+11,MCD-5,service_capacity,meals/month,4950.0,495.0,5445.0,kind=derived; from=employees x meals per employee x hours/default
+11,MCD-5,cash,money,142609.0,3566.93,146175.93,kind=engine; item=operating_profit; amount=5066.93 | kind=plan; item=advertising; amount=-1500.0
+11,MCD-5,awareness_Central,index,0.9201,0.0042,0.9243,kind=engine; rule=awareness fades toward its initial level; effect=-0.126 | kind=plan; text=Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.1302
+11,town,economic_index,index,1.452,0.0,1.452,
+11,town,customer_equivalents,customer-equivalents,4114.5,-0.5,4114.0,
+11,North,population,people,903,-1,902,kind=engine; rule=baseline births and deaths
+11,North,potential_customers,people,855,0,855,
+11,North,customer_equivalents,customer-equivalents,740.5,0.0,740.5,
+11,North,district_index,index,1.0,0.0,1.0,
+11,East,population,people,1053,0,1053,kind=engine; rule=baseline births and deaths
+11,East,potential_customers,people,998,0,998,
+11,East,customer_equivalents,customer-equivalents,864.0,0.0,864.0,
+11,East,district_index,index,1.0,0.0,1.0,
+11,South,population,people,852,1,853,kind=engine; rule=baseline births and deaths
+11,South,potential_customers,people,807,1,808,
+11,South,customer_equivalents,customer-equivalents,699.5,0.0,699.5,
+11,South,district_index,index,1.0,0.0,1.0,
+11,West,population,people,953,0,953,kind=engine; rule=baseline births and deaths
+11,West,potential_customers,people,903,0,903,
+11,West,customer_equivalents,customer-equivalents,781.5,0.0,781.5,
+11,West,district_index,index,1.0,0.0,1.0,
+11,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+11,Central,potential_customers,people,1188,0,1188,
+11,Central,customer_equivalents,customer-equivalents,1029.0,-0.5,1028.5,
+11,Central,district_index,index,1.0,0.0,1.0,
+12,MCD-1,employees,people,14,1,15,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+12,MCD-1,opening_hours,hours/day,18,0,18,
+12,MCD-1,price,money/meal,13.0,0.0,13.0,
+12,MCD-1,quality,index,1.0,0.0,1.0,
+12,MCD-1,reputation,index,1.0,0.0,1.0,
+12,MCD-1,service_capacity,meals/month,6930.0,495.0,7425.0,kind=derived; from=employees x meals per employee x hours/default
+12,MCD-1,cash,money,78874.81,-7452.82,71421.99,kind=engine; item=operating_profit; amount=-5952.82 | kind=plan; item=advertising; amount=-1500.0
+12,MCD-2,employees,people,7,0,7,
+12,MCD-2,opening_hours,hours/day,18,0,18,
+12,MCD-2,price,money/meal,13.0,0.0,13.0,
+12,MCD-2,quality,index,1.0,0.0,1.0,
+12,MCD-2,reputation,index,1.0,0.0,1.0,
+12,MCD-2,service_capacity,meals/month,3465.0,0.0,3465.0,
+12,MCD-2,cash,money,150475.73,9605.19,160080.92,kind=engine; item=operating_profit; amount=11105.19 | kind=plan; item=advertising; amount=-1500.0
+12,MCD-3,employees,people,13,1,14,kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+12,MCD-3,opening_hours,hours/day,18,0,18,
+12,MCD-3,price,money/meal,13.0,0.0,13.0,
+12,MCD-3,quality,index,1.0,0.0,1.0,
+12,MCD-3,reputation,index,1.0,0.0,1.0,
+12,MCD-3,service_capacity,meals/month,6435.0,495.0,6930.0,kind=derived; from=employees x meals per employee x hours/default
+12,MCD-3,cash,money,88328.71,-5681.02,82647.69,kind=engine; item=operating_profit; amount=-4181.02 | kind=plan; item=advertising; amount=-1500.0
+12,MCD-3,awareness_South,index,0.9256,0.0001,0.9257,kind=engine; rule=awareness fades toward its initial level; effect=-0.1277 | kind=plan; text=Launch a targeted advertising campaign in the South district and increase staff to improve service capacity; approved_by=environment; effect=advertising South spend 1500: +0.1278
+12,MCD-3,awareness_Central,index,0.5127,-0.0038,0.5089,kind=engine; rule=awareness fades toward its initial level; effect=-0.0038
+12,MCD-4,employees,people,13,1,14,kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity; approved_by=environment; effect=employees_delta +1
+12,MCD-4,opening_hours,hours/day,18,0,18,
+12,MCD-4,price,money/meal,13.0,0.0,13.0,
+12,MCD-4,quality,index,1.0,0.0,1.0,
+12,MCD-4,reputation,index,1.0,0.0,1.0,
+12,MCD-4,service_capacity,meals/month,6435.0,495.0,6930.0,kind=derived; from=employees x meals per employee x hours/default
+12,MCD-4,cash,money,104430.37,-4365.29,100065.08,kind=engine; item=operating_profit; amount=-2865.29 | kind=plan; item=advertising; amount=-1500.0
+12,MCD-4,awareness_West,index,0.742,-0.0726,0.6694,kind=engine; rule=awareness fades toward its initial level; effect=-0.0726
+12,MCD-4,awareness_Central,index,0.8919,0.0251,0.917,kind=engine; rule=awareness fades toward its initial level; effect=-0.1176 | kind=plan; text=Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity; approved_by=environment; effect=advertising Central spend 1500: +0.1427
+12,MCD-5,employees,people,11,1,12,kind=plan; text=Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfaction.; approved_by=environment; effect=employees_delta +1
+12,MCD-5,opening_hours,hours/day,18,0,18,
+12,MCD-5,price,money/meal,13.0,0.0,13.0,
+12,MCD-5,quality,index,1.0,0.0,1.0,
+12,MCD-5,reputation,index,1.0,0.0,1.0,
+12,MCD-5,service_capacity,meals/month,5445.0,495.0,5940.0,kind=derived; from=employees x meals per employee x hours/default
+12,MCD-5,cash,money,146175.93,1742.4,147918.33,kind=engine; item=operating_profit; amount=3242.4 | kind=plan; item=advertising; amount=-1500.0
+12,MCD-5,awareness_Central,index,0.9243,0.001,0.9253,kind=engine; rule=awareness fades toward its initial level; effect=-0.1273 | kind=plan; text=Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfaction.; approved_by=environment; effect=advertising Central spend 1500: +0.1283
+12,town,economic_index,index,1.452,0.0,1.452,
+12,town,customer_equivalents,customer-equivalents,4114.0,-1.0,4113.0,
+12,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+12,North,potential_customers,people,855,1,856,
+12,North,customer_equivalents,customer-equivalents,740.5,0.5,741.0,
+12,North,district_index,index,1.0,0.0,1.0,
+12,East,population,people,1053,1,1054,kind=engine; rule=baseline births and deaths
+12,East,potential_customers,people,998,0,998,
+12,East,customer_equivalents,customer-equivalents,864.0,0.0,864.0,
+12,East,district_index,index,1.0,0.0,1.0,
+12,South,population,people,853,0,853,kind=engine; rule=baseline births and deaths
+12,South,potential_customers,people,808,-1,807,
+12,South,customer_equivalents,customer-equivalents,699.5,-0.5,699.0,
+12,South,district_index,index,1.0,0.0,1.0,
+12,West,population,people,953,1,954,kind=engine; rule=baseline births and deaths
+12,West,potential_customers,people,903,0,903,
+12,West,customer_equivalents,customer-equivalents,781.5,0.0,781.5,
+12,West,district_index,index,1.0,0.0,1.0,
+12,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+12,Central,potential_customers,people,1188,-1,1187,
+12,Central,customer_equivalents,customer-equivalents,1028.5,-1.0,1027.5,
+12,Central,district_index,index,1.0,0.0,1.0,

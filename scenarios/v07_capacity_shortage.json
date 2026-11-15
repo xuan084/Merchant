@@ -1,0 +1,19 @@
+{
+  "name": "v07_capacity_shortage",
+  "description": "Competition stimulus 5 (v0.7): the store in West (slot MCD-4) loses staff in months 2 and 3 (scripted lay-offs down to the town's minimum of 3 employees) while West's fast-food demand rises by 15% at the start of month 2; it can no longer serve its demand, turns customers away and its reputation suffers; the other owners see this in the town report. No environment shocks (scripted world).",
+  "events": [
+    {"month": 2, "type": "district_demand_change", "district": "West", "multiplier": 1.15,
+     "note": "Residents of West began spending more on fast food at the start of month 2 (+15%)."}
+  ],
+  "scripted_actions": [
+    {"month": 2, "agent_id": "MCD-4", "action": "Lay off 2 employees", "parameters": {"layoff": 2}, "reasoning": "scripted capacity shortage"},
+    {"month": 3, "agent_id": "MCD-4", "action": "Lay off 1 employee", "parameters": {"layoff": 1}, "reasoning": "scripted capacity shortage"},
+    {"month": 4, "agent_id": "MCD-4", "action": "hold", "parameters": {}, "reasoning": "scripted: short-staffed, holds"},
+    {"month": 5, "agent_id": "MCD-4", "action": "hold", "parameters": {}, "reasoning": "scripted: short-staffed, holds"},
+    {"month": 6, "agent_id": "MCD-4", "action": "hold", "parameters": {}, "reasoning": "scripted: short-staffed, holds"}
+  ],
+  "overrides": {
+    "bankruptcy_limit": null,
+    "rules": {"env_shocks_source": "scripted"}
+  }
+}

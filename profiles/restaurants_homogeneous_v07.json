@@ -1,0 +1,41 @@
+{
+  "profile_set": "homogeneous_v07",
+  "_about": "Control profile set for condition A (and E): five identical restaurants. The economics equal the v0.6 legacy store (cash 50,000, price 13, 7 employees, 12 hours, variable cost 38% split as food 30% + packaging 4% + other 4%, occupancy 2,200, 13.2 meals per employee per day, quality 1.0, reputation 1.0, awareness 0.5 everywhere), so with distance_decay 0.95 this world reproduces the legacy hold results exactly. The brand blocks are placeholders and are not shown unless --brand-stories is passed. Districts still differ in population, so 'homogeneous' means identical restaurants, not identical markets.",
+  "world": {
+    "rules": {
+      "distance_decay": 0.70
+    }
+  },
+  "restaurants": [
+    {"profile_id": "plain_1", "restaurant_id": "MCD-1",
+     "brand": {"name": "Restaurant One", "archetype": "Standard burger restaurant", "positioning": "A standard burger restaurant.", "public_description": "A standard burger restaurant with the town's usual menu."},
+     "economics": {"initial_cash": 50000, "initial_price": 13.0, "initial_employees": 7, "initial_opening_hours": 12,
+                   "food_cost_rate": 0.30, "packaging_cost_rate": 0.04, "other_operating_cost_rate": 0.04,
+                   "occupancy_cost_per_month": 2200, "meals_per_employee_per_day": 13.2, "quality": 1.0, "reputation": 1.0,
+                   "baseline_awareness_by_district": {"North": 0.5, "East": 0.5, "South": 0.5, "West": 0.5, "Central": 0.5}}},
+    {"profile_id": "plain_2", "restaurant_id": "MCD-2",
+     "brand": {"name": "Restaurant Two", "archetype": "Standard burger restaurant", "positioning": "A standard burger restaurant.", "public_description": "A standard burger restaurant with the town's usual menu."},
+     "economics": {"initial_cash": 50000, "initial_price": 13.0, "initial_employees": 7, "initial_opening_hours": 12,
+                   "food_cost_rate": 0.30, "packaging_cost_rate": 0.04, "other_operating_cost_rate": 0.04,
+                   "occupancy_cost_per_month": 2200, "meals_per_employee_per_day": 13.2, "quality": 1.0, "reputation": 1.0,
+                   "baseline_awareness_by_district": {"North": 0.5, "East": 0.5, "South": 0.5, "West": 0.5, "Central": 0.5}}},
+    {"profile_id": "plain_3", "restaurant_id": "MCD-3",
+     "brand": {"name": "Restaurant Three", "archetype": "Standard burger restaurant", "positioning": "A standard burger restaurant.", "public_description": "A standard burger restaurant with the town's usual menu."},
+     "economics": {"initial_cash": 50000, "initial_price": 13.0, "initial_employees": 7, "initial_opening_hours": 12,
+                   "food_cost_rate": 0.30, "packaging_cost_rate": 0.04, "other_operating_cost_rate": 0.04,
+                   "occupancy_cost_per_month": 2200, "meals_per_employee_per_day": 13.2, "quality": 1.0, "reputation": 1.0,
+                   "baseline_awareness_by_district": {"North": 0.5, "East": 0.5, "South": 0.5, "West": 0.5, "Central": 0.5}}},
+    {"profile_id": "plain_4", "restaurant_id": "MCD-4",
+     "brand": {"name": "Restaurant Four", "archetype": "Standard burger restaurant", "positioning": "A standard burger restaurant.", "public_description": "A standard burger restaurant with the town's usual menu."},
+     "economics": {"initial_cash": 50000, "initial_price": 13.0, "initial_employees": 7, "initial_opening_hours": 12,
+                   "food_cost_rate": 0.30, "packaging_cost_rate": 0.04, "other_operating_cost_rate": 0.04,
+                   "occupancy_cost_per_month": 2200, "meals_per_employee_per_day": 13.2, "quality": 1.0, "reputation": 1.0,
+                   "baseline_awareness_by_district": {"North": 0.5, "East": 0.5, "South": 0.5, "West": 0.5, "Central": 0.5}}},
+    {"profile_id": "plain_5", "restaurant_id": "MCD-5",
+     "brand": {"name": "Restaurant Five", "archetype": "Standard burger restaurant", "positioning": "A standard burger restaurant.", "public_description": "A standard burger restaurant with the town's usual menu."},
+     "economics": {"initial_cash": 50000, "initial_price": 13.0, "initial_employees": 7, "initial_opening_hours": 12,
+                   "food_cost_rate": 0.30, "packaging_cost_rate": 0.04, "other_operating_cost_rate": 0.04,
+                   "occupancy_cost_per_month": 2200, "meals_per_employee_per_day": 13.2, "quality": 1.0, "reputation": 1.0,
+                   "baseline_awareness_by_district": {"North": 0.5, "East": 0.5, "South": 0.5, "West": 0.5, "Central": 0.5}}}
+  ]
+}

@@ -1,0 +1,31 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,Hold the current strategy and focus on building a strong reputation.,no change,5598.89,5598.89,0.0,0.0,4,no action to value
+1,MCD-2,executed,Hire one employee to increase our capacity and attract more customers.,staff +1,4273.72,5523.72,-1250.0,-5000.0,4,
+1,MCD-3,executed,Reduce price to attract more customers and increase market share.,price -> 12.5,5418.6,4761.72,656.88,2610.77,4,
+1,MCD-4,executed,Hire one more employee to increase our service capacity and attract more customers.,staff +1,4258.62,5508.62,-1250.0,-22664.41,4,
+1,MCD-5,executed,Hold the current strategy to establish a baseline and gather initial data.,no change,7151.81,7151.81,0.0,0.0,4,no action to value
+2,MCD-1,executed,Maintain current strategy to build a strong reputation.,no change,5524.13,5524.13,0.0,0.0,4,no action to value
+2,MCD-2,executed,Maintain current strategy to observe market trends and customer preferences.,no change,4202.0,4202.0,0.0,0.0,4,no action to value
+2,MCD-3,executed,Maintain current strategy to observe market trends and customer feedback.,no change,5308.52,5308.52,0.0,0.0,4,no action to value
+2,MCD-4,executed,Increase service capacity by hiring another employee and extend opening hours by 2 hours to attract more customers.,"staff +1, hours +2",1618.11,4248.56,-2630.45,-26962.26,4,
+2,MCD-5,executed,Maintain current strategy to gather more data and prepare for future decisions.,no change,7031.84,7031.84,0.0,0.0,4,no action to value
+3,MCD-1,executed,Maintain current strategy to build a strong reputation.,no change,5473.04,5473.04,0.0,0.0,4,no action to value
+3,MCD-2,executed,Maintain current strategy to observe market trends and customer preferences.,no change,4155.85,4155.85,0.0,0.0,4,no action to value
+3,MCD-3,executed,Maintain current strategy to observe market trends and customer feedback.,no change,5229.56,5229.56,0.0,0.0,4,no action to value
+3,MCD-4,executed,Increase service capacity by hiring another employee and extend opening hours by 2 hours to attract more customers.,"staff +1, hours +2",-1479.61,1624.58,-3104.19,-23107.67,4,
+3,MCD-5,executed,Maintain current strategy to gather more data and prepare for future decisions.,no change,6935.02,6935.02,0.0,0.0,4,no action to value
+4,MCD-1,executed,Maintain current strategy to build a strong reputation.,no change,5429.95,5429.95,0.0,0.0,3,no action to value
+4,MCD-2,executed,Maintain current strategy to observe market trends and customer preferences.,no change,4112.85,4112.85,0.0,0.0,3,no action to value
+4,MCD-3,executed,Maintain current strategy to observe market trends and customer feedback.,no change,5151.13,5151.13,0.0,0.0,3,no action to value
+4,MCD-4,executed,Increase service capacity by hiring another employee and extend opening hours by 2 hours to attract more customers.,"staff +1, hours +2",-5038.32,-1472.94,-3565.38,-10693.9,3,
+4,MCD-5,executed,Maintain current strategy to gather more data and prepare for future decisions.,no change,6856.36,6856.36,0.0,0.0,3,no action to value
+5,MCD-1,executed,Maintain current strategy to build a strong reputation.,no change,5436.07,5436.07,0.0,0.0,2,no action to value
+5,MCD-2,executed,Maintain current strategy to observe market trends and customer preferences.,no change,4124.86,4124.86,0.0,0.0,2,no action to value
+5,MCD-3,executed,Maintain current strategy to observe market trends and customer feedback.,no change,5173.39,5173.39,0.0,0.0,2,no action to value
+5,MCD-4,rejected_by_engine,Increase service capacity by hiring another employee and extend opening hours by 2 hours to attract more customers.,no change,-5015.7,-5015.7,0.0,0.0,2,no action to value
+5,MCD-5,executed,Maintain current strategy to gather more data and prepare for future decisions.,no change,6875.38,6875.38,0.0,0.0,2,no action to value
+6,MCD-1,executed,Maintain current strategy to build a strong reputation.,no change,5457.13,5457.13,0.0,0.0,1,no action to value
+6,MCD-2,executed,Maintain current strategy to observe market trends and customer preferences.,no change,4158.81,4158.81,0.0,0.0,1,no action to value
+6,MCD-3,executed,Maintain current strategy to observe market trends and customer feedback.,no change,5229.47,5229.47,0.0,0.0,1,no action to value
+6,MCD-4,rejected_by_environment,Hold current service capacity and opening hours to maintain stability and focus on improving sales distribution.,no change,-4956.51,-4956.51,0.0,0.0,1,no action to value
+6,MCD-5,executed,Maintain current strategy to gather more data and prepare for future decisions.,no change,6920.36,6920.36,0.0,0.0,1,no action to value

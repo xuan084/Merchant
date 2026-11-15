@@ -1,0 +1,1197 @@
+{
+ "summary": {
+  "decay": 0.45,
+  "quality_mode": "diminishing",
+  "profiles": "C:\\Users\\wjtoh\\Desktop\\Merchant\\小镇\\town_agentopia_prototype\\profiles\\restaurants_v07.json",
+  "outside_share_baseline": 0.25,
+  "restaurant_revenue_baseline": 134967.26,
+  "mean_home_share": 0.3453,
+  "mean_rival_loss_ratio": 0.6976,
+  "mean_max_rival_impact_pct": -0.023,
+  "neighbours_first_count": 3,
+  "stores_with_a_rival_losing_over_1pct": 5
+ },
+ "indicators": {
+  "MCD-1": {
+   "district": "North",
+   "home_share": 0.306,
+   "baseline_revenue": 31076.06,
+   "rival_loss_ratio": 0.6894,
+   "max_rival_impact_pct": -0.0262,
+   "most_affected": [
+    "MCD-2",
+    "MCD-5"
+   ],
+   "neighbours_first": true,
+   "price_cut_10_actor_gain_pct": 0.1195,
+   "price_cut_10_actor_demand_change": 3712.3,
+   "price_cut_10_actor_profit_change": 2264.5
+  },
+  "MCD-2": {
+   "district": "East",
+   "home_share": 0.3596,
+   "baseline_revenue": 28540.22,
+   "rival_loss_ratio": 0.6941,
+   "max_rival_impact_pct": -0.0242,
+   "most_affected": [
+    "MCD-1",
+    "MCD-3"
+   ],
+   "neighbours_first": true,
+   "price_cut_10_actor_gain_pct": 0.1003,
+   "price_cut_10_actor_demand_change": 3468.71,
+   "price_cut_10_actor_profit_change": 1745.42
+  },
+  "MCD-3": {
+   "district": "South",
+   "home_share": 0.3119,
+   "baseline_revenue": 24976.7,
+   "rival_loss_ratio": 0.7017,
+   "max_rival_impact_pct": -0.0213,
+   "most_affected": [
+    "MCD-2",
+    "MCD-1"
+   ],
+   "neighbours_first": false,
+   "price_cut_10_actor_gain_pct": 0.125,
+   "price_cut_10_actor_demand_change": 3122.11,
+   "price_cut_10_actor_profit_change": 1779.61
+  },
+  "MCD-4": {
+   "district": "West",
+   "home_share": 0.3356,
+   "baseline_revenue": 25366.82,
+   "rival_loss_ratio": 0.7009,
+   "max_rival_impact_pct": -0.0218,
+   "most_affected": [
+    "MCD-1",
+    "MCD-5"
+   ],
+   "neighbours_first": false,
+   "price_cut_10_actor_gain_pct": 0.1246,
+   "price_cut_10_actor_demand_change": 3160.96,
+   "price_cut_10_actor_profit_change": 1959.8
+  },
+  "MCD-5": {
+   "district": "Central",
+   "home_share": 0.4135,
+   "baseline_revenue": 25007.46,
+   "rival_loss_ratio": 0.7019,
+   "max_rival_impact_pct": -0.0215,
+   "most_affected": [
+    "MCD-1",
+    "MCD-4"
+   ],
+   "neighbours_first": true,
+   "price_cut_10_actor_gain_pct": 0.1134,
+   "price_cut_10_actor_demand_change": 3127.95,
+   "price_cut_10_actor_profit_change": 1645.06
+  }
+ },
+ "baseline": {
+  "revenue": {
+   "MCD-1": 31076.06,
+   "MCD-2": 28540.22,
+   "MCD-3": 24976.7,
+   "MCD-4": 25366.82,
+   "MCD-5": 25007.46
+  },
+  "profit": {
+   "MCD-1": 6156.4,
+   "MCD-2": 6659.53,
+   "MCD-3": 2886.71,
+   "MCD-4": 6127.43,
+   "MCD-5": 5204.32
+  },
+  "origin_shares": {
+   "MCD-1": {
+    "North": 0.306,
+    "East": 0.205,
+    "South": 0.1079,
+    "West": 0.124,
+    "Central": 0.2571
+   },
+   "MCD-2": {
+    "North": 0.1755,
+    "East": 0.3596,
+    "South": 0.1721,
+    "West": 0.126,
+    "Central": 0.1667
+   },
+   "MCD-3": {
+    "North": 0.1125,
+    "East": 0.2095,
+    "South": 0.3119,
+    "West": 0.1986,
+    "Central": 0.1675
+   },
+   "MCD-4": {
+    "North": 0.1096,
+    "East": 0.1302,
+    "South": 0.1686,
+    "West": 0.3356,
+    "Central": 0.2561
+   },
+   "MCD-5": {
+    "North": 0.1672,
+    "East": 0.1266,
+    "South": 0.1045,
+    "West": 0.1883,
+    "Central": 0.4135
+   }
+  },
+  "outside_spending": 44989.09
+ },
+ "rows": [
+  {
+   "decay": 0.45,
+   "actor": "MCD-1",
+   "actor_district": "North",
+   "move": "price_-5%",
+   "status": "executed",
+   "actor_revenue_before": 31076.06,
+   "actor_revenue_change": 1767.74,
+   "actor_revenue_change_pct": 0.0569,
+   "actor_demand_change": 1767.74,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 1078.32,
+   "rival_revenue_change": {
+    "MCD-2": -352.83,
+    "MCD-3": -273.5,
+    "MCD-4": -280.0,
+    "MCD-5": -312.06
+   },
+   "rival_revenue_change_pct": {
+    "MCD-2": -0.0124,
+    "MCD-3": -0.011,
+    "MCD-4": -0.011,
+    "MCD-5": -0.0125
+   },
+   "outside_spending_change": -549.35,
+   "town_profit_change": 352.62,
+   "actor_sales_by_origin": {
+    "North": 0.3039,
+    "East": 0.2054,
+    "South": 0.1086,
+    "West": 0.1247,
+    "Central": 0.2574
+   },
+   "effects": "price -> 12.35"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-1",
+   "actor_district": "North",
+   "move": "price_-10%",
+   "status": "executed",
+   "actor_revenue_before": 31076.06,
+   "actor_revenue_change": 3712.3,
+   "actor_revenue_change_pct": 0.1195,
+   "actor_demand_change": 3712.3,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 2264.5,
+   "rival_revenue_change": {
+    "MCD-2": -740.6,
+    "MCD-3": -575.01,
+    "MCD-4": -588.58,
+    "MCD-5": -655.01
+   },
+   "rival_revenue_change_pct": {
+    "MCD-2": -0.0259,
+    "MCD-3": -0.023,
+    "MCD-4": -0.0232,
+    "MCD-5": -0.0262
+   },
+   "outside_spending_change": -1153.1,
+   "town_profit_change": 740.18,
+   "actor_sales_by_origin": {
+    "North": 0.3016,
+    "East": 0.2058,
+    "South": 0.1093,
+    "West": 0.1255,
+    "Central": 0.2578
+   },
+   "effects": "price -> 11.7"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-1",
+   "actor_district": "North",
+   "move": "advertising_home_500",
+   "status": "executed",
+   "actor_revenue_before": 31076.06,
+   "actor_revenue_change": 289.29,
+   "actor_revenue_change_pct": 0.0093,
+   "actor_demand_change": 289.29,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -323.53,
+   "rival_revenue_change": {
+    "MCD-2": -63.35,
+    "MCD-3": -35.52,
+    "MCD-4": -35.16,
+    "MCD-5": -52.87
+   },
+   "rival_revenue_change_pct": {
+    "MCD-2": -0.0022,
+    "MCD-3": -0.0014,
+    "MCD-4": -0.0014,
+    "MCD-5": -0.0021
+   },
+   "outside_spending_change": -102.39,
+   "town_profit_change": -434.89,
+   "actor_sales_by_origin": {
+    "North": 0.3124,
+    "East": 0.2031,
+    "South": 0.1069,
+    "West": 0.1228,
+    "Central": 0.2547
+   },
+   "effects": "advertising North 500"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-1",
+   "actor_district": "North",
+   "move": "quality_1000",
+   "status": "executed",
+   "actor_revenue_before": 31076.06,
+   "actor_revenue_change": 391.53,
+   "actor_revenue_change_pct": 0.0126,
+   "actor_demand_change": 391.53,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -761.17,
+   "rival_revenue_change": {
+    "MCD-2": -78.17,
+    "MCD-3": -60.51,
+    "MCD-4": -61.98,
+    "MCD-5": -69.15
+   },
+   "rival_revenue_change_pct": {
+    "MCD-2": -0.0027,
+    "MCD-3": -0.0024,
+    "MCD-4": -0.0024,
+    "MCD-5": -0.0028
+   },
+   "outside_spending_change": -121.72,
+   "town_profit_change": -921.85,
+   "actor_sales_by_origin": {
+    "North": 0.3056,
+    "East": 0.2051,
+    "South": 0.1081,
+    "West": 0.1241,
+    "Central": 0.2572
+   },
+   "effects": "spend 1000, quality +0.0165"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-1",
+   "actor_district": "North",
+   "move": "hours_+2",
+   "status": "executed",
+   "actor_revenue_before": 31076.06,
+   "actor_revenue_change": 974.58,
+   "actor_revenue_change_pct": 0.0314,
+   "actor_demand_change": 974.58,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -1072.18,
+   "rival_revenue_change": {
+    "MCD-2": -194.55,
+    "MCD-3": -150.71,
+    "MCD-4": -154.3,
+    "MCD-5": -172.1
+   },
+   "rival_revenue_change_pct": {
+    "MCD-2": -0.0068,
+    "MCD-3": -0.006,
+    "MCD-4": -0.0061,
+    "MCD-5": -0.0069
+   },
+   "outside_spending_change": -302.92,
+   "town_profit_change": -1472.23,
+   "actor_sales_by_origin": {
+    "North": 0.3049,
+    "East": 0.2052,
+    "South": 0.1083,
+    "West": 0.1244,
+    "Central": 0.2573
+   },
+   "effects": "hours +2"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-1",
+   "actor_district": "North",
+   "move": "contract_home_min",
+   "status": "executed",
+   "actor_revenue_before": 31076.06,
+   "actor_revenue_change": 3153.04,
+   "actor_revenue_change_pct": 0.1015,
+   "actor_demand_change": 3153.04,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 1923.36,
+   "rival_revenue_change": {
+    "MCD-2": -804.35,
+    "MCD-3": -451.01,
+    "MCD-4": -446.46,
+    "MCD-5": -671.22
+   },
+   "rival_revenue_change_pct": {
+    "MCD-2": -0.0282,
+    "MCD-3": -0.0181,
+    "MCD-4": -0.0176,
+    "MCD-5": -0.0268
+   },
+   "outside_spending_change": -1300.0,
+   "town_profit_change": 509.54,
+   "actor_sales_by_origin": {
+    "North": 0.2702,
+    "East": 0.2156,
+    "South": 0.1135,
+    "West": 0.1304,
+    "Central": 0.2704
+   },
+   "effects": "contract bid north_school 10% off"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-2",
+   "actor_district": "East",
+   "move": "price_-5%",
+   "status": "executed",
+   "actor_revenue_before": 28540.22,
+   "actor_revenue_change": 1650.14,
+   "actor_revenue_change_pct": 0.0578,
+   "actor_demand_change": 1650.14,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 1006.59,
+   "rival_revenue_change": {
+    "MCD-1": -353.14,
+    "MCD-3": -288.05,
+    "MCD-4": -254.86,
+    "MCD-5": -249.12
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0114,
+    "MCD-3": -0.0115,
+    "MCD-4": -0.01,
+    "MCD-5": -0.01
+   },
+   "outside_spending_change": -504.97,
+   "town_profit_change": 324.49,
+   "actor_sales_by_origin": {
+    "North": 0.1759,
+    "East": 0.3574,
+    "South": 0.1724,
+    "West": 0.1267,
+    "Central": 0.1676
+   },
+   "effects": "price -> 10.45"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-2",
+   "actor_district": "East",
+   "move": "price_-10%",
+   "status": "executed",
+   "actor_revenue_before": 28540.22,
+   "actor_revenue_change": 2861.34,
+   "actor_revenue_change_pct": 0.1003,
+   "actor_demand_change": 3468.71,
+   "actor_turned_away_change": 607.37,
+   "actor_profit_change": 1745.42,
+   "rival_revenue_change": {
+    "MCD-1": -741.97,
+    "MCD-3": -605.11,
+    "MCD-4": -536.37,
+    "MCD-5": -524.29
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0239,
+    "MCD-3": -0.0242,
+    "MCD-4": -0.0211,
+    "MCD-5": -0.021
+   },
+   "outside_spending_change": -453.6,
+   "town_profit_change": 311.28,
+   "actor_sales_by_origin": {
+    "North": 0.1763,
+    "East": 0.3549,
+    "South": 0.1727,
+    "West": 0.1275,
+    "Central": 0.1686
+   },
+   "effects": "price -> 9.9"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-2",
+   "actor_district": "East",
+   "move": "advertising_home_500",
+   "status": "executed",
+   "actor_revenue_before": 28540.22,
+   "actor_revenue_change": 749.59,
+   "actor_revenue_change_pct": 0.0263,
+   "actor_demand_change": 749.59,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -42.74,
+   "rival_revenue_change": {
+    "MCD-1": -173.55,
+    "MCD-3": -142.53,
+    "MCD-4": -89.96,
+    "MCD-5": -86.24
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0056,
+    "MCD-3": -0.0057,
+    "MCD-4": -0.0035,
+    "MCD-5": -0.0034
+   },
+   "outside_spending_change": -257.31,
+   "town_profit_change": -335.63,
+   "actor_sales_by_origin": {
+    "North": 0.171,
+    "East": 0.376,
+    "South": 0.1677,
+    "West": 0.1228,
+    "Central": 0.1624
+   },
+   "effects": "advertising East 500"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-2",
+   "actor_district": "East",
+   "move": "quality_1000",
+   "status": "executed",
+   "actor_revenue_before": 28540.22,
+   "actor_revenue_change": 425.93,
+   "actor_revenue_change_pct": 0.0149,
+   "actor_demand_change": 425.93,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -740.17,
+   "rival_revenue_change": {
+    "MCD-1": -91.17,
+    "MCD-3": -74.38,
+    "MCD-4": -65.74,
+    "MCD-5": -64.26
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0029,
+    "MCD-3": -0.003,
+    "MCD-4": -0.0026,
+    "MCD-5": -0.0026
+   },
+   "outside_spending_change": -130.38,
+   "town_profit_change": -916.2,
+   "actor_sales_by_origin": {
+    "North": 0.1756,
+    "East": 0.359,
+    "South": 0.1722,
+    "West": 0.1262,
+    "Central": 0.1669
+   },
+   "effects": "spend 1000, quality +0.0165"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-2",
+   "actor_district": "East",
+   "move": "hours_+2",
+   "status": "executed",
+   "actor_revenue_before": 28540.22,
+   "actor_revenue_change": 909.4,
+   "actor_revenue_change_pct": 0.0319,
+   "actor_demand_change": 909.4,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -903.59,
+   "rival_revenue_change": {
+    "MCD-1": -194.65,
+    "MCD-3": -158.78,
+    "MCD-4": -140.41,
+    "MCD-5": -137.22
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0063,
+    "MCD-3": -0.0064,
+    "MCD-4": -0.0055,
+    "MCD-5": -0.0055
+   },
+   "outside_spending_change": -278.34,
+   "town_profit_change": -1279.47,
+   "actor_sales_by_origin": {
+    "North": 0.1757,
+    "East": 0.3584,
+    "South": 0.1723,
+    "West": 0.1264,
+    "Central": 0.1672
+   },
+   "effects": "hours +2"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-2",
+   "actor_district": "East",
+   "move": "contract_home_min",
+   "status": "executed",
+   "actor_revenue_before": 28540.22,
+   "actor_revenue_change": 3816.92,
+   "actor_revenue_change_pct": 0.1337,
+   "actor_demand_change": 3816.92,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 2328.33,
+   "rival_revenue_change": {
+    "MCD-1": -1112.96,
+    "MCD-3": -914.01,
+    "MCD-4": -576.9,
+    "MCD-5": -553.05
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0358,
+    "MCD-3": -0.0366,
+    "MCD-4": -0.0227,
+    "MCD-5": -0.0221
+   },
+   "outside_spending_change": -1650.0,
+   "town_profit_change": 450.01,
+   "actor_sales_by_origin": {
+    "North": 0.1873,
+    "East": 0.3167,
+    "South": 0.1837,
+    "West": 0.1345,
+    "Central": 0.1779
+   },
+   "effects": "contract bid east_factory 15% off"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-3",
+   "actor_district": "South",
+   "move": "price_-5%",
+   "status": "executed",
+   "actor_revenue_before": 24976.7,
+   "actor_revenue_change": 1482.95,
+   "actor_revenue_change_pct": 0.0594,
+   "actor_demand_change": 1482.95,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 845.3,
+   "rival_revenue_change": {
+    "MCD-1": -274.11,
+    "MCD-2": -288.49,
+    "MCD-4": -257.02,
+    "MCD-5": -220.77
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0088,
+    "MCD-2": -0.0101,
+    "MCD-4": -0.0101,
+    "MCD-5": -0.0088
+   },
+   "outside_spending_change": -442.56,
+   "town_profit_change": 214.73,
+   "actor_sales_by_origin": {
+    "North": 0.1131,
+    "East": 0.2098,
+    "South": 0.3099,
+    "West": 0.1989,
+    "Central": 0.1683
+   },
+   "effects": "price -> 15.2"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-3",
+   "actor_district": "South",
+   "move": "price_-10%",
+   "status": "executed",
+   "actor_revenue_before": 24976.7,
+   "actor_revenue_change": 3122.11,
+   "actor_revenue_change_pct": 0.125,
+   "actor_demand_change": 3122.11,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 1779.61,
+   "rival_revenue_change": {
+    "MCD-1": -577.64,
+    "MCD-2": -607.03,
+    "MCD-4": -540.79,
+    "MCD-5": -465.27
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0186,
+    "MCD-2": -0.0213,
+    "MCD-4": -0.0213,
+    "MCD-5": -0.0186
+   },
+   "outside_spending_change": -931.38,
+   "town_profit_change": 451.81,
+   "actor_sales_by_origin": {
+    "North": 0.1137,
+    "East": 0.2102,
+    "South": 0.3077,
+    "West": 0.1991,
+    "Central": 0.1693
+   },
+   "effects": "price -> 14.4"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-3",
+   "actor_district": "South",
+   "move": "advertising_home_500",
+   "status": "executed",
+   "actor_revenue_before": 24976.7,
+   "actor_revenue_change": 490.17,
+   "actor_revenue_change_pct": 0.0196,
+   "actor_demand_change": 490.17,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -220.59,
+   "rival_revenue_change": {
+    "MCD-1": -72.09,
+    "MCD-2": -105.58,
+    "MCD-4": -91.91,
+    "MCD-5": -56.18
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0023,
+    "MCD-2": -0.0037,
+    "MCD-4": -0.0036,
+    "MCD-5": -0.0022
+   },
+   "outside_spending_change": -164.41,
+   "town_profit_change": -418.54,
+   "actor_sales_by_origin": {
+    "North": 0.1103,
+    "East": 0.2054,
+    "South": 0.3252,
+    "West": 0.1948,
+    "Central": 0.1643
+   },
+   "effects": "advertising South 500"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-3",
+   "actor_district": "South",
+   "move": "quality_1000",
+   "status": "executed",
+   "actor_revenue_before": 24976.7,
+   "actor_revenue_change": 275.55,
+   "actor_revenue_change_pct": 0.011,
+   "actor_demand_change": 275.55,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -842.92,
+   "rival_revenue_change": {
+    "MCD-1": -50.9,
+    "MCD-2": -53.62,
+    "MCD-4": -47.78,
+    "MCD-5": -40.99
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0016,
+    "MCD-2": -0.0019,
+    "MCD-4": -0.0019,
+    "MCD-5": -0.0016
+   },
+   "outside_spending_change": -82.26,
+   "town_profit_change": -960.08,
+   "actor_sales_by_origin": {
+    "North": 0.1126,
+    "East": 0.2095,
+    "South": 0.3116,
+    "West": 0.1987,
+    "Central": 0.1677
+   },
+   "effects": "spend 1000, quality +0.0165"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-3",
+   "actor_district": "South",
+   "move": "hours_+2",
+   "status": "executed",
+   "actor_revenue_before": 24976.7,
+   "actor_revenue_change": 816.74,
+   "actor_revenue_change_pct": 0.0327,
+   "actor_demand_change": 816.74,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -992.78,
+   "rival_revenue_change": {
+    "MCD-1": -150.9,
+    "MCD-2": -158.93,
+    "MCD-4": -141.59,
+    "MCD-5": -121.55
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0049,
+    "MCD-2": -0.0056,
+    "MCD-4": -0.0056,
+    "MCD-5": -0.0049
+   },
+   "outside_spending_change": -243.77,
+   "town_profit_change": -1340.07,
+   "actor_sales_by_origin": {
+    "North": 0.1128,
+    "East": 0.2097,
+    "South": 0.3108,
+    "West": 0.1988,
+    "Central": 0.168
+   },
+   "effects": "hours +2"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-3",
+   "actor_district": "South",
+   "move": "contract_home_min",
+   "status": "executed",
+   "actor_revenue_before": 24976.7,
+   "actor_revenue_change": 3097.73,
+   "actor_revenue_change_pct": 0.124,
+   "actor_demand_change": 3097.73,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 1765.72,
+   "rival_revenue_change": {
+    "MCD-1": -526.17,
+    "MCD-2": -770.66,
+    "MCD-4": -670.84,
+    "MCD-5": -410.06
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0169,
+    "MCD-2": -0.027,
+    "MCD-4": -0.0264,
+    "MCD-5": -0.0164
+   },
+   "outside_spending_change": -1200.0,
+   "town_profit_change": 320.9,
+   "actor_sales_by_origin": {
+    "North": 0.1182,
+    "East": 0.2202,
+    "South": 0.2765,
+    "West": 0.2089,
+    "Central": 0.1761
+   },
+   "effects": "contract bid south_clinic 10% off"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-4",
+   "actor_district": "West",
+   "move": "price_-5%",
+   "status": "executed",
+   "actor_revenue_before": 25366.82,
+   "actor_revenue_change": 1489.08,
+   "actor_revenue_change_pct": 0.0587,
+   "actor_demand_change": 1489.08,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 923.22,
+   "rival_revenue_change": {
+    "MCD-1": -278.16,
+    "MCD-2": -252.99,
+    "MCD-3": -254.78,
+    "MCD-5": -257.53
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.009,
+    "MCD-2": -0.0089,
+    "MCD-3": -0.0102,
+    "MCD-5": -0.0103
+   },
+   "outside_spending_change": -445.62,
+   "town_profit_change": 304.61,
+   "actor_sales_by_origin": {
+    "North": 0.1102,
+    "East": 0.1309,
+    "South": 0.1689,
+    "West": 0.3336,
+    "Central": 0.2564
+   },
+   "effects": "price -> 11.88"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-4",
+   "actor_district": "West",
+   "move": "price_-10%",
+   "status": "executed",
+   "actor_revenue_before": 25366.82,
+   "actor_revenue_change": 3160.96,
+   "actor_revenue_change_pct": 0.1246,
+   "actor_demand_change": 3160.96,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 1959.8,
+   "rival_revenue_change": {
+    "MCD-1": -590.99,
+    "MCD-2": -537.52,
+    "MCD-3": -540.53,
+    "MCD-5": -546.32
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.019,
+    "MCD-2": -0.0188,
+    "MCD-3": -0.0216,
+    "MCD-5": -0.0218
+   },
+   "outside_spending_change": -945.6,
+   "town_profit_change": 646.46,
+   "actor_sales_by_origin": {
+    "North": 0.1109,
+    "East": 0.1317,
+    "South": 0.1692,
+    "West": 0.3314,
+    "Central": 0.2568
+   },
+   "effects": "price -> 11.25"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-4",
+   "actor_district": "West",
+   "move": "advertising_home_500",
+   "status": "executed",
+   "actor_revenue_before": 25366.82,
+   "actor_revenue_change": 754.01,
+   "actor_revenue_change_pct": 0.0297,
+   "actor_demand_change": 754.01,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -32.51,
+   "rival_revenue_change": {
+    "MCD-1": -113.18,
+    "MCD-2": -105.7,
+    "MCD-3": -145.77,
+    "MCD-5": -138.33
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0036,
+    "MCD-2": -0.0037,
+    "MCD-3": -0.0058,
+    "MCD-5": -0.0055
+   },
+   "outside_spending_change": -251.03,
+   "town_profit_change": -329.35,
+   "actor_sales_by_origin": {
+    "North": 0.1064,
+    "East": 0.1264,
+    "South": 0.1637,
+    "West": 0.3548,
+    "Central": 0.2487
+   },
+   "effects": "advertising West 500"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-4",
+   "actor_district": "West",
+   "move": "quality_1000",
+   "status": "executed",
+   "actor_revenue_before": 25366.82,
+   "actor_revenue_change": 355.72,
+   "actor_revenue_change_pct": 0.014,
+   "actor_demand_change": 355.72,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -779.45,
+   "rival_revenue_change": {
+    "MCD-1": -66.4,
+    "MCD-2": -60.4,
+    "MCD-3": -60.88,
+    "MCD-5": -61.56
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0021,
+    "MCD-2": -0.0021,
+    "MCD-3": -0.0024,
+    "MCD-5": -0.0025
+   },
+   "outside_spending_change": -106.48,
+   "town_profit_change": -927.18,
+   "actor_sales_by_origin": {
+    "North": 0.1098,
+    "East": 0.1303,
+    "South": 0.1686,
+    "West": 0.3351,
+    "Central": 0.2561
+   },
+   "effects": "spend 1000, quality +0.0165"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-4",
+   "actor_district": "West",
+   "move": "hours_+2",
+   "status": "executed",
+   "actor_revenue_before": 25366.82,
+   "actor_revenue_change": 827.14,
+   "actor_revenue_change_pct": 0.0326,
+   "actor_demand_change": 827.14,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -737.18,
+   "rival_revenue_change": {
+    "MCD-1": -154.46,
+    "MCD-2": -140.48,
+    "MCD-3": -141.54,
+    "MCD-5": -143.08
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.005,
+    "MCD-2": -0.0049,
+    "MCD-3": -0.0057,
+    "MCD-5": -0.0057
+   },
+   "outside_spending_change": -247.58,
+   "town_profit_change": -1080.73,
+   "actor_sales_by_origin": {
+    "North": 0.11,
+    "East": 0.1306,
+    "South": 0.1687,
+    "West": 0.3345,
+    "Central": 0.2563
+   },
+   "effects": "hours +2"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-4",
+   "actor_district": "West",
+   "move": "contract_home_min",
+   "status": "executed",
+   "actor_revenue_before": 25366.82,
+   "actor_revenue_change": 4068.17,
+   "actor_revenue_change_pct": 0.1604,
+   "actor_demand_change": 4068.17,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 2522.26,
+   "rival_revenue_change": {
+    "MCD-1": -704.46,
+    "MCD-2": -657.89,
+    "MCD-3": -907.32,
+    "MCD-5": -861.0
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0227,
+    "MCD-2": -0.0231,
+    "MCD-3": -0.0363,
+    "MCD-5": -0.0344
+   },
+   "outside_spending_change": -1562.5,
+   "town_profit_change": 674.68,
+   "actor_sales_by_origin": {
+    "North": 0.1168,
+    "East": 0.1387,
+    "South": 0.1796,
+    "West": 0.2921,
+    "Central": 0.2728
+   },
+   "effects": "contract bid west_office_park 10% off"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-5",
+   "actor_district": "Central",
+   "move": "price_-5%",
+   "status": "executed",
+   "actor_revenue_before": 25007.46,
+   "actor_revenue_change": 1473.27,
+   "actor_revenue_change_pct": 0.0589,
+   "actor_demand_change": 1473.27,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 854.51,
+   "rival_revenue_change": {
+    "MCD-1": -310.14,
+    "MCD-2": -247.29,
+    "MCD-3": -218.86,
+    "MCD-4": -257.57
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.01,
+    "MCD-2": -0.0087,
+    "MCD-3": -0.0088,
+    "MCD-4": -0.0102
+   },
+   "outside_spending_change": -439.41,
+   "town_profit_change": 230.03,
+   "actor_sales_by_origin": {
+    "North": 0.1676,
+    "East": 0.1273,
+    "South": 0.1051,
+    "West": 0.1886,
+    "Central": 0.4115
+   },
+   "effects": "price -> 11.88"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-5",
+   "actor_district": "Central",
+   "move": "price_-10%",
+   "status": "executed",
+   "actor_revenue_before": 25007.46,
+   "actor_revenue_change": 2836.3,
+   "actor_revenue_change_pct": 0.1134,
+   "actor_demand_change": 3127.95,
+   "actor_turned_away_change": 291.65,
+   "actor_profit_change": 1645.06,
+   "rival_revenue_change": {
+    "MCD-1": -658.19,
+    "MCD-2": -525.57,
+    "MCD-3": -465.11,
+    "MCD-4": -546.5
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0212,
+    "MCD-2": -0.0184,
+    "MCD-3": -0.0186,
+    "MCD-4": -0.0215
+   },
+   "outside_spending_change": -640.93,
+   "town_profit_change": 319.05,
+   "actor_sales_by_origin": {
+    "North": 0.168,
+    "East": 0.1281,
+    "South": 0.1057,
+    "West": 0.1889,
+    "Central": 0.4093
+   },
+   "effects": "price -> 11.25"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-5",
+   "actor_district": "Central",
+   "move": "advertising_home_500",
+   "status": "executed",
+   "actor_revenue_before": 25007.46,
+   "actor_revenue_change": 1442.78,
+   "actor_revenue_change_pct": 0.0577,
+   "actor_demand_change": 1442.78,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": 336.82,
+   "rival_revenue_change": {
+    "MCD-1": -332.38,
+    "MCD-2": -197.92,
+    "MCD-3": -174.05,
+    "MCD-4": -270.2
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0107,
+    "MCD-2": -0.0069,
+    "MCD-3": -0.007,
+    "MCD-4": -0.0107
+   },
+   "outside_spending_change": -468.23,
+   "town_profit_change": -253.37,
+   "actor_sales_by_origin": {
+    "North": 0.158,
+    "East": 0.1197,
+    "South": 0.0988,
+    "West": 0.178,
+    "Central": 0.4455
+   },
+   "effects": "advertising Central 500"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-5",
+   "actor_district": "Central",
+   "move": "quality_1000",
+   "status": "executed",
+   "actor_revenue_before": 25007.46,
+   "actor_revenue_change": 328.47,
+   "actor_revenue_change_pct": 0.0131,
+   "actor_demand_change": 328.47,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -809.49,
+   "rival_revenue_change": {
+    "MCD-1": -69.18,
+    "MCD-2": -55.1,
+    "MCD-3": -48.74,
+    "MCD-4": -57.46
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0022,
+    "MCD-2": -0.0019,
+    "MCD-3": -0.002,
+    "MCD-4": -0.0023
+   },
+   "outside_spending_change": -97.99,
+   "town_profit_change": -948.69,
+   "actor_sales_by_origin": {
+    "North": 0.1673,
+    "East": 0.1267,
+    "South": 0.1046,
+    "West": 0.1883,
+    "Central": 0.413
+   },
+   "effects": "spend 1000, quality +0.0165"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-5",
+   "actor_district": "Central",
+   "move": "hours_+2",
+   "status": "executed",
+   "actor_revenue_before": 25007.46,
+   "actor_revenue_change": 818.28,
+   "actor_revenue_change_pct": 0.0327,
+   "actor_demand_change": 818.28,
+   "actor_turned_away_change": 0.0,
+   "actor_profit_change": -775.39,
+   "rival_revenue_change": {
+    "MCD-1": -172.29,
+    "MCD-2": -137.31,
+    "MCD-3": -121.51,
+    "MCD-4": -143.09
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0055,
+    "MCD-2": -0.0048,
+    "MCD-3": -0.0049,
+    "MCD-4": -0.0056
+   },
+   "outside_spending_change": -244.08,
+   "town_profit_change": -1122.22,
+   "actor_sales_by_origin": {
+    "North": 0.1674,
+    "East": 0.127,
+    "South": 0.1048,
+    "West": 0.1884,
+    "Central": 0.4124
+   },
+   "effects": "hours +2"
+  },
+  {
+   "decay": 0.45,
+   "actor": "MCD-5",
+   "actor_district": "Central",
+   "move": "contract_home_min",
+   "status": "executed",
+   "actor_revenue_before": 25007.46,
+   "actor_revenue_change": 4430.04,
+   "actor_revenue_change_pct": 0.1771,
+   "actor_demand_change": 6203.39,
+   "actor_turned_away_change": 1773.35,
+   "actor_profit_change": 2569.43,
+   "rival_revenue_change": {
+    "MCD-1": -1774.65,
+    "MCD-2": -1056.77,
+    "MCD-3": -929.29,
+    "MCD-4": -1442.68
+   },
+   "rival_revenue_change_pct": {
+    "MCD-1": -0.0571,
+    "MCD-2": -0.037,
+    "MCD-3": -0.0372,
+    "MCD-4": -0.0569
+   },
+   "outside_spending_change": -726.65,
+   "town_profit_change": -581.89,
+   "actor_sales_by_origin": {
+    "North": 0.1841,
+    "East": 0.1394,
+    "South": 0.1151,
+    "West": 0.2073,
+    "Central": 0.3542
+   },
+   "effects": "contract bid central_university 15% off"
+  }
+ ]
+}

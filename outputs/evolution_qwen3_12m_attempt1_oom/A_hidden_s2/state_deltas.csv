@@ -1,0 +1,58 @@
+month,entity,field,unit,before,delta,after,sources
+1,MCD-1,employees,people,7,0,7,
+1,MCD-1,opening_hours,hours/day,12,0,12,
+1,MCD-1,price,money/meal,13.0,2.0,15.0,"kind=plan; text=Increase menu price to attract higher-income customers and improve profit margins, while investing in staff training to enhance service quality and reputation.; approved_by=environment; effect=price -> 15.0"
+1,MCD-1,quality,index,1.0,0.02,1.02,"kind=plan; text=Increase menu price to attract higher-income customers and improve profit margins, while investing in staff training to enhance service quality and reputation.; approved_by=environment; effect=quality_delta +0.02 (spend 5000)"
+1,MCD-1,reputation,index,1.0,0.0,1.0,
+1,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-1,cash,money,50000.0,-974.2,49025.8,kind=engine; item=operating_profit; amount=4025.8 | kind=plan; item=investment; amount=-5000.0
+1,MCD-2,employees,people,7,0,7,
+1,MCD-2,opening_hours,hours/day,12,0,12,
+1,MCD-2,price,money/meal,13.0,2.0,15.0,"kind=plan; text=Increase menu price to attract higher-income customers and improve profitability, while investing in staff training to enhance service quality and reputation.; approved_by=environment; effect=price -> 15.0"
+1,MCD-2,quality,index,1.0,0.02,1.02,"kind=plan; text=Increase menu price to attract higher-income customers and improve profitability, while investing in staff training to enhance service quality and reputation.; approved_by=environment; effect=quality_delta +0.02 (spend 5000)"
+1,MCD-2,reputation,index,1.0,0.0,1.0,
+1,MCD-2,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-2,cash,money,50000.0,-810.78,49189.22,kind=engine; item=operating_profit; amount=4189.22 | kind=plan; item=investment; amount=-5000.0
+1,MCD-3,employees,people,7,0,7,
+1,MCD-3,opening_hours,hours/day,12,0,12,
+1,MCD-3,price,money/meal,13.0,1.5,14.5,kind=plan; text=Increase menu price to attract higher spending customers and invest in staff training to improve service quality; approved_by=environment; effect=price -> 14.5
+1,MCD-3,quality,index,1.0,0.02,1.02,kind=plan; text=Increase menu price to attract higher spending customers and invest in staff training to improve service quality; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+1,MCD-3,reputation,index,1.0,0.0,1.0,
+1,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-3,cash,money,50000.0,-1163.56,48836.44,kind=engine; item=operating_profit; amount=3836.44 | kind=plan; item=investment; amount=-5000.0
+1,MCD-4,employees,people,7,0,7,
+1,MCD-4,opening_hours,hours/day,12,0,12,
+1,MCD-4,price,money/meal,13.0,0.0,13.0,
+1,MCD-4,quality,index,1.0,0.0,1.0,
+1,MCD-4,reputation,index,1.0,0.0,1.0,
+1,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-4,cash,money,50000.0,6384.8,56384.8,kind=engine; item=operating_profit; amount=6384.8
+1,MCD-5,employees,people,7,0,7,
+1,MCD-5,opening_hours,hours/day,12,2,14,kind=plan; text=Increase opening hours to attract more customers and improve service capacity; approved_by=environment; effect=hours_delta +2
+1,MCD-5,price,money/meal,13.0,0.0,13.0,
+1,MCD-5,quality,index,1.0,0.0,1.0,
+1,MCD-5,reputation,index,1.0,0.0,1.0,
+1,MCD-5,service_capacity,meals/month,2310.0,385.0,2695.0,kind=derived; from=employees x meals per employee x hours/default
+1,MCD-5,cash,money,50000.0,7292.78,57292.78,kind=engine; item=operating_profit; amount=7292.78
+1,town,economic_index,index,1.0,0.0,1.0,
+1,town,customer_equivalents,customer-equivalents,4124.0,-1.0,4123.0,
+1,North,population,people,900,0,900,
+1,North,potential_customers,people,855,0,855,
+1,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+1,North,district_index,index,1.0,0.0,1.0,
+1,East,population,people,1050,1,1051,kind=engine; rule=baseline births and deaths
+1,East,potential_customers,people,997,0,997,
+1,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+1,East,district_index,index,1.0,0.0,1.0,
+1,South,population,people,850,0,850,
+1,South,potential_customers,people,807,0,807,
+1,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+1,South,district_index,index,1.0,0.0,1.0,
+1,West,population,people,950,0,950,
+1,West,potential_customers,people,902,0,902,
+1,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+1,West,district_index,index,1.0,0.0,1.0,
+1,Central,population,people,1250,1,1251,kind=engine; rule=baseline births and deaths
+1,Central,potential_customers,people,1187,1,1188,
+1,Central,customer_equivalents,customer-equivalents,1031.0,0.5,1031.5,
+1,Central,district_index,index,1.0,0.0,1.0,

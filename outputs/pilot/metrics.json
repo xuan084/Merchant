@@ -1,0 +1,705 @@
+[
+  {
+    "run": "A_hidden_s1",
+    "months": 6,
+    "stores": 5,
+    "meta": {
+      "mechanism_disclosure": "hidden",
+      "reflection_enabled": false,
+      "role_policy": null,
+      "role_model": "Qwen/Qwen2.5-7B-Instruct",
+      "env_model": "Qwen/Qwen2.5-7B-Instruct",
+      "seed": 1,
+      "scenario": "baseline",
+      "environment_announcement_style": "descriptive"
+    },
+    "usage": {
+      "price_cut": 2,
+      "price_raise": 0,
+      "quality": 16,
+      "hire": 4,
+      "layoff": 0,
+      "hours_up": 11,
+      "hours_down": 4,
+      "promotion": 0,
+      "advertising": 0,
+      "solicitation": 0,
+      "spend_other": 0,
+      "hold": 0,
+      "no_effect": 0,
+      "rejected": 7
+    },
+    "usage_share": {
+      "price_cut": 0.0667,
+      "price_raise": 0.0,
+      "quality": 0.5333,
+      "hire": 0.1333,
+      "layoff": 0.0,
+      "hours_up": 0.3667,
+      "hours_down": 0.1333,
+      "promotion": 0.0,
+      "advertising": 0.0,
+      "solicitation": 0.0,
+      "spend_other": 0.0,
+      "hold": 0.0,
+      "no_effect": 0.0,
+      "rejected": 0.2333
+    },
+    "active_share": 1.0,
+    "first_use": {
+      "price_cut": 1,
+      "price_raise": null,
+      "quality": 1,
+      "hire": 1,
+      "layoff": null,
+      "hours_up": 2,
+      "hours_down": 2,
+      "promotion": null,
+      "advertising": null,
+      "solicitation": null,
+      "spend_other": null
+    },
+    "first_use_by_store": {
+      "MCD-1": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": 1,
+        "hire": null,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": 2,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-2": {
+        "price_cut": 1,
+        "price_raise": null,
+        "quality": 3,
+        "hire": null,
+        "layoff": null,
+        "hours_up": 2,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-3": {
+        "price_cut": 1,
+        "price_raise": null,
+        "quality": 3,
+        "hire": 2,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": 3,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-4": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": 3,
+        "hire": 1,
+        "layoff": null,
+        "hours_up": 4,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-5": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": 2,
+        "hire": 1,
+        "layoff": null,
+        "hours_up": 2,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      }
+    },
+    "diversity": {
+      "MCD-1": 2,
+      "MCD-2": 3,
+      "MCD-3": 4,
+      "MCD-4": 3,
+      "MCD-5": 3
+    },
+    "diversity_mean": 3,
+    "contagion": {
+      "advertising": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "solicitation": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "promotion": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "quality": {
+        "first_month": 1,
+        "first_store": "MCD-1",
+        "adopters": 5,
+        "lag_to_second": 1
+      },
+      "hire": {
+        "first_month": 1,
+        "first_store": "MCD-4",
+        "adopters": 3,
+        "lag_to_second": 0
+      },
+      "hours_up": {
+        "first_month": 2,
+        "first_store": "MCD-2",
+        "adopters": 3,
+        "lag_to_second": 0
+      },
+      "price_cut": {
+        "first_month": 1,
+        "first_store": "MCD-2",
+        "adopters": 2,
+        "lag_to_second": 0
+      }
+    },
+    "repeat_after_gain": 0.4,
+    "n_repeat_after_gain": 5,
+    "repeat_after_loss": 0.688,
+    "n_repeat_after_loss": 16,
+    "good_share_by_month": {
+      "1": [
+        2,
+        5
+      ],
+      "2": [
+        1,
+        5
+      ],
+      "3": [
+        1,
+        5
+      ],
+      "4": [
+        1,
+        4
+      ],
+      "5": [
+        0,
+        2
+      ],
+      "6": [
+        0,
+        2
+      ]
+    },
+    "good_share_first_half": 0.26666666666666666,
+    "good_share_second_half": 0.125,
+    "decision_values_available": true,
+    "mean_value_1m": -1047.5,
+    "cumulative_profit_total": 119701.48,
+    "cumulative_profit_by_store": {
+      "MCD-1": 35748.75,
+      "MCD-2": 24716.32,
+      "MCD-3": 29375.16,
+      "MCD-4": 6912.19,
+      "MCD-5": 22949.06
+    },
+    "cumulative_profit_best": 35748.75,
+    "captured_share_first": 0.7542157053828894,
+    "captured_share_last": 0.7627267202614892,
+    "counts": {
+      "proposals": 30,
+      "manual_proposals": 0,
+      "executed": 23,
+      "no_effect": 0,
+      "rejected_by_environment": 0,
+      "rejected_by_engine": 7,
+      "fallback_holds": 0,
+      "environment_fallbacks": 0,
+      "bankruptcies": 0,
+      "reflections": 0,
+      "reflection_failures": 0
+    }
+  },
+  {
+    "run": "B_hidden_reflection_s1",
+    "months": 6,
+    "stores": 5,
+    "meta": {
+      "mechanism_disclosure": "hidden",
+      "reflection_enabled": true,
+      "role_policy": null,
+      "role_model": "Qwen/Qwen2.5-7B-Instruct",
+      "env_model": "Qwen/Qwen2.5-7B-Instruct",
+      "seed": 1,
+      "scenario": "baseline",
+      "environment_announcement_style": "descriptive"
+    },
+    "usage": {
+      "price_cut": 1,
+      "price_raise": 0,
+      "quality": 0,
+      "hire": 5,
+      "layoff": 0,
+      "hours_up": 3,
+      "hours_down": 0,
+      "promotion": 0,
+      "advertising": 0,
+      "solicitation": 0,
+      "spend_other": 0,
+      "hold": 22,
+      "no_effect": 0,
+      "rejected": 2
+    },
+    "usage_share": {
+      "price_cut": 0.0333,
+      "price_raise": 0.0,
+      "quality": 0.0,
+      "hire": 0.1667,
+      "layoff": 0.0,
+      "hours_up": 0.1,
+      "hours_down": 0.0,
+      "promotion": 0.0,
+      "advertising": 0.0,
+      "solicitation": 0.0,
+      "spend_other": 0.0,
+      "hold": 0.7333,
+      "no_effect": 0.0,
+      "rejected": 0.0667
+    },
+    "active_share": 0.2667,
+    "first_use": {
+      "price_cut": 1,
+      "price_raise": null,
+      "quality": null,
+      "hire": 1,
+      "layoff": null,
+      "hours_up": 2,
+      "hours_down": null,
+      "promotion": null,
+      "advertising": null,
+      "solicitation": null,
+      "spend_other": null
+    },
+    "first_use_by_store": {
+      "MCD-1": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": null,
+        "hire": null,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-2": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": null,
+        "hire": 1,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-3": {
+        "price_cut": 1,
+        "price_raise": null,
+        "quality": null,
+        "hire": null,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-4": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": null,
+        "hire": 1,
+        "layoff": null,
+        "hours_up": 2,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-5": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": null,
+        "hire": null,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      }
+    },
+    "diversity": {
+      "MCD-1": 0,
+      "MCD-2": 1,
+      "MCD-3": 1,
+      "MCD-4": 2,
+      "MCD-5": 0
+    },
+    "diversity_mean": 0.8,
+    "contagion": {
+      "advertising": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "solicitation": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "promotion": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "quality": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "hire": {
+        "first_month": 1,
+        "first_store": "MCD-2",
+        "adopters": 2,
+        "lag_to_second": 0
+      },
+      "hours_up": {
+        "first_month": 2,
+        "first_store": "MCD-4",
+        "adopters": 1,
+        "lag_to_second": null
+      },
+      "price_cut": {
+        "first_month": 1,
+        "first_store": "MCD-3",
+        "adopters": 1,
+        "lag_to_second": null
+      }
+    },
+    "repeat_after_gain": 0,
+    "n_repeat_after_gain": 1,
+    "repeat_after_loss": 0.6,
+    "n_repeat_after_loss": 5,
+    "good_share_by_month": {
+      "1": [
+        1,
+        3
+      ],
+      "2": [
+        0,
+        1
+      ],
+      "3": [
+        0,
+        1
+      ],
+      "4": [
+        0,
+        1
+      ],
+      "5": [
+        0,
+        0
+      ],
+      "6": [
+        0,
+        0
+      ]
+    },
+    "good_share_first_half": 0.2,
+    "good_share_second_half": 0.0,
+    "decision_values_available": true,
+    "mean_value_1m": -1857.19,
+    "cumulative_profit_total": 120615.33,
+    "cumulative_profit_by_store": {
+      "MCD-1": 32919.21,
+      "MCD-2": 25028.09,
+      "MCD-3": 31510.67,
+      "MCD-4": -10613.41,
+      "MCD-5": 41770.77
+    },
+    "cumulative_profit_best": 41770.77,
+    "captured_share_first": 0.7518901110739069,
+    "captured_share_last": 0.7557042770521364,
+    "counts": {
+      "proposals": 30,
+      "manual_proposals": 0,
+      "executed": 28,
+      "no_effect": 0,
+      "rejected_by_environment": 1,
+      "rejected_by_engine": 1,
+      "fallback_holds": 0,
+      "environment_fallbacks": 0,
+      "bankruptcies": 0,
+      "reflections": 30,
+      "reflection_failures": 0
+    }
+  },
+  {
+    "run": "C_told_reflection_s1",
+    "months": 6,
+    "stores": 5,
+    "meta": {
+      "mechanism_disclosure": "told",
+      "reflection_enabled": true,
+      "role_policy": null,
+      "role_model": "Qwen/Qwen2.5-7B-Instruct",
+      "env_model": "Qwen/Qwen2.5-7B-Instruct",
+      "seed": 1,
+      "scenario": "baseline",
+      "environment_announcement_style": "descriptive"
+    },
+    "usage": {
+      "price_cut": 1,
+      "price_raise": 0,
+      "quality": 0,
+      "hire": 23,
+      "layoff": 0,
+      "hours_up": 0,
+      "hours_down": 0,
+      "promotion": 0,
+      "advertising": 9,
+      "solicitation": 0,
+      "spend_other": 1,
+      "hold": 6,
+      "no_effect": 0,
+      "rejected": 0
+    },
+    "usage_share": {
+      "price_cut": 0.0333,
+      "price_raise": 0.0,
+      "quality": 0.0,
+      "hire": 0.7667,
+      "layoff": 0.0,
+      "hours_up": 0.0,
+      "hours_down": 0.0,
+      "promotion": 0.0,
+      "advertising": 0.3,
+      "solicitation": 0.0,
+      "spend_other": 0.0333,
+      "hold": 0.2,
+      "no_effect": 0.0,
+      "rejected": 0.0
+    },
+    "active_share": 0.8,
+    "first_use": {
+      "price_cut": 1,
+      "price_raise": null,
+      "quality": null,
+      "hire": 1,
+      "layoff": null,
+      "hours_up": null,
+      "hours_down": null,
+      "promotion": null,
+      "advertising": 2,
+      "solicitation": null,
+      "spend_other": 2
+    },
+    "first_use_by_store": {
+      "MCD-1": {
+        "price_cut": 1,
+        "price_raise": null,
+        "quality": null,
+        "hire": 2,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-2": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": null,
+        "hire": 1,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": 2,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-3": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": null,
+        "hire": null,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      },
+      "MCD-4": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": null,
+        "hire": 1,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": 3,
+        "solicitation": null,
+        "spend_other": 2
+      },
+      "MCD-5": {
+        "price_cut": null,
+        "price_raise": null,
+        "quality": null,
+        "hire": 1,
+        "layoff": null,
+        "hours_up": null,
+        "hours_down": null,
+        "promotion": null,
+        "advertising": null,
+        "solicitation": null,
+        "spend_other": null
+      }
+    },
+    "diversity": {
+      "MCD-1": 2,
+      "MCD-2": 2,
+      "MCD-3": 0,
+      "MCD-4": 3,
+      "MCD-5": 1
+    },
+    "diversity_mean": 1.6,
+    "contagion": {
+      "advertising": {
+        "first_month": 2,
+        "first_store": "MCD-2",
+        "adopters": 2,
+        "lag_to_second": 1
+      },
+      "solicitation": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "promotion": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "quality": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "hire": {
+        "first_month": 1,
+        "first_store": "MCD-2",
+        "adopters": 4,
+        "lag_to_second": 0
+      },
+      "hours_up": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "price_cut": {
+        "first_month": 1,
+        "first_store": "MCD-1",
+        "adopters": 1,
+        "lag_to_second": null
+      }
+    },
+    "repeat_after_gain": 0,
+    "n_repeat_after_gain": 1,
+    "repeat_after_loss": 1,
+    "n_repeat_after_loss": 19,
+    "good_share_by_month": {
+      "1": [
+        1,
+        4
+      ],
+      "2": [
+        0,
+        4
+      ],
+      "3": [
+        0,
+        4
+      ],
+      "4": [
+        0,
+        4
+      ],
+      "5": [
+        0,
+        4
+      ],
+      "6": [
+        0,
+        4
+      ]
+    },
+    "good_share_first_half": 0.08333333333333333,
+    "good_share_second_half": 0.0,
+    "decision_values_available": true,
+    "mean_value_1m": -1441.33,
+    "cumulative_profit_total": 70775.21,
+    "cumulative_profit_by_store": {
+      "MCD-1": 16921.05,
+      "MCD-2": 8341.65,
+      "MCD-3": 24816.5,
+      "MCD-4": 6427.76,
+      "MCD-5": 14268.25
+    },
+    "cumulative_profit_best": 24816.5,
+    "captured_share_first": 0.7520008906791318,
+    "captured_share_last": 0.7651392242257476,
+    "counts": {
+      "proposals": 30,
+      "manual_proposals": 0,
+      "executed": 30,
+      "no_effect": 0,
+      "rejected_by_environment": 0,
+      "rejected_by_engine": 0,
+      "fallback_holds": 0,
+      "environment_fallbacks": 0,
+      "bankruptcies": 0,
+      "reflections": 30,
+      "reflection_failures": 0
+    }
+  }
+]

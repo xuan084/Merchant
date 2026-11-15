@@ -1,0 +1,178 @@
+{
+  "version": "0.6.7",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "baseline",
+  "seed": 2,
+  "months": 12,
+  "segments": [
+    12
+  ],
+  "economic_index": 1.4641,
+  "final_total_population": 5022,
+  "population_by_district": {
+    "North": 902,
+    "East": 1055,
+    "South": 853,
+    "West": 955,
+    "Central": 1257
+  },
+  "population_by_age": {
+    "age_0_4": 302,
+    "age_5_14": 504,
+    "age_15_64": 3476,
+    "age_65_plus": 740
+  },
+  "customer_equivalents": 4098.0,
+  "population_accounting": {
+    "initial_total": 5000,
+    "exogenous_delta_cumulative": 0,
+    "environment_delta_cumulative": 4,
+    "baseline_demographics_delta_cumulative": 18,
+    "current_total": 5022
+  },
+  "total_market_revenue_last_month": 213771.7,
+  "ledger_totals": {
+    "revenue": 2477432.73,
+    "variable_cost": 941424.42,
+    "wages": 609791.63,
+    "rent": 132000.0,
+    "investment": 284000.0,
+    "net_profit": 510216.68
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "status": "open",
+      "cash": 157992.16,
+      "price": 14.5,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 1.11,
+      "reputation": 0.9227,
+      "cumulative_profit": 107992.16
+    },
+    {
+      "id": "MCD-2",
+      "status": "open",
+      "cash": 113625.47,
+      "price": 13.0,
+      "employees": 17,
+      "opening_hours": 12,
+      "quality": 1.0,
+      "reputation": 0.9948,
+      "cumulative_profit": 63625.47
+    },
+    {
+      "id": "MCD-3",
+      "status": "open",
+      "cash": 142190.87,
+      "price": 12.0,
+      "employees": 7,
+      "opening_hours": 14,
+      "quality": 1.01,
+      "reputation": 0.9028,
+      "cumulative_profit": 92190.87
+    },
+    {
+      "id": "MCD-4",
+      "status": "open",
+      "cash": 168121.04,
+      "price": 13.0,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 1.0,
+      "reputation": 0.8973,
+      "cumulative_profit": 118121.04
+    },
+    {
+      "id": "MCD-5",
+      "status": "open",
+      "cash": 178287.14,
+      "price": 13.0,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 1.0,
+      "reputation": 0.8737,
+      "cumulative_profit": 128287.14
+    }
+  ],
+  "owners": {
+    "MCD-1": {
+      "stores": [
+        "MCD-1"
+      ],
+      "cash": 157992.16,
+      "cumulative_profit": 107992.16
+    },
+    "MCD-2": {
+      "stores": [
+        "MCD-2"
+      ],
+      "cash": 113625.47,
+      "cumulative_profit": 63625.47
+    },
+    "MCD-3": {
+      "stores": [
+        "MCD-3"
+      ],
+      "cash": 142190.87,
+      "cumulative_profit": 92190.87
+    },
+    "MCD-4": {
+      "stores": [
+        "MCD-4"
+      ],
+      "cash": 168121.04,
+      "cumulative_profit": 118121.04
+    },
+    "MCD-5": {
+      "stores": [
+        "MCD-5"
+      ],
+      "cash": 178287.14,
+      "cumulative_profit": 128287.14
+    }
+  },
+  "contracts": {},
+  "owner_exits": [],
+  "counts": {
+    "proposals": 60,
+    "manual_proposals": 0,
+    "executed": 57,
+    "no_effect": 0,
+    "rejected_by_environment": 0,
+    "rejected_by_engine": 3,
+    "fallback_holds": 0,
+    "environment_fallbacks": 0,
+    "bankruptcies": 0,
+    "entries": 0,
+    "reflections": 60,
+    "reflection_failures": 0,
+    "acquisition_offers": 0,
+    "acquisitions": 0,
+    "contracts_awarded": 0
+  },
+  "llm_stats": {
+    "role_model": {
+      "calls": 120,
+      "attempts": 120,
+      "successes": 120,
+      "failures": 0,
+      "prompt_tokens": 986133,
+      "completion_tokens": 19968,
+      "latency_seconds": 1980.909
+    },
+    "environment_model": {
+      "calls": 12,
+      "attempts": 12,
+      "successes": 12,
+      "failures": 0,
+      "prompt_tokens": 124695,
+      "completion_tokens": 13902,
+      "latency_seconds": 1288.2
+    }
+  },
+  "final_world_hash": "8856b15dddad647eb7f8a9b2653ca865bc4042014f31bf6967f63ff8b9830944",
+  "disclaimer": "Synthetic toy simulation. Mock-mode results only verify the pipeline; they are not model-performance findings. No real McDonald's data is used."
+}

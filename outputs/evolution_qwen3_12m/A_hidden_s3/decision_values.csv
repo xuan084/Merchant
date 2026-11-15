@@ -1,0 +1,61 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,"Increase menu price to attract more customers and improve profitability, and invest in quality improvements to enhance r","price -> 14.0, spend 5000, quality +0.02",2175.26,8349.54,-6174.28,-17757.13,4,
+1,MCD-2,executed,Increase staffing and improve customer appeal through marketing,"spend 2000, staff +2",4511.41,9011.41,-4500.0,-20803.67,4,
+1,MCD-3,executed,Increase menu price to attract higher-income customers and invest in staff training to improve service quality,"price -> 14.5, spend 5000, quality +0.02",277.1,6995.08,-6717.98,-27772.01,4,
+1,MCD-4,rejected_by_engine,Increase opening hours and invest in quality improvements to attract more customers and improve reputation,no change,8355.64,8355.64,0.0,0.0,4,no action to value
+1,MCD-5,rejected_by_engine,Increase opening hours and invest in quality improvements to attract more customers and boost reputation,no change,10782.6,10782.6,0.0,0.0,4,no action to value
+2,MCD-1,executed,Increase menu price to boost profitability and invest in staff training to improve service quality and customer satisfac,"price -> 15.0, spend 5000, quality +0.02",3307.27,9477.29,-6170.02,-9324.31,4,
+2,MCD-2,executed,Increase marketing spend to boost customer appeal and improve reputation,"spend 3000, attractiveness +0.10",8727.93,10023.61,-1295.68,-13658.96,4,
+2,MCD-3,executed,Invest in staff training to improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02",2538.35,7252.67,-4714.32,-19880.98,4,
+2,MCD-4,executed,Increase marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01",5954.53,10786.82,-4832.29,-20314.31,4,
+2,MCD-5,executed,Increase marketing efforts and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.02",6585.18,14216.73,-7631.55,-6748.43,4,
+3,MCD-1,rejected_by_engine,"Invest in staff training to improve service quality and customer satisfaction, and increase marketing spend to boost cus",no change,6738.8,6738.8,0.0,0.0,4,no action to value
+3,MCD-2,executed,"Boost marketing efforts to increase customer appeal and improve reputation, while also investing in staff training to en","spend 5000, quality +0.02, attractiveness +0.10, advertising all 5000",4783.63,8703.99,-3920.36,-14375.75,4,
+3,MCD-3,executed,Invest in staff training to further improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02, advertising all 5000",-313.93,6123.55,-6437.48,-18940.4,4,
+3,MCD-4,executed,Increase marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01, advertising all 5000",3457.21,9549.7,-6092.49,-19624.45,4,
+3,MCD-5,rejected_by_engine,Increase marketing efforts and improve service quality to attract more customers and boost reputation,no change,12132.12,12132.12,0.0,0.0,4,no action to value
+4,MCD-1,rejected_by_environment,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,6555.76,6555.76,0.0,0.0,4,no action to value
+4,MCD-2,executed,Boost marketing efforts and improve service quality to attract more customers and increase profitability.,"spend 5000, quality +0.02, advertising all 5000",3843.29,11081.58,-7238.29,-20171.74,4,
+4,MCD-3,executed,Invest in staff training to further improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02, advertising all 5000",992.58,8602.31,-7609.73,-22546.38,4,
+4,MCD-4,executed,Boost marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01, advertising all 5000",4291.46,11793.61,-7502.15,-23326.38,4,
+4,MCD-5,rejected_by_environment,Boost marketing efforts and improve service quality to attract more customers and boost reputation,no change,11607.48,11607.48,0.0,0.0,4,no action to value
+5,MCD-1,rejected_by_engine,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,6321.03,6321.03,0.0,0.0,4,no action to value
+5,MCD-2,executed,Boost marketing efforts and improve service quality to attract more customers and increase profitability.,"spend 5000, quality +0.02, advertising all 5000",4303.85,12023.75,-7719.9,-21191.02,4,
+5,MCD-3,executed,Invest in staff training to further improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02, advertising all 5000",1404.46,9423.87,-8019.41,-23662.25,4,
+5,MCD-4,executed,Boost marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01, advertising all 5000",4292.33,12281.56,-7989.23,-24429.26,4,
+5,MCD-5,rejected_by_engine,Boost marketing efforts and improve service quality to attract more customers and boost reputation,no change,11269.37,11269.37,0.0,0.0,4,no action to value
+6,MCD-1,rejected_by_engine,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,9625.06,9625.06,0.0,0.0,4,no action to value
+6,MCD-2,executed,Boost marketing efforts and improve service quality to attract more customers and increase profitability.,"spend 5000, quality +0.02, advertising all 5000",10208.44,17671.59,-7463.15,-21443.2,4,
+6,MCD-3,executed,Invest in staff training to further improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02, advertising all 5000",6182.74,13975.19,-7792.45,-23892.29,4,
+6,MCD-4,executed,Boost marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01, advertising all 5000",9215.81,17013.04,-7797.23,-24773.73,4,
+6,MCD-5,rejected_by_engine,Boost marketing efforts and improve service quality to attract more customers and boost reputation,no change,15496.81,15496.81,0.0,0.0,4,no action to value
+7,MCD-1,rejected_by_engine,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,10415.47,10415.47,0.0,0.0,4,no action to value
+7,MCD-2,executed,Boost marketing efforts and improve service quality to attract more customers and increase profitability.,"spend 5000, quality +0.02, advertising all 5000",11353.11,18814.65,-7461.54,-21698.92,4,
+7,MCD-3,executed,Invest in staff training to further improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02, advertising all 5000",7200.0,14985.64,-7785.64,-24080.62,4,
+7,MCD-4,executed,Boost marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01, advertising all 5000",9821.18,17641.35,-7820.17,-25071.61,4,
+7,MCD-5,rejected_by_engine,Boost marketing efforts and improve service quality to attract more customers and boost reputation,no change,16039.9,16039.9,0.0,0.0,4,no action to value
+8,MCD-1,rejected_by_environment,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,10524.85,10524.85,0.0,0.0,4,no action to value
+8,MCD-2,executed,Boost marketing efforts and improve service quality to attract more customers and increase profitability,"spend 5000, quality +0.02, advertising all 5000",11390.93,18885.14,-7494.21,-21831.01,4,
+8,MCD-3,executed,Invest in staff training to further improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02, advertising all 5000",7311.24,15120.82,-7809.58,-24188.71,4,
+8,MCD-4,executed,Boost marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01, advertising all 5000",9514.52,17378.88,-7864.36,-25239.84,4,
+8,MCD-5,rejected_by_environment,Boost marketing efforts and improve service quality to attract more customers and boost reputation,no change,15777.9,15777.9,0.0,0.0,4,no action to value
+9,MCD-1,rejected_by_environment,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,10567.55,10567.55,0.0,0.0,4,no action to value
+9,MCD-2,executed,Boost marketing efforts and improve service quality to attract more customers and increase profitability,"spend 5000, quality +0.02, advertising all 5000",11439.97,18949.01,-7509.04,-21908.95,4,
+9,MCD-3,executed,Invest in staff training to further improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02, advertising all 5000",7389.46,15209.41,-7819.95,-24235.11,4,
+9,MCD-4,executed,Boost marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01, advertising all 5000",9300.52,17187.73,-7887.21,-25334.68,4,
+9,MCD-5,rejected_by_engine,Boost marketing efforts and improve service quality to attract more customers and boost reputation,no change,15556.54,15556.54,0.0,0.0,4,no action to value
+10,MCD-1,rejected_by_environment,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,10563.04,10563.04,0.0,0.0,3,no action to value
+10,MCD-2,executed,Boost marketing efforts and improve service quality to attract more customers and increase profitability,"spend 5000, quality +0.02, advertising all 5000",11537.64,19051.36,-7513.72,-18060.67,3,
+10,MCD-3,executed,Invest in staff training to improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02, advertising all 5000",7482.6,15305.13,-7822.53,-19584.77,3,
+10,MCD-4,executed,Boost marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01, advertising all 5000",9157.81,17056.85,-7899.04,-20219.79,3,
+10,MCD-5,rejected_by_engine,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,15377.23,15377.23,0.0,0.0,3,no action to value
+11,MCD-1,rejected_by_environment,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,10507.38,10507.38,0.0,0.0,2,no action to value
+11,MCD-2,executed,Boost marketing efforts and improve service quality to attract more customers and increase profitability,"spend 5000, quality +0.02, advertising all 5000",11640.44,19158.69,-7518.25,-13373.05,2,
+11,MCD-3,executed,Invest in staff training to further improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02, advertising all 5000",7575.65,15400.54,-7824.89,-14204.87,2,
+11,MCD-4,executed,Boost marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01, advertising all 5000",9062.38,16970.86,-7908.48,-14505.31,2,
+11,MCD-5,rejected_by_engine,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,15197.43,15197.43,0.0,0.0,2,no action to value
+12,MCD-1,rejected_by_environment,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,10426.94,10426.94,0.0,0.0,1,no action to value
+12,MCD-2,executed,Boost marketing efforts and improve service quality to attract more customers and increase profitability,"spend 5000, quality +0.02, advertising all 5000",11768.57,19289.95,-7521.38,-7521.38,1,
+12,MCD-3,executed,Invest in staff training to further improve service quality and increase marketing efforts to boost reputation,"spend 5000, quality +0.02, advertising all 5000",7678.56,15504.94,-7826.38,-7826.38,1,
+12,MCD-4,executed,Boost marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.01, advertising all 5000",9004.33,16920.23,-7915.9,-7915.9,1,
+12,MCD-5,rejected_by_environment,Invest in staff training to improve service quality and increase marketing spend to boost customer appeal,no change,15024.62,15024.62,0.0,0.0,1,no action to value

@@ -1,0 +1,1240 @@
+{
+  "version": "0.3.3",
+  "month": 6,
+  "seed": 42,
+  "scenario": {
+    "name": "central_population_boost",
+    "description": "Identical to baseline except that at the START of month 3 the Central district population is increased once by +30% (exogenous in-migration from outside the town). Town total population = sum of the five districts, so the total rises by the same amount. The environment model is told the event is already applied and must not re-apply it; its own shocks remain bounded (max +/-2% per district per month).",
+    "events": [
+      {
+        "month": 3,
+        "type": "population_change",
+        "district": "Central",
+        "relative_change": 0.3,
+        "note": "New residents moved into the Central district at the start of month 3 (+30% population)."
+      }
+    ]
+  },
+  "rules": {
+    "budget_per_person": 27.0,
+    "distance_decay": 0.95,
+    "price_elasticity": 1.35,
+    "reference_price": 13.0,
+    "price_min": 7.0,
+    "price_max": 25.0,
+    "spend_max": 10000.0,
+    "marketing_min": 0.0,
+    "marketing_max": 4000.0,
+    "hire_min": 1,
+    "hire_max": 3,
+    "hire_cash_floor": 10000.0,
+    "layoff_min": 1,
+    "layoff_max": 3,
+    "employees_delta_max": 3,
+    "employees_min": 3,
+    "employees_max": 20,
+    "renovate_min": 1000.0,
+    "renovate_max": 10000.0,
+    "quality_step": 0.03,
+    "quality_max": 1.4,
+    "quality_spend_floor": 1000.0,
+    "variable_cost_rate": 0.38,
+    "wage_per_employee": 1250.0,
+    "rent": 2200.0,
+    "capacity_per_employee": 330.0,
+    "reputation_min": 0.7,
+    "reputation_max": 1.3,
+    "reputation_speed": 0.25,
+    "overload_penalty": 0.3,
+    "attractiveness_adj_min": -0.2,
+    "attractiveness_adj_max": 0.2,
+    "econ_index_min": 0.6,
+    "econ_index_max": 1.5,
+    "econ_index_step": 0.2,
+    "district_index_min": 0.7,
+    "district_index_max": 1.3,
+    "district_demand_step": 0.1,
+    "district_shock_pct": 0.02,
+    "population_cap_multiplier": 3.0,
+    "public_history_months": 12,
+    "reveal_scenario_to_agents": false,
+    "initial_cash": 50000.0,
+    "initial_price": 13.0,
+    "initial_employees": 7
+  },
+  "bankruptcy_limit": null,
+  "economic_index": 1.0,
+  "districts": {
+    "North": {
+      "name": "North",
+      "population": 900,
+      "initial_population": 900,
+      "max_population": 2700,
+      "economic_index": 1.0
+    },
+    "East": {
+      "name": "East",
+      "population": 1050,
+      "initial_population": 1050,
+      "max_population": 3150,
+      "economic_index": 1.0
+    },
+    "South": {
+      "name": "South",
+      "population": 850,
+      "initial_population": 850,
+      "max_population": 2550,
+      "economic_index": 1.0
+    },
+    "West": {
+      "name": "West",
+      "population": 950,
+      "initial_population": 950,
+      "max_population": 2850,
+      "economic_index": 1.0
+    },
+    "Central": {
+      "name": "Central",
+      "population": 1657,
+      "initial_population": 1250,
+      "max_population": 3750,
+      "economic_index": 1.0
+    }
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "name": "McDonald's North",
+      "district": "North",
+      "status": "open",
+      "price": 12.4,
+      "employees": 7,
+      "cash": 84635.72,
+      "quality": 1.065,
+      "reputation": 0.9874,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 31108.97,
+      "last_units": 2508.79,
+      "last_profit": 6837.56,
+      "cumulative_profit": 34635.72,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Adjust pricing to match competitors and invest in quality improvement",
+            "parameters": {
+              "price": 13,
+              "spend": 1500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will maintain its price and invest in quality improvement.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.015,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will maintain its price and invest in quality improvement. [price -> 13.0, spend 1500, quality +0.015]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.015,
+          "revenue": 26795.79,
+          "units_sold": 2061.21,
+          "net_profit": 4163.39,
+          "cash": 54163.39,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and slightly reduce price to attract more customers.",
+            "parameters": {
+              "price": 12.8,
+              "spend": 1500,
+              "quality": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will reduce its price slightly and invest in quality improvement.",
+            "effects": {
+              "price": 12.8,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will reduce its price slightly and invest in quality improvement. [price -> 12.8, spend 1500, quality +0.01]",
+          "price": 12.8,
+          "employees": 7,
+          "quality": 1.025,
+          "revenue": 27376.4,
+          "units_sold": 2138.78,
+          "net_profit": 4523.37,
+          "cash": 58686.76,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and slightly reduce price to attract more customers.",
+            "parameters": {
+              "price": 12.7,
+              "spend": 1500,
+              "quality": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will reduce its price slightly and invest in quality improvement.",
+            "effects": {
+              "price": 12.7,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will reduce its price slightly and invest in quality improvement. [price -> 12.7, spend 1500, quality +0.01]",
+          "price": 12.7,
+          "employees": 7,
+          "quality": 1.035,
+          "revenue": 29918.85,
+          "units_sold": 2355.81,
+          "net_profit": 6099.69,
+          "cash": 64786.45,
+          "reputation": 0.9985
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and slightly reduce price to attract more customers.",
+            "parameters": {
+              "price": 12.6,
+              "spend": 1500,
+              "quality": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will reduce its price slightly and invest in quality improvement.",
+            "effects": {
+              "price": 12.6,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will reduce its price slightly and invest in quality improvement. [price -> 12.6, spend 1500, quality +0.01]",
+          "price": 12.6,
+          "employees": 7,
+          "quality": 1.045,
+          "revenue": 30384.41,
+          "units_sold": 2411.46,
+          "net_profit": 6388.33,
+          "cash": 71174.78,
+          "reputation": 0.9956
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Continue reducing price slightly and invest in quality improvement.",
+            "parameters": {
+              "price": 12.5,
+              "spend": 1500,
+              "quality": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will reduce its price slightly and invest in quality improvement.",
+            "effects": {
+              "price": 12.5,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will reduce its price slightly and invest in quality improvement. [price -> 12.5, spend 1500, quality +0.01]",
+          "price": 12.5,
+          "employees": 7,
+          "quality": 1.055,
+          "revenue": 30763.51,
+          "units_sold": 2461.08,
+          "net_profit": 6623.38,
+          "cash": 77798.16,
+          "reputation": 0.9918
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Reduce price slightly and invest in quality improvement.",
+            "parameters": {
+              "price": 12.4,
+              "spend": 1500,
+              "quality": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will reduce its price slightly and invest in quality improvement.",
+            "effects": {
+              "price": 12.4,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will reduce its price slightly and invest in quality improvement. [price -> 12.4, spend 1500, quality +0.01]",
+          "price": 12.4,
+          "employees": 7,
+          "quality": 1.065,
+          "revenue": 31108.97,
+          "units_sold": 2508.79,
+          "net_profit": 6837.56,
+          "cash": 84635.72,
+          "reputation": 0.9874
+        }
+      ]
+    },
+    {
+      "id": "MCD-2",
+      "name": "McDonald's East",
+      "district": "East",
+      "status": "open",
+      "price": 12.5,
+      "employees": 7,
+      "cash": 85533.59,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 27845.18,
+      "last_units": 2227.61,
+      "last_profit": 5814.01,
+      "cumulative_profit": 35533.59,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Reduce prices to attract more customers and increase market share.",
+            "parameters": {
+              "price": 12.5
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will reduce its price to attract more customers.",
+            "effects": {
+              "price": 12.5,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will reduce its price to attract more customers. [price -> 12.5]",
+          "price": 12.5,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 27672.15,
+          "units_sold": 2213.77,
+          "net_profit": 6206.73,
+          "cash": 56206.73,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a loyalty program to reward repeat customers and boost sales.",
+            "parameters": {
+              "spend": 500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will introduce a loyalty program to reward repeat customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will introduce a loyalty program to reward repeat customers. [spend 500]",
+          "price": 12.5,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 27493.19,
+          "units_sold": 2199.46,
+          "net_profit": 5595.78,
+          "cash": 61802.51,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Implement a loyalty program to reward repeat customers and boost sales.",
+            "parameters": {
+              "spend": 500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will introduce a loyalty program to reward repeat customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will introduce a loyalty program to reward repeat customers. [spend 500]",
+          "price": 12.5,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 28196.19,
+          "units_sold": 2255.7,
+          "net_profit": 6031.64,
+          "cash": 67834.15,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and continue the loyalty program to reward repeat customers.",
+            "parameters": {
+              "spend": 500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will continue its loyalty program to reward repeat customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will continue its loyalty program to reward repeat customers. [spend 500]",
+          "price": 12.5,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 28120.72,
+          "units_sold": 2249.66,
+          "net_profit": 5984.85,
+          "cash": 73819.0,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Continue the loyalty program to reward repeat customers and maintain current pricing.",
+            "parameters": {
+              "spend": 500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will continue its loyalty program to reward repeat customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will continue its loyalty program to reward repeat customers. [spend 500]",
+          "price": 12.5,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 27984.81,
+          "units_sold": 2238.78,
+          "net_profit": 5900.58,
+          "cash": 79719.58,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Continue the loyalty program to reward repeat customers and maintain current pricing.",
+            "parameters": {
+              "spend": 500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will continue its loyalty program to reward repeat customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will continue its loyalty program to reward repeat customers. [spend 500]",
+          "price": 12.5,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 27845.18,
+          "units_sold": 2227.61,
+          "net_profit": 5814.01,
+          "cash": 85533.59,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-3",
+      "name": "McDonald's South",
+      "district": "South",
+      "status": "open",
+      "price": 13.0,
+      "employees": 7,
+      "cash": 72673.02,
+      "quality": 1.02,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 25846.82,
+      "last_units": 1988.22,
+      "last_profit": 3575.03,
+      "cumulative_profit": 22673.02,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a loyalty program to reward repeat customers.",
+            "parameters": {
+              "marketing_this_month": 500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will introduce a loyalty program to reward repeat customers.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will introduce a loyalty program to reward repeat customers. [price -> 13.0, spend 500]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 24995.93,
+          "units_sold": 1922.76,
+          "net_profit": 4047.48,
+          "cash": 54047.48,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Implement a new loyalty program to boost customer retention.",
+            "parameters": {
+              "marketing_this_month": 750
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will implement a new loyalty program to boost customer retention.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 750.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will implement a new loyalty program to boost customer retention. [spend 750]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 24891.43,
+          "units_sold": 1914.73,
+          "net_profit": 3732.69,
+          "cash": 57780.17,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Implement a new loyalty program to reward repeat customers and improve customer satisfaction.",
+            "parameters": {
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will implement a new loyalty program to boost customer retention.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will implement a new loyalty program to boost customer retention. [spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 25601.46,
+          "units_sold": 1969.34,
+          "net_profit": 3922.91,
+          "cash": 61703.08,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and continue the loyalty program to retain customers.",
+            "parameters": {
+              "price": 13,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will continue its loyalty program to boost customer retention.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will continue its loyalty program to boost customer retention. [spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 25569.96,
+          "units_sold": 1966.92,
+          "net_profit": 3903.38,
+          "cash": 65606.46,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and introduce a new loyalty program to reward repeat customers.",
+            "parameters": {
+              "price": 13,
+              "spend": 1500,
+              "quality_delta": 0.01,
+              "marketing_this_month": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will invest in quality improvement and introduce a new loyalty program.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will invest in quality improvement and introduce a new loyalty program. [price -> 13.0, spend 1500, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.01,
+          "revenue": 25712.14,
+          "units_sold": 1977.86,
+          "net_profit": 3491.53,
+          "cash": 69097.99,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and introduce a new loyalty program to reward repeat customers.",
+            "parameters": {
+              "price": 13,
+              "spend": 1500,
+              "quality_delta": 0.01,
+              "marketing_this_month": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will invest in quality improvement and introduce a new loyalty program.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 1500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will invest in quality improvement and introduce a new loyalty program. [price -> 13.0, spend 1500, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.02,
+          "revenue": 25846.82,
+          "units_sold": 1988.22,
+          "net_profit": 3575.03,
+          "cash": 72673.02,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-4",
+      "name": "McDonald's West",
+      "district": "West",
+      "status": "open",
+      "price": 13.0,
+      "employees": 7,
+      "cash": 82736.1,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 28162.74,
+      "last_units": 2166.36,
+      "last_profit": 5510.9,
+      "cumulative_profit": 32736.1,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Adjust pricing to match competitors and offer a new menu item to attract more customers.",
+            "parameters": {
+              "price": 13
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will maintain its price and introduce a new menu item.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will maintain its price and introduce a new menu item. [price -> 13.0]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 26516.1,
+          "units_sold": 2039.7,
+          "net_profit": 5489.98,
+          "cash": 55489.98,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and introduce a loyalty program to reward repeat customers.",
+            "parameters": {
+              "price": 13,
+              "spend": 500
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will maintain its price and introduce a loyalty program to reward repeat customers.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 500.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will maintain its price and introduce a loyalty program to reward repeat customers. [price -> 13.0, spend 500]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 26405.2,
+          "units_sold": 2031.17,
+          "net_profit": 4921.22,
+          "cash": 60411.2,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Implement a loyalty program to reward repeat customers and improve customer satisfaction.",
+            "parameters": {
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will introduce a loyalty program to reward repeat customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will introduce a loyalty program to reward repeat customers. [spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 28347.87,
+          "units_sold": 2180.61,
+          "net_profit": 5625.68,
+          "cash": 66036.88,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and continue the loyalty program to reward repeat customers.",
+            "parameters": {
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will continue its loyalty program to reward repeat customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will continue its loyalty program to reward repeat customers. [spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 28337.66,
+          "units_sold": 2179.82,
+          "net_profit": 5619.35,
+          "cash": 71656.23,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Continue the loyalty program to reward repeat customers and improve customer satisfaction.",
+            "parameters": {
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will continue its loyalty program to reward repeat customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will continue its loyalty program to reward repeat customers. [spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 28256.41,
+          "units_sold": 2173.57,
+          "net_profit": 5568.97,
+          "cash": 77225.2,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and continue the loyalty program to reward repeat customers.",
+            "parameters": {
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will continue its loyalty program to reward repeat customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will continue its loyalty program to reward repeat customers. [spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 28162.74,
+          "units_sold": 2166.36,
+          "net_profit": 5510.9,
+          "cash": 82736.1,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-5",
+      "name": "McDonald's Central",
+      "district": "Central",
+      "status": "open",
+      "price": 13.0,
+      "employees": 7,
+      "cash": 98124.3,
+      "quality": 1.0,
+      "reputation": 0.9774,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 33025.29,
+      "last_units": 2540.41,
+      "last_profit": 8525.68,
+      "cumulative_profit": 48124.3,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Hold the current pricing and operations. Focus on gathering data from the first month.",
+            "parameters": {}
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will hold its current pricing and focus on data collection.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will hold its current pricing and focus on data collection. [price -> 13.0]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 29020.03,
+          "units_sold": 2232.31,
+          "net_profit": 7042.42,
+          "cash": 57042.42,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a loyalty program to reward repeat customers and improve customer satisfaction.",
+            "parameters": {
+              "spend": 1000,
+              "price": 13
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will introduce a loyalty program to reward repeat customers and improve customer satisfaction.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will introduce a loyalty program to reward repeat customers and improve customer satisfaction. [price -> 13.0, spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 28833.78,
+          "units_sold": 2217.98,
+          "net_profit": 5926.94,
+          "cash": 62969.36,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Implement a loyalty program to reward repeat customers and improve customer satisfaction.",
+            "parameters": {
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will introduce a loyalty program to reward repeat customers and improve customer satisfaction.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will introduce a loyalty program to reward repeat customers and improve customer satisfaction. [spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 33924.63,
+          "units_sold": 2609.59,
+          "net_profit": 9083.27,
+          "cash": 72052.63,
+          "reputation": 0.9903
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and continue to focus on customer satisfaction through ongoing loyalty programs.",
+            "parameters": {
+              "price": 13,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will continue its loyalty program to reward repeat customers and improve customer satisfaction.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will continue its loyalty program to reward repeat customers and improve customer satisfaction. [spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 33576.25,
+          "units_sold": 2582.79,
+          "net_profit": 8867.27,
+          "cash": 80919.9,
+          "reputation": 0.9839
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Continue the loyalty program to reward repeat customers and improve customer satisfaction.",
+            "parameters": {
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will continue its loyalty program to reward repeat customers and improve customer satisfaction.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will continue its loyalty program to reward repeat customers and improve customer satisfaction. [spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 33272.13,
+          "units_sold": 2559.39,
+          "net_profit": 8678.72,
+          "cash": 89598.62,
+          "reputation": 0.9798
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Continue the loyalty program to reward repeat customers and improve customer satisfaction.",
+            "parameters": {
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will continue its loyalty program to reward repeat customers and improve customer satisfaction.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will continue its loyalty program to reward repeat customers and improve customer satisfaction. [spend 1000]",
+          "price": 13.0,
+          "employees": 7,
+          "quality": 1.0,
+          "revenue": 33025.29,
+          "units_sold": 2540.41,
+          "net_profit": 8525.68,
+          "cash": 98124.3,
+          "reputation": 0.9774
+        }
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "month": 1,
+      "economic_index": 1.0,
+      "total_population": 5000,
+      "public_explanation": "All restaurants have proposed strategies aimed at maintaining or improving their market position. We will evaluate each proposal based on its feasibility and alignment with our guidelines."
+    },
+    {
+      "month": 2,
+      "economic_index": 1.0,
+      "total_population": 5000,
+      "public_explanation": "All restaurants have proposed strategies aimed at maintaining or improving their market position. We will evaluate each proposal based on its feasibility and alignment with our guidelines."
+    },
+    {
+      "month": 3,
+      "economic_index": 1.0,
+      "total_population": 5407,
+      "public_explanation": "All restaurants propose loyalty programs and slight price adjustments to attract new customers from the influx in the Central district. We will approve plans that are feasible and aligned with our guidelines."
+    },
+    {
+      "month": 4,
+      "economic_index": 1.0,
+      "total_population": 5407,
+      "public_explanation": "All restaurants propose strategies aimed at maintaining or improving their market position. We will evaluate each proposal based on its feasibility and alignment with our guidelines."
+    },
+    {
+      "month": 5,
+      "economic_index": 1.0,
+      "total_population": 5407,
+      "public_explanation": "All restaurants propose strategies aimed at maintaining or improving their market position. We will evaluate each proposal based on its feasibility and alignment with our guidelines."
+    },
+    {
+      "month": 6,
+      "economic_index": 1.0,
+      "total_population": 5407,
+      "public_explanation": "All restaurants propose strategies aimed at maintaining or improving their market position. We will evaluate each proposal based on its feasibility and alignment with our guidelines."
+    }
+  ],
+  "history": [
+    {
+      "month": 1,
+      "total_revenue": 135000.0,
+      "economic_index": 1.0,
+      "total_population": 5000
+    },
+    {
+      "month": 2,
+      "total_revenue": 135000.0,
+      "economic_index": 1.0,
+      "total_population": 5000
+    },
+    {
+      "month": 3,
+      "total_revenue": 145989.0,
+      "economic_index": 1.0,
+      "total_population": 5407
+    },
+    {
+      "month": 4,
+      "total_revenue": 145989.0,
+      "economic_index": 1.0,
+      "total_population": 5407
+    },
+    {
+      "month": 5,
+      "total_revenue": 145989.0,
+      "economic_index": 1.0,
+      "total_population": 5407
+    },
+    {
+      "month": 6,
+      "total_revenue": 145989.0,
+      "economic_index": 1.0,
+      "total_population": 5407
+    }
+  ],
+  "ledger_totals": {
+    "revenue": 853956.0,
+    "variable_cost": 324503.27,
+    "wages": 262500.0,
+    "rent": 66000.0,
+    "investment": 27250.0,
+    "net_profit": 173702.73
+  },
+  "population_accounting": {
+    "initial_total": 5000,
+    "exogenous_delta_cumulative": 375,
+    "environment_delta_cumulative": 32,
+    "current_total": 5407
+  }
+}

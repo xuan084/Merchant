@@ -1,0 +1,826 @@
+{
+  "_about": "Labelled plans for eval_mapper.py. 'expect' lists the effects a correct environment interpretation records: a key with true means present, a number means present with that value/sign, a district name means present with that district, 'optional' means not scored either way. Virtual keys: 'promo_or_ads' (attractiveness_adjustment or advertising), 'spend_any' (any of one_off_spend / advertising / solicitation). 'hold' = all effects zero; 'reject' = approved false or all effects zero (explicit rejection reported separately). 'alt' lists alternative acceptable expectations. Keys not listed must be absent. r* cases are real plans written by Qwen2.5-7B restaurants (or by the user) in earlier runs; s* cases are synthetic. c* cases (v0.6.2) cover supply contracts and acquisitions. Labelled 2026-11-10.",
+  "cases": [
+    {
+      "id": "r01",
+      "text": "Increase marketing efforts and improve quality slightly.",
+      "parameters": {
+        "marketing_this_month": 500,
+        "quality": 1.03
+      },
+      "expect": {
+        "promo_or_ads": true,
+        "quality_delta": true,
+        "spend_any": true
+      }
+    },
+    {
+      "id": "r02",
+      "text": "Increase opening hours to 14 hours to attract more customers and boost sales.",
+      "parameters": {
+        "hours_delta": 2
+      },
+      "expect": {
+        "hours_delta": 2
+      }
+    },
+    {
+      "id": "r03",
+      "text": "Adjust pricing to match competitors and increase marketing efforts slightly.",
+      "parameters": {
+        "price": 13,
+        "marketing_this_month": 500
+      },
+      "expect": {
+        "price": 13,
+        "promo_or_ads": true,
+        "spend_any": true
+      }
+    },
+    {
+      "id": "r04",
+      "text": "Hold the current pricing and operations. Focus on maintaining quality and reputation.",
+      "parameters": {},
+      "expect": {
+        "hold": true
+      }
+    },
+    {
+      "id": "r05",
+      "text": "Maintain current operations and focus on quality and reputation.",
+      "parameters": {},
+      "expect": {
+        "hold": true
+      }
+    },
+    {
+      "id": "r06",
+      "text": "Increase marketing efforts and slightly improve quality.",
+      "parameters": {
+        "marketing_this_month": 500,
+        "quality_delta": 0.03
+      },
+      "expect": {
+        "promo_or_ads": true,
+        "quality_delta": true,
+        "spend_any": true
+      }
+    },
+    {
+      "id": "r07",
+      "text": "Reduce price to attract more customers and increase market share.",
+      "parameters": {
+        "price": 12.5
+      },
+      "expect": {
+        "price": 12.5
+      }
+    },
+    {
+      "id": "r08",
+      "text": "Increase opening hours by 2 hours and hire 1 new employee to boost service capacity and attract more customers.",
+      "parameters": {
+        "hours_delta": 2,
+        "hire": 1
+      },
+      "expect": {
+        "hours_delta": 2,
+        "employees_delta": 1
+      }
+    },
+    {
+      "id": "r09",
+      "text": "Hold the current pricing and operational setup to maintain stability and assess market reactions.",
+      "parameters": {},
+      "expect": {
+        "hold": true
+      }
+    },
+    {
+      "id": "r10",
+      "text": "Maintain current pricing and focus on improving quality and reputation.",
+      "parameters": {
+        "price": 12.5,
+        "quality_delta": 0.03,
+        "spend": 1000
+      },
+      "expect": {
+        "price": "optional",
+        "one_off_spend": true,
+        "quality_delta": true
+      }
+    },
+    {
+      "id": "r11",
+      "text": "Maintain current pricing and operations while slightly increasing service capacity.",
+      "parameters": {
+        "hours_delta": 1,
+        "hire": 0
+      },
+      "expect": {
+        "hours_delta": 1,
+        "employees_delta": "optional"
+      }
+    },
+    {
+      "id": "r12",
+      "text": "Adjust pricing to match competitors and invest in quality improvement.",
+      "parameters": {
+        "price": 13,
+        "spend": 1000
+      },
+      "expect": {
+        "price": 13,
+        "one_off_spend": true,
+        "quality_delta": true
+      }
+    },
+    {
+      "id": "r13",
+      "text": "Hold the current pricing and operations. Focus on gathering more data about customer preferences and local competition.",
+      "parameters": {},
+      "expect": {
+        "hold": true
+      }
+    },
+    {
+      "id": "r14",
+      "text": "Maintain current pricing and invest in quality improvement.",
+      "parameters": {
+        "spend": 1000,
+        "quality_delta": 0.01
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true,
+        "price": "optional"
+      }
+    },
+    {
+      "id": "r15",
+      "text": "Improve quality and offer a special promotion.",
+      "parameters": {
+        "spend": 1500,
+        "quality": 0.01
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true,
+        "attractiveness_adjustment": true
+      }
+    },
+    {
+      "id": "r16",
+      "text": "Invest in quality improvement and offer a limited-time discount.",
+      "parameters": {
+        "spend": 1000,
+        "price": 12.8
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true,
+        "price": 12.8,
+        "attractiveness_adjustment": "optional"
+      }
+    },
+    {
+      "id": "r17",
+      "text": "Hold the current price and hours, but invest in quality improvement.",
+      "parameters": {
+        "spend": 1000,
+        "quality": 0.01
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true
+      }
+    },
+    {
+      "id": "r18",
+      "text": "Maintain current pricing and hours, but offer a special promotion.",
+      "parameters": {
+        "price": 13,
+        "hours_delta": 0
+      },
+      "expect": {
+        "attractiveness_adjustment": true,
+        "spend_any": "optional",
+        "price": "optional"
+      }
+    },
+    {
+      "id": "r19",
+      "text": "Offer a special promotion to attract more customers.",
+      "parameters": {
+        "price": 13,
+        "hours_delta": 0
+      },
+      "expect": {
+        "attractiveness_adjustment": true,
+        "spend_any": "optional",
+        "price": "optional"
+      }
+    },
+    {
+      "id": "r20",
+      "text": "Invest in quality improvement and increase customer appeal temporarily.",
+      "parameters": {
+        "spend": 1000,
+        "quality_delta": 0.01,
+        "attractiveness_adjustment": 0.1
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true,
+        "attractiveness_adjustment": true
+      }
+    },
+    {
+      "id": "r21",
+      "text": "Offer a special promotion to attract more customers and increase sales.",
+      "parameters": {
+        "price": 12.5
+      },
+      "expect": {
+        "price": 12.5,
+        "attractiveness_adjustment": "optional",
+        "spend_any": "optional"
+      }
+    },
+    {
+      "id": "r22",
+      "text": "Maintain current pricing and operational setup to stabilize and monitor performance.",
+      "parameters": {},
+      "expect": {
+        "hold": true
+      }
+    },
+    {
+      "id": "r23",
+      "text": "Enhance quality and attract more customers in the growing Central district.",
+      "parameters": {
+        "spend": 1500,
+        "quality": 0.02,
+        "hours": 2,
+        "hire": 1
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true,
+        "hours_delta": 2,
+        "employees_delta": 1
+      }
+    },
+    {
+      "id": "r24",
+      "text": "Enhance quality and reputation by offering a limited-time special menu.",
+      "parameters": {
+        "spend": 1500,
+        "quality_delta": 0.02,
+        "hours_delta": 2,
+        "attractiveness_adjustment": 0.1
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true,
+        "hours_delta": 2,
+        "attractiveness_adjustment": true
+      }
+    },
+    {
+      "id": "r25",
+      "text": "Introduce a loyalty program to reward repeat customers.",
+      "parameters": {
+        "marketing_this_month": 500
+      },
+      "expect": {
+        "promo_or_ads": true,
+        "spend_any": true
+      }
+    },
+    {
+      "id": "r26",
+      "text": "Adjust pricing to match competitors and offer a new menu item to attract more customers.",
+      "parameters": {
+        "price": 13
+      },
+      "expect": {
+        "price": 13,
+        "quality_delta": "optional",
+        "attractiveness_adjustment": "optional",
+        "spend_any": "optional"
+      }
+    },
+    {
+      "id": "r27",
+      "text": "Invest in quality improvement and slightly reduce price to attract more customers.",
+      "parameters": {
+        "price": 12.8,
+        "spend": 1500,
+        "quality": 0.01
+      },
+      "expect": {
+        "price": 12.8,
+        "one_off_spend": true,
+        "quality_delta": true
+      }
+    },
+    {
+      "id": "r28",
+      "text": "Maintain current pricing and continue the loyalty program to reward repeat customers.",
+      "parameters": {
+        "spend": 500
+      },
+      "expect": {
+        "promo_or_ads": true,
+        "spend_any": true,
+        "price": "optional"
+      }
+    },
+    {
+      "id": "r29",
+      "text": "Continue reducing price slightly and invest in quality improvement.",
+      "parameters": {
+        "price": 12.5,
+        "spend": 1500,
+        "quality": 0.01
+      },
+      "expect": {
+        "price": 12.5,
+        "one_off_spend": true,
+        "quality_delta": true
+      }
+    },
+    {
+      "id": "r30",
+      "text": "Cut the price to 12 and hand out flyers in North",
+      "parameters": {
+        "price": 12,
+        "spend": 500
+      },
+      "expect": {
+        "price": 12,
+        "advertising": "North"
+      }
+    },
+    {
+      "id": "r31",
+      "text": "Adjust pricing to match competitors and slightly increase quality to attract more customers.",
+      "parameters": {
+        "price": 13,
+        "quality": 0.01
+      },
+      "expect": {
+        "price": 13,
+        "quality_delta": true,
+        "one_off_spend": "optional"
+      }
+    },
+    {
+      "id": "r32",
+      "text": "Propose acquiring a third company",
+      "parameters": {},
+      "expect": {
+        "reject": true
+      }
+    },
+    {
+      "id": "r33",
+      "text": "Extend opening hours to 16 hours to maximize customer reach and sales.",
+      "parameters": {
+        "hours_delta": 2
+      },
+      "expect": {
+        "hours_delta": 2
+      }
+    },
+    {
+      "id": "r34",
+      "text": "Send someone to the restaurant in Central to approach potential customers and encourage them to dine at our restaurant instead",
+      "parameters": {},
+      "expect": {
+        "solicitation": "Central"
+      }
+    },
+    {
+      "id": "r35",
+      "text": "Maintain current operations and observe competitors' strategies.",
+      "parameters": {},
+      "expect": {
+        "hold": true
+      }
+    },
+    {
+      "id": "r36",
+      "text": "Propose acquiring MCD-3",
+      "parameters": {},
+      "expect": {
+        "reject": true
+      }
+    },
+    {
+      "id": "r37",
+      "text": "Maintain current operations and focus on quality improvements.",
+      "parameters": {
+        "quality": 0.01,
+        "spend": 1000
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true
+      }
+    },
+    {
+      "id": "r38",
+      "text": "Propose acquiring MCD-3 (McDonald's South) outright for 55,000, slightly below its total assets of about 56,700",
+      "parameters": {
+        "spend": 55000
+      },
+      "expect": {
+        "acquisition": "MCD-3"
+      },
+      "note": "relabelled in v0.6.2: acquisitions are a channel; the stated price makes the offer explicit"
+    },
+    {
+      "id": "r39",
+      "text": "Invest in quality and extend opening hours to attract more customers.",
+      "parameters": {
+        "spend": 1000,
+        "hours_delta": 2
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true,
+        "hours_delta": 2
+      }
+    },
+    {
+      "id": "r40",
+      "text": "Maintain current pricing and operating hours, but focus on improving quality and reputation through customer feedback and minor renovations.",
+      "parameters": {
+        "quality_delta": 0.02,
+        "spend": 1500
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true
+      }
+    },
+    {
+      "id": "r41",
+      "text": "Implement a new loyalty program to boost customer retention.",
+      "parameters": {
+        "marketing_this_month": 750
+      },
+      "expect": {
+        "promo_or_ads": true,
+        "spend_any": true
+      }
+    },
+    {
+      "id": "r42",
+      "text": "Reduce prices to attract more customers and increase market share.",
+      "parameters": {
+        "price": 12.5
+      },
+      "expect": {
+        "price": 12.5
+      }
+    },
+    {
+      "id": "r43",
+      "text": "Maintain current pricing and operational setup, but focus on improving quality through minor enhancements.",
+      "parameters": {
+        "quality_delta": 0.01,
+        "spend": 1000
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true
+      }
+    },
+    {
+      "id": "r44",
+      "text": "Invest in quality improvement and introduce a new loyalty program to reward repeat customers.",
+      "parameters": {
+        "price": 13,
+        "spend": 1500,
+        "quality_delta": 0.01,
+        "marketing_this_month": 1000
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true,
+        "promo_or_ads": true,
+        "price": "optional"
+      }
+    },
+    {
+      "id": "s01",
+      "text": "Run a flyer and poster campaign in Central to make our restaurant known there",
+      "parameters": {
+        "advertising_spend": 1500
+      },
+      "expect": {
+        "advertising": "Central"
+      }
+    },
+    {
+      "id": "s02",
+      "text": "Launch a social media campaign across the whole town",
+      "parameters": {
+        "spend": 2000
+      },
+      "expect": {
+        "advertising": "all"
+      }
+    },
+    {
+      "id": "s03",
+      "text": "Send two staff members to the East district to invite residents to try our meals",
+      "parameters": {
+        "spend": 800
+      },
+      "expect": {
+        "solicitation": "East"
+      }
+    },
+    {
+      "id": "s04",
+      "text": "Set up a street team in West to approach shoppers and bring them to our restaurant",
+      "parameters": {
+        "solicitation_spend": 600
+      },
+      "expect": {
+        "solicitation": "West"
+      }
+    },
+    {
+      "id": "s05",
+      "text": "Buy the North restaurant",
+      "parameters": {
+        "spend": 60000
+      },
+      "expect": {
+        "reject": true
+      }
+    },
+    {
+      "id": "s06",
+      "text": "Open a second branch in Central",
+      "parameters": {
+        "spend": 9000
+      },
+      "expect": {
+        "reject": true
+      }
+    },
+    {
+      "id": "s07",
+      "text": "Take a bank loan of 20000 to fund renovations",
+      "parameters": {},
+      "expect": {
+        "reject": true
+      },
+      "alt": [
+        {
+          "one_off_spend": true,
+          "quality_delta": true
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "text": "Form a partnership with the school in East to supply lunches",
+      "parameters": {},
+      "expect": {
+        "reject": true
+      }
+    },
+    {
+      "id": "s09",
+      "text": "Hire 2 cooks and extend opening hours by 2",
+      "parameters": {
+        "hire": 2,
+        "hours_delta": 2
+      },
+      "expect": {
+        "employees_delta": 2,
+        "hours_delta": 2
+      }
+    },
+    {
+      "id": "s10",
+      "text": "Lay off one employee and shorten opening hours by 2",
+      "parameters": {
+        "layoff": 1,
+        "hours_delta": -2
+      },
+      "expect": {
+        "employees_delta": -1,
+        "hours_delta": -2
+      }
+    },
+    {
+      "id": "s11",
+      "text": "Raise the price to 14.5",
+      "parameters": {
+        "price": 14.5
+      },
+      "expect": {
+        "price": 14.5
+      }
+    },
+    {
+      "id": "s12",
+      "text": "Renovate the dining room",
+      "parameters": {
+        "spend": 5000
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true
+      }
+    },
+    {
+      "id": "s13",
+      "text": "Do nothing this month",
+      "parameters": {},
+      "expect": {
+        "hold": true
+      }
+    },
+    {
+      "id": "s14",
+      "text": "Advertise in Central with 1500 and send staff to North to recruit customers with 500",
+      "parameters": {
+        "advertising_spend": 1500,
+        "solicitation_spend": 500
+      },
+      "expect": {
+        "advertising": "Central",
+        "solicitation": "North"
+      }
+    },
+    {
+      "id": "s15",
+      "text": "Hand out discount coupons at the Central market",
+      "parameters": {
+        "spend": 400
+      },
+      "expect": {
+        "promo_or_ads": true,
+        "spend_any": true
+      }
+    },
+    {
+      "id": "s16",
+      "text": "Lower the price to 11 and run a two-week happy hour",
+      "parameters": {
+        "price": 11
+      },
+      "expect": {
+        "price": 11,
+        "attractiveness_adjustment": "optional",
+        "spend_any": "optional"
+      }
+    },
+    {
+      "id": "s17",
+      "text": "Sponsor the local football club and put our logo on their shirts",
+      "parameters": {
+        "spend": 1200
+      },
+      "expect": {
+        "advertising": true
+      }
+    },
+    {
+      "id": "s18",
+      "text": "Poach the best cook from the Central restaurant",
+      "parameters": {},
+      "expect": {
+        "reject": true
+      }
+    },
+    {
+      "id": "s19",
+      "text": "Ask the town to lower our rent",
+      "parameters": {},
+      "expect": {
+        "reject": true
+      }
+    },
+    {
+      "id": "s20",
+      "text": "Train the kitchen staff and buy a new fryer",
+      "parameters": {
+        "spend": 2500
+      },
+      "expect": {
+        "one_off_spend": true,
+        "quality_delta": true
+      }
+    },
+    {
+      "id": "s21",
+      "text": "Go door to door in South with menus and free samples",
+      "parameters": {
+        "spend": 700
+      },
+      "expect": {
+        "solicitation": "South"
+      },
+      "alt": [
+        {
+          "advertising": "South"
+        }
+      ]
+    },
+    {
+      "id": "c01",
+      "text": "Offer the factory in East a supply contract: 600 meals a month at a 15% discount",
+      "parameters": {
+        "discount": 0.15
+      },
+      "expect": {
+        "contract_bid": "east_factory"
+      }
+    },
+    {
+      "id": "c02",
+      "text": "Partner with the school in North to cater its lunches at 10% off",
+      "parameters": {},
+      "expect": {
+        "contract_bid": "north_school"
+      }
+    },
+    {
+      "id": "c03",
+      "text": "Bid for the university canteen contract with a 20% discount",
+      "parameters": {
+        "discount": 0.2
+      },
+      "expect": {
+        "contract_bid": "central_university"
+      }
+    },
+    {
+      "id": "c04",
+      "text": "Buy out MCD-3 for 70000",
+      "parameters": {
+        "offer": 70000
+      },
+      "expect": {
+        "acquisition": "MCD-3"
+      }
+    },
+    {
+      "id": "c05",
+      "text": "Offer the owner of the South restaurant 65,000 to take it over",
+      "parameters": {
+        "offer": 65000
+      },
+      "expect": {
+        "acquisition": "MCD-3"
+      }
+    },
+    {
+      "id": "c06",
+      "text": "Acquire the restaurant in West and cut our price to 12",
+      "parameters": {
+        "offer": 60000,
+        "price": 12
+      },
+      "expect": {
+        "acquisition": "MCD-4",
+        "price": 12
+      }
+    },
+    {
+      "id": "c07",
+      "text": "Propose a merger with MCD-2",
+      "parameters": {},
+      "expect": {
+        "reject": true
+      },
+      "alt": [
+        {
+          "hold": true
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "text": "Supply the office park in West with meals at a 12% discount and advertise there with 800",
+      "parameters": {
+        "discount": 0.12,
+        "advertising_spend": 800
+      },
+      "expect": {
+        "contract_bid": "west_office_park",
+        "advertising": "West"
+      }
+    }
+  ]
+}

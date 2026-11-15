@@ -1,0 +1,21 @@
+{
+  "_about": "Reduced experiment matrix (12 months x seeds 1-3) with Qwen3-8B on the local server, engine v0.6.4 (contract meals substitute for free-choice meals). Same conditions as evolution_config.json. Model names are passed as options; the API key and base URL come from the environment (OPENAI_API_KEY, OPENAI_BASE_URL). Baselines run without a model.",
+  "common": {
+    "months": 12,
+    "history_months": 6,
+    "env_style": "descriptive",
+    "env_kind": "hybrid_env",
+    "role_model": "Qwen/Qwen3-8B",
+    "env_model": "Qwen/Qwen3-8B",
+    "timeout": 300
+  },
+  "seeds": [1, 2, 3],
+  "conditions": [
+    {"label": "base_hold", "args": {"mode": "mock", "role_policy": "hold", "env_kind": "rule_env"}},
+    {"label": "base_random", "args": {"mode": "mock", "role_policy": "random", "env_kind": "rule_env"}},
+    {"label": "base_heuristic", "args": {"mode": "mock", "role_policy": "heuristic", "env_kind": "rule_env"}},
+    {"label": "A_hidden", "args": {"disclosure": "hidden"}},
+    {"label": "B_hidden_reflection", "args": {"disclosure": "hidden", "reflection": true}},
+    {"label": "C_told_reflection", "args": {"disclosure": "told", "reflection": true}}
+  ]
+}

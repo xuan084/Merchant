@@ -1,0 +1,61 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.,"hours +2, advertising Central 1500",4508.6,5923.13,-1414.53,-7176.58,4,
+1,MCD-2,executed,Launch a targeted advertising campaign in the East district and increase opening hours to attract more customers.,"hours +2, advertising East 1500",5547.43,6301.18,-753.75,-3374.03,4,
+1,MCD-3,executed,Launch a targeted advertising campaign in the South district and increase opening hours to attract more customers.,"hours +2, advertising South 1500",3953.76,5054.0,-1100.24,-5490.89,4,
+1,MCD-4,executed,Launch a targeted advertising campaign in the West district and increase opening hours to attract more customers.,"hours +2, advertising West 1500",4988.67,5907.37,-918.7,-4074.17,4,
+1,MCD-5,executed,Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.,"hours +2, advertising Central 1500",7173.24,7594.51,-421.27,-1493.22,4,
+2,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.,"hours +2, advertising Central 1500",4888.02,6769.47,-1881.45,-8893.69,4,
+2,MCD-2,executed,Launch a targeted advertising campaign in the East district and increase opening hours to attract more customers.,"hours +2, advertising East 1500",6614.23,8134.99,-1520.76,-4489.53,4,
+2,MCD-3,executed,Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.,"hours +2, advertising Central 1500",4348.59,6390.39,-2041.8,-5574.78,4,
+2,MCD-4,executed,Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.,"hours +2, advertising Central 1500",6020.5,7424.67,-1404.17,-4555.82,4,
+2,MCD-5,executed,Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.,"hours +2, advertising Central 1500",7736.3,9074.89,-1338.59,-2926.98,4,
+3,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.,"hours +2, advertising Central 1500",7575.3,9456.73,-1881.43,-10384.41,4,
+3,MCD-2,executed,Launch a targeted advertising campaign in the East district and increase opening hours to attract more customers.,"hours +2, advertising East 1500",9671.72,11226.54,-1554.82,-2827.78,4,
+3,MCD-3,executed,Launch a targeted advertising campaign in the South district and increase opening hours to attract more customers.,"hours +2, advertising South 1500",7640.4,8923.54,-1283.14,-4303.58,4,
+3,MCD-4,executed,Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.,"hours +2, advertising Central 1500",8671.92,10407.66,-1735.74,-4974.07,4,
+3,MCD-5,executed,Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.,"hours +2, advertising Central 1500",11083.13,12459.99,-1376.86,-1915.1,4,
+4,MCD-1,rejected_by_engine,Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.,no change,9176.59,9176.59,0.0,0.0,4,no action to value
+4,MCD-2,rejected_by_engine,Launch a targeted advertising campaign in the East district and increase opening hours to attract more customers.,no change,10671.43,10671.43,0.0,0.0,4,no action to value
+4,MCD-3,rejected_by_engine,Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.,no change,8821.64,8821.64,0.0,0.0,4,no action to value
+4,MCD-4,rejected_by_engine,Launch a targeted advertising campaign in the Central district and increase opening hours to attract more customers.,no change,9934.98,9934.98,0.0,0.0,4,no action to value
+4,MCD-5,rejected_by_engine,Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.,no change,12378.0,12378.0,0.0,0.0,4,no action to value
+5,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and custom,"staff +1, advertising Central 1500",6377.67,8964.85,-2587.18,-19944.1,4,
+5,MCD-2,executed,Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and aware,advertising East 1500,9948.64,10248.46,-299.82,1484.33,4,
+5,MCD-3,rejected_by_engine,Launch a targeted advertising campaign in the South district and increase opening hours to attract more customers.,no change,8278.07,8278.07,0.0,0.0,4,no action to value
+5,MCD-4,rejected_by_engine,Launch a targeted advertising campaign in the South district and increase opening hours to attract more customers.,no change,9520.32,9520.32,0.0,0.0,4,no action to value
+5,MCD-5,rejected_by_engine,Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.,no change,11734.92,11734.92,0.0,0.0,4,no action to value
+6,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and custom,"staff +1, advertising Central 1500",4544.62,7309.74,-2765.12,-20666.31,4,
+6,MCD-2,executed,Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and aware,advertising East 1500,9796.81,10405.37,-608.56,460.32,4,
+6,MCD-3,executed,Launch a targeted advertising campaign in the South district and increase staff to improve service capacity,"staff +1, advertising South 1500",5445.29,7549.99,-2104.7,-17731.72,4,
+6,MCD-4,executed,Launch a targeted advertising campaign in the West district and increase staff to improve service capacity,"staff +1, advertising West 1500",7368.41,8976.01,-1607.6,-16130.58,4,
+6,MCD-5,rejected_by_environment,Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.,no change,10841.69,10841.69,0.0,0.0,4,no action to value
+7,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and custom,"staff +1, advertising Central 1500",2633.35,5453.99,-2820.64,-20896.61,4,
+7,MCD-2,executed,Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and aware,advertising East 1500,9794.51,10481.1,-686.59,200.89,4,
+7,MCD-3,executed,Launch a targeted advertising campaign in the South district and increase staff to improve service capacity,"staff +1, advertising South 1500",3848.69,6431.97,-2583.28,-19286.22,4,
+7,MCD-4,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity,"staff +1, advertising Central 1500",5852.67,8120.94,-2268.27,-18079.83,4,
+7,MCD-5,rejected_by_environment,Launch a targeted advertising campaign in Central and increase opening hours to attract more customers.,no change,10195.19,10195.19,0.0,0.0,4,no action to value
+8,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and custom,"staff +1, advertising Central 1500",224.79,3092.3,-2867.51,-20987.82,4,
+8,MCD-2,executed,Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and aware,advertising East 1500,9669.9,10376.08,-706.18,135.43,4,
+8,MCD-3,executed,Launch a targeted advertising campaign in the South district and increase staff to improve service capacity,"staff +1, advertising South 1500",1927.19,4625.99,-2698.8,-19670.4,4,
+8,MCD-4,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity,"staff +1, advertising Central 1500",3241.52,5978.85,-2737.33,-18386.46,4,
+8,MCD-5,executed,Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfact,"staff +1, advertising Central 1500",8694.0,9934.97,-1240.97,-13729.39,4,
+9,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and custom,"staff +1, advertising Central 1500",-1760.37,1118.36,-2878.73,-21015.09,4,
+9,MCD-2,executed,Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and aware,advertising East 1500,9648.19,10360.17,-711.98,117.39,4,
+9,MCD-3,executed,Launch a targeted advertising campaign in the South district and increase staff to improve service capacity,"staff +1, advertising South 1500",71.18,2799.5,-2728.32,-19769.62,4,
+9,MCD-4,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity,"staff +1, advertising Central 1500",977.68,3823.38,-2845.7,-17892.14,4,
+9,MCD-5,executed,Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfact,"staff +1, advertising Central 1500",7307.58,9477.53,-2169.95,-16715.14,4,
+10,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and custom,"staff +1, advertising Central 1500",-3695.38,-820.31,-2875.07,-13302.4,3,
+10,MCD-2,executed,Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and aware,advertising East 1500,9540.67,10253.33,-712.66,-518.39,3,
+10,MCD-3,executed,Launch a targeted advertising campaign in the South district and increase staff to improve service capacity,"staff +1, advertising South 1500",-2118.73,616.68,-2735.41,-12520.78,3,
+10,MCD-4,executed,Launch a targeted advertising campaign in the West district and increase staff to improve service capacity,"staff +1, advertising West 1500",-17.67,1722.73,-1740.4,-10258.83,3,
+10,MCD-5,executed,Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfact,"staff +1, advertising Central 1500",5464.95,7849.73,-2384.78,-10944.58,3,
+11,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and custom,"staff +1, advertising Central 1500",-5598.38,-2718.15,-2880.23,-7283.6,2,
+11,MCD-2,executed,Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and aware,advertising East 1500,9572.2,10284.91,-712.71,-833.53,2,
+11,MCD-3,executed,Launch a targeted advertising campaign in the South district and increase staff to improve service capacity,"staff +1, advertising South 1500",-3887.37,-1149.8,-2737.57,-6871.78,2,
+11,MCD-4,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity,"staff +1, advertising Central 1500",-2128.63,519.0,-2647.63,-6826.6,2,
+11,MCD-5,executed,Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfact,"staff +1, advertising Central 1500",3566.93,6010.34,-2443.41,-6084.2,2,
+12,MCD-1,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity and custom,"staff +1, advertising Central 1500",-7452.82,-4570.52,-2882.3,-2882.3,1,
+12,MCD-2,executed,Launch a targeted advertising campaign in the East district and optimize promotional strategies to boost sales and aware,advertising East 1500,9605.19,10318.55,-713.36,-713.36,1,
+12,MCD-3,executed,Launch a targeted advertising campaign in the South district and increase staff to improve service capacity,"staff +1, advertising South 1500",-5681.02,-2942.95,-2738.07,-2738.07,1,
+12,MCD-4,executed,Launch a targeted advertising campaign in the Central district and increase staff to improve service capacity,"staff +1, advertising Central 1500",-4365.29,-1542.44,-2822.85,-2822.85,1,
+12,MCD-5,executed,Launch a targeted advertising campaign in Central and increase staffing to boost service capacity and customer satisfact,"staff +1, advertising Central 1500",1742.4,4202.18,-2459.78,-2459.78,1,

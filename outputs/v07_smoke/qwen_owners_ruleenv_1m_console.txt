@@ -1,0 +1,13 @@
+Month 01 | pop 5002 | idx 1.000 | market $138,003 | MCD-1 $+3,752 MCD-2 $+5,849 MCD-3 $+2,018 MCD-4 $+701 MCD-5 $+3,075
+    MCD-1: 'Increase opening hours to attract more customers and improve service c' -> executed [hours +2]
+    MCD-2: 'Introduce a limited-time meal deal and increase marketing efforts to a' -> executed [price -> 11.0, advertising East 500]
+    MCD-3: 'Invest in quality improvements and increase customer appeal through a ' -> rejected_by_environment [no change]
+    MCD-4: 'Launch a limited-time meal deal to attract more customers and increase' -> executed [price -> 12.5, spend 5000, hours +2, attractiveness +0.08]
+    MCD-5: 'Launch a seasonal burger special and increase marketing efforts to att' -> executed [advertising Central 5000]
+  settlement:
+    MCD-1: staff 8 | hours 12->14 | price 13.0 | quality 1.050 | reputation 1.000 | cash 70,000->73,752 | load 0.75
+    MCD-2: staff 7 | hours 12 | price 11.0 | quality 0.900 | reputation 1.000->1.000 | cash 45,000->50,849 | load 1.00 | ads 500
+    MCD-3: staff 7 | hours 12 | price 16.0 | quality 1.250 | reputation 1.050->1.038 | cash 55,000->57,018 | load 0.76 | plan rejected_by_environment
+    MCD-4: staff 6 | hours 12->14 | price 12.5 | quality 0.980 | reputation 1.000 | cash 50,000->50,701 | load 0.76
+    MCD-5: staff 6 | hours 12 | price 12.5 | quality 1.050 | reputation 1.000->0.984 | cash 30,000->33,075 | load 1.21 | ads 5,000
+    town: population 5000->5002 (births 2, deaths 0, external +0, environment +0) | customer-equivalents 4,124.0->4,123.0 | market budget 179,956 (restaurants 138,003, elsewhere 41,954) | index 1.0->1.0 | conservation ok

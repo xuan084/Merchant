@@ -1,0 +1,109 @@
+test_negative_cash_is_overdraft_and_optional_limit_closes_store (test_town.BankruptcyTests.test_negative_cash_is_overdraft_and_optional_limit_closes_store) ... ok
+test_without_limit_negative_cash_only_flags_overdraft (test_town.BankruptcyTests.test_without_limit_negative_cash_only_flags_overdraft) ... ok
+test_reports_and_settlements_are_not_repeated_in_the_prompt (test_town.CompactPromptTests.test_reports_and_settlements_are_not_repeated_in_the_prompt) ... ok
+test_acquisition_offer_accept_counter_and_refuse (test_town.ContractAndAcquisitionTests.test_acquisition_offer_accept_counter_and_refuse) ... ok
+test_check_effects_resolves_institutions_and_targets (test_town.ContractAndAcquisitionTests.test_check_effects_resolves_institutions_and_targets) ... ok
+test_contract_bids_resolve_deterministically_and_pay (test_town.ContractAndAcquisitionTests.test_contract_bids_resolve_deterministically_and_pay) ... ok
+test_explicit_contract_and_acquisition_parameters_bind_directly (test_town.ContractAndAcquisitionTests.test_explicit_contract_and_acquisition_parameters_bind_directly) ... ok
+test_llm_owner_answers_offers_and_calls_are_logged (test_town.ContractAndAcquisitionTests.test_llm_owner_answers_offers_and_calls_are_logged) ... ok
+test_baseline_flows_conserve_population_and_are_persisted (test_town.DemographicsAndSettlementTests.test_baseline_flows_conserve_population_and_are_persisted) ... C:\Users\wjtoh\Desktop\Merchant\С��\town_agentopia_prototype\test_town.py:1258: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wjtoh\\AppData\\Local\\Temp\\tmpkzshxalm\\population.csv' mode='r' encoding='utf-8'>
+  pop_rows = list(csv.DictReader(open(Path(d) / "population.csv", encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\wjtoh\Desktop\Merchant\С��\town_agentopia_prototype\test_town.py:1259: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\wjtoh\\AppData\\Local\\Temp\\tmpkzshxalm\\state_deltas.csv' mode='r' encoding='utf-8'>
+  deltas = list(csv.DictReader(open(Path(d) / "state_deltas.csv", encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_environment_flows_by_band_are_bounded_and_not_stacked_on_events (test_town.DemographicsAndSettlementTests.test_environment_flows_by_band_are_bounded_and_not_stacked_on_events) ... ok
+test_initial_bands_and_market_calibration (test_town.DemographicsAndSettlementTests.test_initial_bands_and_market_calibration) ... ok
+test_legacy_world_without_bands_still_runs (test_town.DemographicsAndSettlementTests.test_legacy_world_without_bands_still_runs) ... ok
+test_settlement_itemises_a_hire_and_the_hours_lever (test_town.DemographicsAndSettlementTests.test_settlement_itemises_a_hire_and_the_hours_lever) ... ok
+test_descriptive_mode_runs_end_to_end_and_is_recorded (test_town.DescriptiveEnvironmentTests.test_descriptive_mode_runs_end_to_end_and_is_recorded) ... ok
+test_free_mode_is_unchanged (test_town.DescriptiveEnvironmentTests.test_free_mode_is_unchanged) ... ok
+test_status_report_replaces_advice_and_keeps_facts (test_town.DescriptiveEnvironmentTests.test_status_report_replaces_advice_and_keeps_facts) ... ok
+test_different_seed_changes_mock_trajectory (test_town.DeterminismTests.test_different_seed_changes_mock_trajectory) ... ok
+test_engine_transition_is_a_pure_function_of_inputs (test_town.DeterminismTests.test_engine_transition_is_a_pure_function_of_inputs) ... ok
+test_same_seed_scenario_and_actions_give_identical_runs (test_town.DeterminismTests.test_same_seed_scenario_and_actions_give_identical_runs) ... ok
+test_default_limit_closure_and_entrant_after_two_empty_months (test_town.EntryExitTests.test_default_limit_closure_and_entrant_after_two_empty_months) ... ok
+test_simulate_creates_agents_for_entrants_and_records_everything (test_town.EntryExitTests.test_simulate_creates_agents_for_entrants_and_records_everything) ... ok
+test_store_overrides_are_validated_and_limit_can_be_disabled (test_town.EntryExitTests.test_store_overrides_are_validated_and_limit_can_be_disabled) ... ok
+test_adjudication_defaults_when_output_is_garbage (test_town.EnvironmentBoundsTests.test_adjudication_defaults_when_output_is_garbage) ... ok
+test_llm_output_is_clamped_and_cannot_touch_cash (test_town.EnvironmentBoundsTests.test_llm_output_is_clamped_and_cannot_touch_cash) ... ok
+test_population_never_negative_and_capped (test_town.EnvironmentBoundsTests.test_population_never_negative_and_capped) ... ok
+test_hybrid_executes_structured_as_proposed_but_llm_env_applies_environment_effects (test_town.EnvironmentKindTests.test_hybrid_executes_structured_as_proposed_but_llm_env_applies_environment_effects) ... ok
+test_make_environment_interface (test_town.EnvironmentKindTests.test_make_environment_interface) ... ok
+test_rule_env_is_deterministic_and_shock_free (test_town.EnvironmentKindTests.test_rule_env_is_deterministic_and_shock_free) ... ok
+test_decision_values_replay_verified_and_hold_is_worth_zero (test_town.EvolutionToolingTests.test_decision_values_replay_verified_and_hold_is_worth_zero) ... ok
+test_generation_runner_selects_and_hands_down_playbooks (test_town.EvolutionToolingTests.test_generation_runner_selects_and_hands_down_playbooks) ... ok
+test_metrics_classify_measures_and_group_runs (test_town.EvolutionToolingTests.test_metrics_classify_measures_and_group_runs) ... ok
+test_runner_builds_commands_and_resumes (test_town.EvolutionToolingTests.test_runner_builds_commands_and_resumes) ... ok
+test_all_agents_decide_on_identical_snapshot_without_seeing_proposals (test_town.FairnessTests.test_all_agents_decide_on_identical_snapshot_without_seeing_proposals) ... ok
+test_private_views_differ_but_snapshot_is_shared (test_town.FairnessTests.test_private_views_differ_but_snapshot_is_shared) ... ok
+test_settlement_is_invariant_to_proposal_order (test_town.FairnessTests.test_settlement_is_invariant_to_proposal_order) ... ok
+test_engine_refuses_or_trims_out_of_bounds_effects (test_town.FreeFormActionTests.test_engine_refuses_or_trims_out_of_bounds_effects) ... ok
+test_environment_interprets_free_form_into_effects_and_engine_applies_them (test_town.FreeFormActionTests.test_environment_interprets_free_form_into_effects_and_engine_applies_them) ... ok
+test_free_form_without_interpretation_is_a_logged_noop (test_town.FreeFormActionTests.test_free_form_without_interpretation_is_a_logged_noop) ... ok
+test_mock_run_exercises_every_status_with_free_form_actions (test_town.FreeFormActionTests.test_mock_run_exercises_every_status_with_free_form_actions) ... ok
+test_rule_env_heuristics_for_free_text (test_town.FreeFormActionTests.test_rule_env_heuristics_for_free_text) ... ok
+test_validate_free_form_and_hold_words (test_town.FreeFormActionTests.test_validate_free_form_and_hold_words) ... ok
+test_history_months_flag_bounds_the_public_history (test_town.HistoryWindowTests.test_history_months_flag_bounds_the_public_history) ... ok
+test_reveal_flag_restores_announced_events (test_town.InformationHidingTests.test_reveal_flag_restores_announced_events) ... ok
+test_run_metadata_records_policy_and_bulletins_stay_clean (test_town.InformationHidingTests.test_run_metadata_records_policy_and_bulletins_stay_clean) ... ok
+test_scenario_identity_and_future_events_hidden (test_town.InformationHidingTests.test_scenario_identity_and_future_events_hidden) ... ok
+test_initial_world_matches_specification (test_town.InitialWorldTests.test_initial_world_matches_specification) ... ok
+test_ring_distance (test_town.InitialWorldTests.test_ring_distance) ... ok
+test_agent_reprompts_on_schema_error_then_falls_back (test_town.LLMClientTests.test_agent_reprompts_on_schema_error_then_falls_back) ... ok
+test_exhausted_retries_raise_with_record (test_town.LLMClientTests.test_exhausted_retries_raise_with_record) ... ok
+test_http_error_then_success (test_town.LLMClientTests.test_http_error_then_success) ... ok
+test_invalid_json_then_retry_succeeds (test_town.LLMClientTests.test_invalid_json_then_retry_succeeds) ... ok
+test_requires_key_and_model (test_town.LLMClientTests.test_requires_key_and_model) ... ok
+test_success_with_fenced_json_and_usage (test_town.LLMClientTests.test_success_with_fenced_json_and_usage) ... ok
+test_build_models_from_environment_with_patched_urlopen (test_town.LLMModeIntegrationTests.test_build_models_from_environment_with_patched_urlopen) ... ok
+test_llm_failures_fall_back_gracefully (test_town.LLMModeIntegrationTests.test_llm_failures_fall_back_gracefully) ... ok
+test_llm_mode_end_to_end_with_mocked_http (test_town.LLMModeIntegrationTests.test_llm_mode_end_to_end_with_mocked_http) ... ok
+test_llm_mode_without_key_fails_loudly (test_town.LLMModeIntegrationTests.test_llm_mode_without_key_fails_loudly) ... ok
+test_prompts_are_logged_verbatim (test_town.LLMModeIntegrationTests.test_prompts_are_logged_verbatim) ... ok
+test_wrong_limit_rejection_is_overturned_but_real_ones_stand (test_town.LimitOverrideTests.test_wrong_limit_rejection_is_overturned_but_real_ones_stand) ... ok
+test_advertising_raises_awareness_then_fades (test_town.MarketChannelTests.test_advertising_raises_awareness_then_fades) ... ok
+test_basis_guard_drops_invented_effects_and_reports_no_effect (test_town.MarketChannelTests.test_basis_guard_drops_invented_effects_and_reports_no_effect) ... ok
+test_disclosure_changes_only_what_the_restaurants_are_told (test_town.MarketChannelTests.test_disclosure_changes_only_what_the_restaurants_are_told) ... ok
+test_duplicate_channel_spend_is_charged_once_and_filter_keeps_descriptive_words (test_town.MarketChannelTests.test_duplicate_channel_spend_is_charged_once_and_filter_keeps_descriptive_words) ... ok
+test_environment_no_channel_rejection_is_public (test_town.MarketChannelTests.test_environment_no_channel_rejection_is_public) ... ok
+test_outside_option_takes_a_quarter_and_moves_with_appeal (test_town.MarketChannelTests.test_outside_option_takes_a_quarter_and_moves_with_appeal) ... ok
+test_scripted_policies_are_deterministic_baselines (test_town.MarketChannelTests.test_scripted_policies_are_deterministic_baselines) ... ok
+test_solicitation_is_zero_sum_and_costs_reputation (test_town.MarketChannelTests.test_solicitation_is_zero_sum_and_costs_reputation) ... ok
+test_spending_cap_covers_all_channels_and_legacy_worlds_have_none (test_town.MarketChannelTests.test_spending_cap_covers_all_channels_and_legacy_worlds_have_none) ... ok
+test_structured_actions_and_manual_hold_are_not_subject_to_the_guard (test_town.MarketChannelTests.test_structured_actions_and_manual_hold_are_not_subject_to_the_guard) ... ok
+test_public_history_is_bounded (test_town.PublicHistoryTests.test_public_history_is_bounded) ... ok
+test_snapshot_carries_public_history_for_agents_and_environment (test_town.PublicHistoryTests.test_snapshot_carries_public_history_for_agents_and_environment) ... ok
+test_llm_reflection_calls_are_logged_and_fed_back (test_town.ReflectionTests.test_llm_reflection_calls_are_logged_and_fed_back) ... ok
+test_mock_reflection_is_recorded_and_kept_across_resume (test_town.ReflectionTests.test_mock_reflection_is_recorded_and_kept_across_resume) ... ok
+test_policies_keep_no_notes_and_playbook_loader_validates (test_town.ReflectionTests.test_policies_keep_no_notes_and_playbook_loader_validates) ... ok
+test_private_view_shows_notes_only_when_there_are_any (test_town.ReflectionTests.test_private_view_shows_notes_only_when_there_are_any) ... ok
+test_check_feasibility_closed_store (test_town.RejectionTests.test_check_feasibility_closed_store) ... ok
+test_engine_rejects_out_of_range_price (test_town.RejectionTests.test_engine_rejects_out_of_range_price) ... ok
+test_engine_rejects_over_budget_spending (test_town.RejectionTests.test_engine_rejects_over_budget_spending) ... ok
+test_engine_rejects_staffing_violations (test_town.RejectionTests.test_engine_rejects_staffing_violations) ... ok
+test_environment_rejection_is_logged_and_not_executed (test_town.RejectionTests.test_environment_rejection_is_logged_and_not_executed) ... ok
+test_schema_invalid_action_becomes_logged_hold (test_town.RejectionTests.test_schema_invalid_action_becomes_logged_hold) ... ok
+test_resume_applies_new_plans_for_the_next_month (test_town.ResumeTests.test_resume_applies_new_plans_for_the_next_month) ... ok
+test_resume_requires_a_checkpoint_and_works_from_the_cli (test_town.ResumeTests.test_resume_requires_a_checkpoint_and_works_from_the_cli) ... ok
+test_resumed_run_equals_straight_run (test_town.ResumeTests.test_resumed_run_equals_straight_run) ... ok
+test_cli_main_runs_and_rerun_does_not_append (test_town.ScenarioAndCompatTests.test_cli_main_runs_and_rerun_does_not_append) ... ok
+test_find_json_variants (test_town.ScenarioAndCompatTests.test_find_json_variants) ... ok
+test_legacy_wrappers_still_work (test_town.ScenarioAndCompatTests.test_legacy_wrappers_still_work) ... ok
+test_reputation_reacts_to_understaffing (test_town.ScenarioAndCompatTests.test_reputation_reacts_to_understaffing) ... ok
+test_scenario_loading (test_town.ScenarioAndCompatTests.test_scenario_loading) ... ok
+test_all_restaurants_receive_identical_bulletin_with_executed_actions (test_town.SixMonthRunTests.test_all_restaurants_receive_identical_bulletin_with_executed_actions) ... ok
+test_every_month_has_complete_artifacts (test_town.SixMonthRunTests.test_every_month_has_complete_artifacts) ... ok
+test_numeric_invariants_every_month (test_town.SixMonthRunTests.test_numeric_invariants_every_month) ... ok
+test_population_intervention_scenario (test_town.SixMonthRunTests.test_population_intervention_scenario) ... ok
+test_rejections_and_fallbacks_are_counted_and_logged (test_town.SixMonthRunTests.test_rejections_and_fallbacks_are_counted_and_logged) ... ok
+test_manual_plans_are_validated_and_loadable_from_a_file (test_town.UnitsAndManualPlanTests.test_manual_plans_are_validated_and_loadable_from_a_file) ... ok
+test_manual_plans_replace_the_model_for_listed_store_months (test_town.UnitsAndManualPlanTests.test_manual_plans_replace_the_model_for_listed_store_months) ... ok
+test_monthly_figures_derive_from_daily_units (test_town.UnitsAndManualPlanTests.test_monthly_figures_derive_from_daily_units) ... ok
+test_snapshot_units_and_private_operations (test_town.UnitsAndManualPlanTests.test_snapshot_units_and_private_operations) ... ok
+
+----------------------------------------------------------------------
+Ran 98 tests in 4.602s
+
+OK

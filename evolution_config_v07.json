@@ -1,0 +1,34 @@
+{
+  "_about": "v0.7 experiment matrix (docs/V0.7_EXPERIMENT_PLAN.md). Restaurants: Qwen/Qwen3-8B on the local server (ROLE_BASE_URL / ROLE_API_KEY); environment: gpt-6.1-sol through the OpenAI Responses API (ENV_BASE_URL / ENV_API_KEY); keys come from the environment only. The town's conditions are scripted (no judge shocks), quality investment has diminishing returns, feedback is basic. A failed environment call stops the run (env_fallback abort) instead of substituting rule_env. api_budget_usd caps the ESTIMATED spend of one run. Conditions D and E expand into five rotations each (label_r0..r4) so that every persona runs every store once. Baselines run without a model on the same world.",
+  "common": {
+    "months": 12,
+    "history_months": 6,
+    "env_style": "descriptive",
+    "env_kind": "hybrid_env",
+    "role_model": "Qwen/Qwen3-8B",
+    "role_base_url": "http://127.0.0.1:8008/v1",
+    "env_model": "gpt-6.1-sol",
+    "env_base_url": "https://api.openai.com/v1",
+    "env_api": "responses",
+    "env_reasoning_effort": "low",
+    "env_fallback": "abort",
+    "env_shocks": "scripted",
+    "quality_mode": "diminishing",
+    "feedback_mode": "basic",
+    "disclosure": "hidden",
+    "timeout": 300,
+    "api_budget_usd": 2.0
+  },
+  "seeds": [1],
+  "conditions": [
+    {"label": "base_hold_hetero", "args": {"mode": "mock", "role_policy": "hold", "env_kind": "rule_env", "restaurant_profiles": "profiles/restaurants_v07.json"}},
+    {"label": "base_oracle_hetero", "args": {"mode": "mock", "role_policy": "oracle", "env_kind": "rule_env", "restaurant_profiles": "profiles/restaurants_v07.json"}},
+    {"label": "A_homog_neutral", "args": {"restaurant_profiles": "profiles/restaurants_homogeneous_v07.json", "personality_mode": "neutral"}},
+    {"label": "B_hetero_neutral", "args": {"restaurant_profiles": "profiles/restaurants_v07.json", "personality_mode": "neutral"}},
+    {"label": "C_hetero_brand_neutral", "args": {"restaurant_profiles": "profiles/restaurants_v07.json", "brand_stories": true, "personality_mode": "neutral"}},
+    {"label": "D_hetero_brand_persona", "rotations": [0, 1, 2, 3, 4],
+     "args": {"restaurant_profiles": "profiles/restaurants_v07.json", "brand_stories": true, "owner_profiles": "profiles/owners_v07.json", "personality_mode": "assigned"}},
+    {"label": "E_homog_persona", "rotations": [0, 1, 2, 3, 4],
+     "args": {"restaurant_profiles": "profiles/restaurants_homogeneous_v07.json", "owner_profiles": "profiles/owners_v07.json", "personality_mode": "assigned"}}
+  ]
+}

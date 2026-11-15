@@ -1,0 +1,304 @@
+[
+  {
+    "run": "A_hidden_s1",
+    "months": 12,
+    "stores": 5,
+    "meta": {
+      "mechanism_disclosure": "hidden",
+      "reflection_enabled": false,
+      "role_policy": null,
+      "role_model": "Qwen/Qwen3-8B",
+      "env_model": "Qwen/Qwen3-8B",
+      "seed": 1,
+      "scenario": "baseline",
+      "environment_announcement_style": "descriptive"
+    },
+    "usage": {
+      "price_cut": 8,
+      "price_raise": 4,
+      "quality": 33,
+      "hire": 19,
+      "layoff": 0,
+      "hours_up": 15,
+      "hours_down": 0,
+      "promotion": 15,
+      "advertising": 0,
+      "solicitation": 0,
+      "contract_bid": 0,
+      "acquisition": 0,
+      "spend_other": 6,
+      "hold": 1,
+      "no_effect": 1,
+      "rejected": 0
+    },
+    "usage_share": {
+      "price_cut": 0.1333,
+      "price_raise": 0.0667,
+      "quality": 0.55,
+      "hire": 0.3167,
+      "layoff": 0.0,
+      "hours_up": 0.25,
+      "hours_down": 0.0,
+      "promotion": 0.25,
+      "advertising": 0.0,
+      "solicitation": 0.0,
+      "contract_bid": 0.0,
+      "acquisition": 0.0,
+      "spend_other": 0.1,
+      "hold": 0.0167,
+      "no_effect": 0.0167,
+      "rejected": 0.0
+    },
+    "active_share": 0.9833,
+    "first_use": {
+      "price_cut": 1,
+      "price_raise": 1,
+      "quality": 1,
+      "hire": 1,
+      "layoff": null,
+      "hours_up": 1,
+      "hours_down": null,
+      "promotion": 6,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "spend_other": 2
+    },
+    "first_use_by_store": {
+      "MCD-1": {
+        "price_cut": 3,
+        "price_raise": 1,
+        "quality": 3,
+        "hire": 1,
+        "layoff": null,
+        "hours_up": 1,
+        "hours_down": null,
+        "promotion": 6,
+        "advertising": null,
+        "solicitation": null,
+        "contract_bid": null,
+        "acquisition": null,
+        "spend_other": null
+      },
+      "MCD-2": {
+        "price_cut": 1,
+        "price_raise": null,
+        "quality": 4,
+        "hire": 4,
+        "layoff": null,
+        "hours_up": 2,
+        "hours_down": null,
+        "promotion": 7,
+        "advertising": null,
+        "solicitation": null,
+        "contract_bid": null,
+        "acquisition": null,
+        "spend_other": 2
+      },
+      "MCD-3": {
+        "price_cut": 1,
+        "price_raise": 2,
+        "quality": 1,
+        "hire": 5,
+        "layoff": null,
+        "hours_up": 1,
+        "hours_down": null,
+        "promotion": 8,
+        "advertising": null,
+        "solicitation": null,
+        "contract_bid": null,
+        "acquisition": null,
+        "spend_other": 7
+      },
+      "MCD-4": {
+        "price_cut": 2,
+        "price_raise": 9,
+        "quality": 3,
+        "hire": 7,
+        "layoff": null,
+        "hours_up": 1,
+        "hours_down": null,
+        "promotion": 8,
+        "advertising": null,
+        "solicitation": null,
+        "contract_bid": null,
+        "acquisition": null,
+        "spend_other": null
+      },
+      "MCD-5": {
+        "price_cut": 2,
+        "price_raise": null,
+        "quality": 2,
+        "hire": 4,
+        "layoff": null,
+        "hours_up": 1,
+        "hours_down": null,
+        "promotion": 6,
+        "advertising": null,
+        "solicitation": null,
+        "contract_bid": null,
+        "acquisition": null,
+        "spend_other": 7
+      }
+    },
+    "diversity": {
+      "MCD-1": 6,
+      "MCD-2": 6,
+      "MCD-3": 7,
+      "MCD-4": 6,
+      "MCD-5": 6
+    },
+    "diversity_mean": 6.2,
+    "contagion": {
+      "advertising": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "solicitation": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "contract_bid": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "acquisition": {
+        "first_month": null,
+        "adopters": 0,
+        "lag_to_second": null
+      },
+      "promotion": {
+        "first_month": 6,
+        "first_store": "MCD-1",
+        "adopters": 5,
+        "lag_to_second": 0
+      },
+      "quality": {
+        "first_month": 1,
+        "first_store": "MCD-3",
+        "adopters": 5,
+        "lag_to_second": 1
+      },
+      "hire": {
+        "first_month": 1,
+        "first_store": "MCD-1",
+        "adopters": 5,
+        "lag_to_second": 3
+      },
+      "hours_up": {
+        "first_month": 1,
+        "first_store": "MCD-1",
+        "adopters": 5,
+        "lag_to_second": 0
+      },
+      "price_cut": {
+        "first_month": 1,
+        "first_store": "MCD-2",
+        "adopters": 5,
+        "lag_to_second": 0
+      }
+    },
+    "repeat_after_gain": 0.5,
+    "n_repeat_after_gain": 12,
+    "repeat_after_loss": 0.535,
+    "n_repeat_after_loss": 43,
+    "good_share_by_month": {
+      "1": [
+        1,
+        5
+      ],
+      "2": [
+        1,
+        5
+      ],
+      "3": [
+        0,
+        5
+      ],
+      "4": [
+        0,
+        5
+      ],
+      "5": [
+        0,
+        5
+      ],
+      "6": [
+        1,
+        5
+      ],
+      "7": [
+        2,
+        5
+      ],
+      "8": [
+        4,
+        5
+      ],
+      "9": [
+        0,
+        5
+      ],
+      "10": [
+        2,
+        5
+      ],
+      "11": [
+        1,
+        5
+      ],
+      "12": [
+        0,
+        3
+      ]
+    },
+    "good_share_first_half": 0.1,
+    "good_share_second_half": 0.32142857142857145,
+    "decision_values_available": true,
+    "mean_value_1m": -2478.63,
+    "cumulative_profit_total": -83635.57,
+    "cumulative_profit_by_store": {
+      "MCD-1": -37924.1,
+      "MCD-2": -30265.16,
+      "MCD-3": -18793.04,
+      "MCD-4": 9564.68,
+      "MCD-5": -6217.95
+    },
+    "cumulative_profit_best": 9564.68,
+    "cumulative_profit_by_owner": {
+      "MCD-1": -37924.1,
+      "MCD-2": -30265.16,
+      "MCD-3": -18793.04,
+      "MCD-4": 9564.68,
+      "MCD-5": -6217.95
+    },
+    "stores_final": 5,
+    "owners_final": 5,
+    "closures": 0,
+    "acquisitions": 0,
+    "contracts_awarded": 0,
+    "captured_share_first": 0.7567551010565746,
+    "captured_share_last": 0.8012221285452888,
+    "counts": {
+      "proposals": 60,
+      "manual_proposals": 0,
+      "executed": 59,
+      "no_effect": 1,
+      "rejected_by_environment": 0,
+      "rejected_by_engine": 0,
+      "fallback_holds": 1,
+      "environment_fallbacks": 0,
+      "bankruptcies": 0,
+      "entries": 0,
+      "reflections": 0,
+      "reflection_failures": 0,
+      "acquisition_offers": 0,
+      "acquisitions": 0,
+      "contracts_awarded": 0
+    }
+  }
+]

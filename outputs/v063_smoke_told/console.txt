@@ -1,0 +1,78 @@
+Month 01 | pop 5008 | idx 1.000 | market $135,708 | MCD-1 $+4,185 MCD-2 $+6,270 MCD-3 $+3,311 MCD-4 $+5,445 MCD-5 $+4,760
+    MCD-1: 'Hire one more employee to increase our service capacity and improve cu' -> executed [staff +1]
+    MCD-2: 'Reduce price to attract more customers and increase awareness.' -> executed [price -> 12.5]
+    MCD-3: 'Hire one more employee to increase our service capacity and attract mo' -> executed [staff +1]
+    MCD-4: 'Hold the current strategy and focus on maintaining our reputation and ' -> executed [no change]
+    MCD-5: 'Hire 1 employee and increase opening hours by 2 hours to 14 hours per ' -> executed [staff +1, hours +2]
+  settlement:
+    MCD-1: staff 7->8 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 50,000->54,185 | load 0.77
+    MCD-2: staff 7 | hours 12 | price 13.0->12.5 | quality 1.000 | reputation 1.000 | cash 50,000->56,270 | load 0.96
+    MCD-3: staff 7->8 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 50,000->53,311 | load 0.73
+    MCD-4: staff 7 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 50,000->55,445 | load 0.88
+    MCD-5: staff 7->8 | hours 12->14 | price 13.0 | quality 1.000 | reputation 1.000 | cash 50,000->54,760 | load 0.75
+    town: population 5000->5008 (births 4, deaths 0, external +0, environment +4) | customer-equivalents 4,124.0->4,126.0 | market budget 180,087 (restaurants 135,708, elsewhere 44,380) | index 1.0->1.0 | conservation ok
+Month 02 | pop 5008 | idx 1.000 | market $137,547 | MCD-1 $+1,490 MCD-2 $+4,715 MCD-3 $+1,470 MCD-4 $+4,817 MCD-5 $+2,579
+    MCD-1: 'Increase opening hours to 14 hours per day and invest in quality impro' -> executed [spend 1500, hours +2, quality +0.03]
+    MCD-2: 'Increase opening hours to 14 hours per day to attract more customers a' -> executed [hours +2]
+    MCD-3: 'Increase service capacity and attract more customers in the South dist' -> executed [staff +1, advertising South 1500]
+    MCD-4: 'Maintain current strategy and focus on maintaining our reputation and ' -> executed [no change]
+    MCD-5: 'Increase opening hours by 2 hours and invest in quality improvements.' -> executed [spend 1000, hours +2, quality +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 12->14 | price 13.0 | quality 1.000->1.030 | reputation 1.000 | cash 54,185->55,675 | load 0.68
+    MCD-2: staff 7 | hours 12->14 | price 12.5 | quality 1.000 | reputation 1.000 | cash 56,270->60,985 | load 0.82
+    MCD-3: staff 8->9 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 53,311->54,781 | load 0.69 | ads 1,500
+    MCD-4: staff 7 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 55,445->60,262 | load 0.85
+    MCD-5: staff 8 | hours 14->16 | price 13.0 | quality 1.000->1.030 | reputation 1.000 | cash 54,760->57,340 | load 0.67
+    town: population 5008->5008 (births 10, deaths 10, external +0, environment +0) | customer-equivalents 4,126.0->4,123.5 | market budget 179,978 (restaurants 137,547, elsewhere 42,431) | index 1.0->1.0 | conservation ok
+Month 03 | pop 5017 | idx 1.000 | market $139,621 | MCD-1 $+221 MCD-2 $+3,222 MCD-3 $-65 MCD-4 $+4,313 MCD-5 $+1,124
+    MCD-1: 'Increase opening hours to 16 hours per day and invest in quality impro' -> executed [spend 1500, hours +2, quality +0.03]
+    MCD-2: 'Increase opening hours to 16 hours per day to attract more customers a' -> executed [hours +2]
+    MCD-3: 'Increase service capacity and attract more customers in the South dist' -> executed [staff +1, advertising South 1500]
+    MCD-4: 'Implement a targeted marketing campaign in the West district to boost ' -> executed [advertising West 1500]
+    MCD-5: 'Invest in quality improvements and extend opening hours to 18 hours pe' -> executed [spend 1000, hours +2, quality +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 14->16 | price 13.0 | quality 1.030->1.060 | reputation 1.000 | cash 55,675->55,896 | load 0.61
+    MCD-2: staff 7 | hours 14->16 | price 12.5 | quality 1.000 | reputation 1.000 | cash 60,985->64,208 | load 0.72
+    MCD-3: staff 9->10 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 54,781->54,716 | load 0.61 | ads 1,500
+    MCD-4: staff 7 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 60,262->64,574 | load 0.90 | ads 1,500
+    MCD-5: staff 8 | hours 16->18 | price 13.0 | quality 1.030->1.060 | reputation 1.000 | cash 57,340->58,463 | load 0.61
+    town: population 5008->5017 (births 10, deaths 2, external +0, environment +1) | customer-equivalents 4,123.5->4,125.0 | market budget 180,044 (restaurants 139,621, elsewhere 40,423) | index 1.0->1.0 | conservation ok
+Month 04 | pop 5019 | idx 1.000 | market $140,084 | MCD-1 $+407 MCD-2 $+1,957 MCD-3 $-1,476 MCD-4 $+3,197 MCD-5 $+1,850
+    MCD-1: 'Maintain current strategy and focus on quality improvements.' -> executed [spend 1500, quality +0.03]
+    MCD-2: 'Increase opening hours to 18 hours per day to attract more customers a' -> executed [hours +2]
+    MCD-3: 'Increase service capacity and attract more customers in the South dist' -> executed [staff +1, advertising South 1500]
+    MCD-4: 'Increase opening hours and invest in quality improvements to attract m' -> executed [spend 1500, hours +2, quality +0.03]
+    MCD-5: 'hold' -> executed [no change]
+  settlement:
+    MCD-1: staff 8 | hours 16 | price 13.0 | quality 1.060->1.090 | reputation 1.000 | cash 55,896->56,303 | load 0.61
+    MCD-2: staff 7 | hours 16->18 | price 12.5 | quality 1.000 | reputation 1.000 | cash 64,208->66,165 | load 0.64
+    MCD-3: staff 10->11 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 54,716->53,240 | load 0.55 | ads 1,500
+    MCD-4: staff 7 | hours 12->14 | price 13.0 | quality 1.000->1.030 | reputation 1.000 | cash 64,574->67,771 | load 0.79
+    MCD-5: staff 8 | hours 18 | price 13.0 | quality 1.060 | reputation 1.000 | cash 58,463->60,313 | load 0.60
+    town: population 5017->5019 (births 12, deaths 10, external +0, environment +0) | customer-equivalents 4,125.0->4,121.5 | market budget 179,891 (restaurants 140,084, elsewhere 39,807) | index 1.0->1.0 | conservation ok
+Month 05 | pop 5035 | idx 1.000 | market $140,947 | MCD-1 $+511 MCD-2 $+633 MCD-3 $-2,947 MCD-4 $+2,076 MCD-5 $+990
+    MCD-1: 'Maintain current strategy and focus on quality improvements.' -> executed [spend 1500, quality +0.03]
+    MCD-2: 'Maintain current strategy and focus on quality improvements.' -> executed [spend 1500, quality +0.03]
+    MCD-3: 'Increase service capacity and attract more customers in the South dist' -> executed [staff +1, advertising South 1500]
+    MCD-4: 'Increase opening hours and invest in quality improvements to attract m' -> executed [spend 1500, hours +2, quality +0.03]
+    MCD-5: 'Maintain current operations and focus on quality improvements.' -> executed [spend 1000, quality +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 16 | price 13.0 | quality 1.090->1.120 | reputation 1.000 | cash 56,303->56,815 | load 0.62
+    MCD-2: staff 7 | hours 18 | price 12.5 | quality 1.000->1.030 | reputation 1.000 | cash 66,165->66,798 | load 0.65
+    MCD-3: staff 11->12 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 53,240->50,293 | load 0.49 | ads 1,500
+    MCD-4: staff 7 | hours 14->16 | price 13.0 | quality 1.030->1.060 | reputation 1.000 | cash 67,771->69,847 | load 0.70
+    MCD-5: staff 8 | hours 18 | price 13.0 | quality 1.060->1.090 | reputation 1.000 | cash 60,313->61,303 | load 0.60
+    town: population 5019->5035 (births 10, deaths 2, external +0, environment +8) | customer-equivalents 4,121.5->4,124.5 | market budget 180,022 (restaurants 140,947, elsewhere 39,075) | index 1.0->1.0 | conservation ok
+Month 06 | pop 5044 | idx 1.000 | market $141,886 | MCD-1 $+633 MCD-2 $+824 MCD-3 $-4,426 MCD-4 $+989 MCD-5 $+1,116
+    MCD-1: 'Maintain current strategy and focus on quality improvements.' -> executed [spend 1500, quality +0.03]
+    MCD-2: 'Maintain current strategy and focus on quality improvements.' -> executed [spend 1500, quality +0.03]
+    MCD-3: 'Increase service capacity and attract more customers in the South dist' -> executed [staff +1, advertising South 1500]
+    MCD-4: 'Increase opening hours and invest in quality improvements to attract m' -> executed [spend 1500, hours +2, quality +0.03]
+    MCD-5: 'Maintain current operations and focus on quality improvements.' -> executed [spend 1000, quality +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 16 | price 13.0 | quality 1.120->1.150 | reputation 1.000 | cash 56,815->57,448 | load 0.62
+    MCD-2: staff 7 | hours 18 | price 12.5 | quality 1.030->1.060 | reputation 1.000 | cash 66,798->67,622 | load 0.66
+    MCD-3: staff 12->13 | hours 12 | price 13.0 | quality 1.000 | reputation 1.000 | cash 50,293->45,867 | load 0.45 | ads 1,500
+    MCD-4: staff 7 | hours 16->18 | price 13.0 | quality 1.060->1.090 | reputation 1.000 | cash 69,847->70,836 | load 0.64
+    MCD-5: staff 8 | hours 18 | price 13.0 | quality 1.090->1.120 | reputation 1.000 | cash 61,303->62,418 | load 0.61
+    town: population 5035->5044 (births 10, deaths 10, external +0, environment +9) | customer-equivalents 4,124.5->4,130.0 | market budget 180,262 (restaurants 141,886, elsewhere 38,376) | index 1.0->1.0 | conservation ok

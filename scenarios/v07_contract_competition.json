@@ -1,0 +1,19 @@
+{
+  "name": "v07_contract_competition",
+  "description": "Competition stimulus 4 (v0.7): a large institution, the regional hospital in Central (1,200 meals a month, minimum discount 10%, six-month term), takes supply offers from month 4 on; before that any offer to it is rejected as 'does not take offers before month 4'. The five usual institutions exist as well. No environment shocks (scripted world).",
+  "events": [],
+  "overrides": {
+    "bankruptcy_limit": null,
+    "rules": {
+      "env_shocks_source": "scripted",
+      "institutions": [
+        {"id": "north_school", "name": "the school in North", "district": "North", "meals_per_month": 400, "min_discount": 0.10, "term_months": 6},
+        {"id": "east_factory", "name": "the factory in East", "district": "East", "meals_per_month": 600, "min_discount": 0.15, "term_months": 6},
+        {"id": "south_clinic", "name": "the clinic in South", "district": "South", "meals_per_month": 300, "min_discount": 0.10, "term_months": 6},
+        {"id": "west_office_park", "name": "the office park in West", "district": "West", "meals_per_month": 500, "min_discount": 0.10, "term_months": 6},
+        {"id": "central_university", "name": "the university in Central", "district": "Central", "meals_per_month": 800, "min_discount": 0.15, "term_months": 6},
+        {"id": "central_hospital", "name": "the regional hospital in Central", "district": "Central", "meals_per_month": 1200, "min_discount": 0.10, "term_months": 6, "available_from_month": 4}
+      ]
+    }
+  }
+}

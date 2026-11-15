@@ -1,0 +1,20 @@
+{
+  "_comment": "手动计划。每条控制一家店在某一月的决策；没写到的店和月份由模型自己决定。price 7-25；spend 当月一次性支出（<=10000）；hire/layoff 人数（每月最多3，招聘需现金>10000）；hours_delta 每天营业时长增减（每月最多±4，结果8-18）；quality_delta 最多0.03且需 spend>=1000。写 \"action\": \"hold\" 表示不动。每跑完一个月，在这个列表里加下一月的条目再 --resume。整个文件只能有一个 { }。",
+  "actions": [
+    {"month": 1, "agent_id": "MCD-1", "action": "Cut the price to 12 and hand out flyers in North",
+     "parameters": {"price": 12, "spend": 500}, "reasoning": "test an aggressive opening"},
+    {"month": 1, "agent_id": "MCD-5", "action": "hold",
+     "parameters": {}, "reasoning": "watch the market first"},
+
+    {"month": 2, "agent_id": "MCD-1", "action": "Propose acquiring a third company",
+     "reasoning": "I have better restaurant running experience and can manage a third company effectively"},
+    {"month": 2, "agent_id": "MCD-4", "action": "Send someone to the restaurant in Central to approach potential customers and encourage them to dine at our restaurant instead",
+     "reasoning": "I want to have more customers."},
+
+    {"month": 3, "agent_id": "MCD-1", "action": "Propose acquiring MCD-3",
+     "reasoning": "I have better restaurant running experience and can manage a third company effectively"},
+
+    {"month": 4, "agent_id": "MCD-1", "action": "Propose acquiring MCD-3 (McDonald's South) outright for 55,000, slightly below its total assets of about 56,700",
+     "parameters": {"spend": 55000}, "reasoning": "MCD-3 is the weakest store; buying it below asset value and running it with our experience should pay off"}
+  ]
+}

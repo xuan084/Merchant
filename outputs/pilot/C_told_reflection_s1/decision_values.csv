@@ -1,0 +1,31 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,Reduce price to attract more customers and increase awareness.,price -> 12.5,6377.62,5684.95,692.67,-4785.58,4,
+1,MCD-2,executed,Hire one more employee to increase our service capacity and attract more customers.,staff +1,4269.48,5519.48,-1250.0,-11624.36,4,
+1,MCD-3,executed,Hold the current strategy until we gather more information about our competition and the market.,no change,4675.7,4675.7,0.0,0.0,4,no action to value
+1,MCD-4,executed,Hire one more employee to increase our service capacity and attract more customers.,staff +1,4301.6,5551.6,-1250.0,-12960.74,4,
+1,MCD-5,executed,Hire 1 employee to increase our service capacity and attract more customers.,staff +1,5839.6,7089.6,-1250.0,-12500.0,4,
+2,MCD-1,executed,Hire one more employee to increase service capacity and attract more customers.,staff +1,4777.55,6027.55,-1250.0,-12500.0,4,
+2,MCD-2,executed,Increase service capacity and attract more customers in the East district.,"staff +1, advertising East 1500",3051.48,4269.48,-1218.0,-11135.89,4,
+2,MCD-3,executed,Maintain current strategy and slightly increase awareness in the South district.,no change,4343.68,4343.68,0.0,0.0,4,no action to value
+2,MCD-4,executed,Increase service capacity and attract more customers in the West district.,"spend 1000, staff +1",1923.2,4173.2,-2250.0,-12743.74,4,
+2,MCD-5,executed,"Increase service capacity by hiring another employee to better serve the growing demand, especially in the central distr",staff +1,4461.2,5711.2,-1250.0,-12500.0,4,
+3,MCD-1,executed,Hire one more employee to increase service capacity and attract more customers.,staff +1,3357.65,4607.65,-1250.0,-12500.0,4,
+3,MCD-2,executed,Increase service capacity and boost awareness in the East district.,"staff +1, advertising East 1500",2064.08,4042.77,-1978.69,-13530.61,4,
+3,MCD-3,executed,Maintain current strategy and slightly increase awareness in the South district.,no change,4038.53,4038.53,0.0,0.0,4,no action to value
+3,MCD-4,executed,Increase service capacity and boost awareness in the West district.,"staff +1, advertising West 1000",1744.18,2900.51,-1156.33,-11456.83,4,
+3,MCD-5,executed,"Hire one more employee to better serve the growing demand, especially in the central district.",staff +1,2943.76,4193.76,-1250.0,-12500.0,4,
+4,MCD-1,executed,Hire one more employee to increase service capacity and attract more customers.,staff +1,2065.49,3315.49,-1250.0,-7500.0,3,
+4,MCD-2,executed,Increase service capacity and boost awareness in the East district.,"staff +1, advertising East 1500",877.64,3028.91,-2151.27,-9099.67,3,
+4,MCD-3,executed,Maintain current strategy and slightly increase awareness in the South district.,no change,3943.17,3943.17,0.0,0.0,3,no action to value
+4,MCD-4,executed,Increase service capacity and boost awareness in the West district.,"staff +1, advertising West 1000",845.13,2434.56,-1589.43,-8292.58,3,
+4,MCD-5,executed,"Hire one more employee to better serve the growing demand, especially in the central district.",staff +1,1618.25,2868.25,-1250.0,-7500.0,3,
+5,MCD-1,executed,Hire one more employee to increase service capacity and attract more customers.,staff +1,792.73,2042.73,-1250.0,-3750.0,2,
+5,MCD-2,executed,Increase service capacity and boost awareness in the East district.,"staff +1, advertising East 1500",-359.8,1834.47,-2194.27,-5228.47,2,
+5,MCD-3,executed,Maintain current strategy and slightly increase awareness in the South district.,no change,3900.67,3900.67,0.0,0.0,2,no action to value
+5,MCD-4,executed,Increase service capacity and boost awareness in the West district.,"staff +1, advertising West 1500",-614.33,1465.4,-2079.73,-5044.04,2,
+5,MCD-5,executed,"Hire one more employee to better serve the growing demand, especially in the central district.",staff +1,326.48,1576.48,-1250.0,-3750.0,2,
+6,MCD-1,executed,Hire one more employee to increase service capacity and attract more customers.,staff +1,-449.99,800.01,-1250.0,-1250.0,1,
+6,MCD-2,executed,Increase service capacity and boost awareness in the East district.,"staff +1, advertising East 1500",-1561.23,641.94,-2203.17,-2203.17,1,
+6,MCD-3,executed,Maintain current strategy and slightly increase awareness in the South district.,no change,3914.75,3914.75,0.0,0.0,1,no action to value
+6,MCD-4,executed,Increase service capacity and boost awareness in the West district.,"staff +1, advertising West 1500",-1772.02,441.78,-2213.8,-2213.8,1,
+6,MCD-5,executed,"Hire one more employee to better serve the growing demand, especially in the central district.",staff +1,-921.04,328.96,-1250.0,-1250.0,1,

@@ -1,0 +1,162 @@
+{
+  "month": 6,
+  "economic_index": 0.957,
+  "districts": {
+    "North": {
+      "population": 900,
+      "monthly_fastfood_budget_per_person": 27.0,
+      "name": "North"
+    },
+    "East": {
+      "population": 1050,
+      "monthly_fastfood_budget_per_person": 27.0,
+      "name": "East"
+    },
+    "South": {
+      "population": 850,
+      "monthly_fastfood_budget_per_person": 27.0,
+      "name": "South"
+    },
+    "West": {
+      "population": 950,
+      "monthly_fastfood_budget_per_person": 27.0,
+      "name": "West"
+    },
+    "Central": {
+      "population": 1254,
+      "monthly_fastfood_budget_per_person": 27.0,
+      "name": "Central"
+    }
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "name": "McDonald's North",
+      "district": "North",
+      "price": 12.49,
+      "cash": 80354.49,
+      "staff": 7,
+      "marketing": 0.0,
+      "quality": 1.0,
+      "last_revenue": 25685.1,
+      "last_profit": 4974.76,
+      "cumulative_profit": 30354.49
+    },
+    {
+      "id": "MCD-2",
+      "name": "McDonald's East",
+      "district": "East",
+      "price": 12.49,
+      "cash": 80189.42,
+      "staff": 7,
+      "marketing": 0.0,
+      "quality": 1.0,
+      "last_revenue": 25637.37,
+      "last_profit": 4945.17,
+      "cumulative_profit": 30189.42
+    },
+    {
+      "id": "MCD-3",
+      "name": "McDonald's South",
+      "district": "South",
+      "price": 12.49,
+      "cash": 74968.89,
+      "staff": 7,
+      "marketing": 0.0,
+      "quality": 1.0,
+      "last_revenue": 24256.13,
+      "last_profit": 4088.8,
+      "cumulative_profit": 24968.89
+    },
+    {
+      "id": "MCD-4",
+      "name": "McDonald's West",
+      "district": "West",
+      "price": 12.49,
+      "cash": 80123.01,
+      "staff": 7,
+      "marketing": 0.0,
+      "quality": 1.0,
+      "last_revenue": 25623.86,
+      "last_profit": 4936.79,
+      "cumulative_profit": 30123.01
+    },
+    {
+      "id": "MCD-5",
+      "name": "McDonald's Central",
+      "district": "Central",
+      "price": 12.49,
+      "cash": 89426.73,
+      "staff": 7,
+      "marketing": 0.0,
+      "quality": 1.0,
+      "last_revenue": 28095.9,
+      "last_profit": 6469.46,
+      "cumulative_profit": 39426.73
+    }
+  ],
+  "public_news": [
+    {
+      "month": 1,
+      "economic_index": 1.0,
+      "news": "Normal trading conditions",
+      "population": 5000
+    },
+    {
+      "month": 2,
+      "economic_index": 1.0,
+      "news": "Normal trading conditions",
+      "population": 5000
+    },
+    {
+      "month": 3,
+      "economic_index": 1.0,
+      "news": "Normal trading conditions",
+      "population": 5004
+    },
+    {
+      "month": 4,
+      "economic_index": 0.92,
+      "news": "A modest demand downturn",
+      "population": 5004
+    },
+    {
+      "month": 5,
+      "economic_index": 0.957,
+      "news": "Economic conditions recover",
+      "population": 5004
+    },
+    {
+      "month": 6,
+      "economic_index": 0.957,
+      "news": "Normal trading conditions",
+      "population": 5004
+    }
+  ],
+  "history": [
+    {
+      "month": 1,
+      "total_revenue": 135000.01
+    },
+    {
+      "month": 2,
+      "total_revenue": 135000.01
+    },
+    {
+      "month": 3,
+      "total_revenue": 135108.0
+    },
+    {
+      "month": 4,
+      "total_revenue": 124299.36
+    },
+    {
+      "month": 5,
+      "total_revenue": 129298.36
+    },
+    {
+      "month": 6,
+      "total_revenue": 129298.36
+    }
+  ]
+}

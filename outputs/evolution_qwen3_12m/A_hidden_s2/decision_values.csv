@@ -1,0 +1,61 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,"Increase menu price to attract higher-income customers and improve profit margins, while investing in staff training to ","price -> 15.0, spend 5000, quality +0.02",751.58,8202.92,-7451.34,-34602.12,4,
+1,MCD-2,rejected_by_engine,Increase opening hours and invest in quality improvements to attract more customers and boost reputation,no change,9102.86,9102.86,0.0,0.0,4,no action to value
+1,MCD-3,executed,"Increase menu price to attract more customers and improve profitability, and invest in quality improvements to enhance r","price -> 14.0, spend 5000, quality +0.02",1009.53,7111.75,-6102.22,-30698.48,4,
+1,MCD-4,rejected_by_engine,Increase opening hours and invest in quality improvements to attract more customers and improve reputation,no change,8328.33,8328.33,0.0,0.0,4,no action to value
+1,MCD-5,executed,Increase staffing and improve quality through renovation to boost service capacity and reputation,"spend 10000, staff +2, quality +0.02",-1195.15,10983.48,-12178.63,-39625.11,4,
+2,MCD-1,executed,Increase menu price to further improve profit margins and invest in quality improvements to enhance customer satisfactio,"price -> 16.0, spend 5000, quality +0.02",2080.29,8094.95,-6014.66,-26282.31,4,
+2,MCD-2,executed,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,"spend 10000, hours +2, quality +0.03",2131.87,12385.32,-10253.45,-30533.43,4,
+2,MCD-3,executed,Increase menu price to boost profitability and invest in staff training to improve service quality and customer satisfac,"price -> 15.0, spend 5000, quality +0.02",2211.29,8313.15,-6101.86,-29462.21,4,
+2,MCD-4,executed,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,"spend 10000, hours +2, quality +0.03",1174.29,11438.65,-10264.36,-30732.61,4,
+2,MCD-5,executed,Increase marketing efforts and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",4389.35,12205.33,-7815.98,-30168.37,4,
+3,MCD-1,executed,Increase menu price to further improve profit margins and invest in quality improvements to enhance customer satisfactio,"price -> 16.5, spend 5000, quality +0.02",3303.99,8660.8,-5356.81,-22734.78,4,
+3,MCD-2,executed,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,"spend 10000, hours +2, quality +0.03",4351.87,14562.82,-10210.95,-20713.06,4,
+3,MCD-3,executed,Increase menu price to further boost profitability and invest in staff training to enhance service quality and customer ,"price -> 16.0, spend 5000, quality +0.02",2612.51,8667.19,-6054.68,-27897.08,4,
+3,MCD-4,executed,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,"spend 10000, hours +2, quality +0.03",3292.7,13510.99,-10218.29,-20852.39,4,
+3,MCD-5,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",6827.42,14627.67,-7800.25,-30175.72,4,
+4,MCD-1,executed,Increase menu price to further improve profit margins and invest in quality improvements to enhance customer satisfactio,"price -> 17.0, spend 5000, quality +0.02",2583.21,7915.19,-5331.98,-22302.28,4,
+4,MCD-2,executed,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,"spend 10000, hours +2, quality +0.03",3621.49,13906.26,-10284.77,-10569.32,4,
+4,MCD-3,executed,"Invest in staff training to improve service quality and customer satisfaction, and increase opening hours to attract mor","spend 5000, hours +2, quality +0.02",1686.0,7273.4,-5587.4,-20708.48,4,
+4,MCD-4,executed,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,"spend 10000, hours +2, quality +0.03",2591.85,12880.32,-10288.47,-10671.2,4,
+4,MCD-5,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",6286.59,14091.66,-7805.07,-30196.77,4,
+5,MCD-1,executed,Increase menu price to further improve profit margins and invest in quality improvements to enhance customer satisfactio,"price -> 17.5, spend 5000, quality +0.02",2161.68,7474.86,-5313.18,-22292.98,4,
+5,MCD-2,rejected_by_engine,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,no change,13526.02,13526.02,0.0,0.0,4,no action to value
+5,MCD-3,executed,"Invest in staff training to improve service quality and customer satisfaction, and increase opening hours to attract mor","spend 5000, hours +2, quality +0.02",1052.36,6694.47,-5642.11,-14691.58,4,
+5,MCD-4,rejected_by_engine,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,no change,12507.01,12507.01,0.0,0.0,4,no action to value
+5,MCD-5,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",6256.14,14063.34,-7807.2,-30224.98,4,
+6,MCD-1,executed,Increase menu price to further improve profit margins and invest in quality improvements to enhance customer satisfactio,"price -> 17.5, spend 5000, quality +0.02",2318.64,7048.89,-4730.25,-22761.35,4,
+6,MCD-2,rejected_by_environment,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,no change,13291.43,13291.43,0.0,0.0,4,no action to value
+6,MCD-3,executed,"Invest in staff training to improve service quality and customer satisfaction, and increase opening hours to attract mor","spend 5000, hours +2, quality +0.02",297.09,5984.6,-5687.51,-7791.41,4,
+6,MCD-4,rejected_by_environment,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,no change,12292.67,12292.67,0.0,0.0,4,no action to value
+6,MCD-5,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",6118.84,13928.65,-7809.81,-30241.1,4,
+7,MCD-1,executed,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,"spend 5000, hours +2, quality +0.02",1659.12,7256.9,-5597.78,-20816.96,4,
+7,MCD-2,rejected_by_environment,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,no change,13084.79,13084.79,0.0,0.0,4,no action to value
+7,MCD-3,rejected_by_engine,"Invest in staff training to improve service quality and customer satisfaction, and increase opening hours to attract mor",no change,5149.45,5149.45,0.0,0.0,4,no action to value
+7,MCD-4,rejected_by_environment,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,no change,12131.51,12131.51,0.0,0.0,4,no action to value
+7,MCD-5,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",5970.45,13782.8,-7812.35,-30254.49,4,
+8,MCD-1,executed,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,"spend 5000, hours +2, quality +0.02",921.88,6578.24,-5656.36,-14778.19,4,
+8,MCD-2,rejected_by_environment,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,no change,12888.19,12888.19,0.0,0.0,4,no action to value
+8,MCD-3,rejected_by_engine,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,no change,5005.47,5005.47,0.0,0.0,4,no action to value
+8,MCD-4,rejected_by_environment,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,no change,11955.01,11955.01,0.0,0.0,4,no action to value
+8,MCD-5,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",5861.77,13676.43,-7814.66,-30270.09,4,
+9,MCD-1,executed,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,"spend 5000, hours +2, quality +0.02",178.96,5879.86,-5700.9,-7837.6,4,
+9,MCD-2,rejected_by_environment,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,no change,12719.58,12719.58,0.0,0.0,4,no action to value
+9,MCD-3,rejected_by_engine,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,no change,4879.9,4879.9,0.0,0.0,4,no action to value
+9,MCD-4,rejected_by_environment,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,no change,11817.12,11817.12,0.0,0.0,4,no action to value
+9,MCD-5,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",5837.26,13653.72,-7816.46,-22463.07,4,
+10,MCD-1,rejected_by_engine,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,no change,5095.13,5095.13,0.0,0.0,3,no action to value
+10,MCD-2,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",4906.01,12720.25,-7814.24,-15114.25,3,
+10,MCD-3,rejected_by_engine,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,no change,4804.25,4804.25,0.0,0.0,3,no action to value
+10,MCD-4,rejected_by_engine,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,no change,11746.62,11746.62,0.0,0.0,3,no action to value
+10,MCD-5,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",5956.15,13773.75,-7817.6,-15139.81,3,
+11,MCD-1,rejected_by_engine,Invest in marketing to boost customer awareness and increase opening hours to attract more customers.,no change,4982.96,4982.96,0.0,0.0,2,no action to value
+11,MCD-2,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",5033.82,12849.29,-7815.47,-7641.57,2,
+11,MCD-3,rejected_by_engine,Invest in quality improvements and increase opening hours to attract more customers and boost reputation,no change,4690.23,4690.23,0.0,0.0,2,no action to value
+11,MCD-4,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",3842.44,11657.95,-7815.51,-7631.61,2,
+11,MCD-5,executed,Invest in marketing and improve service quality to attract more customers and boost reputation,"spend 8000, quality +0.01",6007.25,13826.34,-7819.09,-7651.08,2,
+12,MCD-1,rejected_by_engine,Invest in marketing to boost customer awareness and increase opening hours to attract more customers.,no change,4963.51,4963.51,0.0,0.0,1,no action to value
+12,MCD-2,rejected_by_engine,Invest in marketing and improve service quality to attract more customers and boost reputation,no change,13023.29,13023.29,0.0,0.0,1,no action to value
+12,MCD-3,rejected_by_engine,Invest in marketing to boost customer awareness and increase opening hours to attract more customers.,no change,4676.76,4676.76,0.0,0.0,1,no action to value
+12,MCD-4,rejected_by_engine,Invest in marketing and improve service quality to attract more customers and boost reputation,no change,11841.53,11841.53,0.0,0.0,1,no action to value
+12,MCD-5,rejected_by_engine,Invest in marketing and improve service quality to attract more customers and boost reputation,no change,13941.58,13941.58,0.0,0.0,1,no action to value

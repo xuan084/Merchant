@@ -1,0 +1,820 @@
+month,entity,field,unit,before,delta,after,sources
+1,MCD-1,employees,people,7,0,7,
+1,MCD-1,opening_hours,hours/day,12,0,12,
+1,MCD-1,price,money/meal,13.0,1.0,14.0,"kind=plan; text=Increase menu price to attract more customers and improve profitability, and invest in quality improvements to enhance reputation.; approved_by=environment; effect=price -> 14.0"
+1,MCD-1,quality,index,1.0,0.02,1.02,"kind=plan; text=Increase menu price to attract more customers and improve profitability, and invest in quality improvements to enhance reputation.; approved_by=environment; effect=quality_delta +0.02 (spend 5000)"
+1,MCD-1,reputation,index,1.0,0.0,1.0,
+1,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-1,cash,money,50000.0,2175.26,52175.26,kind=engine; item=operating_profit; amount=7175.26 | kind=plan; item=investment; amount=-5000.0
+1,MCD-2,employees,people,7,2,9,kind=plan; text=Increase staffing and improve customer appeal through marketing; approved_by=environment; effect=employees_delta +2
+1,MCD-2,opening_hours,hours/day,12,0,12,
+1,MCD-2,price,money/meal,13.0,0.0,13.0,
+1,MCD-2,quality,index,1.0,0.0,1.0,
+1,MCD-2,reputation,index,1.0,0.0,1.0,
+1,MCD-2,service_capacity,meals/month,2310.0,660.0,2970.0,kind=derived; from=employees x meals per employee x hours/default
+1,MCD-2,cash,money,50000.0,4511.41,54511.41,kind=engine; item=operating_profit; amount=6511.41 | kind=plan; item=investment; amount=-2000.0
+1,MCD-3,employees,people,7,0,7,
+1,MCD-3,opening_hours,hours/day,12,0,12,
+1,MCD-3,price,money/meal,13.0,1.5,14.5,kind=plan; text=Increase menu price to attract higher-income customers and invest in staff training to improve service quality; approved_by=environment; effect=price -> 14.5
+1,MCD-3,quality,index,1.0,0.02,1.02,kind=plan; text=Increase menu price to attract higher-income customers and invest in staff training to improve service quality; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+1,MCD-3,reputation,index,1.0,0.0,1.0,
+1,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-3,cash,money,50000.0,277.1,50277.1,kind=engine; item=operating_profit; amount=5277.1 | kind=plan; item=investment; amount=-5000.0
+1,MCD-4,employees,people,7,0,7,
+1,MCD-4,opening_hours,hours/day,12,0,12,
+1,MCD-4,price,money/meal,13.0,0.0,13.0,
+1,MCD-4,quality,index,1.0,0.0,1.0,
+1,MCD-4,reputation,index,1.0,-0.0028,0.9972,"kind=engine; rule=service load 1.04: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-4,cash,money,50000.0,8355.64,58355.64,kind=engine; item=operating_profit; amount=8355.64
+1,MCD-5,employees,people,7,0,7,
+1,MCD-5,opening_hours,hours/day,12,0,12,
+1,MCD-5,price,money/meal,13.0,0.0,13.0,
+1,MCD-5,quality,index,1.0,0.0,1.0,
+1,MCD-5,reputation,index,1.0,-0.0125,0.9875,"kind=engine; rule=service load 1.17: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+1,MCD-5,cash,money,50000.0,10782.6,60782.6,kind=engine; item=operating_profit; amount=10782.6
+1,town,economic_index,index,1.0,0.1,1.1,kind=environment; effect=macro multiplier 1.1
+1,town,customer_equivalents,customer-equivalents,4124.0,-1.0,4123.0,
+1,North,population,people,900,0,900,
+1,North,potential_customers,people,855,0,855,
+1,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+1,North,district_index,index,1.0,0.0,1.0,
+1,East,population,people,1050,1,1051,kind=engine; rule=baseline births and deaths
+1,East,potential_customers,people,997,0,997,
+1,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+1,East,district_index,index,1.0,0.1,1.1,kind=environment; effect=demand multiplier 1.1
+1,South,population,people,850,0,850,
+1,South,potential_customers,people,807,0,807,
+1,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+1,South,district_index,index,1.0,0.0,1.0,
+1,West,population,people,950,0,950,
+1,West,potential_customers,people,902,0,902,
+1,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+1,West,district_index,index,1.0,0.0,1.0,
+1,Central,population,people,1250,1,1251,kind=engine; rule=baseline births and deaths
+1,Central,potential_customers,people,1187,1,1188,
+1,Central,customer_equivalents,customer-equivalents,1031.0,0.5,1031.5,
+1,Central,district_index,index,1.0,0.1,1.1,kind=environment; effect=demand multiplier 1.1
+2,MCD-1,employees,people,7,0,7,
+2,MCD-1,opening_hours,hours/day,12,0,12,
+2,MCD-1,price,money/meal,14.0,1.0,15.0,kind=plan; text=Increase menu price to boost profitability and invest in staff training to improve service quality and customer satisfaction.; approved_by=environment; effect=price -> 15.0
+2,MCD-1,quality,index,1.02,0.02,1.04,kind=plan; text=Increase menu price to boost profitability and invest in staff training to improve service quality and customer satisfaction.; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+2,MCD-1,reputation,index,1.0,0.0,1.0,
+2,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-1,cash,money,52175.26,3307.27,55482.53,kind=engine; item=operating_profit; amount=8307.27 | kind=plan; item=investment; amount=-5000.0
+2,MCD-2,employees,people,9,0,9,
+2,MCD-2,opening_hours,hours/day,12,0,12,
+2,MCD-2,price,money/meal,13.0,0.0,13.0,
+2,MCD-2,quality,index,1.0,0.0,1.0,
+2,MCD-2,reputation,index,1.0,-0.0039,0.9961,"kind=engine; rule=service load 1.05: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+2,MCD-2,cash,money,54511.41,8727.93,63239.34,kind=engine; item=operating_profit; amount=11727.93 | kind=plan; item=investment; amount=-3000.0
+2,MCD-3,employees,people,7,0,7,
+2,MCD-3,opening_hours,hours/day,12,0,12,
+2,MCD-3,price,money/meal,14.5,0.0,14.5,
+2,MCD-3,quality,index,1.02,0.02,1.04,kind=plan; text=Invest in staff training to improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+2,MCD-3,reputation,index,1.0,0.0,1.0,
+2,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-3,cash,money,50277.1,2538.35,52815.45,kind=engine; item=operating_profit; amount=7538.35 | kind=plan; item=investment; amount=-5000.0
+2,MCD-4,employees,people,7,0,7,
+2,MCD-4,opening_hours,hours/day,12,0,12,
+2,MCD-4,price,money/meal,13.0,0.0,13.0,
+2,MCD-4,quality,index,1.0,0.01,1.01,kind=plan; text=Increase marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+2,MCD-4,reputation,index,0.9972,-0.0125,0.9847,"kind=engine; rule=service load 1.18: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-4,cash,money,58355.64,5954.53,64310.17,kind=engine; item=operating_profit; amount=10954.53 | kind=plan; item=investment; amount=-5000.0
+2,MCD-5,employees,people,7,0,7,
+2,MCD-5,opening_hours,hours/day,12,0,12,
+2,MCD-5,price,money/meal,13.0,0.0,13.0,
+2,MCD-5,quality,index,1.0,0.02,1.02,kind=plan; text=Increase marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 8000)
+2,MCD-5,reputation,index,0.9875,-0.0247,0.9628,"kind=engine; rule=service load 1.37: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+2,MCD-5,cash,money,60782.6,6585.18,67367.78,kind=engine; item=operating_profit; amount=14585.18 | kind=plan; item=investment; amount=-8000.0
+2,town,economic_index,index,1.1,0.11,1.21,kind=environment; effect=macro multiplier 1.1
+2,town,customer_equivalents,customer-equivalents,4123.0,0.0,4123.0,
+2,North,population,people,900,0,900,kind=engine; rule=baseline births and deaths
+2,North,potential_customers,people,855,0,855,
+2,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+2,North,district_index,index,1.0,0.0,1.0,
+2,East,population,people,1051,0,1051,kind=engine; rule=baseline births and deaths
+2,East,potential_customers,people,997,0,997,
+2,East,customer_equivalents,customer-equivalents,865.5,0.0,865.5,
+2,East,district_index,index,1.1,0.11,1.21,kind=environment; effect=demand multiplier 1.1
+2,South,population,people,850,0,850,kind=engine; rule=baseline births and deaths
+2,South,potential_customers,people,807,0,807,
+2,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+2,South,district_index,index,1.0,0.0,1.0,
+2,West,population,people,950,0,950,kind=engine; rule=baseline births and deaths
+2,West,potential_customers,people,902,0,902,
+2,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+2,West,district_index,index,1.0,0.0,1.0,
+2,Central,population,people,1251,0,1251,kind=engine; rule=baseline births and deaths
+2,Central,potential_customers,people,1188,0,1188,
+2,Central,customer_equivalents,customer-equivalents,1031.5,0.0,1031.5,
+2,Central,district_index,index,1.1,0.11,1.21,kind=environment; effect=demand multiplier 1.1
+3,MCD-1,employees,people,7,0,7,
+3,MCD-1,opening_hours,hours/day,12,0,12,
+3,MCD-1,price,money/meal,15.0,0.0,15.0,
+3,MCD-1,quality,index,1.04,0.0,1.04,
+3,MCD-1,reputation,index,1.0,0.0,1.0,
+3,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+3,MCD-1,cash,money,55482.53,6738.8,62221.33,kind=engine; item=operating_profit; amount=6738.8
+3,MCD-2,employees,people,9,0,9,
+3,MCD-2,opening_hours,hours/day,12,0,12,
+3,MCD-2,price,money/meal,13.0,0.0,13.0,
+3,MCD-2,quality,index,1.0,0.02,1.02,"kind=plan; text=Boost marketing efforts to increase customer appeal and improve reputation, while also investing in staff training to enhance service quality.; approved_by=environment; effect=quality_delta +0.02 (spend 5000)"
+3,MCD-2,reputation,index,0.9961,-0.0125,0.9836,"kind=engine; rule=service load 1.18: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+3,MCD-2,cash,money,63239.34,4783.63,68022.97,kind=engine; item=operating_profit; amount=14783.63 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+3,MCD-2,awareness_North,index,0.5,0.2433,0.7433,"kind=plan; text=Boost marketing efforts to increase customer appeal and improve reputation, while also investing in staff training to enhance service quality.; approved_by=environment; effect=advertising all spend 5000: +0.2433"
+3,MCD-2,awareness_East,index,0.5,0.2433,0.7433,"kind=plan; text=Boost marketing efforts to increase customer appeal and improve reputation, while also investing in staff training to enhance service quality.; approved_by=environment; effect=advertising all spend 5000: +0.2433"
+3,MCD-2,awareness_South,index,0.5,0.2433,0.7433,"kind=plan; text=Boost marketing efforts to increase customer appeal and improve reputation, while also investing in staff training to enhance service quality.; approved_by=environment; effect=advertising all spend 5000: +0.2433"
+3,MCD-2,awareness_West,index,0.5,0.2433,0.7433,"kind=plan; text=Boost marketing efforts to increase customer appeal and improve reputation, while also investing in staff training to enhance service quality.; approved_by=environment; effect=advertising all spend 5000: +0.2433"
+3,MCD-2,awareness_Central,index,0.5,0.2433,0.7433,"kind=plan; text=Boost marketing efforts to increase customer appeal and improve reputation, while also investing in staff training to enhance service quality.; approved_by=environment; effect=advertising all spend 5000: +0.2433"
+3,MCD-3,employees,people,7,0,7,
+3,MCD-3,opening_hours,hours/day,12,0,12,
+3,MCD-3,price,money/meal,14.5,0.0,14.5,
+3,MCD-3,quality,index,1.04,0.02,1.06,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+3,MCD-3,reputation,index,1.0,0.0,1.0,
+3,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+3,MCD-3,cash,money,52815.45,-313.93,52501.52,kind=engine; item=operating_profit; amount=9686.07 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+3,MCD-3,awareness_North,index,0.5,0.2433,0.7433,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.2433
+3,MCD-3,awareness_East,index,0.5,0.2433,0.7433,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.2433
+3,MCD-3,awareness_South,index,0.5,0.2433,0.7433,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.2433
+3,MCD-3,awareness_West,index,0.5,0.2433,0.7433,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.2433
+3,MCD-3,awareness_Central,index,0.5,0.2433,0.7433,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.2433
+3,MCD-4,employees,people,7,0,7,
+3,MCD-4,opening_hours,hours/day,12,0,12,
+3,MCD-4,price,money/meal,13.0,0.0,13.0,
+3,MCD-4,quality,index,1.01,0.01,1.02,kind=plan; text=Increase marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+3,MCD-4,reputation,index,0.9847,-0.0195,0.9652,"kind=engine; rule=service load 1.31: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+3,MCD-4,cash,money,64310.17,3457.21,67767.38,kind=engine; item=operating_profit; amount=13457.21 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+3,MCD-4,awareness_North,index,0.5,0.2433,0.7433,kind=plan; text=Increase marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.2433
+3,MCD-4,awareness_East,index,0.5,0.2433,0.7433,kind=plan; text=Increase marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.2433
+3,MCD-4,awareness_South,index,0.5,0.2433,0.7433,kind=plan; text=Increase marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.2433
+3,MCD-4,awareness_West,index,0.5,0.2433,0.7433,kind=plan; text=Increase marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.2433
+3,MCD-4,awareness_Central,index,0.5,0.2433,0.7433,kind=plan; text=Increase marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.2433
+3,MCD-5,employees,people,7,0,7,
+3,MCD-5,opening_hours,hours/day,12,0,12,
+3,MCD-5,price,money/meal,13.0,0.0,13.0,
+3,MCD-5,quality,index,1.02,0.0,1.02,
+3,MCD-5,reputation,index,0.9628,-0.0087,0.9541,"kind=engine; rule=service load 1.24: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+3,MCD-5,cash,money,67367.78,12132.12,79499.9,kind=engine; item=operating_profit; amount=12132.12
+3,town,economic_index,index,1.21,0.0,1.21,
+3,town,customer_equivalents,customer-equivalents,4123.0,1.5,4124.5,
+3,North,population,people,900,1,901,kind=engine; rule=baseline births and deaths
+3,North,potential_customers,people,855,1,856,
+3,North,customer_equivalents,customer-equivalents,742.0,0.5,742.5,
+3,North,district_index,index,1.0,0.0,1.0,
+3,East,population,people,1051,1,1052,kind=engine; rule=baseline births and deaths
+3,East,potential_customers,people,997,1,998,
+3,East,customer_equivalents,customer-equivalents,865.5,0.5,866.0,
+3,East,district_index,index,1.21,0.0,1.21,
+3,South,population,people,850,1,851,kind=engine; rule=baseline births and deaths
+3,South,potential_customers,people,807,1,808,
+3,South,customer_equivalents,customer-equivalents,701.0,0.5,701.5,
+3,South,district_index,index,1.0,0.0,1.0,
+3,West,population,people,950,1,951,kind=engine; rule=baseline births and deaths
+3,West,potential_customers,people,902,1,903,
+3,West,customer_equivalents,customer-equivalents,783.0,0.5,783.5,
+3,West,district_index,index,1.0,0.0,1.0,
+3,Central,population,people,1251,0,1251,kind=engine; rule=baseline births and deaths
+3,Central,potential_customers,people,1188,0,1188,
+3,Central,customer_equivalents,customer-equivalents,1031.5,-0.5,1031.0,
+3,Central,district_index,index,1.21,0.0,1.21,
+4,MCD-1,employees,people,7,0,7,
+4,MCD-1,opening_hours,hours/day,12,0,12,
+4,MCD-1,price,money/meal,15.0,0.0,15.0,
+4,MCD-1,quality,index,1.04,0.0,1.04,
+4,MCD-1,reputation,index,1.0,0.0,1.0,
+4,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+4,MCD-1,cash,money,62221.33,6555.76,68777.09,kind=engine; item=operating_profit; amount=6555.76
+4,MCD-2,employees,people,9,0,9,
+4,MCD-2,opening_hours,hours/day,12,0,12,
+4,MCD-2,price,money/meal,13.0,0.0,13.0,
+4,MCD-2,quality,index,1.02,0.02,1.04,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+4,MCD-2,reputation,index,0.9836,-0.0064,0.9772,"kind=engine; rule=service load 1.14: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+4,MCD-2,cash,money,68022.97,3843.29,71866.26,kind=engine; item=operating_profit; amount=13843.29 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+4,MCD-2,awareness_North,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-2,awareness_East,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-2,awareness_South,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-2,awareness_West,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-2,awareness_Central,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-3,employees,people,7,0,7,
+4,MCD-3,opening_hours,hours/day,12,0,12,
+4,MCD-3,price,money/meal,14.5,0.0,14.5,
+4,MCD-3,quality,index,1.06,0.02,1.08,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+4,MCD-3,reputation,index,1.0,-0.0042,0.9958,"kind=engine; rule=service load 1.06: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+4,MCD-3,cash,money,52501.52,992.58,53494.1,kind=engine; item=operating_profit; amount=10992.58 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+4,MCD-3,awareness_North,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-3,awareness_East,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-3,awareness_South,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-3,awareness_West,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-3,awareness_Central,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-4,employees,people,7,0,7,
+4,MCD-4,opening_hours,hours/day,12,0,12,
+4,MCD-4,price,money/meal,13.0,0.0,13.0,
+4,MCD-4,quality,index,1.02,0.01,1.03,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+4,MCD-4,reputation,index,0.9652,-0.018,0.9472,"kind=engine; rule=service load 1.36: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+4,MCD-4,cash,money,67767.38,4291.46,72058.84,kind=engine; item=operating_profit; amount=14291.46 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+4,MCD-4,awareness_North,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-4,awareness_East,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-4,awareness_South,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-4,awareness_West,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-4,awareness_Central,index,0.7433,0.0874,0.8307,kind=engine; rule=awareness fades toward its initial level; effect=-0.073 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1604
+4,MCD-5,employees,people,7,0,7,
+4,MCD-5,opening_hours,hours/day,12,0,12,
+4,MCD-5,price,money/meal,13.0,0.0,13.0,
+4,MCD-5,quality,index,1.02,0.0,1.02,
+4,MCD-5,reputation,index,0.9541,-0.0044,0.9497,"kind=engine; rule=service load 1.21: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+4,MCD-5,cash,money,79499.9,11607.48,91107.38,kind=engine; item=operating_profit; amount=11607.48
+4,town,economic_index,index,1.21,0.0,1.21,
+4,town,customer_equivalents,customer-equivalents,4124.5,-2.5,4122.0,
+4,North,population,people,901,0,901,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+4,North,potential_customers,people,856,-1,855,
+4,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+4,North,district_index,index,1.0,0.0,1.0,
+4,East,population,people,1052,0,1052,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+4,East,potential_customers,people,998,-1,997,
+4,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+4,East,district_index,index,1.21,0.0,1.21,
+4,South,population,people,851,0,851,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+4,South,potential_customers,people,808,-2,806,
+4,South,customer_equivalents,customer-equivalents,701.5,-1.5,700.0,
+4,South,district_index,index,1.0,0.0,1.0,
+4,West,population,people,951,0,951,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+4,West,potential_customers,people,903,-1,902,
+4,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+4,West,district_index,index,1.0,0.0,1.0,
+4,Central,population,people,1251,3,1254,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {'age_15_64': 1}, 'births_environment': 2, 'deaths_environment': 1}"
+4,Central,potential_customers,people,1188,0,1188,
+4,Central,customer_equivalents,customer-equivalents,1031.0,0.5,1031.5,
+4,Central,district_index,index,1.21,0.0,1.21,
+5,MCD-1,employees,people,7,0,7,
+5,MCD-1,opening_hours,hours/day,12,0,12,
+5,MCD-1,price,money/meal,15.0,0.0,15.0,
+5,MCD-1,quality,index,1.04,0.0,1.04,
+5,MCD-1,reputation,index,1.0,0.0,1.0,
+5,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+5,MCD-1,cash,money,68777.09,6321.03,75098.12,kind=engine; item=operating_profit; amount=6321.03
+5,MCD-2,employees,people,9,0,9,
+5,MCD-2,opening_hours,hours/day,12,0,12,
+5,MCD-2,price,money/meal,13.0,0.0,13.0,
+5,MCD-2,quality,index,1.04,0.02,1.06,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+5,MCD-2,reputation,index,0.9772,-0.0063,0.9709,"kind=engine; rule=service load 1.16: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+5,MCD-2,cash,money,71866.26,4303.85,76170.11,kind=engine; item=operating_profit; amount=14303.85 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+5,MCD-2,awareness_North,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-2,awareness_East,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-2,awareness_South,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-2,awareness_West,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-2,awareness_Central,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-3,employees,people,7,0,7,
+5,MCD-3,opening_hours,hours/day,12,0,12,
+5,MCD-3,price,money/meal,14.5,0.0,14.5,
+5,MCD-3,quality,index,1.08,0.02,1.1,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+5,MCD-3,reputation,index,0.9958,-0.0047,0.9911,"kind=engine; rule=service load 1.08: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+5,MCD-3,cash,money,53494.1,1404.46,54898.56,kind=engine; item=operating_profit; amount=11404.46 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+5,MCD-3,awareness_North,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-3,awareness_East,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-3,awareness_South,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-3,awareness_West,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-3,awareness_Central,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-4,employees,people,7,0,7,
+5,MCD-4,opening_hours,hours/day,12,0,12,
+5,MCD-4,price,money/meal,13.0,0.0,13.0,
+5,MCD-4,quality,index,1.03,0.01,1.04,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+5,MCD-4,reputation,index,0.9472,-0.0135,0.9337,"kind=engine; rule=service load 1.36: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+5,MCD-4,cash,money,72058.84,4292.33,76351.17,kind=engine; item=operating_profit; amount=14292.33 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+5,MCD-4,awareness_North,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-4,awareness_East,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-4,awareness_South,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-4,awareness_West,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-4,awareness_Central,index,0.8307,0.0314,0.8621,kind=engine; rule=awareness fades toward its initial level; effect=-0.0992 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1306
+5,MCD-5,employees,people,7,0,7,
+5,MCD-5,opening_hours,hours/day,12,0,12,
+5,MCD-5,price,money/meal,13.0,0.0,13.0,
+5,MCD-5,quality,index,1.02,0.0,1.02,
+5,MCD-5,reputation,index,0.9497,-0.0019,0.9478,"kind=engine; rule=service load 1.19: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+5,MCD-5,cash,money,91107.38,11269.37,102376.75,kind=engine; item=operating_profit; amount=11269.37
+5,town,economic_index,index,1.21,0.0,1.21,
+5,town,customer_equivalents,customer-equivalents,4122.0,-5.5,4116.5,
+5,North,population,people,901,1,902,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+5,North,potential_customers,people,855,-2,853,
+5,North,customer_equivalents,customer-equivalents,742.0,-1.5,740.5,
+5,North,district_index,index,1.0,0.0,1.0,
+5,East,population,people,1052,0,1052,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+5,East,potential_customers,people,997,-2,995,
+5,East,customer_equivalents,customer-equivalents,865.5,-1.5,864.0,
+5,East,district_index,index,1.21,0.0,1.21,
+5,South,population,people,851,1,852,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+5,South,potential_customers,people,806,-1,805,
+5,South,customer_equivalents,customer-equivalents,700.0,-0.5,699.5,
+5,South,district_index,index,1.0,0.0,1.0,
+5,West,population,people,951,1,952,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+5,West,potential_customers,people,902,-1,901,
+5,West,customer_equivalents,customer-equivalents,783.0,-1.0,782.0,
+5,West,district_index,index,1.0,0.0,1.0,
+5,Central,population,people,1254,1,1255,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+5,Central,potential_customers,people,1188,-1,1187,
+5,Central,customer_equivalents,customer-equivalents,1031.5,-1.0,1030.5,
+5,Central,district_index,index,1.21,0.0,1.21,
+6,MCD-1,employees,people,7,0,7,
+6,MCD-1,opening_hours,hours/day,12,0,12,
+6,MCD-1,price,money/meal,15.0,0.0,15.0,
+6,MCD-1,quality,index,1.04,0.0,1.04,
+6,MCD-1,reputation,index,1.0,0.0,1.0,
+6,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+6,MCD-1,cash,money,75098.12,9625.06,84723.18,kind=engine; item=operating_profit; amount=9625.06
+6,MCD-2,employees,people,9,0,9,
+6,MCD-2,opening_hours,hours/day,12,0,12,
+6,MCD-2,price,money/meal,13.0,0.0,13.0,
+6,MCD-2,quality,index,1.06,0.02,1.08,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+6,MCD-2,reputation,index,0.9709,-0.0232,0.9477,"kind=engine; rule=service load 1.41: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+6,MCD-2,cash,money,76170.11,10208.44,86378.55,kind=engine; item=operating_profit; amount=20208.44 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+6,MCD-2,awareness_North,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-2,awareness_East,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-2,awareness_South,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-2,awareness_West,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-2,awareness_Central,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-3,employees,people,7,0,7,
+6,MCD-3,opening_hours,hours/day,12,0,12,
+6,MCD-3,price,money/meal,14.5,0.0,14.5,
+6,MCD-3,quality,index,1.1,0.02,1.12,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+6,MCD-3,reputation,index,0.9911,-0.0208,0.9703,"kind=engine; rule=service load 1.31: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+6,MCD-3,cash,money,54898.56,6182.74,61081.3,kind=engine; item=operating_profit; amount=16182.74 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+6,MCD-3,awareness_North,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-3,awareness_East,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-3,awareness_South,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-3,awareness_West,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-3,awareness_Central,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-4,employees,people,7,0,7,
+6,MCD-4,opening_hours,hours/day,12,0,12,
+6,MCD-4,price,money/meal,13.0,0.0,13.0,
+6,MCD-4,quality,index,1.04,0.01,1.05,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+6,MCD-4,reputation,index,0.9337,-0.0299,0.9038,"kind=engine; rule=service load 1.62: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+6,MCD-4,cash,money,76351.17,9215.81,85566.98,kind=engine; item=operating_profit; amount=19215.81 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+6,MCD-4,awareness_North,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-4,awareness_East,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-4,awareness_South,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-4,awareness_West,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-4,awareness_Central,index,0.8621,0.0113,0.8734,kind=engine; rule=awareness fades toward its initial level; effect=-0.1086 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1199
+6,MCD-5,employees,people,7,0,7,
+6,MCD-5,opening_hours,hours/day,12,0,12,
+6,MCD-5,price,money/meal,13.0,0.0,13.0,
+6,MCD-5,quality,index,1.02,0.0,1.02,
+6,MCD-5,reputation,index,0.9478,-0.0185,0.9293,"kind=engine; rule=service load 1.42: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+6,MCD-5,cash,money,102376.75,15496.81,117873.56,kind=engine; item=operating_profit; amount=15496.81
+6,town,economic_index,index,1.21,0.242,1.452,kind=environment; effect=macro multiplier 1.2
+6,town,customer_equivalents,customer-equivalents,4116.5,-3.5,4113.0,
+6,North,population,people,902,0,902,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+6,North,potential_customers,people,853,-1,852,
+6,North,customer_equivalents,customer-equivalents,740.5,-0.5,740.0,
+6,North,district_index,index,1.0,0.0,1.0,
+6,East,population,people,1052,2,1054,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 0}"
+6,East,potential_customers,people,995,1,996,
+6,East,customer_equivalents,customer-equivalents,864.0,0.5,864.5,
+6,East,district_index,index,1.21,0.0,1.21,
+6,South,population,people,852,0,852,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+6,South,potential_customers,people,805,-1,804,
+6,South,customer_equivalents,customer-equivalents,699.5,-0.5,699.0,
+6,South,district_index,index,1.0,0.0,1.0,
+6,West,population,people,952,0,952,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+6,West,potential_customers,people,901,-2,899,
+6,West,customer_equivalents,customer-equivalents,782.0,-1.0,781.0,
+6,West,district_index,index,1.0,0.0,1.0,
+6,Central,population,people,1255,-2,1253,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 2}"
+6,Central,potential_customers,people,1187,-3,1184,
+6,Central,customer_equivalents,customer-equivalents,1030.5,-2.0,1028.5,
+6,Central,district_index,index,1.21,0.0,1.21,
+7,MCD-1,employees,people,7,0,7,
+7,MCD-1,opening_hours,hours/day,12,0,12,
+7,MCD-1,price,money/meal,15.0,0.0,15.0,
+7,MCD-1,quality,index,1.04,0.0,1.04,
+7,MCD-1,reputation,index,1.0,0.0,1.0,
+7,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+7,MCD-1,cash,money,84723.18,10415.47,95138.65,kind=engine; item=operating_profit; amount=10415.47
+7,MCD-2,employees,people,9,0,9,
+7,MCD-2,opening_hours,hours/day,12,0,12,
+7,MCD-2,price,money/meal,13.0,0.0,13.0,
+7,MCD-2,quality,index,1.08,0.02,1.1,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+7,MCD-2,reputation,index,0.9477,-0.021,0.9267,"kind=engine; rule=service load 1.45: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+7,MCD-2,cash,money,86378.55,11353.11,97731.66,kind=engine; item=operating_profit; amount=21353.11 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+7,MCD-2,awareness_North,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-2,awareness_East,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-2,awareness_South,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-2,awareness_West,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-2,awareness_Central,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability.; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-3,employees,people,7,0,7,
+7,MCD-3,opening_hours,hours/day,12,0,12,
+7,MCD-3,price,money/meal,14.5,0.0,14.5,
+7,MCD-3,quality,index,1.12,0.02,1.14,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+7,MCD-3,reputation,index,0.9703,-0.0192,0.9511,"kind=engine; rule=service load 1.36: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+7,MCD-3,cash,money,61081.3,7200.0,68281.3,kind=engine; item=operating_profit; amount=17200.0 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+7,MCD-3,awareness_North,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-3,awareness_East,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-3,awareness_South,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-3,awareness_West,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-3,awareness_Central,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-4,employees,people,7,0,7,
+7,MCD-4,opening_hours,hours/day,12,0,12,
+7,MCD-4,price,money/meal,13.0,0.0,13.0,
+7,MCD-4,quality,index,1.05,0.01,1.06,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+7,MCD-4,reputation,index,0.9038,-0.0249,0.8789,"kind=engine; rule=service load 1.65: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+7,MCD-4,cash,money,85566.98,9821.18,95388.16,kind=engine; item=operating_profit; amount=19821.18 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+7,MCD-4,awareness_North,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-4,awareness_East,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-4,awareness_South,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-4,awareness_West,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-4,awareness_Central,index,0.8734,0.0041,0.8775,kind=engine; rule=awareness fades toward its initial level; effect=-0.112 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1161
+7,MCD-5,employees,people,7,0,7,
+7,MCD-5,opening_hours,hours/day,12,0,12,
+7,MCD-5,price,money/meal,13.0,0.0,13.0,
+7,MCD-5,quality,index,1.02,0.0,1.02,
+7,MCD-5,reputation,index,0.9293,-0.016,0.9133,"kind=engine; rule=service load 1.45: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+7,MCD-5,cash,money,117873.56,16039.9,133913.46,kind=engine; item=operating_profit; amount=16039.9
+7,town,economic_index,index,1.452,0.048,1.5,kind=environment; effect=macro multiplier 1.2
+7,town,customer_equivalents,customer-equivalents,4113.0,-5.0,4108.0,
+7,North,population,people,902,1,903,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+7,North,potential_customers,people,852,-1,851,
+7,North,customer_equivalents,customer-equivalents,740.0,-0.5,739.5,
+7,North,district_index,index,1.0,0.0,1.0,
+7,East,population,people,1054,1,1055,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 0}"
+7,East,potential_customers,people,996,-1,995,
+7,East,customer_equivalents,customer-equivalents,864.5,-1.0,863.5,
+7,East,district_index,index,1.21,0.0,1.21,
+7,South,population,people,852,0,852,"kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+7,South,potential_customers,people,804,-1,803,
+7,South,customer_equivalents,customer-equivalents,699.0,-1.0,698.0,
+7,South,district_index,index,1.0,0.0,1.0,
+7,West,population,people,952,0,952,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+7,West,potential_customers,people,899,-2,897,
+7,West,customer_equivalents,customer-equivalents,781.0,-1.0,780.0,
+7,West,district_index,index,1.0,0.0,1.0,
+7,Central,population,people,1253,0,1253,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+7,Central,potential_customers,people,1184,-2,1182,
+7,Central,customer_equivalents,customer-equivalents,1028.5,-1.5,1027.0,
+7,Central,district_index,index,1.21,0.0,1.21,
+8,MCD-1,employees,people,7,0,7,
+8,MCD-1,opening_hours,hours/day,12,0,12,
+8,MCD-1,price,money/meal,15.0,0.0,15.0,
+8,MCD-1,quality,index,1.04,0.0,1.04,
+8,MCD-1,reputation,index,1.0,0.0,1.0,
+8,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+8,MCD-1,cash,money,95138.65,10524.85,105663.5,kind=engine; item=operating_profit; amount=10524.85
+8,MCD-2,employees,people,9,0,9,
+8,MCD-2,opening_hours,hours/day,12,0,12,
+8,MCD-2,price,money/meal,13.0,0.0,13.0,
+8,MCD-2,quality,index,1.1,0.02,1.12,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+8,MCD-2,reputation,index,0.9267,-0.0158,0.9109,"kind=engine; rule=service load 1.46: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+8,MCD-2,cash,money,97731.66,11390.93,109122.59,kind=engine; item=operating_profit; amount=21390.93 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+8,MCD-2,awareness_North,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-2,awareness_East,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-2,awareness_South,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-2,awareness_West,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-2,awareness_Central,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-3,employees,people,7,0,7,
+8,MCD-3,opening_hours,hours/day,12,0,12,
+8,MCD-3,price,money/meal,14.5,0.0,14.5,
+8,MCD-3,quality,index,1.14,0.02,1.16,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+8,MCD-3,reputation,index,0.9511,-0.0148,0.9363,"kind=engine; rule=service load 1.36: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+8,MCD-3,cash,money,68281.3,7311.24,75592.54,kind=engine; item=operating_profit; amount=17311.24 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+8,MCD-3,awareness_North,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-3,awareness_East,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-3,awareness_South,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-3,awareness_West,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-3,awareness_Central,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-4,employees,people,7,0,7,
+8,MCD-4,opening_hours,hours/day,12,0,12,
+8,MCD-4,price,money/meal,13.0,0.0,13.0,
+8,MCD-4,quality,index,1.06,0.01,1.07,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+8,MCD-4,reputation,index,0.8789,-0.0174,0.8615,"kind=engine; rule=service load 1.64: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+8,MCD-4,cash,money,95388.16,9514.52,104902.68,kind=engine; item=operating_profit; amount=19514.52 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+8,MCD-4,awareness_North,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-4,awareness_East,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-4,awareness_South,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-4,awareness_West,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-4,awareness_Central,index,0.8775,0.0014,0.8789,kind=engine; rule=awareness fades toward its initial level; effect=-0.1133 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1147
+8,MCD-5,employees,people,7,0,7,
+8,MCD-5,opening_hours,hours/day,12,0,12,
+8,MCD-5,price,money/meal,13.0,0.0,13.0,
+8,MCD-5,quality,index,1.02,0.0,1.02,
+8,MCD-5,reputation,index,0.9133,-0.011,0.9023,"kind=engine; rule=service load 1.44: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+8,MCD-5,cash,money,133913.46,15777.9,149691.36,kind=engine; item=operating_profit; amount=15777.9
+8,town,economic_index,index,1.5,0.0,1.5,
+8,town,customer_equivalents,customer-equivalents,4108.0,-1.5,4106.5,
+8,North,population,people,903,-1,902,kind=engine; rule=baseline births and deaths
+8,North,potential_customers,people,851,-1,850,
+8,North,customer_equivalents,customer-equivalents,739.5,-1.0,738.5,
+8,North,district_index,index,1.0,0.0,1.0,
+8,East,population,people,1055,0,1055,kind=engine; rule=baseline births and deaths
+8,East,potential_customers,people,995,0,995,
+8,East,customer_equivalents,customer-equivalents,863.5,0.0,863.5,
+8,East,district_index,index,1.21,0.0,1.21,
+8,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+8,South,potential_customers,people,803,0,803,
+8,South,customer_equivalents,customer-equivalents,698.0,0.0,698.0,
+8,South,district_index,index,1.0,0.0,1.0,
+8,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+8,West,potential_customers,people,897,0,897,
+8,West,customer_equivalents,customer-equivalents,780.0,-0.5,779.5,
+8,West,district_index,index,1.0,0.0,1.0,
+8,Central,population,people,1253,1,1254,kind=engine; rule=baseline births and deaths
+8,Central,potential_customers,people,1182,0,1182,
+8,Central,customer_equivalents,customer-equivalents,1027.0,0.0,1027.0,
+8,Central,district_index,index,1.21,0.0,1.21,
+9,MCD-1,employees,people,7,0,7,
+9,MCD-1,opening_hours,hours/day,12,0,12,
+9,MCD-1,price,money/meal,15.0,0.0,15.0,
+9,MCD-1,quality,index,1.04,0.0,1.04,
+9,MCD-1,reputation,index,1.0,-0.0001,0.9999,"kind=engine; rule=service load 1.00: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+9,MCD-1,cash,money,105663.5,10567.55,116231.05,kind=engine; item=operating_profit; amount=10567.55
+9,MCD-2,employees,people,9,0,9,
+9,MCD-2,opening_hours,hours/day,12,0,12,
+9,MCD-2,price,money/meal,13.0,0.0,13.0,
+9,MCD-2,quality,index,1.12,0.02,1.14,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+9,MCD-2,reputation,index,0.9109,-0.012,0.8989,"kind=engine; rule=service load 1.46: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+9,MCD-2,cash,money,109122.59,11439.97,120562.56,kind=engine; item=operating_profit; amount=21439.97 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+9,MCD-2,awareness_North,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-2,awareness_East,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-2,awareness_South,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-2,awareness_West,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-2,awareness_Central,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-3,employees,people,7,0,7,
+9,MCD-3,opening_hours,hours/day,12,0,12,
+9,MCD-3,price,money/meal,14.5,0.0,14.5,
+9,MCD-3,quality,index,1.16,0.02,1.18,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+9,MCD-3,reputation,index,0.9363,-0.0114,0.9249,"kind=engine; rule=service load 1.36: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+9,MCD-3,cash,money,75592.54,7389.46,82982.0,kind=engine; item=operating_profit; amount=17389.46 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+9,MCD-3,awareness_North,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-3,awareness_East,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-3,awareness_South,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-3,awareness_West,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-3,awareness_Central,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-4,employees,people,7,0,7,
+9,MCD-4,opening_hours,hours/day,12,0,12,
+9,MCD-4,price,money/meal,13.0,0.0,13.0,
+9,MCD-4,quality,index,1.07,0.01,1.08,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+9,MCD-4,reputation,index,0.8615,-0.0122,0.8493,"kind=engine; rule=service load 1.62: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+9,MCD-4,cash,money,104902.68,9300.52,114203.2,kind=engine; item=operating_profit; amount=19300.52 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+9,MCD-4,awareness_North,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-4,awareness_East,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-4,awareness_South,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-4,awareness_West,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-4,awareness_Central,index,0.8789,0.0005,0.8794,kind=engine; rule=awareness fades toward its initial level; effect=-0.1137 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1142
+9,MCD-5,employees,people,7,0,7,
+9,MCD-5,opening_hours,hours/day,12,0,12,
+9,MCD-5,price,money/meal,13.0,0.0,13.0,
+9,MCD-5,quality,index,1.02,0.0,1.02,
+9,MCD-5,reputation,index,0.9023,-0.0073,0.895,"kind=engine; rule=service load 1.42: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+9,MCD-5,cash,money,149691.36,15556.54,165247.9,kind=engine; item=operating_profit; amount=15556.54
+9,town,economic_index,index,1.5,0.0,1.5,
+9,town,customer_equivalents,customer-equivalents,4106.5,-4.0,4102.5,
+9,North,population,people,902,1,903,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+9,North,potential_customers,people,850,0,850,
+9,North,customer_equivalents,customer-equivalents,738.5,-0.5,738.0,
+9,North,district_index,index,1.0,0.0,1.0,
+9,East,population,people,1055,1,1056,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+9,East,potential_customers,people,995,0,995,
+9,East,customer_equivalents,customer-equivalents,863.5,-1.0,862.5,
+9,East,district_index,index,1.21,0.0,1.21,
+9,South,population,people,852,0,852,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+9,South,potential_customers,people,803,-2,801,
+9,South,customer_equivalents,customer-equivalents,698.0,-1.5,696.5,
+9,South,district_index,index,1.0,0.0,1.0,
+9,West,population,people,952,0,952,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 1, 'deaths_environment': 1}"
+9,West,potential_customers,people,897,-1,896,
+9,West,customer_equivalents,customer-equivalents,779.5,-0.5,779.0,
+9,West,district_index,index,1.0,0.0,1.0,
+9,Central,population,people,1254,2,1256,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 1}"
+9,Central,potential_customers,people,1182,0,1182,
+9,Central,customer_equivalents,customer-equivalents,1027.0,-0.5,1026.5,
+9,Central,district_index,index,1.21,0.0,1.21,
+10,MCD-1,employees,people,7,0,7,
+10,MCD-1,opening_hours,hours/day,12,0,12,
+10,MCD-1,price,money/meal,15.0,0.0,15.0,
+10,MCD-1,quality,index,1.04,0.0,1.04,
+10,MCD-1,reputation,index,0.9999,-0.0001,0.9998,"kind=engine; rule=service load 1.00: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+10,MCD-1,cash,money,116231.05,10563.04,126794.09,kind=engine; item=operating_profit; amount=10563.04
+10,MCD-2,employees,people,9,0,9,
+10,MCD-2,opening_hours,hours/day,12,0,12,
+10,MCD-2,price,money/meal,13.0,0.0,13.0,
+10,MCD-2,quality,index,1.14,0.02,1.16,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+10,MCD-2,reputation,index,0.8989,-0.0093,0.8896,"kind=engine; rule=service load 1.46: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+10,MCD-2,cash,money,120562.56,11537.64,132100.2,kind=engine; item=operating_profit; amount=21537.64 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+10,MCD-2,awareness_North,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-2,awareness_East,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-2,awareness_South,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-2,awareness_West,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-2,awareness_Central,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-3,employees,people,7,0,7,
+10,MCD-3,opening_hours,hours/day,12,0,12,
+10,MCD-3,price,money/meal,14.5,0.0,14.5,
+10,MCD-3,quality,index,1.18,0.02,1.2,kind=plan; text=Invest in staff training to improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+10,MCD-3,reputation,index,0.9249,-0.0089,0.916,"kind=engine; rule=service load 1.37: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+10,MCD-3,cash,money,82982.0,7482.6,90464.6,kind=engine; item=operating_profit; amount=17482.6 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+10,MCD-3,awareness_North,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Invest in staff training to improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-3,awareness_East,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Invest in staff training to improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-3,awareness_South,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Invest in staff training to improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-3,awareness_West,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Invest in staff training to improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-3,awareness_Central,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Invest in staff training to improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-4,employees,people,7,0,7,
+10,MCD-4,opening_hours,hours/day,12,0,12,
+10,MCD-4,price,money/meal,13.0,0.0,13.0,
+10,MCD-4,quality,index,1.08,0.01,1.09,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+10,MCD-4,reputation,index,0.8493,-0.0086,0.8407,"kind=engine; rule=service load 1.62: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+10,MCD-4,cash,money,114203.2,9157.81,123361.01,kind=engine; item=operating_profit; amount=19157.81 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+10,MCD-4,awareness_North,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-4,awareness_East,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-4,awareness_South,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-4,awareness_West,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-4,awareness_Central,index,0.8794,0.0003,0.8797,kind=engine; rule=awareness fades toward its initial level; effect=-0.1138 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.1141
+10,MCD-5,employees,people,7,0,7,
+10,MCD-5,opening_hours,hours/day,12,0,12,
+10,MCD-5,price,money/meal,13.0,0.0,13.0,
+10,MCD-5,quality,index,1.02,0.0,1.02,
+10,MCD-5,reputation,index,0.895,-0.0048,0.8902,"kind=engine; rule=service load 1.41: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+10,MCD-5,cash,money,165247.9,15377.23,180625.13,kind=engine; item=operating_profit; amount=15377.23
+10,town,economic_index,index,1.5,0.0,1.5,
+10,town,customer_equivalents,customer-equivalents,4102.5,-3.5,4099.0,
+10,North,population,people,903,1,904,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 1}"
+10,North,potential_customers,people,850,-1,849,
+10,North,customer_equivalents,customer-equivalents,738.0,-0.5,737.5,
+10,North,district_index,index,1.0,0.0,1.0,
+10,East,population,people,1056,1,1057,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 1}"
+10,East,potential_customers,people,995,-1,994,
+10,East,customer_equivalents,customer-equivalents,862.5,-0.5,862.0,
+10,East,district_index,index,1.21,0.0,1.21,
+10,South,population,people,852,0,852,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+10,South,potential_customers,people,801,-2,799,
+10,South,customer_equivalents,customer-equivalents,696.5,-1.0,695.5,
+10,South,district_index,index,1.0,0.0,1.0,
+10,West,population,people,952,1,953,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+10,West,potential_customers,people,896,-1,895,
+10,West,customer_equivalents,customer-equivalents,779.0,-1.5,777.5,
+10,West,district_index,index,1.0,0.0,1.0,
+10,Central,population,people,1256,1,1257,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 1}"
+10,Central,potential_customers,people,1182,0,1182,
+10,Central,customer_equivalents,customer-equivalents,1026.5,0.0,1026.5,
+10,Central,district_index,index,1.21,0.0,1.21,
+11,MCD-1,employees,people,7,0,7,
+11,MCD-1,opening_hours,hours/day,12,0,12,
+11,MCD-1,price,money/meal,15.0,0.0,15.0,
+11,MCD-1,quality,index,1.04,0.0,1.04,
+11,MCD-1,reputation,index,0.9998,0.0001,0.9999,"kind=engine; rule=service load 1.00: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+11,MCD-1,cash,money,126794.09,10507.38,137301.47,kind=engine; item=operating_profit; amount=10507.38
+11,MCD-2,employees,people,9,0,9,
+11,MCD-2,opening_hours,hours/day,12,0,12,
+11,MCD-2,price,money/meal,13.0,0.0,13.0,
+11,MCD-2,quality,index,1.16,0.02,1.18,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+11,MCD-2,reputation,index,0.8896,-0.0073,0.8823,"kind=engine; rule=service load 1.47: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+11,MCD-2,cash,money,132100.2,11640.44,143740.64,kind=engine; item=operating_profit; amount=21640.44 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+11,MCD-2,awareness_North,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-2,awareness_East,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-2,awareness_South,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-2,awareness_West,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-2,awareness_Central,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-3,employees,people,7,0,7,
+11,MCD-3,opening_hours,hours/day,12,0,12,
+11,MCD-3,price,money/meal,14.5,0.0,14.5,
+11,MCD-3,quality,index,1.2,0.02,1.22,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+11,MCD-3,reputation,index,0.916,-0.007,0.909,"kind=engine; rule=service load 1.37: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+11,MCD-3,cash,money,90464.6,7575.65,98040.25,kind=engine; item=operating_profit; amount=17575.65 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+11,MCD-3,awareness_North,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-3,awareness_East,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-3,awareness_South,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-3,awareness_West,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-3,awareness_Central,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-4,employees,people,7,0,7,
+11,MCD-4,opening_hours,hours/day,12,0,12,
+11,MCD-4,price,money/meal,13.0,0.0,13.0,
+11,MCD-4,quality,index,1.09,0.01,1.1,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+11,MCD-4,reputation,index,0.8407,-0.0061,0.8346,"kind=engine; rule=service load 1.61: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+11,MCD-4,cash,money,123361.01,9062.38,132423.39,kind=engine; item=operating_profit; amount=19062.38 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+11,MCD-4,awareness_North,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-4,awareness_East,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-4,awareness_South,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-4,awareness_West,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-4,awareness_Central,index,0.8797,0.0001,0.8798,kind=engine; rule=awareness fades toward its initial level; effect=-0.1139 | kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=advertising all spend 5000: +0.114
+11,MCD-5,employees,people,7,0,7,
+11,MCD-5,opening_hours,hours/day,12,0,12,
+11,MCD-5,price,money/meal,13.0,0.0,13.0,
+11,MCD-5,quality,index,1.02,0.0,1.02,
+11,MCD-5,reputation,index,0.8902,-0.0029,0.8873,"kind=engine; rule=service load 1.40: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+11,MCD-5,cash,money,180625.13,15197.43,195822.56,kind=engine; item=operating_profit; amount=15197.43
+11,town,economic_index,index,1.5,0.0,1.5,
+11,town,customer_equivalents,customer-equivalents,4099.0,-5.5,4093.5,
+11,North,population,people,904,0,904,"kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+11,North,potential_customers,people,849,-2,847,
+11,North,customer_equivalents,customer-equivalents,737.5,-1.0,736.5,
+11,North,district_index,index,1.0,0.0,1.0,
+11,East,population,people,1057,0,1057,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+11,East,potential_customers,people,994,-2,992,
+11,East,customer_equivalents,customer-equivalents,862.0,-1.0,861.0,
+11,East,district_index,index,1.21,0.0,1.21,
+11,South,population,people,852,1,853,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+11,South,potential_customers,people,799,-1,798,
+11,South,customer_equivalents,customer-equivalents,695.5,-1.0,694.5,
+11,South,district_index,index,1.0,0.0,1.0,
+11,West,population,people,953,0,953,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+11,West,potential_customers,people,895,-2,893,
+11,West,customer_equivalents,customer-equivalents,777.5,-1.0,776.5,
+11,West,district_index,index,1.0,0.0,1.0,
+11,Central,population,people,1257,0,1257,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+11,Central,potential_customers,people,1182,-2,1180,
+11,Central,customer_equivalents,customer-equivalents,1026.5,-1.5,1025.0,
+11,Central,district_index,index,1.21,0.0,1.21,
+12,MCD-1,employees,people,7,0,7,
+12,MCD-1,opening_hours,hours/day,12,0,12,
+12,MCD-1,price,money/meal,15.0,0.0,15.0,
+12,MCD-1,quality,index,1.04,0.0,1.04,
+12,MCD-1,reputation,index,0.9999,0.0,0.9999,
+12,MCD-1,service_capacity,meals/month,2310.0,0.0,2310.0,
+12,MCD-1,cash,money,137301.47,10426.94,147728.41,kind=engine; item=operating_profit; amount=10426.94
+12,MCD-2,employees,people,9,0,9,
+12,MCD-2,opening_hours,hours/day,12,0,12,
+12,MCD-2,price,money/meal,13.0,0.0,13.0,
+12,MCD-2,quality,index,1.18,0.02,1.2,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and increase profitability; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+12,MCD-2,reputation,index,0.8823,-0.0059,0.8764,"kind=engine; rule=service load 1.47: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-2,service_capacity,meals/month,2970.0,0.0,2970.0,
+12,MCD-2,cash,money,143740.64,11768.57,155509.21,kind=engine; item=operating_profit; amount=21768.57 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+12,MCD-3,employees,people,7,0,7,
+12,MCD-3,opening_hours,hours/day,12,0,12,
+12,MCD-3,price,money/meal,14.5,0.0,14.5,
+12,MCD-3,quality,index,1.22,0.02,1.24,kind=plan; text=Invest in staff training to further improve service quality and increase marketing efforts to boost reputation; approved_by=environment; effect=quality_delta +0.02 (spend 5000)
+12,MCD-3,reputation,index,0.909,-0.0056,0.9034,"kind=engine; rule=service load 1.38: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-3,service_capacity,meals/month,2310.0,0.0,2310.0,
+12,MCD-3,cash,money,98040.25,7678.56,105718.81,kind=engine; item=operating_profit; amount=17678.56 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+12,MCD-4,employees,people,7,0,7,
+12,MCD-4,opening_hours,hours/day,12,0,12,
+12,MCD-4,price,money/meal,13.0,0.0,13.0,
+12,MCD-4,quality,index,1.1,0.01,1.11,kind=plan; text=Boost marketing efforts and improve service quality to attract more customers and boost reputation; approved_by=environment; effect=quality_delta +0.01 (spend 5000)
+12,MCD-4,reputation,index,0.8346,-0.0043,0.8303,"kind=engine; rule=service load 1.61: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-4,service_capacity,meals/month,2310.0,0.0,2310.0,
+12,MCD-4,cash,money,132423.39,9004.33,141427.72,kind=engine; item=operating_profit; amount=19004.33 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-5000.0
+12,MCD-5,employees,people,7,0,7,
+12,MCD-5,opening_hours,hours/day,12,0,12,
+12,MCD-5,price,money/meal,13.0,0.0,13.0,
+12,MCD-5,quality,index,1.02,0.0,1.02,
+12,MCD-5,reputation,index,0.8873,-0.0015,0.8858,"kind=engine; rule=service load 1.40: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-5,service_capacity,meals/month,2310.0,0.0,2310.0,
+12,MCD-5,cash,money,195822.56,15024.62,210847.18,kind=engine; item=operating_profit; amount=15024.62
+12,town,economic_index,index,1.5,0.0,1.5,
+12,town,customer_equivalents,customer-equivalents,4093.5,-5.5,4088.0,
+12,North,population,people,904,0,904,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+12,North,potential_customers,people,847,-2,845,
+12,North,customer_equivalents,customer-equivalents,736.5,-1.0,735.5,
+12,North,district_index,index,1.0,0.0,1.0,
+12,East,population,people,1057,1,1058,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+12,East,potential_customers,people,992,-1,991,
+12,East,customer_equivalents,customer-equivalents,861.0,-0.5,860.5,
+12,East,district_index,index,1.21,0.0,1.21,
+12,South,population,people,853,0,853,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+12,South,potential_customers,people,798,-2,796,
+12,South,customer_equivalents,customer-equivalents,694.5,-1.0,693.5,
+12,South,district_index,index,1.0,0.0,1.0,
+12,West,population,people,953,1,954,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 2, 'deaths_environment': 2}"
+12,West,potential_customers,people,893,-1,892,
+12,West,customer_equivalents,customer-equivalents,776.5,-0.5,776.0,
+12,West,district_index,index,1.0,0.0,1.0,
+12,Central,population,people,1257,0,1257,"kind=engine; rule=baseline births and deaths | kind=environment; flows={'migration_environment': {}, 'births_environment': 3, 'deaths_environment': 3}"
+12,Central,potential_customers,people,1180,-4,1176,
+12,Central,customer_equivalents,customer-equivalents,1025.0,-2.5,1022.5,
+12,Central,district_index,index,1.21,0.0,1.21,

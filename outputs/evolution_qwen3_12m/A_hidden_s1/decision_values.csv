@@ -1,0 +1,61 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,"Increase menu price to attract more customers and improve profitability, and invest in staff training to enhance service","price -> 14.5, spend 5000, quality +0.02",840.59,7614.62,-6774.03,-17005.72,4,
+1,MCD-2,executed,Increase staffing and improve customer appeal through marketing,"spend 2000, staff +2, attractiveness +0.10",5933.06,8980.41,-3047.35,-27524.12,4,
+1,MCD-3,executed,Increase menu price to attract higher-income customers and invest in staff training to improve service quality,"price -> 14.5, spend 5000, quality +0.02",-71.22,6612.96,-6684.18,-29177.54,4,
+1,MCD-4,rejected_by_engine,Increase opening hours and invest in quality improvements to attract more customers and improve reputation,no change,7810.89,7810.89,0.0,0.0,4,no action to value
+1,MCD-5,rejected_by_engine,Increase opening hours and invest in quality improvements to attract more customers and boost reputation,no change,9590.88,9590.88,0.0,0.0,4,no action to value
+2,MCD-1,executed,"Increase menu price to attract more customers and improve profitability, and invest in staff training to enhance service","price -> 14.5, spend 5000, quality +0.02",2204.15,6926.56,-4722.41,-3937.39,4,
+2,MCD-2,executed,Increase marketing efforts and improve service capacity by hiring more staff,"spend 3000, staff +2",2203.48,7703.48,-5500.0,-26448.68,4,
+2,MCD-3,executed,Increase staff to improve service capacity and launch a promotional campaign to boost customer appeal,"spend 3000, staff +2, attractiveness +0.10",2208.04,6355.48,-4147.44,-22028.8,4,
+2,MCD-4,executed,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,"spend 10000, hours +2, quality +0.03",-1524.79,8873.59,-10398.38,-22379.66,4,
+2,MCD-5,executed,Increase marketing efforts and improve service quality to attract more customers and boost reputation,advertising Central 5000,9437.79,11235.97,-1798.18,-16659.62,4,
+3,MCD-1,executed,Increase marketing efforts to boost customer awareness and launch a limited-time promotion to attract more customers.,"spend 2000, attractiveness +0.10, advertising all 2000",7477.37,8120.78,-643.41,532.18,4,
+3,MCD-2,executed,Increase marketing efforts and improve service capacity by hiring more staff,"staff +2, advertising all 3000",2857.91,5715.59,-2857.68,-22054.53,4,
+3,MCD-3,executed,Invest in quality improvements and increase marketing efforts to enhance reputation and customer appeal,"spend 5000, quality +0.02, attractiveness +0.10, advertising all 5000",-35.28,4598.45,-4633.73,-12454.34,4,
+3,MCD-4,executed,Invest in quality improvements and increase opening hours to attract more customers and improve reputation,"spend 10000, hours +2, quality +0.03",-1194.82,9207.11,-10401.93,-11745.67,4,
+3,MCD-5,executed,Increase marketing efforts in Central and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.02, advertising Central 5000",5803.41,14393.24,-8589.83,-24248.4,4,
+4,MCD-1,executed,Increase marketing efforts to boost customer awareness and launch a limited-time promotion to attract more customers.,"spend 2000, attractiveness +0.10, advertising all 2000",7578.93,8569.2,-990.27,-856.89,4,
+4,MCD-2,executed,Boost marketing efforts and improve service capacity by hiring more staff,"staff +2, advertising all 3000",661.64,4253.07,-3591.43,-20650.15,4,
+4,MCD-3,executed,Invest in quality improvements and increase marketing efforts to enhance reputation and customer appeal,"spend 5000, quality +0.02, attractiveness +0.10, advertising all 5000",826.66,6684.97,-5858.31,-16526.06,4,
+4,MCD-4,rejected_by_engine,Invest in quality improvements and increase marketing efforts to attract more customers and improve reputation,no change,7936.02,7936.02,0.0,0.0,4,no action to value
+4,MCD-5,executed,Increase marketing efforts in Central and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.02, advertising all 5000",6674.82,13801.05,-7126.23,-22548.77,4,
+5,MCD-1,executed,Increase marketing efforts to boost customer awareness and launch a limited-time promotion to attract more customers.,"spend 2000, attractiveness +0.10, advertising all 2000",7658.47,8821.37,-1162.9,-1495.64,4,
+5,MCD-2,executed,Boost marketing efforts and improve service capacity by hiring more staff,"staff +2, advertising all 3000",-1711.23,2194.29,-3905.52,-20835.52,4,
+5,MCD-3,executed,Invest in quality improvements and increase marketing efforts to enhance reputation and customer appeal,"spend 5000, quality +0.02, attractiveness +0.10, advertising all 5000",1297.57,7548.64,-6251.07,-14395.4,4,
+5,MCD-4,rejected_by_engine,Invest in quality improvements and increase marketing efforts to attract more customers and improve reputation,no change,7567.04,7567.04,0.0,0.0,4,no action to value
+5,MCD-5,executed,Increase marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.02, advertising all 5000",6792.48,14471.04,-7678.56,-20881.21,4,
+6,MCD-1,executed,Increase marketing efforts to boost customer awareness and launch a limited-time promotion to attract more customers.,"spend 2000, attractiveness +0.10, advertising all 2000",7676.56,8931.21,-1254.65,-1968.55,4,
+6,MCD-2,executed,Boost marketing efforts and improve service capacity by hiring more staff,"staff +2, advertising all 3000",-4168.72,-120.48,-4048.24,-19275.12,4,
+6,MCD-3,executed,Invest in quality improvements and increase marketing efforts to enhance reputation and customer appeal,"spend 5000, quality +0.02, attractiveness +0.10, advertising all 5000",1653.42,8026.14,-6372.72,-15382.51,4,
+6,MCD-4,rejected_by_engine,Invest in quality improvements and increase marketing efforts to attract more customers and improve reputation,no change,7358.85,7358.85,0.0,0.0,4,no action to value
+6,MCD-5,executed,Increase marketing efforts and improve service quality to attract more customers and boost reputation,"spend 5000, quality +0.02, advertising all 5000",6775.77,14644.05,-7868.28,-21954.78,4,
+7,MCD-1,executed,Increase marketing efforts to boost customer awareness and launch a limited-time promotion to attract more customers.,"spend 2000, attractiveness +0.10, advertising all 2000",7920.28,9203.86,-1283.58,-2308.99,4,
+7,MCD-2,rejected_by_engine,Boost marketing efforts and improve service capacity by hiring more staff,no change,-2604.46,-2604.46,0.0,0.0,4,no action to value
+7,MCD-3,executed,Invest in quality improvements and increase marketing efforts to enhance reputation and customer appeal,"spend 5000, quality +0.02, attractiveness +0.10, advertising all 5000",2283.46,8651.93,-6368.47,-15734.49,4,
+7,MCD-4,rejected_by_engine,Invest in quality improvements and increase marketing efforts to attract more customers and improve reputation,no change,7366.97,7366.97,0.0,0.0,4,no action to value
+7,MCD-5,executed,Boost marketing efforts and enhance service quality to attract more customers and improve reputation,"spend 5000, quality +0.02, advertising all 5000",6999.67,14924.0,-7924.33,-22277.6,4,
+8,MCD-1,executed,Increase marketing efforts and launch a limited-time promotion to attract more customers.,"spend 2000, attractiveness +0.10, advertising all 2000",8510.56,9766.51,-1255.95,-2528.24,4,
+8,MCD-2,executed,Boost marketing efforts and improve service quality through targeted investments,"spend 5000, quality +0.02",-7761.42,-3105.93,-4655.49,-17092.33,4,
+8,MCD-3,executed,Invest in quality improvements and increase marketing efforts to enhance reputation and customer appeal,"spend 5000, quality +0.02, attractiveness +0.10",6260.61,9232.28,-2971.67,-15902.91,4,
+8,MCD-4,executed,Invest in quality improvements and increase marketing efforts to attract more customers and improve reputation,"spend 10000, quality +0.03",-1507.82,8014.54,-9522.36,-17710.94,4,
+8,MCD-5,executed,Boost marketing efforts and enhance service quality to attract more customers and improve reputation,"spend 5000, quality +0.02",10607.11,15259.97,-4652.86,-22390.47,4,
+9,MCD-1,executed,Increase marketing efforts and launch a limited-time promotion to attract more customers.,"spend 2000, attractiveness +0.10, advertising all 2000",7602.02,8954.95,-1352.93,-2614.13,4,
+9,MCD-2,executed,Boost marketing efforts and improve service quality through targeted investments,"spend 5000, quality +0.02, advertising all 3000",-9609.87,-3917.84,-5692.03,-16139.16,4,
+9,MCD-3,executed,Invest in quality improvements and increase marketing efforts to enhance reputation and customer appeal,"spend 5000, quality +0.02, attractiveness +0.10, advertising all 5000",2022.49,7865.07,-5842.58,-16549.83,4,
+9,MCD-4,rejected_by_engine,Invest in quality improvements and increase marketing efforts to attract more customers and improve reputation,no change,7690.57,7690.57,0.0,0.0,4,no action to value
+9,MCD-5,executed,Boost marketing efforts and enhance service quality to attract more customers and improve reputation,"spend 5000, quality +0.02, advertising all 5000",6547.17,13885.54,-7338.37,-23277.62,4,
+10,MCD-1,executed,Increase marketing efforts and launch a limited-time promotion to attract more customers.,"spend 2000, attractiveness +0.10, advertising all 2000",7194.9,8593.38,-1398.48,-2594.85,3,
+10,MCD-2,executed,Boost marketing efforts and improve service quality through targeted investments,"spend 5000, quality +0.02, advertising all 3000",-8914.83,-2893.15,-6021.68,-14432.46,3,
+10,MCD-3,executed,Invest in quality improvements and increase marketing efforts to enhance reputation and customer appeal,"spend 5000, quality +0.02, attractiveness +0.10, advertising all 5000",2390.01,8582.31,-6192.3,-14791.21,3,
+10,MCD-4,rejected_by_engine,Invest in quality improvements and increase marketing efforts to attract more customers and improve reputation,no change,7298.71,7298.71,0.0,0.0,3,no action to value
+10,MCD-5,executed,Boost marketing efforts and enhance service quality to attract more customers and improve reputation,"spend 5000, quality +0.02, advertising all 5000",6897.1,14651.56,-7754.46,-19706.13,3,
+11,MCD-1,executed,Increase marketing efforts and launch a limited-time promotion to attract more customers.,"spend 2000, attractiveness +0.10, advertising all 2000",6893.45,8324.13,-1430.68,-2249.83,2,
+11,MCD-2,executed,Boost marketing efforts and improve service quality through targeted investments,"spend 5000, quality +0.02, advertising all 3000",-8526.19,-2353.08,-6173.11,-11029.15,2,
+11,MCD-3,executed,Invest in quality improvements and increase marketing efforts to enhance reputation and customer appeal,"spend 5000, quality +0.02, attractiveness +0.10, advertising all 5000",2512.08,8832.27,-6320.19,-11251.76,2,
+11,MCD-4,executed,Invest in quality improvements and increase marketing efforts to attract more customers and improve reputation,"spend 10000, quality +0.03",-2511.27,7040.42,-9551.69,-9108.97,2,
+11,MCD-5,executed,Boost marketing efforts and enhance service quality to attract more customers and improve reputation,"spend 5000, quality +0.02, advertising all 5000",6938.87,14848.37,-7909.5,-14472.41,2,
+12,MCD-1,executed,Increase marketing efforts and launch a limited-time promotion to attract more customers.,"spend 2000, attractiveness +0.10, advertising all 2000",6717.54,8167.76,-1450.22,-1450.22,1,
+12,MCD-2,executed,Boost marketing efforts and improve service quality through targeted investments,"spend 5000, quality +0.02, advertising all 3000",-8206.41,-1966.1,-6240.31,-6240.31,1,
+12,MCD-3,executed,Invest in quality improvements and increase marketing efforts to enhance reputation and customer appeal,"spend 5000, quality +0.02, attractiveness +0.10, advertising all 5000",2699.21,9052.57,-6353.36,-6353.36,1,
+12,MCD-4,rejected_by_engine,Invest in quality improvements and increase marketing efforts to attract more customers and improve reputation,no change,7292.07,7292.07,0.0,0.0,1,no action to value
+12,MCD-5,executed,Boost marketing efforts and enhance service quality to attract more customers and improve reputation,"spend 5000, quality +0.02, advertising all 5000",7071.25,15034.95,-7963.7,-7963.7,1,

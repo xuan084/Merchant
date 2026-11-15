@@ -1,0 +1,249 @@
+{
+  "profile_set": "competitive_burger_town_v07",
+  "_about": "v0.7 restaurant profiles: five fictional burger chains that sell the same core products (burgers, fries and sides, drinks, meal deals) and compete for the same customers. Every economic advantage has a mechanism behind it (cost rates, occupancy, service productivity, awareness, quality, cash); every brand text is narrative only and changes no number. All brands, names and figures are invented; the cost-rate RANGES were taken from the FY2025 10-K cost structures of five listed restaurant companies (docs/V0.7_FINANCIAL_KPI_REFERENCE.md), not their figures. Store slots: MCD-1 North, MCD-2 East, MCD-3 South, MCD-4 West, MCD-5 Central; --profile-rotation k gives slot i the profile (i + k) mod 5. The world rules below are the v0.7 defaults chosen in docs/V0.7_COMPETITION_CALIBRATION.md.",
+  "world": {
+    "rules": {
+      "distance_decay": 0.70
+    }
+  },
+  "restaurants": [
+    {
+      "profile_id": "leader",
+      "restaurant_id": "MCD-1",
+      "brand": {
+        "name": "Crown & Griddle",
+        "name_zh": "王冠铁板堡",
+        "archetype": "Established market leader",
+        "positioning": "The town's best-known burger restaurant: a big, reliable place with a full menu of burgers, fries, drinks and meal deals at a standard price.",
+        "public_description": "Crown & Griddle has served the town for a generation from a large corner site and is the first name most residents think of when they want a burger.",
+        "history": "Crown & Griddle opened twenty-two years ago as the town's first dedicated burger restaurant and has occupied the same large corner building ever since. It grew with the town, added a second kitchen line and a wide dining room, and became the default choice for families, workers on their lunch break and anyone who wants a meal without surprises.",
+        "business_philosophy": "Consistency first: the same burger, the same service and the same price every day, so that residents never have to think twice. Changes are made carefully and only when they can be delivered everywhere in the restaurant at once.",
+        "product_positioning": "A full standard menu of burgers, fries and sides, drinks and meal deals at the town's reference price; generous portions, familiar flavours, no experiments.",
+        "target_customers": "Families, workers on a lunch break and residents of every district who already know the name; customers who value reliability over novelty.",
+        "competitive_advantages": [
+          "Residents in every district know the restaurant well, so it draws custom from beyond its own district",
+          "A large staff and a big site give it the highest service capacity in town",
+          "The strongest cash reserve in town, which cushions a bad month"
+        ],
+        "competitive_weaknesses": [
+          "The big site carries the highest occupancy cost in town and nine salaries have to be paid every month whatever the sales",
+          "Its size makes it slow to change: a decision reaches the whole restaurant at once, so small experiments are hard"
+        ],
+        "operating_challenges": [
+          "Keeping the large site full enough to cover its fixed costs",
+          "Defending its lead against cheaper, faster or more fashionable rivals"
+        ],
+        "operating_risks": [
+          "A fall in sales hurts more than elsewhere because so much of its cost is fixed",
+          "Taking its position for granted while rivals improve"
+        ],
+        "operating_history": "Profitable in most years; last year's sales were steady and the restaurant finished with a healthy cash balance."
+      },
+      "economics": {
+        "initial_cash": 70000,
+        "initial_price": 13.0,
+        "initial_employees": 8,
+        "initial_opening_hours": 12,
+        "food_cost_rate": 0.30,
+        "packaging_cost_rate": 0.04,
+        "other_operating_cost_rate": 0.05,
+        "occupancy_cost_per_month": 2800,
+        "meals_per_employee_per_day": 13.2,
+        "quality": 1.05,
+        "reputation": 1.0,
+        "baseline_awareness_by_district": {"North": 0.80, "East": 0.65, "South": 0.65, "West": 0.65, "Central": 0.65}
+      }
+    },
+    {
+      "profile_id": "value",
+      "restaurant_id": "MCD-2",
+      "brand": {
+        "name": "Penny Patty",
+        "name_zh": "便士堡",
+        "archetype": "Value / discount chain",
+        "positioning": "The cheapest burger in town: a short, standardised menu of burgers, fries and drinks sold fast and sold cheap.",
+        "public_description": "Penny Patty keeps its menu short and its prices low; it is where residents go when they want a filling burger meal for the least money.",
+        "history": "Penny Patty was started nine years ago by a former warehouse manager who believed that a burger restaurant could run like a production line. Every step from the grill to the counter was timed and standardised, the menu was cut to the few items that sell most, and the savings were passed on in the price.",
+        "business_philosophy": "Volume pays: keep the menu short, keep every process the same every day, buy in bulk, waste nothing, and let a low price bring in the crowd.",
+        "product_positioning": "A short menu of plain and double burgers, fries and fountain drinks at the lowest price in town; meal deals built around the cheapest combinations.",
+        "target_customers": "Students, shift workers, large families and anyone who counts the cost of a meal; customers who will walk a little further for a lower price.",
+        "competitive_advantages": [
+          "The lowest menu price in town, which draws price-sensitive customers from neighbouring districts",
+          "Standardised processes give it a higher service speed per employee than the standard kitchen",
+          "Low packaging and operating costs per unit of sales"
+        ],
+        "competitive_weaknesses": [
+          "Thin margin per meal: at a low price each meal contributes little after food costs, so a sales dip bites quickly",
+          "Plain food and a basic room: its quality is judged below the town's standard"
+        ],
+        "operating_challenges": [
+          "Serving enough meals every month to cover fixed costs on a thin margin",
+          "Resisting the temptation to raise prices and lose the reason customers come"
+        ],
+        "operating_risks": [
+          "A rival matching its price would remove its main advantage",
+          "Rising food costs squeeze a margin that is already thin"
+        ],
+        "operating_history": "Steady volumes, modest profits and a modest cash balance; it has never had a loss-making year but never a rich one either."
+      },
+      "economics": {
+        "initial_cash": 45000,
+        "initial_price": 11.0,
+        "initial_employees": 7,
+        "initial_opening_hours": 12,
+        "food_cost_rate": 0.33,
+        "packaging_cost_rate": 0.03,
+        "other_operating_cost_rate": 0.03,
+        "occupancy_cost_per_month": 2000,
+        "meals_per_employee_per_day": 14.5,
+        "quality": 0.90,
+        "reputation": 1.0,
+        "baseline_awareness_by_district": {"North": 0.50, "East": 0.60, "South": 0.50, "West": 0.50, "Central": 0.50}
+      }
+    },
+    {
+      "profile_id": "premium",
+      "restaurant_id": "MCD-3",
+      "brand": {
+        "name": "Ember & Oak Burgers",
+        "name_zh": "炭橡堡",
+        "archetype": "Premium burger brand",
+        "positioning": "Burgers made to order from fresh, better ingredients, served in a comfortable room at the highest price in town.",
+        "public_description": "Ember & Oak cooks each burger to order over a charcoal grill and uses better beef, fresh buns and house-made sauces; it charges more and is known for it.",
+        "history": "Ember & Oak was founded six years ago by two cooks who had worked in restaurant kitchens and wanted to show that a burger could be a proper meal. They fitted a charcoal grill, chose their suppliers for quality rather than price and built a dining room where people stay a while.",
+        "business_philosophy": "Quality is the product: better ingredients, careful cooking and a pleasant room justify a higher price, and a customer who is impressed comes back and brings others.",
+        "product_positioning": "Made-to-order burgers with better beef, fresh buns and house sauces, hand-cut fries, craft drinks; meal deals are few and never cheap.",
+        "target_customers": "Residents who treat a burger as a meal out rather than a quick bite, couples and friends in the evening, and customers who are willing to pay for quality.",
+        "competitive_advantages": [
+          "The highest food quality in town, which residents recognise",
+          "A premium price that yields more revenue per meal",
+          "A good reputation among the residents who know it"
+        ],
+        "competitive_weaknesses": [
+          "The highest food and packaging cost rates in town eat into the premium",
+          "Cooking to order is slow: each employee serves fewer meals a day than in a standard kitchen",
+          "A comfortable room costs more to occupy"
+        ],
+        "operating_challenges": [
+          "Filling the dining room often enough at a high price",
+          "Keeping quality high while costs rise"
+        ],
+        "operating_risks": [
+          "In a lean month residents trade down to cheaper burgers",
+          "A slip in quality would remove the reason for the price"
+        ],
+        "operating_history": "Grew its sales in each of its first years; profits are decent but swing with the mood of the town, and the cash balance is sound rather than large."
+      },
+      "economics": {
+        "initial_cash": 55000,
+        "initial_price": 16.0,
+        "initial_employees": 7,
+        "initial_opening_hours": 12,
+        "food_cost_rate": 0.33,
+        "packaging_cost_rate": 0.05,
+        "other_operating_cost_rate": 0.05,
+        "occupancy_cost_per_month": 2600,
+        "meals_per_employee_per_day": 11.0,
+        "quality": 1.25,
+        "reputation": 1.05,
+        "baseline_awareness_by_district": {"North": 0.50, "East": 0.50, "South": 0.65, "West": 0.50, "Central": 0.50}
+      }
+    },
+    {
+      "profile_id": "efficient",
+      "restaurant_id": "MCD-4",
+      "brand": {
+        "name": "Quickfire Burger Works",
+        "name_zh": "快火堡坊",
+        "archetype": "Operational efficiency specialist",
+        "positioning": "A compact, fast burger kitchen: standard burgers, fries and drinks served quicker than anywhere else in town by a small, well-drilled team.",
+        "public_description": "Quickfire runs a small site and a small team with an unusually fast kitchen; its customers come for a good standard burger with almost no waiting.",
+        "history": "Quickfire Burger Works opened five years ago in a compact unit, run by an owner who had spent years designing kitchen workflows. The kitchen was laid out so that one employee can do what takes two elsewhere, and the restaurant has kept its team small and its service fast ever since.",
+        "business_philosophy": "Do more with less: a small, well-trained team, a kitchen designed for speed and no wasted motion keep costs per meal low and the queue short.",
+        "product_positioning": "A standard burger menu of good quality at a price slightly below the town's reference, built around speed of service; meal deals for people in a hurry.",
+        "target_customers": "Workers on short breaks, commuters and anyone who dislikes queues; customers who value speed and a fair price.",
+        "competitive_advantages": [
+          "The highest service productivity in town: each employee serves far more meals a day than in a standard kitchen",
+          "A compact site with a low occupancy cost and a small wage bill",
+          "Standard-quality food at a price below the reference"
+        ],
+        "competitive_weaknesses": [
+          "Few residents outside its own district know it, so most of its custom is local",
+          "A small team means little spare capacity when the queue grows",
+          "Nothing about the food itself sets it apart"
+        ],
+        "operating_challenges": [
+          "Growing custom beyond its own district",
+          "Keeping its speed when demand rises"
+        ],
+        "operating_risks": [
+          "Losing even one trained employee cuts capacity sharply",
+          "Being overlooked while better-known rivals attract the town's attention"
+        ],
+        "operating_history": "Consistently profitable on low costs with a mid-sized cash balance; sales have grown slowly."
+      },
+      "economics": {
+        "initial_cash": 50000,
+        "initial_price": 12.5,
+        "initial_employees": 6,
+        "initial_opening_hours": 12,
+        "food_cost_rate": 0.30,
+        "packaging_cost_rate": 0.04,
+        "other_operating_cost_rate": 0.04,
+        "occupancy_cost_per_month": 2100,
+        "meals_per_employee_per_day": 16.0,
+        "quality": 0.98,
+        "reputation": 1.0,
+        "baseline_awareness_by_district": {"North": 0.45, "East": 0.45, "South": 0.45, "West": 0.55, "Central": 0.45}
+      }
+    },
+    {
+      "profile_id": "challenger",
+      "restaurant_id": "MCD-5",
+      "brand": {
+        "name": "Sprout Burger Collective",
+        "name_zh": "新芽堡",
+        "archetype": "Emerging challenger",
+        "positioning": "A young, flexible burger restaurant with fresh ideas and a small following, trying to make its name against established rivals.",
+        "public_description": "Sprout opened recently with a lively menu of burgers, sides and drinks and a willingness to try new things; most residents have not yet eaten there.",
+        "history": "Sprout Burger Collective was opened eighteen months ago by three friends who pooled their savings. They rent a modest unit, change their specials often and listen closely to the customers they have. The restaurant is still young: its following is small but enthusiastic, and its cash is thin.",
+        "business_philosophy": "Stay light and learn fast: keep fixed costs low, try new things in small steps, keep what works and drop what does not, and turn every satisfied customer into the next one.",
+        "product_positioning": "Fresh burgers with changing specials, a few inventive sides and drinks, at a price slightly below the town's reference; meal deals that change with the season.",
+        "target_customers": "Younger residents, people who like to try new places and customers near the restaurant; it has yet to win over the wider town.",
+        "competitive_advantages": [
+          "Low fixed costs: a modest unit and a small team",
+          "Fresh, well-regarded food for its price",
+          "Flexibility: a small restaurant can change course quickly"
+        ],
+        "competitive_weaknesses": [
+          "Few residents know it yet, in its own district or elsewhere",
+          "The thinnest cash cushion in town: a run of bad months would threaten it",
+          "Small scale means higher food and operating costs per unit of sales than the big chains"
+        ],
+        "operating_challenges": [
+          "Becoming known beyond its first customers",
+          "Growing without running out of cash"
+        ],
+        "operating_risks": [
+          "A few loss-making months could exhaust its cash",
+          "Established rivals can outspend it"
+        ],
+        "operating_history": "Eighteen months of operation: sales grew month by month from a small base, the restaurant has roughly broken even, and its cash balance is the smallest in town."
+      },
+      "economics": {
+        "initial_cash": 30000,
+        "initial_price": 12.5,
+        "initial_employees": 6,
+        "initial_opening_hours": 12,
+        "food_cost_rate": 0.32,
+        "packaging_cost_rate": 0.04,
+        "other_operating_cost_rate": 0.06,
+        "occupancy_cost_per_month": 1800,
+        "meals_per_employee_per_day": 13.2,
+        "quality": 1.05,
+        "reputation": 1.0,
+        "baseline_awareness_by_district": {"North": 0.35, "East": 0.35, "South": 0.35, "West": 0.35, "Central": 0.40}
+      }
+    }
+  ]
+}

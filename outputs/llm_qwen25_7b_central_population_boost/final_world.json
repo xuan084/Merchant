@@ -1,0 +1,1447 @@
+{
+  "version": "0.5.0",
+  "month": 6,
+  "seed": 42,
+  "scenario": {
+    "name": "central_population_boost",
+    "description": "Identical to baseline except that at the START of month 3 the Central district population is increased once by +30% (exogenous in-migration from outside the town). Town total population = sum of the five districts, so the total rises by the same amount. The environment model is told the event is already applied and must not re-apply it; its own shocks remain bounded (max +/-2% per district per month).",
+    "events": [
+      {
+        "month": 3,
+        "type": "population_change",
+        "district": "Central",
+        "relative_change": 0.3,
+        "age_band": "age_15_64",
+        "note": "New residents moved into the Central district at the start of month 3 (+30% population)."
+      }
+    ]
+  },
+  "rules": {
+    "budget_per_person": 27.0,
+    "distance_decay": 0.95,
+    "price_elasticity": 1.35,
+    "reference_price": 13.0,
+    "price_min": 7.0,
+    "price_max": 25.0,
+    "spend_max": 10000.0,
+    "marketing_min": 0.0,
+    "marketing_max": 4000.0,
+    "hire_min": 1,
+    "hire_max": 3,
+    "hire_cash_floor": 10000.0,
+    "layoff_min": 1,
+    "layoff_max": 3,
+    "employees_delta_max": 3,
+    "employees_min": 3,
+    "employees_max": 20,
+    "renovate_min": 1000.0,
+    "renovate_max": 10000.0,
+    "quality_step": 0.03,
+    "quality_max": 1.4,
+    "quality_spend_floor": 1000.0,
+    "variable_cost_rate": 0.38,
+    "operating_days_per_month": 25,
+    "daily_wage_per_employee": 50.0,
+    "daily_rent": 88.0,
+    "meals_per_employee_per_day": 13.2,
+    "wage_per_employee": 1250.0,
+    "rent": 2200.0,
+    "capacity_per_employee": 330.0,
+    "opening_hours_default": 12,
+    "opening_hours_min": 8,
+    "opening_hours_max": 18,
+    "hours_delta_max": 4,
+    "hours_appeal_elasticity": 0.25,
+    "demographics_enabled": true,
+    "age_bands": [
+      "age_0_4",
+      "age_5_14",
+      "age_15_64",
+      "age_65_plus"
+    ],
+    "age_band_labels": {
+      "age_0_4": "0-4 years",
+      "age_5_14": "5-14 years",
+      "age_15_64": "15-64 years",
+      "age_65_plus": "65 years and older"
+    },
+    "age_band_shares": {
+      "age_0_4": 0.05,
+      "age_5_14": 0.1,
+      "age_15_64": 0.7,
+      "age_65_plus": 0.15
+    },
+    "age_band_budget_weight": {
+      "age_0_4": 0.0,
+      "age_5_14": 0.5,
+      "age_15_64": 1.0,
+      "age_65_plus": 0.5
+    },
+    "budget_per_customer_equivalent": 32.735209,
+    "birth_rate_per_month": 0.001,
+    "death_rate_per_month": {
+      "age_0_4": 0.0001,
+      "age_5_14": 0.0001,
+      "age_15_64": 0.0002,
+      "age_65_plus": 0.004
+    },
+    "aging_months": {
+      "age_0_4": 60,
+      "age_5_14": 120,
+      "age_15_64": 600
+    },
+    "environment_birth_death_shock_max_multiple": 2.0,
+    "reputation_min": 0.7,
+    "reputation_max": 1.3,
+    "reputation_speed": 0.25,
+    "overload_penalty": 0.3,
+    "attractiveness_adj_min": -0.2,
+    "attractiveness_adj_max": 0.2,
+    "econ_index_min": 0.6,
+    "econ_index_max": 1.5,
+    "econ_index_step": 0.2,
+    "district_index_min": 0.7,
+    "district_index_max": 1.3,
+    "district_demand_step": 0.1,
+    "district_shock_pct": 0.02,
+    "population_cap_multiplier": 3.0,
+    "public_history_months": 12,
+    "reveal_scenario_to_agents": false,
+    "initial_cash": 50000.0,
+    "initial_price": 13.0,
+    "initial_employees": 7
+  },
+  "bankruptcy_limit": null,
+  "economic_index": 1.0,
+  "districts": {
+    "North": {
+      "name": "North",
+      "population": 904,
+      "initial_population": 900,
+      "max_population": 2700,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 51,
+        "age_5_14": 90,
+        "age_15_64": 628,
+        "age_65_plus": 135
+      },
+      "carry": {
+        "aging_age_15_64": 0.289999,
+        "aging_age_5_14": 0.5,
+        "aging_age_0_4": 0.683333,
+        "deaths_age_0_4": 0.0277,
+        "deaths_age_5_14": 0.054,
+        "deaths_age_15_64": 0.7544,
+        "deaths_age_65_plus": 0.276,
+        "births": 0.408
+      }
+    },
+    "East": {
+      "name": "East",
+      "population": 1057,
+      "initial_population": 1050,
+      "max_population": 3150,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 60,
+        "age_5_14": 105,
+        "age_15_64": 734,
+        "age_65_plus": 158
+      },
+      "carry": {
+        "aging_age_15_64": 0.339999,
+        "aging_age_5_14": 0.25,
+        "aging_age_0_4": 0.633333,
+        "deaths_age_0_4": 0.0333,
+        "deaths_age_5_14": 0.063,
+        "deaths_age_15_64": 0.8804,
+        "deaths_age_65_plus": 0.804,
+        "births": 0.316
+      }
+    },
+    "South": {
+      "name": "South",
+      "population": 854,
+      "initial_population": 850,
+      "max_population": 2550,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 49,
+        "age_5_14": 85,
+        "age_15_64": 594,
+        "age_65_plus": 126
+      },
+      "carry": {
+        "aging_age_15_64": 0.946668,
+        "aging_age_5_14": 0.249998,
+        "aging_age_0_4": 0.5,
+        "deaths_age_0_4": 0.0266,
+        "deaths_age_5_14": 0.051,
+        "deaths_age_15_64": 0.7134,
+        "deaths_age_65_plus": 0.06,
+        "births": 0.108
+      }
+    },
+    "West": {
+      "name": "West",
+      "population": 954,
+      "initial_population": 950,
+      "max_population": 2850,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 54,
+        "age_5_14": 95,
+        "age_15_64": 663,
+        "age_65_plus": 142
+      },
+      "carry": {
+        "aging_age_15_64": 0.640001,
+        "aging_age_5_14": 0.758335,
+        "aging_age_0_4": 0.966667,
+        "deaths_age_0_4": 0.0294,
+        "deaths_age_5_14": 0.0571,
+        "deaths_age_15_64": 0.7964,
+        "deaths_age_65_plus": 0.444,
+        "births": 0.708
+      }
+    },
+    "Central": {
+      "name": "Central",
+      "population": 1638,
+      "initial_population": 1250,
+      "max_population": 3750,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 73,
+        "age_5_14": 126,
+        "age_15_64": 1248,
+        "age_65_plus": 191
+      },
+      "carry": {
+        "aging_age_15_64": 0.631667,
+        "aging_age_5_14": 0.291667,
+        "aging_age_0_4": 0.65,
+        "deaths_age_0_4": 0.0393,
+        "deaths_age_5_14": 0.0755,
+        "deaths_age_15_64": 0.275,
+        "deaths_age_65_plus": 0.556,
+        "births": 0.662
+      }
+    }
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "name": "McDonald's North",
+      "district": "North",
+      "status": "open",
+      "price": 13.0,
+      "employees": 7,
+      "opening_hours": 14,
+      "cash": 79431.98,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 26880.79,
+      "last_units": 2067.75,
+      "last_profit": 4257.76,
+      "cumulative_profit": 29431.98,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Increase opening hours to 14 to attract more customers and improve service capacity.",
+            "parameters": {
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will extend its opening hours to 14 daily.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will extend its opening hours to 14 daily. [hours +2]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 26915.23,
+          "units_sold": 2070.4,
+          "net_profit": 4279.11,
+          "cash": 54279.11,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and hours, but offer a special promotion.",
+            "parameters": {
+              "price": 13,
+              "hours_delta": 0
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will offer a special promotion to attract more customers.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's North will offer a special promotion to attract more customers. [price -> 13.0]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 26746.86,
+          "units_sold": 2057.45,
+          "net_profit": 4174.72,
+          "cash": 58453.83,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Offer a special promotion to attract more customers.",
+            "parameters": {
+              "price": 13,
+              "hours_delta": 0
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will offer a special promotion to attract more customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "action_text": "McDonald's North will offer a special promotion to attract more customers. [attractiveness +0.10]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 30087.31,
+          "units_sold": 2314.41,
+          "net_profit": 6245.8,
+          "cash": 64699.63,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Offer a special promotion to attract more customers.",
+            "parameters": {
+              "price": 13,
+              "hours_delta": 0
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will offer a special promotion to attract more customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "action_text": "McDonald's North will offer a special promotion to attract more customers. [attractiveness +0.10]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 29146.49,
+          "units_sold": 2242.04,
+          "net_profit": 5662.49,
+          "cash": 70362.12,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Offer a special promotion to attract more customers.",
+            "parameters": {
+              "price": 13,
+              "hours_delta": 0
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will offer a special promotion to attract more customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "action_text": "McDonald's North will offer a special promotion to attract more customers. [attractiveness +0.10]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 27774.88,
+          "units_sold": 2136.53,
+          "net_profit": 4812.1,
+          "cash": 75174.22,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Offer a special promotion to attract more customers.",
+            "parameters": {
+              "price": 13,
+              "hours_delta": 0
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's North will offer a special promotion to attract more customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "action_text": "McDonald's North will offer a special promotion to attract more customers. [attractiveness +0.10]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 26880.79,
+          "units_sold": 2067.75,
+          "net_profit": 4257.76,
+          "cash": 79431.98,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-2",
+      "name": "McDonald's East",
+      "district": "East",
+      "status": "open",
+      "price": 12.5,
+      "employees": 7,
+      "opening_hours": 18,
+      "cash": 71963.53,
+      "quality": 1.04,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 26990.08,
+      "last_units": 2159.21,
+      "last_profit": 408.85,
+      "cumulative_profit": 21963.53,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Reduce price to attract more customers and increase market share.",
+            "parameters": {
+              "price": 12.5
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will lower its prices to 12.5.",
+            "effects": {
+              "price": 12.5,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will lower its prices to 12.5. [price -> 12.5]",
+          "price": 12.5,
+          "employees": 7,
+          "opening_hours": 12,
+          "quality": 1.0,
+          "revenue": 27143.41,
+          "units_sold": 2171.47,
+          "net_profit": 5878.91,
+          "cash": 55878.91,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and hours, but improve quality slightly.",
+            "parameters": {
+              "spend": 1000,
+              "quality": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will invest in quality improvement with a one-off spend of $1000.",
+            "effects": {
+              "price": 12.5,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will invest in quality improvement with a one-off spend of $1000. [price -> 12.5, spend 1000, quality +0.01]",
+          "price": 12.5,
+          "employees": 7,
+          "opening_hours": 12,
+          "quality": 1.01,
+          "revenue": 27238.92,
+          "units_sold": 2179.11,
+          "net_profit": 4938.13,
+          "cash": 60817.04,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality and extend opening hours to attract more customers.",
+            "parameters": {
+              "spend": 1000,
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will invest in quality improvement with a one-off spend of $1000 and extend its opening hours to 14 daily.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will invest in quality improvement with a one-off spend of $1000 and extend its opening hours to 14 daily. [spend 1000, hours +2, quality +0.01]",
+          "price": 12.5,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.02,
+          "revenue": 27937.82,
+          "units_sold": 2235.03,
+          "net_profit": 3913.12,
+          "cash": 64730.16,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality and extend opening hours to attract more customers.",
+            "parameters": {
+              "spend": 1000,
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will invest in quality improvement and extend its opening hours.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will invest in quality improvement and extend its opening hours. [spend 1000, hours +2, quality +0.01]",
+          "price": 12.5,
+          "employees": 7,
+          "opening_hours": 16,
+          "quality": 1.03,
+          "revenue": 28130.9,
+          "units_sold": 2250.47,
+          "net_profit": 2574.49,
+          "cash": 67304.65,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Offer a special promotion to attract more customers.",
+            "parameters": {
+              "attractiveness": 0.1
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will offer a special promotion to attract more customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "action_text": "McDonald's East will offer a special promotion to attract more customers. [attractiveness +0.10]",
+          "price": 12.5,
+          "employees": 7,
+          "opening_hours": 16,
+          "quality": 1.03,
+          "revenue": 29220.48,
+          "units_sold": 2337.64,
+          "net_profit": 4250.03,
+          "cash": 71554.68,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality and extend opening hours to attract more customers.",
+            "parameters": {
+              "spend": 1000,
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's East will invest in quality and extend opening hours to attract more customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's East will invest in quality and extend opening hours to attract more customers. [spend 1000, hours +2, quality +0.01]",
+          "price": 12.5,
+          "employees": 7,
+          "opening_hours": 18,
+          "quality": 1.04,
+          "revenue": 26990.08,
+          "units_sold": 2159.21,
+          "net_profit": 408.85,
+          "cash": 71963.53,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-3",
+      "name": "McDonald's South",
+      "district": "South",
+      "status": "open",
+      "price": 12.0,
+      "employees": 7,
+      "opening_hours": 18,
+      "cash": 62224.17,
+      "quality": 1.02,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 28801.32,
+      "last_units": 2400.11,
+      "last_profit": 2531.82,
+      "cumulative_profit": 12224.17,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Increase opening hours to 14 hours to attract more customers and increase sales.",
+            "parameters": {
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will extend its opening hours to 14 daily.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will extend its opening hours to 14 daily. [hours +2]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 25357.52,
+          "units_sold": 1950.58,
+          "net_profit": 3313.33,
+          "cash": 53313.33,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "hold",
+            "action": "hold",
+            "parameters": {}
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "McDonald's South will maintain its current operations without changes.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will maintain its current operations without changes. [no change]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 25198.44,
+          "units_sold": 1938.34,
+          "net_profit": 3214.7,
+          "cash": 56528.03,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and extend opening hours to attract more customers.",
+            "parameters": {
+              "hours_delta": 2,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will invest in quality improvement with a one-off spend of $1000 and extend its opening hours to 14 daily.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will invest in quality improvement with a one-off spend of $1000 and extend its opening hours to 14 daily. [spend 1000, hours +2, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 16,
+          "quality": 1.01,
+          "revenue": 25871.89,
+          "units_sold": 1990.15,
+          "net_profit": 1173.9,
+          "cash": 57701.93,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Offer a special promotion to attract more customers and increase sales.",
+            "parameters": {
+              "price": 12.5
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will offer a special promotion to attract more customers.",
+            "effects": {
+              "price": 12.5,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will offer a special promotion to attract more customers. [price -> 12.5]",
+          "price": 12.5,
+          "employees": 7,
+          "opening_hours": 16,
+          "quality": 1.01,
+          "revenue": 26199.03,
+          "units_sold": 2095.92,
+          "net_profit": 2376.73,
+          "cash": 60078.66,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and extend opening hours to attract more customers.",
+            "parameters": {
+              "hours_delta": 2,
+              "spend": 1000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will invest in quality improvement and extend its opening hours.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's South will invest in quality improvement and extend its opening hours. [spend 1000, hours +2, quality +0.01]",
+          "price": 12.5,
+          "employees": 7,
+          "opening_hours": 18,
+          "quality": 1.02,
+          "revenue": 25707.56,
+          "units_sold": 2056.6,
+          "net_profit": -386.31,
+          "cash": 59692.35,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Offer a special promotion to attract more customers and increase sales.",
+            "parameters": {
+              "price": 12
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's South will offer a special promotion to attract more customers.",
+            "effects": {
+              "price": 12.0,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "action_text": "McDonald's South will offer a special promotion to attract more customers. [price -> 12.0, attractiveness +0.10]",
+          "price": 12.0,
+          "employees": 7,
+          "opening_hours": 18,
+          "quality": 1.02,
+          "revenue": 28801.32,
+          "units_sold": 2400.11,
+          "net_profit": 2531.82,
+          "cash": 62224.17,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-4",
+      "name": "McDonald's West",
+      "district": "West",
+      "status": "open",
+      "price": 13.0,
+      "employees": 7,
+      "opening_hours": 18,
+      "cash": 66856.73,
+      "quality": 1.03,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 26508.42,
+      "last_units": 2039.11,
+      "last_profit": 1110.22,
+      "cumulative_profit": 16856.73,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Increase opening hours to 14 to attract more customers and boost sales.",
+            "parameters": {
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will extend its opening hours to 14 daily.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will extend its opening hours to 14 daily. [hours +2]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.0,
+          "revenue": 26882.96,
+          "units_sold": 2067.92,
+          "net_profit": 4259.11,
+          "cash": 54259.11,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and hours, but focus on quality improvements.",
+            "parameters": {
+              "spend": 1000,
+              "quality_delta": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will invest in quality improvement with a one-off spend of $1000.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will invest in quality improvement with a one-off spend of $1000. [price -> 13.0, spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.01,
+          "revenue": 26956.57,
+          "units_sold": 2073.58,
+          "net_profit": 3304.74,
+          "cash": 57563.85,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and increase customer appeal temporarily.",
+            "parameters": {
+              "spend": 1000,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will invest in quality improvement with a one-off spend of $1000 and extend its opening hours to 14 daily.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will invest in quality improvement with a one-off spend of $1000 and extend its opening hours to 14 daily. [spend 1000, hours +2, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 16,
+          "quality": 1.02,
+          "revenue": 29031.57,
+          "units_sold": 2233.2,
+          "net_profit": 3132.9,
+          "cash": 60696.75,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and extend opening hours to attract more customers.",
+            "parameters": {
+              "spend": 1000,
+              "hours_delta": 2,
+              "quality_delta": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will invest in quality improvement and extend its opening hours.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's West will invest in quality improvement and extend its opening hours. [spend 1000, hours +2, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 18,
+          "quality": 1.03,
+          "revenue": 29050.27,
+          "units_sold": 2234.64,
+          "net_profit": 1686.17,
+          "cash": 62382.92,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Offer a special promotion to attract more customers.",
+            "parameters": {
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's West will offer a special promotion to attract more customers.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "action_text": "McDonald's West will offer a special promotion to attract more customers. [attractiveness +0.10]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 18,
+          "quality": 1.03,
+          "revenue": 30142.89,
+          "units_sold": 2318.68,
+          "net_profit": 3363.59,
+          "cash": 65746.51,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and extend opening hours to attract more customers.",
+            "parameters": {
+              "spend": 1000,
+              "hours_delta": 2,
+              "quality_delta": 0.01
+            }
+          },
+          "status": "rejected_by_engine",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "rejected_by_engine: Invest in quality improvement and extend opening hours to attract more customers.",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 18,
+          "quality": 1.03,
+          "revenue": 26508.42,
+          "units_sold": 2039.11,
+          "net_profit": 1110.22,
+          "cash": 66856.73,
+          "reputation": 1.0
+        }
+      ]
+    },
+    {
+      "id": "MCD-5",
+      "name": "McDonald's Central",
+      "district": "Central",
+      "status": "open",
+      "price": 12.5,
+      "employees": 7,
+      "opening_hours": 18,
+      "cash": 89423.81,
+      "quality": 1.05,
+      "reputation": 1.0,
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 37915.05,
+      "last_units": 3033.2,
+      "last_profit": 8182.33,
+      "cumulative_profit": 39423.81,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Hold the current price and hours, but invest in quality improvement.",
+            "parameters": {
+              "spend": 1000,
+              "quality": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will invest in quality improvement with a one-off spend of 1000.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will invest in quality improvement with a one-off spend of 1000. [spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 12,
+          "quality": 1.01,
+          "revenue": 28733.62,
+          "units_sold": 2210.28,
+          "net_profit": 5864.84,
+          "cash": 55864.84,
+          "reputation": 1.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Maintain current pricing and hours, but focus on enhancing customer experience through quality improvements.",
+            "parameters": {
+              "spend": 1000,
+              "quality": 0.01
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will invest in quality improvement with a one-off spend of $1000.",
+            "effects": {
+              "price": 13.0,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will invest in quality improvement with a one-off spend of $1000. [price -> 13.0, spend 1000, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 12,
+          "quality": 1.02,
+          "revenue": 28810.11,
+          "units_sold": 2216.16,
+          "net_profit": 5912.27,
+          "cash": 61777.11,
+          "reputation": 1.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and extend opening hours to attract more customers.",
+            "parameters": {
+              "spend": 1000,
+              "quality": 0.01,
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will invest in quality improvement with a one-off spend of $1000 and extend its opening hours to 14 daily.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will invest in quality improvement with a one-off spend of $1000 and extend its opening hours to 14 daily. [spend 1000, hours +2, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 14,
+          "quality": 1.03,
+          "revenue": 34396.22,
+          "units_sold": 2645.86,
+          "net_profit": 7917.33,
+          "cash": 69694.44,
+          "reputation": 1.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and extend opening hours to attract more customers.",
+            "parameters": {
+              "spend": 1000,
+              "quality": 0.01,
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will invest in quality improvement and extend its opening hours.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will invest in quality improvement and extend its opening hours. [spend 1000, hours +2, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 16,
+          "quality": 1.04,
+          "revenue": 34667.18,
+          "units_sold": 2666.71,
+          "net_profit": 6626.98,
+          "cash": 76321.42,
+          "reputation": 1.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Invest in quality improvement and extend opening hours to attract more customers.",
+            "parameters": {
+              "spend": 1000,
+              "quality": 0.01,
+              "hours_delta": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will invest in quality improvement and extend its opening hours.",
+            "effects": {
+              "price": null,
+              "one_off_spend": 1000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.01,
+              "attractiveness_adjustment": 0.0
+            }
+          },
+          "action_text": "McDonald's Central will invest in quality improvement and extend its opening hours. [spend 1000, hours +2, quality +0.01]",
+          "price": 13.0,
+          "employees": 7,
+          "opening_hours": 18,
+          "quality": 1.05,
+          "revenue": 34266.22,
+          "units_sold": 2635.86,
+          "net_profit": 4920.06,
+          "cash": 81241.48,
+          "reputation": 1.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Offer a special promotion to attract more customers.",
+            "parameters": {
+              "price": 12.5,
+              "attractiveness": 0.1
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's Central will offer a special promotion to attract more customers.",
+            "effects": {
+              "price": 12.5,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.1
+            }
+          },
+          "action_text": "McDonald's Central will offer a special promotion to attract more customers. [price -> 12.5, attractiveness +0.10]",
+          "price": 12.5,
+          "employees": 7,
+          "opening_hours": 18,
+          "quality": 1.05,
+          "revenue": 37915.05,
+          "units_sold": 3033.2,
+          "net_profit": 8182.33,
+          "cash": 89423.81,
+          "reputation": 1.0
+        }
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "month": 1,
+      "economic_index": 1.0,
+      "total_population": 5007,
+      "public_explanation": "All restaurants are encouraged to explore strategies that enhance their market presence and customer satisfaction."
+    },
+    {
+      "month": 2,
+      "economic_index": 1.0,
+      "total_population": 5007,
+      "public_explanation": "All restaurants are encouraged to balance their strategies between maintaining competitiveness and enhancing customer experience through quality improvements."
+    },
+    {
+      "month": 3,
+      "economic_index": 1.0,
+      "total_population": 5392,
+      "public_explanation": "All restaurants are encouraged to balance their strategies between maintaining competitiveness and enhancing customer experience through quality improvements."
+    },
+    {
+      "month": 4,
+      "economic_index": 1.0,
+      "total_population": 5394,
+      "public_explanation": "All restaurants are encouraged to balance their strategies between maintaining competitiveness and enhancing customer experience through quality improvements."
+    },
+    {
+      "month": 5,
+      "economic_index": 1.0,
+      "total_population": 5402,
+      "public_explanation": "All restaurants are encouraged to balance their strategies between maintaining competitiveness and enhancing customer experience through quality improvements."
+    },
+    {
+      "month": 6,
+      "economic_index": 1.0,
+      "total_population": 5407,
+      "public_explanation": "All restaurants are encouraged to balance their strategies between maintaining competitiveness and enhancing customer experience through quality improvements."
+    }
+  ],
+  "history": [
+    {
+      "month": 1,
+      "total_revenue": 135032.74,
+      "economic_index": 1.0,
+      "total_population": 5007,
+      "customer_equivalents": 4125.0
+    },
+    {
+      "month": 2,
+      "total_revenue": 134950.9,
+      "economic_index": 1.0,
+      "total_population": 5007,
+      "customer_equivalents": 4122.5
+    },
+    {
+      "month": 3,
+      "total_revenue": 147324.81,
+      "economic_index": 1.0,
+      "total_population": 5392,
+      "customer_equivalents": 4500.5
+    },
+    {
+      "month": 4,
+      "total_revenue": 147193.87,
+      "economic_index": 1.0,
+      "total_population": 5394,
+      "customer_equivalents": 4496.5
+    },
+    {
+      "month": 5,
+      "total_revenue": 147112.03,
+      "economic_index": 1.0,
+      "total_population": 5402,
+      "customer_equivalents": 4494.0
+    },
+    {
+      "month": 6,
+      "total_revenue": 147095.66,
+      "economic_index": 1.0,
+      "total_population": 5407,
+      "customer_equivalents": 4493.5
+    }
+  ],
+  "ledger_totals": {
+    "revenue": 858710.01,
+    "variable_cost": 326309.81,
+    "wages": 332499.98,
+    "rent": 66000.0,
+    "investment": 14000.0,
+    "net_profit": 119900.22
+  },
+  "population_accounting": {
+    "initial_total": 5000,
+    "exogenous_delta_cumulative": 377,
+    "environment_delta_cumulative": 18,
+    "baseline_demographics_delta_cumulative": 12,
+    "current_total": 5407
+  }
+}

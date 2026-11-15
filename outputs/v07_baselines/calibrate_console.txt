@@ -1,0 +1,20 @@
+# v0.7 world calibration
+
+Profiles `C:\Users\wjtoh\Desktop\Merchant\小镇\town_agentopia_prototype\profiles\restaurants_v07.json`, distance_decay 0.7, quality mode `diminishing`, rule_env, no shocks. Deterministic engine runs; no model.
+
+## 1. Hold for 12 months at every profile rotation
+
+Store slot i (MCD-(i+1), district i) runs profile (i + rotation) mod 5; every store holds all year.
+
+| rotation | MCD-1 (North) | MCD-2 (East) | MCD-3 (South) | MCD-4 (West) | MCD-5 (Central) | town |
+|---|---|---|---|---|---|---|
+| 0 | leader: 72,613 (rep 1.00) | value: 78,625 (rep 1.00) | premium: 28,094 (rep 1.00) | efficient: 75,802 (rep 1.00) | challenger: 66,894 (rep 0.99) | 322,027 |
+| 1 | value: 80,448 (rep 0.99) | premium: 33,318 (rep 1.00) | efficient: 66,937 (rep 1.00) | challenger: 56,219 (rep 1.00) | leader: 85,358 (rep 1.00) | 322,280 |
+| 2 | premium: 34,862 (rep 1.00) | efficient: 74,315 (rep 1.00) | challenger: 50,295 (rep 1.00) | leader: 71,099 (rep 1.00) | value: 91,371 (rep 0.98) | 321,941 |
+| 3 | efficient: 76,209 (rep 1.00) | challenger: 56,587 (rep 1.00) | leader: 62,357 (rep 1.00) | value: 80,513 (rep 0.99) | premium: 45,757 (rep 1.00) | 321,422 |
+hold         town    322,027  MCD-1   72,613  MCD-2   78,625  MCD-3   28,094  MCD-4   75,802  MCD-5   66,894
+random       town    289,783  MCD-1   70,896  MCD-2   76,767  MCD-3   52,702  MCD-4   35,095  MCD-5   54,323
+heuristic    town    289,885  MCD-1   64,632  MCD-2   61,223  MCD-3   39,700  MCD-4   74,068  MCD-5   50,262
+oracle       town    382,601  MCD-1   69,297  MCD-2   89,127  MCD-3   49,582  MCD-4  100,522  MCD-5   74,073
+oracle_solo  town    329,988  MCD-1  122,681  MCD-2   67,544  MCD-3   21,624  MCD-4   66,159  MCD-5   51,981
+written outputs\v07_baselines\CALIBRATION.md and outputs\v07_baselines\BASELINES.md

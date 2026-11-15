@@ -1,0 +1,135 @@
+{
+  "version": "0.6.1",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "baseline",
+  "seed": 1,
+  "months": 6,
+  "segments": [
+    6
+  ],
+  "economic_index": 1.0,
+  "final_total_population": 5051,
+  "population_by_district": {
+    "North": 904,
+    "East": 1061,
+    "South": 860,
+    "West": 960,
+    "Central": 1266
+  },
+  "population_by_age": {
+    "age_0_4": 280,
+    "age_5_14": 505,
+    "age_15_64": 3511,
+    "age_65_plus": 755
+  },
+  "customer_equivalents": 4141.0,
+  "population_accounting": {
+    "initial_total": 5000,
+    "exogenous_delta_cumulative": 0,
+    "environment_delta_cumulative": 40,
+    "baseline_demographics_delta_cumulative": 11,
+    "current_total": 5051
+  },
+  "total_market_revenue_last_month": 136587.51,
+  "ledger_totals": {
+    "revenue": 815777.42,
+    "variable_cost": 309995.42,
+    "wages": 319166.67,
+    "rent": 66000.0,
+    "investment": 0.0,
+    "net_profit": 120615.33
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "status": "open",
+      "cash": 82919.21,
+      "price": 13.0,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "cumulative_profit": 32919.21
+    },
+    {
+      "id": "MCD-2",
+      "status": "open",
+      "cash": 75028.09,
+      "price": 13.0,
+      "employees": 8,
+      "opening_hours": 12,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "cumulative_profit": 25028.09
+    },
+    {
+      "id": "MCD-3",
+      "status": "open",
+      "cash": 81510.67,
+      "price": 12.5,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "cumulative_profit": 31510.67
+    },
+    {
+      "id": "MCD-4",
+      "status": "open",
+      "cash": 39386.59,
+      "price": 13.0,
+      "employees": 11,
+      "opening_hours": 18,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "cumulative_profit": -10613.41
+    },
+    {
+      "id": "MCD-5",
+      "status": "open",
+      "cash": 91770.77,
+      "price": 13.0,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "cumulative_profit": 41770.77
+    }
+  ],
+  "counts": {
+    "proposals": 30,
+    "manual_proposals": 0,
+    "executed": 28,
+    "no_effect": 0,
+    "rejected_by_environment": 1,
+    "rejected_by_engine": 1,
+    "fallback_holds": 0,
+    "environment_fallbacks": 0,
+    "bankruptcies": 0,
+    "reflections": 30,
+    "reflection_failures": 0
+  },
+  "llm_stats": {
+    "role_model": {
+      "calls": 60,
+      "attempts": 60,
+      "successes": 60,
+      "failures": 0,
+      "prompt_tokens": 490757,
+      "completion_tokens": 10931,
+      "latency_seconds": 418.514
+    },
+    "environment_model": {
+      "calls": 6,
+      "attempts": 6,
+      "successes": 6,
+      "failures": 0,
+      "prompt_tokens": 55859,
+      "completion_tokens": 8580,
+      "latency_seconds": 334.174
+    }
+  },
+  "final_world_hash": "734d70605453c843ba7bbbaf11d3b654e3109490a3e33d789e2da2e0aba7a1a3",
+  "disclaimer": "Synthetic toy simulation. Mock-mode results only verify the pipeline; they are not model-performance findings. No real McDonald's data is used."
+}

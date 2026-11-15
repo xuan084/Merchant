@@ -1,0 +1,61 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,Offer the university in Central a supply contract at a 15% discount,contract bid central_university 15% off,10252.01,5673.59,4578.42,24219.91,4,
+1,MCD-2,executed,hold,no change,5298.66,5298.66,0.0,0.0,4,no action to value
+1,MCD-3,executed,hold,no change,4406.02,4406.02,0.0,0.0,4,no action to value
+1,MCD-4,executed,hold,no change,4730.59,4730.59,0.0,0.0,4,no action to value
+1,MCD-5,executed,hold,no change,4887.22,4887.22,0.0,0.0,4,no action to value
+2,MCD-1,executed,Lay off 1 employee,staff -1,11328.52,10078.52,1250.0,10554.96,4,
+2,MCD-2,executed,hold,no change,5335.55,5335.55,0.0,0.0,4,no action to value
+2,MCD-3,executed,hold,no change,4428.19,4428.19,0.0,0.0,4,no action to value
+2,MCD-4,executed,hold,no change,4752.81,4752.81,0.0,0.0,4,no action to value
+2,MCD-5,executed,hold,no change,4923.04,4923.04,0.0,0.0,4,no action to value
+3,MCD-1,executed,Lay off 1 employee,staff -1,12281.32,11031.32,1250.0,7759.98,4,
+3,MCD-2,executed,hold,no change,5408.82,5408.82,0.0,0.0,4,no action to value
+3,MCD-3,executed,hold,no change,4475.62,4475.62,0.0,0.0,4,no action to value
+3,MCD-4,executed,hold,no change,4797.97,4797.97,0.0,0.0,4,no action to value
+3,MCD-5,executed,hold,no change,4986.09,4986.09,0.0,0.0,4,no action to value
+4,MCD-1,executed,Lay off 1 employee,staff -1,13063.65,11813.65,1250.0,10201.77,4,
+4,MCD-2,executed,hold,no change,5504.3,5504.3,0.0,0.0,4,no action to value
+4,MCD-3,executed,hold,no change,4525.1,4525.1,0.0,0.0,4,no action to value
+4,MCD-4,executed,hold,no change,4853.6,4853.6,0.0,0.0,4,no action to value
+4,MCD-5,executed,hold,no change,5081.01,5081.01,0.0,0.0,4,no action to value
+5,MCD-1,executed,Lay off 1 employee,staff -1,13605.76,12355.76,1250.0,13019.29,4,
+5,MCD-2,executed,hold,no change,5648.88,5648.88,0.0,0.0,4,no action to value
+5,MCD-3,executed,hold,no change,4616.32,4616.32,0.0,0.0,4,no action to value
+5,MCD-4,executed,hold,no change,4943.11,4943.11,0.0,0.0,4,no action to value
+5,MCD-5,executed,hold,no change,5224.39,5224.39,0.0,0.0,4,no action to value
+6,MCD-1,executed,Offer the factory in East a supply contract at a 15% discount,contract bid east_factory 15% off,11881.29,13060.54,-1179.25,14859.25,4,
+6,MCD-2,executed,hold,no change,4331.49,4331.49,0.0,0.0,4,no action to value
+6,MCD-3,executed,hold,no change,4347.33,4347.33,0.0,0.0,4,no action to value
+6,MCD-4,executed,hold,no change,5660.27,5660.27,0.0,0.0,4,no action to value
+6,MCD-5,executed,hold,no change,7449.04,7449.04,0.0,0.0,4,no action to value
+7,MCD-1,executed,Offer the university in Central a supply contract at a 15% discount,contract bid central_university 15% off,12647.41,11461.73,1185.68,10236.07,4,
+7,MCD-2,executed,hold,no change,5846.8,5846.8,0.0,0.0,4,no action to value
+7,MCD-3,executed,hold,no change,4731.34,4731.34,0.0,0.0,4,no action to value
+7,MCD-4,executed,hold,no change,5052.89,5052.89,0.0,0.0,4,no action to value
+7,MCD-5,executed,hold,no change,5406.79,5406.79,0.0,0.0,4,no action to value
+8,MCD-1,executed,Set the menu price to 12.0,price -> 12.0,13115.97,12323.92,792.05,9875.32,4,
+8,MCD-2,executed,hold,no change,5688.4,5688.4,0.0,0.0,4,no action to value
+8,MCD-3,executed,hold,no change,4644.66,4644.66,0.0,0.0,4,no action to value
+8,MCD-4,executed,hold,no change,5009.51,5009.51,0.0,0.0,4,no action to value
+8,MCD-5,executed,hold,no change,5409.25,5409.25,0.0,0.0,4,no action to value
+9,MCD-1,executed,Set the menu price to 11.0,price -> 11.0,13828.35,12853.68,974.67,12347.5,4,
+9,MCD-2,executed,hold,no change,5478.36,5478.36,0.0,0.0,4,no action to value
+9,MCD-3,executed,hold,no change,4528.19,4528.19,0.0,0.0,4,no action to value
+9,MCD-4,executed,hold,no change,4939.42,4939.42,0.0,0.0,4,no action to value
+9,MCD-5,executed,hold,no change,5363.19,5363.19,0.0,0.0,4,no action to value
+10,MCD-1,executed,Set the menu price to 10.0,price -> 10.0,14826.64,13616.99,1209.65,8528.25,3,
+10,MCD-2,executed,hold,no change,5214.34,5214.34,0.0,0.0,3,no action to value
+10,MCD-3,executed,hold,no change,4379.3,4379.3,0.0,0.0,3,no action to value
+10,MCD-4,executed,hold,no change,4829.29,4829.29,0.0,0.0,3,no action to value
+10,MCD-5,executed,hold,no change,5257.21,5257.21,0.0,0.0,3,no action to value
+11,MCD-1,executed,Set the menu price to 9.0,price -> 9.0,16166.53,14651.92,1514.61,4936.04,2,
+11,MCD-2,executed,hold,no change,4883.7,4883.7,0.0,0.0,2,no action to value
+11,MCD-3,executed,hold,no change,4181.94,4181.94,0.0,0.0,2,no action to value
+11,MCD-4,executed,hold,no change,4669.21,4669.21,0.0,0.0,2,no action to value
+11,MCD-5,executed,hold,no change,5072.44,5072.44,0.0,0.0,2,no action to value
+12,MCD-1,executed,Set the menu price to 8.0,price -> 8.0,17949.06,16031.28,1917.78,1917.78,1,
+12,MCD-2,executed,hold,no change,4474.62,4474.62,0.0,0.0,1,no action to value
+12,MCD-3,executed,hold,no change,3935.06,3935.06,0.0,0.0,1,no action to value
+12,MCD-4,executed,hold,no change,4454.41,4454.41,0.0,0.0,1,no action to value
+12,MCD-5,executed,hold,no change,4794.3,4794.3,0.0,0.0,1,no action to value

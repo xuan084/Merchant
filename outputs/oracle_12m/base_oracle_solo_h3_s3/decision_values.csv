@@ -1,0 +1,61 @@
+month,store_id,status,action,effects,actual_profit,counterfactual_profit_1m,value_1m,value_h,horizon_months,note
+1,MCD-1,executed,Offer the university in Central a supply contract at a 15% discount,contract bid central_university 15% off,10252.01,5673.59,4578.42,18654.62,4,
+1,MCD-2,executed,hold,no change,5298.66,5298.66,0.0,0.0,4,no action to value
+1,MCD-3,executed,hold,no change,4406.02,4406.02,0.0,0.0,4,no action to value
+1,MCD-4,executed,hold,no change,4730.59,4730.59,0.0,0.0,4,no action to value
+1,MCD-5,executed,hold,no change,4887.22,4887.22,0.0,0.0,4,no action to value
+2,MCD-1,executed,Run an advertising campaign with flyers and posters in North,advertising North 1000,10111.94,10078.52,33.42,731.76,4,
+2,MCD-2,executed,hold,no change,5108.92,5108.92,0.0,0.0,4,no action to value
+2,MCD-3,executed,hold,no change,4340.55,4340.55,0.0,0.0,4,no action to value
+2,MCD-4,executed,hold,no change,4665.16,4665.16,0.0,0.0,4,no action to value
+2,MCD-5,executed,hold,no change,4696.41,4696.41,0.0,0.0,4,no action to value
+3,MCD-1,executed,Set the menu price to 12.5,price -> 12.5,10498.13,10650.44,-152.31,-891.57,4,
+3,MCD-2,executed,hold,no change,5094.32,5094.32,0.0,0.0,4,no action to value
+3,MCD-3,executed,hold,no change,4327.12,4327.12,0.0,0.0,4,no action to value
+3,MCD-4,executed,hold,no change,4670.51,4670.51,0.0,0.0,4,no action to value
+3,MCD-5,executed,hold,no change,4752.44,4752.44,0.0,0.0,4,no action to value
+4,MCD-1,executed,hold,no change,10498.13,10498.13,0.0,0.0,4,no action to value
+4,MCD-2,executed,hold,no change,5176.41,5176.41,0.0,0.0,4,no action to value
+4,MCD-3,executed,hold,no change,4358.8,4358.8,0.0,0.0,4,no action to value
+4,MCD-4,executed,hold,no change,4708.28,4708.28,0.0,0.0,4,no action to value
+4,MCD-5,executed,hold,no change,4835.88,4835.88,0.0,0.0,4,no action to value
+5,MCD-1,executed,Offer the factory in East a supply contract at a 15% discount,contract bid east_factory 15% off,9347.85,10448.46,-1100.61,6473.57,4,
+5,MCD-2,executed,hold,no change,3883.01,3883.01,0.0,0.0,4,no action to value
+5,MCD-3,executed,hold,no change,4073.78,4073.78,0.0,0.0,4,no action to value
+5,MCD-4,executed,hold,no change,5352.68,5352.68,0.0,0.0,4,no action to value
+5,MCD-5,executed,hold,no change,6883.89,6883.89,0.0,0.0,4,no action to value
+6,MCD-1,executed,Set the menu price to 12.0,price -> 12.0,9797.05,9235.04,562.01,2876.03,4,
+6,MCD-2,executed,hold,no change,3842.43,3842.43,0.0,0.0,4,no action to value
+6,MCD-3,executed,hold,no change,4022.76,4022.76,0.0,0.0,4,no action to value
+6,MCD-4,executed,hold,no change,5271.69,5271.69,0.0,0.0,4,no action to value
+6,MCD-5,executed,hold,no change,6750.3,6750.3,0.0,0.0,4,no action to value
+7,MCD-1,executed,Offer the university in Central a supply contract at a 15% discount,contract bid central_university 15% off,9640.2,9642.79,-2.59,1614.24,4,
+7,MCD-2,executed,hold,no change,5149.76,5149.76,0.0,0.0,4,no action to value
+7,MCD-3,executed,hold,no change,4335.28,4335.28,0.0,0.0,4,no action to value
+7,MCD-4,executed,hold,no change,4698.5,4698.5,0.0,0.0,4,no action to value
+7,MCD-5,executed,hold,no change,4881.17,4881.17,0.0,0.0,4,no action to value
+8,MCD-1,executed,Set the menu price to 12.5,price -> 12.5,10003.25,9640.2,363.05,799.0,4,
+8,MCD-2,executed,hold,no change,5310.88,5310.88,0.0,0.0,4,no action to value
+8,MCD-3,executed,hold,no change,4419.95,4419.95,0.0,0.0,4,no action to value
+8,MCD-4,executed,hold,no change,4762.41,4762.41,0.0,0.0,4,no action to value
+8,MCD-5,executed,hold,no change,4962.28,4962.28,0.0,0.0,4,no action to value
+9,MCD-1,executed,Run an advertising campaign with flyers and posters in North,advertising North 500,9998.13,9955.46,42.67,-541.76,4,
+9,MCD-2,executed,hold,no change,5181.64,5181.64,0.0,0.0,4,no action to value
+9,MCD-3,executed,hold,no change,4365.86,4365.86,0.0,0.0,4,no action to value
+9,MCD-4,executed,hold,no change,4712.47,4712.47,0.0,0.0,4,no action to value
+9,MCD-5,executed,hold,no change,4838.35,4838.35,0.0,0.0,4,no action to value
+10,MCD-1,executed,Run an advertising campaign with flyers and posters in North,advertising North 500,9998.13,10315.06,-316.93,-1388.26,3,
+10,MCD-2,executed,hold,no change,5125.88,5125.88,0.0,0.0,3,no action to value
+10,MCD-3,executed,hold,no change,4344.07,4344.07,0.0,0.0,3,no action to value
+10,MCD-4,executed,hold,no change,4688.88,4688.88,0.0,0.0,3,no action to value
+10,MCD-5,executed,hold,no change,4785.43,4785.43,0.0,0.0,3,no action to value
+11,MCD-1,executed,Offer the factory in East a supply contract at a 15% discount,contract bid east_factory 15% off,9360.29,10464.79,-1104.5,-1578.03,2,
+11,MCD-2,executed,hold,no change,3837.54,3837.54,0.0,0.0,2,no action to value
+11,MCD-3,executed,hold,no change,4047.56,4047.56,0.0,0.0,2,no action to value
+11,MCD-4,executed,hold,no change,5325.14,5325.14,0.0,0.0,2,no action to value
+11,MCD-5,executed,hold,no change,6841.48,6841.48,0.0,0.0,2,no action to value
+12,MCD-1,executed,Set the menu price to 12.0,price -> 12.0,9790.05,9232.8,557.25,557.25,1,
+12,MCD-2,executed,hold,no change,3806.5,3806.5,0.0,0.0,1,no action to value
+12,MCD-3,executed,hold,no change,3999.39,3999.39,0.0,0.0,1,no action to value
+12,MCD-4,executed,hold,no change,5249.36,5249.36,0.0,0.0,1,no action to value
+12,MCD-5,executed,hold,no change,6716.68,6716.68,0.0,0.0,1,no action to value

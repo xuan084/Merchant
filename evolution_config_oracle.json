@@ -1,0 +1,17 @@
+{
+  "_about": "Oracle baselines (v0.6.11): hold vs a rule-aware lookahead owner for all stores (oracle) and for MCD-1 alone (oracle_solo), 12 months, seeds 1-3, deterministic rule_env with no shocks. No model is called. The difference oracle - hold is the attainable gain above holding in this world; (LLM run - its all-hold replay) / that gain is the share an LLM owner captured. Run: python run_evolution.py --config evolution_config_oracle.json --out outputs/oracle_12m",
+  "common": {
+    "months": 12,
+    "history_months": 6,
+    "env_style": "descriptive",
+    "mode": "mock",
+    "env_kind": "rule_env"
+  },
+  "seeds": [1, 2, 3],
+  "conditions": [
+    {"label": "base_hold", "args": {"role_policy": "hold"}},
+    {"label": "base_oracle_h3", "args": {"role_policy": "oracle", "oracle_horizon": 3}},
+    {"label": "base_oracle_solo_h3", "args": {"role_policy": "oracle_solo", "oracle_horizon": 3}},
+    {"label": "base_oracle_h6", "args": {"role_policy": "oracle", "oracle_horizon": 6}}
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "command": "python town.py --mode mock --months 6 --seed 42 --scenario baseline --env-kind hybrid_env --output-dir C:\\Users\\wjtoh\\Desktop\\Merchant\\小镇\\town_agentopia_prototype\\outputs\\baseline",
+  "commands": [
+    "python town.py --mode mock --months 6 --seed 42 --scenario baseline --env-kind hybrid_env --output-dir C:\\Users\\wjtoh\\Desktop\\Merchant\\小镇\\town_agentopia_prototype\\outputs\\baseline"
+  ],
+  "segments": [
+    6
+  ],
+  "started_at_utc": "2026-11-11T03:41:13.753217+00:00",
+  "finished_at_utc": "2026-11-11T03:41:13.845722+00:00",
+  "duration_seconds": 0.093,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.6.7",
+  "mode": "mock",
+  "env_kind": "hybrid_env",
+  "scenario": "baseline",
+  "seed": 42,
+  "months": 6,
+  "role_model": "mock",
+  "env_model": "mock",
+  "base_url": null,
+  "llm_stats": {
+    "role_model": null,
+    "environment_model": null
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "free",
+  "mechanism_disclosure": "hidden",
+  "market_channels_enabled": true,
+  "role_policy": null,
+  "reflection_enabled": false,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0
+}

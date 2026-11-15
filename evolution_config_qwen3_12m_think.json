@@ -1,0 +1,22 @@
+{
+  "_about": "Same reduced matrix as evolution_config_qwen3_12m.json (12 months, Qwen3-8B on the local server) but the restaurant model reasons before answering (--role-think, budget 2500 tokens) at temperature 0.7; the environment model is unchanged (0.2, no reasoning). Started 2026-11-12 with A_hidden seed 1 only (python run_evolution.py --config evolution_config_qwen3_12m_think.json --out outputs/evolution_qwen3_12m_think --only A_hidden --seeds 1). Compare with outputs/evolution_qwen3_12m via hold_replay.py, never raw totals.",
+  "common": {
+    "months": 12,
+    "history_months": 6,
+    "env_style": "descriptive",
+    "env_kind": "hybrid_env",
+    "role_model": "Qwen/Qwen3-8B",
+    "env_model": "Qwen/Qwen3-8B",
+    "timeout": 1200,
+    "role_think": true,
+    "role_think_budget": 2500,
+    "role_temperature": 0.7,
+    "role_max_tokens": 3300
+  },
+  "seeds": [1, 2, 3],
+  "conditions": [
+    {"label": "A_hidden", "args": {"disclosure": "hidden"}},
+    {"label": "B_hidden_reflection", "args": {"disclosure": "hidden", "reflection": true}},
+    {"label": "C_told_reflection", "args": {"disclosure": "told", "reflection": true}}
+  ]
+}
