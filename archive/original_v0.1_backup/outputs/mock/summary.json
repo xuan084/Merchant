@@ -1,0 +1,38 @@
+{
+  "mode": "mock",
+  "months": 6,
+  "population": 5004,
+  "total_market_revenue_last_month": 129298.36,
+  "stores": [
+    {
+      "id": "MCD-1",
+      "cash": 80354.49,
+      "price": 12.49,
+      "cumulative_profit": 30354.49
+    },
+    {
+      "id": "MCD-2",
+      "cash": 80189.42,
+      "price": 12.49,
+      "cumulative_profit": 30189.42
+    },
+    {
+      "id": "MCD-3",
+      "cash": 74968.89,
+      "price": 12.49,
+      "cumulative_profit": 24968.89
+    },
+    {
+      "id": "MCD-4",
+      "cash": 80123.01,
+      "price": 12.49,
+      "cumulative_profit": 30123.01
+    },
+    {
+      "id": "MCD-5",
+      "cash": 89426.73,
+      "price": 12.49,
+      "cumulative_profit": 39426.73
+    }
+  ]
+}
