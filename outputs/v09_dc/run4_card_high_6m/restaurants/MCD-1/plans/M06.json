@@ -1,0 +1,85 @@
+{
+  "month": 6,
+  "proposal": {
+    "action": "Test opening one hour earlier: serve daily from 05:00 to 24:00, adding only the 05:00–06:00 hour. Retain the $11 average check and all 16 employees, with zero hires or layoffs. Make no discretionary expenditures this month.",
+    "parameters": {
+      "price": 11,
+      "hire": 0,
+      "open_from": 5,
+      "open_to": 24
+    },
+    "reasoning": "M00's whole-night contribution was -$99, but that does not establish the 05:00 hour's margin. May's 06:00 volume and hourly demand weights suggest roughly 325 meals/month at 05:00; minimum staffing and utilities imply break-even near 263. Test one hour, not six. Retain 16 staff: May earned $44,512 with only 53 turnaways and reputation 1.0. Renovation payback remains unproven; add no investment.",
+    "expected_effect": "Seek roughly 300–350 additional monthly visits and a small positive contribution from 05:00–06:00, without increasing peak staffing. Use June's hourly books to assess whether to retain the earlier opening.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "reads": [
+      {
+        "attempt": 1,
+        "requested": [
+          "books/M00"
+        ],
+        "returned": [
+          "books/M00"
+        ]
+      }
+    ]
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible. The $11 check is within bounds; 05:00–24:00 is 19 hours, within the 24-hour format limit. The added hour serves its night menu. Retaining 16 employees and zero discretionary spending is admissible.",
+    "reason": "The earlier opening fits the format and serves an existing night daypart; staffing and discretionary spending remain unchanged.",
+    "public_summary": "McDonald’s opens at 05:00, retaining its $11 check, 16 employees and midnight closing.",
+    "effects": {
+      "price": 11.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 5,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Opened 05:00–24:00 (+1h), holding $11/16 staff and no discretionary spend. Versus M05, meals rose 2.0% to 28,015; sales $302,142→$308,169; costs $257,630→$262,850 (wages $83,572→$84,772); operating/net profit $44,512→$45,318. Reputation stayed 1.0; load 94.3%→94.9%, turnaways ~53→74. The added 05:00–06:00 hour served 329 meals and contributed $394 before rent: retain provisionally and monitor capacity. Publicly reported demand recovery and rival cuts confound attribution.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The $20,000 renovation's quality increase to 1.0243 persists; reputation remains 1.0. M06 operating/net profit was $45,318.19 versus M05's $44,511.53, but opening hours also increased from 18 to 19. These books do not isolate renovation earnings or establish payback."
+      },
+      {
+        "id": "D04-1",
+        "verdict": "keep",
+        "evidence": "The M04 staffing cut reduced wages from about $94,019 to $83,572 while profit rose from $33,906 to $41,468. With 16 staff in M06, operating/net profit reached $45,318.19 and reputation held at 1.0. We served 28,015.33 of 28,089.13 demanded meals; 73.8 were turned away (0.26%). Retain 16 staff while "
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

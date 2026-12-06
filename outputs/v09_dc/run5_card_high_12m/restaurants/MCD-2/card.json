@@ -1,0 +1,374 @@
+{
+  "month_being_planned": 13,
+  "sections": {
+    "goals_and_constraints": {
+      "text": "M13 briefing/official state: open; cash $1,067,837.46; $15 check, 15 staff, 10-23; quality 1.1043, reputation 1.0. Target sustainable net profit and cash preservation. M12 books: $54,443 operating/net profit, 15,688 meals, 98.71% load and 379.36 meals turned away. Capacity remains tight: judge payroll/capacity changes by incremental profit, not a blanket spending freeze. M12 public report: food/packaging 104%, wages 103% of initial costs. M13 briefing supplies no numeric cash floor or additional area rule. Card edits execute nothing; only the monthly plan does.",
+      "version": 11,
+      "ref": "sections/goals_and_constraints"
+    },
+    "market_and_rivals": {
+      "text": "M12 public report/M13 briefing: all five open. McDonald's $11, staff 14->13, 06-00, quality 1.03; Shake Shack $17, 22->20, 10-02, quality 1.28, ~292 meals turned away; CAVA $14, 16->14, 10-00, quality 1.21, equipment retained, ~388 turned away; Domino's $23.50, 8 staff, 10-23->10-22, quality 0.96, cabinet retained, ~104 turned away. No new promotions listed in M13 briefing. Our $15 exceeds higher-quality CAVA's $14. M12 public report: populations/customer-equivalents flat; economic index 0.8593->0.8421. Weaker conditions and simultaneous rival changes confound our staffing comparison; rivals' windows do not prove profitable hours for us.",
+      "version": 12,
+      "ref": "sections/market_and_rivals"
+    },
+    "tested_facts": {
+      "text": "M11->M12 books: staff 16->15; held $15, 10-23 and equipment; no one-offs. Meals 16,863.55->15,688 (-7.0%); sales $252,953->$235,317; costs $192,382->$180,874; wages $64,508->$60,477; operating/net profit $60,571->$54,443. Load 99.8%->98.71%; turnaways 464.15->379.36; quality 1.1043/reputation 1.0 unchanged. Payroll savings did not remove constraints. M12 ledger: M10's 20->18 cut saved ~$8,064 with 84.56% load/no turnaways; it does not validate 15. M08-M09 books/M11 ledger: $15.50 net ~$54,635 vs $15 $62,506.99; staffing/demand confounds mean $15 is provisional.",
+      "version": 12,
+      "ref": "sections/tested_facts"
+    },
+    "standing_decisions_and_open_questions": {
+      "text": "M13 intentions from M12 books/ledger: keep $15, 15 staff, 10-23 and refrigeration provisionally; no one-offs. Test added peak coverage for incremental net profit; track turnaways, load, quality and reputation. M12 ledger: combined 10-11 band served 1,969.4 meals, revenue $29,540.70, contribution $6,637.56 (M11 $7,378.34). It cannot isolate added 10:00-hour revenue/avoidable costs; staff changed and no comparable 11-23 trial exists. Obtain isolated-hour data or test 11-23 with other levers fixed. M01-M03 books: $20k equipment lifted quality 1.08->1.1043; equipment/$5k ads payback unproved. Price, staffing and hours remain unresolved. Only the monthly plan executes.",
+      "version": 12,
+      "ref": "sections/standing_decisions_and_open_questions"
+    },
+    "recent_experiences": {
+      "text": "M10: Cut staff 20->18; held $15, 10-23 and equipment; no one-offs. Meals fell 12.9% to 16,517; sales $284,308->$247,755; costs $221,801->$198,242, including wages $80,635->$72,572. Operating/net profit fell $62,507->$49,513; cash reached $952,824. Reputat | M11: Cut staff 18->16; held $15, 10-23 and equipment; no one-offs. Meals rose 2.1% to 16,864; sales $247,755->$252,953. Costs fell $198,242->$192,382; wages $72,572->$64,508. Operating/net profit rose $49,513->$60,571; cash reached $1,013,395. Reputation  | M12: Cut staff 16->15; held $15, 10-23 and equipment, with no one-offs. Meals fell 7.0% to 15,688; sales $252,953->$235,317; costs $192,382->$180,874, including wages $64,508->$60,477. Operating/net profit fell $60,571->$54,443; cash reached $1,067,837. R",
+      "version": 0,
+      "ref": "sections/recent_experiences"
+    }
+  },
+  "references": {
+    "note": "addresses of your own records kept by the bookkeeper; a reference is not the record: put up to 3 addresses in 'read' to receive those records before you answer",
+    "profile": "profile",
+    "sections": [
+      "sections/goals_and_constraints",
+      "sections/market_and_rivals",
+      "sections/tested_facts",
+      "sections/standing_decisions_and_open_questions",
+      "sections/recent_experiences"
+    ],
+    "lessons": [
+      {
+        "ref": "lessons/M03",
+        "overview": "Held $17, 21 staff and 10-23; no ads or investment. Meals rose 3.8% to 16,263; sales rose $10,070 to $276,477. Operating"
+      },
+      {
+        "ref": "lessons/M04",
+        "overview": "Cut staff 21 to 20; held $17 and 10-23. Meals fell 1.8% to 15,964; sales fell ~$5,089 to $271,388. Operating costs fell "
+      },
+      {
+        "ref": "lessons/M05",
+        "overview": "Cut $17 to $16; kept 20 staff and 10-23. Meals rose 7.6% to 17,180; sales $271,388 to $274,880. Costs rose $212,663 to $"
+      },
+      {
+        "ref": "lessons/M06",
+        "overview": "Cut $16 to $15.50; kept 20 staff, 10-23 and equipment; no one-offs or ads. Meals rose 7.4% to 18,451; sales $274,880->$2"
+      },
+      {
+        "ref": "lessons/M07",
+        "overview": "Cut $15.50->$15; kept 20 staff and 10-23, with no one-offs. Meals rose 2.6% to 18,930, but sales fell $285,992->$283,947"
+      },
+      {
+        "ref": "lessons/M08",
+        "overview": "Raised $15->$15.50; kept 20 staff and 10-23, with no one-offs. Meals fell 7.8% to 17,461; sales $283,947->$270,643; cost"
+      },
+      {
+        "ref": "lessons/M09",
+        "overview": "Retested $15 (from $15.50), holding 20 staff, 10-23 and equipment; no one-offs. Meals rose 8.5% to 18,954; sales $270,64"
+      },
+      {
+        "ref": "lessons/M10",
+        "overview": "Cut staff 20->18; held $15, 10-23 and equipment; no one-offs. Meals fell 12.9% to 16,517; sales $284,308->$247,755; cost"
+      },
+      {
+        "ref": "lessons/M11",
+        "overview": "Cut staff 18->16; held $15, 10-23 and equipment; no one-offs. Meals rose 2.1% to 16,864; sales $247,755->$252,953. Costs"
+      },
+      {
+        "ref": "lessons/M12",
+        "overview": "Cut staff 16->15; held $15, 10-23 and equipment, with no one-offs. Meals fell 7.0% to 15,688; sales $252,953->$235,317; "
+      }
+    ],
+    "books": [
+      {
+        "ref": "books/M00",
+        "overview": "meals 15,751, revenue 267,764, net profit 70,262, load 85% (reference month, bookkeeper's estimate)"
+      },
+      {
+        "ref": "books/M01",
+        "overview": "meals 15,333, revenue 260,662, net profit 25,105, load 67%"
+      },
+      {
+        "ref": "books/M02",
+        "overview": "meals 15,671, revenue 266,407, net profit 53,484, load 69%"
+      },
+      {
+        "ref": "books/M03",
+        "overview": "meals 16,263, revenue 276,477, net profit 58,581, load 71%"
+      },
+      {
+        "ref": "books/M04",
+        "overview": "meals 15,964, revenue 271,388, net profit 58,724, load 74%"
+      },
+      {
+        "ref": "books/M05",
+        "overview": "meals 17,180, revenue 274,880, net profit 60,757, load 79%"
+      },
+      {
+        "ref": "books/M06",
+        "overview": "meals 18,451, revenue 285,992, net profit 66,373, load 85%"
+      },
+      {
+        "ref": "books/M07",
+        "overview": "meals 18,930, revenue 283,947, net profit 63,145, load 87%"
+      },
+      {
+        "ref": "books/M08",
+        "overview": "meals 17,461, revenue 270,643, net profit 54,635, load 80%"
+      },
+      {
+        "ref": "books/M09",
+        "overview": "meals 18,954, revenue 284,308, net profit 62,507, load 87%"
+      },
+      {
+        "ref": "books/M10",
+        "overview": "meals 16,517, revenue 247,755, net profit 49,513, load 85%"
+      },
+      {
+        "ref": "books/M11",
+        "overview": "meals 16,864, revenue 252,953, net profit 60,571, load 100%"
+      },
+      {
+        "ref": "books/M12",
+        "overview": "meals 15,688, revenue 235,317, net profit 54,443, load 99%"
+      }
+    ],
+    "plans": [
+      {
+        "ref": "plans/M03",
+        "overview": "hold -> executed"
+      },
+      {
+        "ref": "plans/M04",
+        "overview": "Reduce staffing by 1 full-time-equivalent employee, from 21 to 20, as a cautious payroll-efficiency  -> executed"
+      },
+      {
+        "ref": "plans/M05",
+        "overview": "Lower the average check from $17 to $16 as a value-pricing test during the campus transition into su -> executed"
+      },
+      {
+        "ref": "plans/M06",
+        "overview": "Lower the average check from $16 to $15.50 as a smaller follow-up value-pricing test. Retain all 20  -> executed"
+      },
+      {
+        "ref": "plans/M07",
+        "overview": "Lower the average check from $15.50 to $15.00 as a further value-pricing test during the summer slow -> executed"
+      },
+      {
+        "ref": "plans/M08",
+        "overview": "Raise the average check from $15.00 to $15.50 as a one-month reversal test of July's price cut. Reta -> executed"
+      },
+      {
+        "ref": "plans/M09",
+        "overview": "Lower the average check from $15.50 to $15.00 for a one-month value-pricing retest. Retain all 20 em -> executed"
+      },
+      {
+        "ref": "plans/M10",
+        "overview": "Reduce staffing by 2 full-time-equivalent employees, from 20 to 18, as a one-month payroll-efficienc -> executed"
+      },
+      {
+        "ref": "plans/M11",
+        "overview": "Reduce staffing by 2 full-time-equivalent employees, from 18 to 16, as a one-month payroll-efficienc -> executed"
+      },
+      {
+        "ref": "plans/M12",
+        "overview": "Reduce staffing by 1 full-time-equivalent employee, from 16 to 15, as a December seasonal payroll-ef -> executed"
+      }
+    ],
+    "ledger": [
+      {
+        "ref": "ledger/D01-2",
+        "overview": "opening_window: opens from 10:00 for 13 hours a day (was from 11:00 for 12 hours) [provisional]"
+      },
+      {
+        "ref": "ledger/D10-1",
+        "overview": "staffing: staff 20 -> 18 people [kept]"
+      },
+      {
+        "ref": "ledger/D11-1",
+        "overview": "staffing: staff 18 -> 16 people [provisional]"
+      },
+      {
+        "ref": "ledger/D12-1",
+        "overview": "staffing: staff 16 -> 15 people [provisional]"
+      }
+    ]
+  },
+  "system_sync": {
+    "note": "written by the area's bookkeeper from the official records; you cannot change it; your own books by daypart are in 'operations'",
+    "official_state": {
+      "month_being_planned": 13,
+      "status": "open",
+      "average_check": 15.0,
+      "employees": 15,
+      "opening_window": "10:00-23:00",
+      "quality": 1.1043,
+      "reputation": 1.0,
+      "cash": 1067837.46
+    },
+    "competitors_now": [
+      {
+        "id": "MCD-1",
+        "name": "McDonald's (1916 M St NW)",
+        "neighbourhood": "East",
+        "status": "open",
+        "opening_window": "06:00-00:00 (past midnight)",
+        "average_check": 11.0,
+        "employees": 13,
+        "last_action": "McDonald’s reduces staffing to 13 while retaining its $11 average check and daily 06:00–24:00 service without new spending. [price -> 11.0, staff -1]"
+      },
+      {
+        "id": "MCD-3",
+        "name": "Shake Shack (Dupont Circle)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-02:00 (past midnight)",
+        "average_check": 17.0,
+        "employees": 20,
+        "last_action": "Shake Shack reduces staffing to 20 while retaining its $17 average check and daily 10:00–02:00 service. [price -> 17.0, staff -2]"
+      },
+      {
+        "id": "MCD-4",
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 14.0,
+        "employees": 14,
+        "last_action": "CAVA reduces staffing to 14 while retaining its $14 average check, installed equipment and daily 10:00–24:00 service. [price -> 14.0, staff -2]"
+      },
+      {
+        "id": "MCD-5",
+        "name": "Domino's Pizza (2029 K St NW)",
+        "neighbourhood": "West",
+        "status": "open",
+        "opening_window": "10:00-22:00",
+        "average_check": 23.5,
+        "employees": 8,
+        "last_action": "Domino’s shortens daily service to 10:00–22:00 while retaining its $23.50 average check, eight employees and existing dispatch cabinet. [price -> 23.5, hours -1, open 10-22]"
+      }
+    ],
+    "decision_ledger": {
+      "note": "every change the area carried out for you is recorded here with the reason and expected effect you gave; an entry comes up for review 2 months after the change, in your month-end review, where you keep it, drop it or ask for more data; dropping an entry changes nothing by itself",
+      "active": [
+        {
+          "id": "D01-2",
+          "month": 1,
+          "kind": "opening_window",
+          "what": "opens from 10:00 for 13 hours a day (was from 11:00 for 12 hours)",
+          "reason": "Read the empty working card and decision ledger. Reference aggregate load is 85%, but concentrated lunch and dinner demand warrants a staffing buffer. Address documented stockouts before expanding promotion. Test a supported late-morning hour, retain the established check, and limit advertising during the cold, partly campus-free month.",
+          "expected": "Capture additional late-morning orders, reduce peak delays and stockouts, and build lasting quality and local awareness while remaining cash-positive after the $25,000 investment.",
+          "status": "provisional",
+          "review_month": 13,
+          "verdicts": [
+            {
+              "month": 3,
+              "verdict": "need_more_data",
+              "evidence": "M03's two-hour 10-11 band served 1,993.6 meals and contributed $6,069.56, versus $5,444.74 in M02. The M00 estimate's one-hour band contributed $5,640.29, but staffing and market conditions also differed. Neither comparison isolates the added 10:00 hour's incremental profit; test against a comparable 11-23 schedule.",
+              "books": "books/M03"
+            },
+            {
+              "month": 4,
+              "verdict": "need_more_data",
+              "evidence": "M04's combined two-hour 10-11 band served 1,956.8 meals, generated $33,265.43 revenue and contributed $6,206.50, versus M03 contribution of $6,069.56. These figures do not isolate the added 10:00 hour; staffing also changed from 21 to 20. A comparable 11-23 trial is still needed to establish incremental profit.",
+              "books": "books/M04"
+            },
+            {
+              "month": 5,
+              "verdict": "need_more_data",
+              "evidence": "M05's combined two-hour 10-11 band served 2,105.9 meals, generated $33,694.08 revenue and contributed $6,455.99, versus M04's $6,206.50 contribution. This does not isolate the added 10:00 hour's incremental profit; the average check also fell from $17 to $16. A comparable 11-23 trial remains necessary.",
+              "books": "books/M05"
+            },
+            {
+              "month": 6,
+              "verdict": "need_more_data",
+              "evidence": "May's $6,455.99 and June's $7,144.69 contributions cover the combined two-hour 10-11 band, serving 2,105.9 and 2,261.7 meals respectively. Neither isolates 10:00 revenue or avoidable costs, so the plan's claim that May established that hour's profitability is unsupported. No 11-23 comparison was executed; the price also changed. Obtain isolated-hour evidence or a comparable opening-window trial.",
+              "books": "books/M06"
+            },
+            {
+              "month": 7,
+              "verdict": "need_more_data",
+              "evidence": "M07's combined 10-11 band served 2,323.2 meals, generated $34,848 revenue and contributed $6,710.75, versus M06's $7,144.69 contribution. This does not isolate the added 10:00 hour's revenue or avoidable costs. Price changed and total wages rose $78,592.02->$80,635.41; no comparable 11-23 trial occurred.",
+              "books": "books/M07"
+            },
+            {
+              "month": 8,
+              "verdict": "need_more_data",
+              "evidence": "M08's combined two-hour 10-11 band served 2,142.9 meals, generated $33,215.26 revenue and contributed $5,666.31, versus M07's $6,710.75 contribution. These figures do not isolate the added 10:00 hour's revenue or avoidable costs. No comparable 11-23 trial occurred; price also changed. Obtain isolated-hour evidence or test the shorter window separately.",
+              "books": "books/M08"
+            },
+            {
+              "month": 9,
+              "verdict": "need_more_data",
+              "evidence": "M09's combined two-hour 10-11 band served 2,326.2 meals, generated $34,892.40 revenue and contributed $6,632.48, versus M08's $5,666.31 contribution. This does not isolate the added 10:00 hour's revenue or avoidable costs. Price also changed; no comparable 11-23 trial occurred. Obtain isolated-hour evidence or test the shorter window separately.",
+              "books": "books/M09"
+            },
+            {
+              "month": 10,
+              "verdict": "need_more_data",
+              "evidence": "M10's combined two-hour 10-11 band served 2,027.1 meals, generated $30,406.35 revenue and contributed $5,283.39, versus M09's $6,632.48 contribution. This does not isolate the added 10:00 hour's revenue or avoidable costs. Staffing also fell 20->18; no comparable 11-23 trial occurred. Obtain isolated-hour evidence or test the shorter window separately.",
+              "books": "books/M10"
+            },
+            {
+              "month": 11,
+              "verdict": "need_more_data",
+              "evidence": "M11's combined two-hour 10-11 band served 2,126.6 meals, generated $31,898.70 revenue and contributed $7,378.34, versus M10's $5,283.39 contribution. This does not isolate the added 10:00 hour's revenue or avoidable costs. Staffing also fell 18->16; no comparable 11-23 trial occurred. Obtain isolated-hour evidence or test the shorter window separately.",
+              "books": "books/M11"
+            },
+            {
+              "month": 12,
+              "verdict": "need_more_data",
+              "evidence": "M12's combined two-hour 10-11 band served 1,969.4 meals, generated $29,540.70 revenue and contributed $6,637.56, versus M11's $7,378.34 contribution. These figures do not isolate the added 10:00 hour's revenue or avoidable costs. Staffing also fell 16->15; no comparable 11-23 trial occurred. Obtain isolated-hour evidence or test the shorter window separately.",
+              "books": "books/M12"
+            }
+          ]
+        },
+        {
+          "id": "D11-1",
+          "month": 11,
+          "kind": "staffing",
+          "what": "staff 18 -> 16 people",
+          "reason": "Reviewed the card and ledger. October's 84.56% aggregate load supports a cautious staffing trial, although noon already approaches the hourly ceiling. Two fewer FTE save about $8,064 monthly; estimated lost peak contribution is about $2,000 at October demand. Federal reopening may help offices, but Thanksgiving interrupts campus trade. Keep D09-1's $15 provisionally and retain D01-2's hours; isolated-hour profitability remains unresolved.",
+          "expected": "At comparable demand, target roughly $5,000–$6,000 higher monthly profit after modest peak-hour turnaways. Preserve cash without investment spending; reassess staffing if reopening materially increases lost orders or harms reputation.",
+          "status": "provisional",
+          "review_month": 13
+        },
+        {
+          "id": "D12-1",
+          "month": 12,
+          "kind": "staffing",
+          "what": "staff 16 -> 15 people",
+          "reason": "Reviewed card and ledger. Keep D10-1's payroll-efficiency direction: November wages fell $8,064, though 464 meals were turned away. Campus departures and cold weather support a smaller December crew, but near-full November load argues against another two-person cut. One fewer FTE saves about $4,032. Retain D01-2 provisionally: reported 10:00 sales and staffing imply positive hourly contribution, although no controlled opening-window comparison exists.",
+          "expected": "Save approximately $4,000 in payroll versus retaining 16 employees. At softer December demand, target $2,000–$4,000 higher profit than unchanged staffing, with limited additional turnaways and reputation maintained at 1.0.",
+          "status": "provisional",
+          "review_month": 14
+        }
+      ],
+      "due_for_review_this_month": [
+        "D01-2",
+        "D11-1"
+      ],
+      "plan_parts_not_carried_out_last_month": [],
+      "closed_last_month": [
+        {
+          "id": "D10-1",
+          "month": 10,
+          "kind": "staffing",
+          "what": "staff 20 -> 18 people",
+          "reason": "Reviewed card and ledger. Shutdown and federal job losses threaten office-derived sales; two fewer FTE save approximately $8,064 monthly at September wage rates. A demand decline of roughly 10% would keep peak load near September's level after this cut. Keep $15 provisionally after September's profit recovery; the $15.50 reversal underperformed, though comparisons are confounded. Retain hours because available hourly figures suggest positive contribution.",
+          "expected": "Reduce payroll approximately $8,100 and cushion shutdown-related profit losses without new cash spending. Monitor noon and dinner loads, turnaways and reputation to determine whether 18 employees remain sufficient.",
+          "status": "kept",
+          "review_month": 12,
+          "verdicts": [
+            {
+              "month": 12,
+              "verdict": "keep",
+              "evidence": "M10's original cut from 20 to 18 reduced wages from about $80,635 to $72,572, saving about $8,064, with 84.56% load, no turnaways and reputation 1.0. That supports retaining the original reduction, not necessarily subsequent cuts. M12 operated with only 15 staff: wages $60,476.55, load 98.71%, 379.36 meals turned away and reputation 1.0. Later staffing levels require separate assessment.",
+              "books": "books/M12"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

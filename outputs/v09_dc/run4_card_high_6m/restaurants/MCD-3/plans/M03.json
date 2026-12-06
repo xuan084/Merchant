@@ -1,0 +1,92 @@
+{
+  "month": 3,
+  "proposal": {
+    "action": "Test an average check of $18.50 this month to attract value-conscious lunch and dinner customers. Retain all 23 employees, hire 0 people, and remain open daily from 10:00 to 01:00 the following morning. Make no one-off expenditures this month. Track meals served, operating contribution and peak-hour service loads to evaluate the price test.",
+    "parameters": {
+      "price": 18.5,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 1
+    },
+    "reasoning": "Reviewed the working card and ledger. February earned $63,020 with 81.6% overall capacity use and no turnaways; midnight–01:00 contributed $1,401. Test a modest check reduction against weak sentiment while preserving the profitable window. Volume must rise about 2.7% to maintain contribution at unchanged cost rates. Watch peak-hour loads and distinguish March's market recovery from price effects.",
+    "expected_effect": "Target 4–7% more meals before market changes, improving contribution without additional fixed costs. Monitor peak-hour overload and turnaways; retain the lower check only if the incremental volume supports profit.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "The $18.50 check is within limits; retaining 23 employees is admissible. The overnight 10:00–01:00 window lasts 15 hours, below its 20-hour maximum, with served dayparts. Zero expenditure is admissible.",
+    "reason": "The lower average check is a price test, not a separately funded promotion; staffing and the admissible overnight window remain unchanged.",
+    "public_summary": "Shake Shack tests an $18.50 average check while retaining 23 employees and daily 10:00–01:00 service.",
+    "effects": {
+      "price": 18.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 1
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Tested $18.50 (was $19), retaining 23 staff and 10:00–01:00; no one-offs. Meals rose 11.0% to 18,767; sales $347,188 (+8.0%). Variable costs $141,590 (+$11,451); wages $93,993, utilities $8,820 and rent $25,359 unchanged. Operating/net profit $77,426 (+$14,406); reputation held 1.0. Load reached 91.04%; 110 meals were turned away. Retain price/hours provisionally: midnight–01:00 contributed $1,683 before rent. Investigate peak bottlenecks; the public report's 4% demand recovery and rival changes confound price attribution.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "need_more_data",
+        "evidence": "The $20,000 investment raised quality from 1.25 to 1.2743 in M1; it remains 1.2743 in M3. Reputation remains 1.0. Operating profit rose from $57,956.57 in M1 to $63,020.45 in M2 and $77,426.08 in M3, but hours and price also changed. The quality improvement persisted, but these books do not isolate "
+      },
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "M1's $5,000 campaign lifted Dupont awareness from 0.9500 to 0.9642. With no further advertising, awareness faded to 0.9599 in M2 and 0.9569 in M3. Dupont revenue rose from $53,179.29 in M2 to $57,081.16 in M3, but the check also fell from $19 to $18.50. The remaining awareness lift is measurable; ad"
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M01",
+          "books/M02"
+        ],
+        "returned": [
+          "books/M01",
+          "books/M02"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

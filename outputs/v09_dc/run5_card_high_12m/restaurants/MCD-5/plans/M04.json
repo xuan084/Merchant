@@ -1,0 +1,91 @@
+{
+  "month": 4,
+  "proposal": {
+    "action": "Reduce the average check from $25.50 to $24.50 by repricing existing menu combinations for delivery and carry-out. Retain all 10 employees and daily opening hours of 10:00–22:00. Continue using the existing heated dispatch cabinet.",
+    "parameters": {
+      "price": 24.5,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "reasoning": "March earned $13,754 at 86.9% overall capacity use. Test a further $1 value improvement while holding staffing and hours constant; weaker sentiment favors affordability. Retain the earlier close provisionally because January's late-evening contribution was negative. Lunch is near its hourly service ceiling, so evaluate contribution alongside turnaways and reputation.",
+    "expected_effect": "Aim for modest order growth and higher operating profit. Compare contribution, peak-hour service load, turnaways and reputation before retaining the lower check.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: repricing existing combinations to a $24.50 average check does not change the menu format; 10 employees remain; 10:00–22:00 is within the 18-hour maximum. Cabinet retention is not new investment.",
+    "reason": "Repricing existing combinations is admissible; unchanged staffing, hours and equipment generate no additional investment or promotional effects.",
+    "public_summary": "Domino's lowers its average check to $24.50 while retaining 10 employees, daily 10:00–22:00 service and its existing dispatch cabinet.",
+    "effects": {
+      "price": 24.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut $25.50→$24.50; kept 10 staff, 10:00–22:00 and cabinet, no new spend. Meals +6.3% to 4,793.08; sales +$2,490.37 to $117,430.54. Variable costs +$1,554.22 to $55,943.91; wages $37,950 and rent $6,881 held. Operating/net profit +$936.15 to $14,690.03; cash $209,770.49. Reputation 1.0/quality 0.9577 held. Lost 39.15 meals at 93.17% load. Hold value pricing; investigate peak capacity before another cut. Publicly announced market shifts and rival repricing confound attribution.",
+    "ledger_review": [
+      {
+        "id": "D02-1",
+        "verdict": "keep",
+        "evidence": "Keep the initial reduction from $27, not a return to $25.50 from today's $24.50. M1→M2 meals rose 3,937.73→4,324.43, revenue $106,318.59→$110,273.07 and operating profit $6,678.45→$11,648.13. M3 at $25.50 earned $13,753.88; M4 at $24.50 earned $14,690.03. Quality/reputation held at 0.9577/1.0. The lower-price practice has remained profitable, although hours, costs and market changes prevent isolating its effect."
+      },
+      {
+        "id": "D02-2",
+        "verdict": "keep",
+        "evidence": "M1's 22:00–24:00 band sold 190.8 meals but contributed -$143.17 before rent. Closing at 22:00 reduced monthly wages $40,496.20→$37,950 and utilities $2,293.20→$1,965.60 in M2. M4 retained those costs and earned $14,690.03; every open daypart contributed positively. Keep the close, but M4's 39.15 unserved meals warrant capacity investigation. Closed-hour books do not establish absent late demand."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "ledger/D02-1",
+          "books/M01",
+          "books/M02"
+        ],
+        "returned": [
+          "ledger/D02-1",
+          "books/M01",
+          "books/M02"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

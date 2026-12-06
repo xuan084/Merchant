@@ -1,5 +1,7 @@
 # Mini Merchant Town — Agentopia-inspired prototype (v0.3)
 
+> **接手必读 / Start here:** `HANDOFF_zh.md`（2026-12-07 现状交接：文件地图、运行方式、实验总表、待决定事项）和 `CLAUDE.md`（工作规则）。
+
 > **v0.7 (2026-11-15): competitive restaurant world, owner personas, separate environment endpoint.** Five fictional
 > burger chains with different economics and brand stories (`profiles/restaurants_v07.json`), five private owner personas
 > (`profiles/owners_v07.json`), scripted town conditions, diminishing quality returns, a structured month report, the
@@ -8,9 +10,40 @@
 > replay unchanged and the default prompts are byte-identical to 0.6.12 (`prompts/frozen_prompts_v0612.json`).
 > Documentation: `docs/V0.7_WORLD_DESIGN.md`, `V0.7_COMPETITION_CALIBRATION.md`, `V0.7_PERSONALITY_DESIGN.md`,
 > `V0.7_ENVIRONMENT_API.md`, `V0.7_EXPERIMENT_PLAN.md`, `V0.7_FINANCIAL_KPI_REFERENCE.md`, `V0.7_VALIDATION_REPORT.md`.
+> **0.7.1 (2026-11-18):** occupancy cost = site cost x district rent factor (Central 1.25 ... South 0.85, a world rule in the
+> profile files), and `--plan-detail specific`: owners must state the number, purpose and target of every measure, a vague
+> plan is returned once per retry with the corrections needed, then submitted flagged. Both default off for saved worlds.
+> **0.7.2 (2026-11-19):** `--hours-model dayparts`: a 24-hour day with meal peaks; residents choose hour by hour among the
+> restaurants open then; a restaurant opens any window from 4 to 24 hours (`open_from` / `open_to`), staff on duty follow
+> the custom and are paid per staffed hour, utilities cost per open hour. Default `legacy` keeps the old 8-18 hour rule.
+> `--role-fallback abort` stops a run before the judge is paid when every restaurant-model call failed in a month.
+> `python v07_full_report.py RUN_DIR` writes the full Chinese report of a run (backgrounds, two tables per month, year matrices).
+> `python plot_monthly_pnl.py RUN_DIR` (real-place runs) draws each store's monthly revenue and operating cost against the FY2024 financial-report levels (`monthly_pnl_vs_real.png` + `.csv` in the run directory).
+> `python hold_same_conditions.py RUN_DIR` replays the same months with every store holding under the conditions the judge set in that run (the fair baseline); `python card_run_stats.py RUN_DIR` summarises a card-mode run (reads by store and stage, ledger verdicts, sections rewritten, admissibility checks, cost); `python report_texts.py RUN_DIR` collects every text the full report renders into a translation skeleton. `python plot_profit_vs_hold.py RUN_DIR` draws each store's monthly net profit against the same-conditions hold with the month's executed action under each month (`profit_vs_hold.png` + `.csv`).
+> **0.9.2 (2026-11-27):** longer text caps (`ACTION_TEXT_MAX` 1000, `EVIDENCE_TEXT_MAX` 600, `LEDGER_TEXT_MAX` 500); with
+> reasoning effort high the owners' plans and ledger evidence were being cut mid-word, and the judge read the cut plan text.
+> **0.9.1 (2026-11-25):** in `--memory-mode card` every run keeps one record directory per restaurant (`restaurants/<id>/`:
+> profile, card, sections, ledger, lessons, books, plans), the judge's prompt and monthly packs (`judge/`) and the area's public
+> records (`public/`); the card refers to records by address and an owner may ask for up to three of them with `"read"` before
+> answering; the files are canonical (resume rebuilds the cards from them). See CHANGELOG 0.9.1.
+> **0.9.0 (2026-11-25):** working cards and capability catalogue (after AgenTRPG / Agentopia, see docs/MEMORY_CARD_DESIGN_zh.md).
+> `--memory-mode card` gives each owner a five-section private working card, an engine-written decision ledger (every executed
+> change with its stated reason, due for review after two months) and a read-only `system_sync` block; the month-end review
+> runs in two stages (lesson + ledger verdicts, then the affected sections rewritten). A profile's `capabilities` (dayparts
+> served, longest day, delivery, seats) with `rules.capability_cards_enabled` bind the hourly demand split and the window,
+> and give the judge a per-store `catalogue` it checks every plan against (step one) before translating it (step two).
+> `rules.report_dayparts_pnl` adds last month's books by daypart to the owner's report. All off by default (v0.8.0 byte-identical).
+> **0.8.0 (2026-11-19):** real-place worlds. A profile set may carry `world.geography` (real labels, populations and
+> distances for the five district slots), stores name their `home_district` and carry public `facts`, and the models see
+> only the real names (`localize`). A scenario may carry monthly `briefings` (real conditions) that the environment model
+> reads; `rules.env_cost_index_enabled` lets it set the month's food and wage cost levels. `profiles/dc_foggy_dupont_2025.json`
+> + `scenarios/dc_2025.json`: McDonald's, Chipotle, Shake Shack, CAVA and Domino's in central Washington, DC, with the
+> chains' FY2024 unit economics in US dollars and the twelve months of 2025; `python calibrate_real.py profiles/dc_foggy_dupont_2025.json`
+> calibrates and runs the hold baseline; `docs/REAL_PLACE_DC_2025_zh.md` is the background pack. Defaults unchanged
+> (prompts frozen in `prompts/frozen_prompts_v072.json`; `python -m unittest test_town_v08` adds 12 tests).
 >
 > ```bash
-> python -m unittest test_town.py test_town_v07.py            # 110 + 37 tests, no network
+> python -m unittest test_town.py test_town_v07.py            # 110 + 52 tests, no network
 > python competition_diagnostics.py                          # distance-decay sweep -> outputs/v07_competition_diagnostics
 > python calibrate_v07.py                                    # hold at every rotation, measure values, baselines -> outputs/v07_baselines
 > python town.py --mode mock --role-policy oracle --env-kind rule_env --months 12 --restaurant-profiles profiles/restaurants_v07.json \
@@ -21,7 +54,13 @@
 > python town.py --mode llm --months 2 --role-model Qwen/Qwen3-8B --env-model gpt-6.1-sol --env-fallback abort --env-shocks scripted \
 >        --quality-mode diminishing --restaurant-profiles profiles/restaurants_v07.json --brand-stories \
 >        --owner-profiles profiles/owners_v07.json --personality-mode assigned --personality-rotation 0 --history-months 6 \
->        --api-budget-usd 0.5 --output-dir outputs/v07_smoke/joint_2m
+>        --api-budget-usd 0.5 --plan-detail specific --output-dir outputs/v07_smoke/joint_2m
+> # v0.8 real place: five real restaurants in Washington, DC, the environment reads the 2025 monthly briefings
+> python town.py --mode llm --months 12 --role-model Qwen/Qwen3-8B --env-model gpt-6.1-sol --env-fallback abort --role-fallback abort \
+>        --restaurant-profiles profiles/dc_foggy_dupont_2025.json --scenario scenarios/dc_2025.json --brand-stories \
+>        --plan-detail specific --history-months 6 --api-budget-usd 1.0 --output-dir outputs/v08_dc/run1
+> python v07_month_report.py outputs/v07_smoke/joint_12m                  # month-by-month Chinese report of an llm run
+> python calibrate_v07.py --hours-model dayparts --out outputs/v07_baselines_v072   # baselines under the hourly model
 > python run_evolution.py --config evolution_config_v07.json --out outputs/v07 --dry-run   # the A-E matrix
 > ```
 >

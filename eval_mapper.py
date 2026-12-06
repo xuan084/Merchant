@@ -133,8 +133,8 @@ def run(cases: list[dict], llm, env_style: str, mock: bool, repeat: int, log: li
     engine = town.WorldEngine()
     nxt, snap = engine.begin_month(world)
     rules = nxt["rules"]
-    strict = isinstance(llm, town.OpenAIResponses)          # v0.7: Responses API with the strict adjudication schema
-    if strict and llm.schema is None:
+    strict = bool(getattr(llm, "strict_schema", False))      # v0.7: Responses API / reasoning chat with the strict schema
+    if strict and getattr(llm, "schema", None) is None:
         llm.schema = town.adjudication_json_schema(env_shocks == "model")
     prompt = town.env_system_prompt(env_style, shocks=env_shocks == "model", strict=strict,
                                     profile_world=bool(rules.get("store_profiles_enabled")))
@@ -292,11 +292,7 @@ def main():
             ep = town.resolve_endpoints(env_model=a.model, env_base_url=a.base_url, env_api=a.env_api, need_role=False, need_env=True)["env"]
             label += f"_{ep['api']}" + ("_scripted" if a.env_shocks == "scripted" else "")
             print(f"environment model {ep['model']} at {ep['base_url']} ({ep['api']}, key from {ep['key_source']})")
-            if ep["api"] == "responses":
-                llm = town.OpenAIResponses(ep["model"], ep["base_url"], ep["api_key"], a.timeout, 2, reasoning_effort=a.reasoning_effort,
-                                           max_output_tokens=a.max_output_tokens, budget_usd=a.budget_usd)
-            else:
-                llm = town.OpenAICompatible(ep["model"], ep["base_url"], ep["api_key"], a.timeout, 2, max_tokens=2000)
+            llm = town.build_env_client(ep, a.timeout, 2, a.reasoning_effort, a.max_output_tokens, a.budget_usd)
             llm.prompt_log = HERE / "eval" / f"mapper_eval_{label}_prompts.jsonl"
             llm.prompt_log.unlink(missing_ok=True)
         rows = run(cases, llm, a.env_style, a.mock, a.repeat, log, a.env_shocks, a.profiles)

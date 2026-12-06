@@ -1,0 +1,75 @@
+{
+  "month": 7,
+  "proposal": {
+    "action": "Lower the average check from $15.50 to $15.00 as a further value-pricing test during the summer slowdown and Pennsylvania Avenue construction. Retain all 20 employees and daily opening from 10:00 to 23:00. Make no new one-off expenditures.",
+    "parameters": {
+      "price": 15,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "reasoning": "Reviewed card and ledger. Keep D05-1's value-pricing direction provisionally: May and June profits rose to $60,757 and $66,373, though causality is uncertain. Test another $0.50 cut against CAVA's $14.50 check. D01-2 still needs more evidence: combined-band accounts do not isolate 10:00. July's construction, layoffs and wage increase argue against added fixed costs; retain peak staffing.",
+    "expected_effect": "Seek better volume and contribution than holding $15.50, although July sales may decline. The lower check requires 3.4% more meals to preserve revenue before cost changes. Monitor noon turnaways, reputation and net profit before further cuts.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $15 check is within limits; retaining 20 employees satisfies staffing bounds; 10:00–23:00 is a 13-hour window within the 18-hour format maximum. No new spending.",
+    "reason": "The price reduction is admissible; unchanged staffing and hours remain valid, with no separate promotional adjustment.",
+    "public_summary": "Chipotle lowers its average check to $15, retaining 20 employees and daily 10:00–23:00 service.",
+    "effects": {
+      "price": 15.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut $15.50->$15; kept 20 staff and 10-23, with no one-offs. Meals rose 2.6% to 18,930, but sales fell $285,992->$283,947; costs rose $219,620->$220,802, including wages $78,592->$80,635. Operating/net profit fell $66,373->$63,145; cash reached $786,169. Reputation held at 1.0; no turnaways at 87.22% load. More volume did not protect profit: pause further cuts pending a controlled price test. Publicly reported demand weakness and rival cuts confound attribution. The added 10:00 hour remains unproved.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "M07's combined 10-11 band served 2,323.2 meals, generated $34,848 revenue and contributed $6,710.75, versus M06's $7,144.69 contribution. This does not isolate the added 10:00 hour's revenue or avoidable costs. Price changed and total wages rose $78,592.02->$80,635.41; no comparable 11-23 trial occurred."
+      },
+      {
+        "id": "D05-1",
+        "verdict": "keep",
+        "evidence": "The initial $17->$16 test in M05 raised meals 15,964->17,180, revenue $271,388->$274,880 and operating/net profit $58,724->$60,757. Wages held at $78,592; reputation stayed 1.0, with no turnaways at 79.16% load. This supports retaining the initial value-pricing step, not declaring $16 optimal or endorsing every subsequent cut. M07's further cut to $15 coincided with profit falling $66,373->$63,145."
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

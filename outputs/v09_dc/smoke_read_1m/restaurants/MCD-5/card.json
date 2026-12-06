@@ -1,0 +1,156 @@
+{
+  "month_being_planned": 2,
+  "sections": {
+    "goals_and_constraints": {
+      "text": "M2 target: protect cash and restore positive net earnings before expansion. M1 books: $12,406 operating profit became a $5,594 loss after $18,000 equipment/advertising spending; M2 official cash is $166,406.24. Keep discretionary spending disciplined; no numerical cash floor or area-specific operating limits are established in the supplied briefing. M1 books show spare capacity (81.3% load, no turnaways), so added staff or hours need demand evidence. M1 public report: economic index fell to .95; food/packaging and wage cost indices remained at 100% of starting levels.",
+      "version": 1,
+      "ref": "sections/goals_and_constraints"
+    },
+    "market_and_rivals": {
+      "text": "M1 public report/current briefing: McDonald's $11.50, 06–00, 20 staff, $20k quality spend; Chipotle $17, 10–23, 18 staff, $20k equipment/training; Shake Shack $19, 10–00, 23 staff, $20k quality plus $8k Dupont ads; CAVA $15.50, 10–22, 19 staff, $20k equipment plus $6k town-wide ads (public report resolves truncated briefing). All five remain open. Their reported qualities are 1.02/1.10/1.27/1.20 versus our .97. Our $27 check is highest despite lowest quality; value positioning needs testing, not an assumed price cut. M1 report: West End has 13,050 customer-equivalents; local populations were unchanged.",
+      "version": 1,
+      "ref": "sections/market_and_rivals"
+    },
+    "tested_facts": {
+      "text": "M1 books/lesson: held $27, 9 staff and 10:00–24:00. Sold 4,063 meals for $109,711 versus reference 4,248/$114,701; the reference is not a controlled counterfactual. Variable costs $51,564, wages $36,567, rent $6,881; operating profit $12,406. Spent $15,000 on holding equipment and $3,000 on West End ads, leaving a $5,594 net loss. Quality rose .95→.9697; reputation stayed 1.0. West End awareness rose .92→.9345. Load was 81.3%, with no customers turned away. These joint changes do not isolate ad payback or equipment's complaint impact. M2 official state confirms $27, 9 staff, 10:00–00:00 and cash $166,406.24.",
+      "version": 1,
+      "ref": "sections/tested_facts"
+    },
+    "standing_decisions_and_open_questions": {
+      "text": "M2 working intent, based on M1 books/lesson: retain $27, 9 staff and 10:00–24:00 provisionally; avoid capacity expansion while load is 81.3% with no turnaways. Do not repeat equipment or ad spending automatically. Track complaints and quality persistence after the $15k holding investment; measure incremental meals and contribution before judging the $3k West End campaign. Test whether our premium check is sustainable against cheaper, higher-quality rivals (M1 public report), ideally changing one lever at a time. Demand weakness may reflect the .95 economic index, not just our offer. M1 ledger supplies no additional verdicts. These are intentions only; execution requires the monthly plan.",
+      "version": 1,
+      "ref": "sections/standing_decisions_and_open_questions"
+    },
+    "recent_experiences": {
+      "text": "M1: Kept $27, 9 staff and 10:00–24:00; spent $15,000 on holding equipment and $3,000 on West End ads. Sales were $109,711 on 4,063 meals versus reference $114,701/4,248. Variable costs were $51,564, wages $36,567 and rent $6,881; operating profit $12,406",
+      "version": 0,
+      "ref": "sections/recent_experiences"
+    }
+  },
+  "references": {
+    "note": "addresses of your own records kept by the bookkeeper; a reference is not the record: put up to 3 addresses in 'read' to receive those records before you answer",
+    "profile": "profile",
+    "sections": [
+      "sections/goals_and_constraints",
+      "sections/market_and_rivals",
+      "sections/tested_facts",
+      "sections/standing_decisions_and_open_questions",
+      "sections/recent_experiences"
+    ],
+    "lessons": [
+      {
+        "ref": "lessons/M01",
+        "overview": "Kept $27, 9 staff and 10:00–24:00; spent $15,000 on holding equipment and $3,000 on West End ads. Sales were $109,711 on"
+      }
+    ],
+    "books": [
+      {
+        "ref": "books/M00",
+        "overview": "meals 4,248, revenue 114,701, net profit 15,050, load 85% (reference month, bookkeeper's estimate)"
+      },
+      {
+        "ref": "books/M01",
+        "overview": "meals 4,063, revenue 109,711, net profit -5,594, load 81%"
+      }
+    ],
+    "plans": [
+      {
+        "ref": "plans/M01",
+        "overview": "Keep the average check at $27, retain all 9 employees with no hiring or layoffs, and continue openin -> executed"
+      }
+    ],
+    "ledger": [
+      {
+        "ref": "ledger/D01-1",
+        "overview": "quality_investment: spent 15,000 on quality; quality 0.95 -> 0.9697 [provisional]"
+      },
+      {
+        "ref": "ledger/D01-2",
+        "overview": "advertising: advertising 3,000 in West End [provisional]"
+      }
+    ]
+  },
+  "system_sync": {
+    "note": "written by the area's bookkeeper from the official records; you cannot change it; your own books by daypart are in 'operations'",
+    "official_state": {
+      "month_being_planned": 2,
+      "status": "open",
+      "average_check": 27.0,
+      "employees": 9,
+      "opening_window": "10:00-00:00 (past midnight)",
+      "quality": 0.9697,
+      "reputation": 1.0,
+      "cash": 166406.24
+    },
+    "competitors_now": [
+      {
+        "id": "MCD-1",
+        "name": "McDonald's (1916 M St NW)",
+        "neighbourhood": "East",
+        "status": "open",
+        "opening_window": "06:00-00:00 (past midnight)",
+        "average_check": 11.5,
+        "employees": 20,
+        "last_action": "McDonald's shortens overnight operation, raises its average check, adds two employees and invests in dining-room quality. [price -> 11.5, spend 20000, staff +2, hours -6, open 06-00, quality +0.0243]"
+      },
+      {
+        "id": "MCD-2",
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "neighbourhood": "South",
+        "status": "open",
+        "opening_window": "10:00-23:00",
+        "average_check": 17.0,
+        "employees": 18,
+        "last_action": "Chipotle opens one hour earlier and invests in equipment and training while maintaining price and staffing. [price -> 17.0, spend 20000, hours +1, open 10-23, quality +0.0243]"
+      },
+      {
+        "id": "MCD-3",
+        "name": "Shake Shack (Dupont Circle)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 19.0,
+        "employees": 23,
+        "last_action": "Shake Shack maintains operations while investing in kitchen execution and advertising to Dupont Circle. [price -> 19.0, spend 20000, quality +0.0243, advertising Dupont Circle 8000]"
+      },
+      {
+        "id": "MCD-4",
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-22:00",
+        "average_check": 15.5,
+        "employees": 19,
+        "last_action": "CAVA adds two employees, opens earlier, improves equipment and funds an area-wide advertising campaign. [price -> 15.5, spend 20000, staff +2, hours +1, open 10-22, quality +0.0243, advertising all 60"
+      }
+    ],
+    "decision_ledger": {
+      "note": "every change the area carried out for you is recorded here with the reason and expected effect you gave; an entry comes up for review 2 months after the change, in your month-end review, where you keep it, drop it or ask for more data; dropping an entry changes nothing by itself",
+      "active": [
+        {
+          "id": "D01-1",
+          "month": 1,
+          "kind": "quality_investment",
+          "what": "spent 15,000 on quality; quality 0.95 -> 0.9697",
+          "reason": "Reference operations earn about $15,050 monthly at 85% capacity use. January's cold and disrupted travel favor delivery but make demand uncertain. Preserve the profitable baseline and cash buffer rather than cut prices or add recurring payr",
+          "expected": "Improve delivery quality and customer satisfaction, modestly increase West End orders, and retain substantial cash reserves. Assess actual hourly capacity, advertising response and operating profit before expanding staff or hours.",
+          "status": "provisional",
+          "review_month": 3
+        },
+        {
+          "id": "D01-2",
+          "month": 1,
+          "kind": "advertising",
+          "what": "advertising 3,000 in West End",
+          "reason": "Reference operations earn about $15,050 monthly at 85% capacity use. January's cold and disrupted travel favor delivery but make demand uncertain. Preserve the profitable baseline and cash buffer rather than cut prices or add recurring payr",
+          "expected": "Improve delivery quality and customer satisfaction, modestly increase West End orders, and retain substantial cash reserves. Assess actual hourly capacity, advertising response and operating profit before expanding staff or hours.",
+          "status": "provisional",
+          "review_month": 3
+        }
+      ],
+      "due_for_review_this_month": [],
+      "plan_parts_not_carried_out_last_month": [],
+      "closed_last_month": []
+    }
+  }
+}

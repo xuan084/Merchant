@@ -1,0 +1,73 @@
+{
+  "month": 7,
+  "proposal": {
+    "action": "Extend daily delivery and carry-out service by one hour: open at 10:00 and close at 23:00. Keep the average check at $24.50 and retain all 9 full-time-equivalent employees.",
+    "parameters": {
+      "price": 24.5,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "reasoning": "Nine staff raised June profit by $2,038 despite 103 turnaways; retain that headcount and price. Test only 22:00–23:00: January's combined two-hour late-evening loss does not establish that the first hour lost money. Resident and hotel delivery supports a limited trial, evaluated with July's higher wages.",
+    "expected_effect": "Target 100–150 additional monthly orders. Check whether their contribution covers additional wages and utilities; monitor hourly profit, peak turnaways and reputation before retaining the extension.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $24.50 check and nine employees remain within limits; 10:00–23:00 lasts 13 hours, within the 18-hour format maximum. The additional late-evening hour serves an existing menu daypart.",
+    "reason": "The one-hour extension is admissible; its staffing, wage, utility and capacity consequences follow the hourly rules.",
+    "public_summary": "Domino’s extends daily delivery and carry-out service to 23:00, retaining its $24.50 average check and nine employees.",
+    "effects": {
+      "price": 24.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Extended closing 22:00→23:00 at $24.50 with 9 staff. Meals fell 0.5% to 4,475.78; sales fell $584.19 to $109,656.67. Variable costs fell $280.18 to $52,591.33; wages rose $2,130.94 to $36,285.94; utilities were $2,129.40, rent $6,881. Operating/net profit fell $2,598.75 to $11,769. Reputation 1.0/quality 0.9577 held; load eased 98.61%→93.5%, turnaways 103.42→43.42. The 22:00–23:00 hour contributed $164.71 before rent: retain provisionally, but this does not prove incremental profit. Price remains unresolved.",
+    "ledger_review": [
+      {
+        "id": "D04-1",
+        "verdict": "need_more_data",
+        "evidence": "The initial $25.50→$24.50 cut coincided with M4 meals rising 4,507.46→4,793.08 and profit $13,753.88→$14,690.03 at unchanged staffing/hours. Subsequent results remain mixed. M7 meals fell 4,499.63→4,475.78; revenue less variable costs fell $57,369.35→$57,065.34; profit fell $14,367.75→$11,769. Reputation held 1.0 and turnaways fell 103.42→43.42, but opening hours changed and wages rose $2,130.94. Separately, the public report describes weaker demand and rival price cuts. These observations do not isolate the lower check's effect or establish that reverting would improve profit."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

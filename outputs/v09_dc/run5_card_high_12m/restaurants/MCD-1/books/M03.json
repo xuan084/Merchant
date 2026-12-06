@@ -1,0 +1,286 @@
+{
+  "month": 3,
+  "ledger_row": {
+    "month": 3,
+    "store_id": "MCD-1",
+    "district": "East",
+    "status": "open",
+    "price": 12.0,
+    "units_sold": 23605.26,
+    "revenue": 283263.13,
+    "variable_cost": 124369.52,
+    "food_cost": 75815.38,
+    "packaging_cost": 11729.93,
+    "other_operating_cost": 36824.21,
+    "occupancy_cost": 33050.0,
+    "wages": 94018.79,
+    "rent": 33050.0,
+    "investment": 0.0,
+    "operating_profit": 24399.82,
+    "net_profit": 24399.82,
+    "opening_cash": 515508.19,
+    "ending_cash": 539908.01,
+    "employees": 18,
+    "opening_hours": 18,
+    "quality": 1.0316,
+    "reputation": 1.0,
+    "service_load": 0.719,
+    "in_overdraft": false,
+    "units_demanded": 23605.26,
+    "units_turned_away": 0.0,
+    "revenue_turned_away": 0.0,
+    "advertising_spend": 0.0,
+    "solicitation_spend": 0.0,
+    "solicitation_gain": 0.0,
+    "solicitation_loss": 0.0,
+    "contract_revenue": 0.0,
+    "contract_meals": 0,
+    "acquisition_paid": 0.0,
+    "sale_proceeds": 0.0,
+    "owner": "MCD-1",
+    "action_executed": "McDonald's raises its average check to $12 while retaining 18 employees and daily 06:00–24:00 service. [price -> 12.0]",
+    "action_status": "executed",
+    "food_cost_index": 1.01,
+    "wage_index": 1.0,
+    "utilities": 7425.0,
+    "open_from": 6,
+    "open_to": 0,
+    "staffed_hours_per_day": 235.01
+  },
+  "settlement": {
+    "employees": {
+      "unit": "people",
+      "before": 18,
+      "delta": 0,
+      "after": 18,
+      "sources": []
+    },
+    "opening_hours": {
+      "unit": "hours/day",
+      "before": 18,
+      "delta": 0,
+      "after": 18,
+      "sources": []
+    },
+    "open_from": {
+      "unit": "hour",
+      "before": 6,
+      "delta": 0,
+      "after": 6,
+      "sources": []
+    },
+    "price": {
+      "unit": "money/meal",
+      "before": 11.5,
+      "delta": 0.5,
+      "after": 12.0,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Test an average check of $12.00, up from $11.50. Retain all 18 employees, with 0 hires and no layoffs. Continue opening daily from 06:00 to 24:00, preserving br",
+          "approved_by": "environment",
+          "effect": "price -> 12.0"
+        }
+      ]
+    },
+    "quality": {
+      "unit": "index",
+      "before": 1.0316,
+      "delta": 0.0,
+      "after": 1.0316,
+      "sources": []
+    },
+    "reputation": {
+      "unit": "index",
+      "before": 1.0,
+      "delta": 0.0,
+      "after": 1.0,
+      "sources": []
+    },
+    "service_capacity": {
+      "unit": "meals/month",
+      "before": 32829.28,
+      "delta": 0.0,
+      "after": 32829.28,
+      "sources": []
+    },
+    "appeal_bonus_this_month": {
+      "unit": "index",
+      "value": 0.0,
+      "sources": []
+    },
+    "cash": {
+      "unit": "money",
+      "before": 515508.19,
+      "delta": 24399.82,
+      "after": 539908.01,
+      "sources": [
+        {
+          "kind": "engine",
+          "item": "operating_profit",
+          "amount": 24399.82
+        }
+      ]
+    },
+    "status": {
+      "unit": "state",
+      "before": "open",
+      "after": "open"
+    },
+    "owner": {
+      "unit": "id",
+      "before": "MCD-1",
+      "after": "MCD-1",
+      "sources": []
+    },
+    "contract": null,
+    "contract_result": null,
+    "plan_outcome": {
+      "status": "executed",
+      "reason": "Effects within bounds"
+    },
+    "flows": {
+      "units_sold": 23605.26,
+      "units_demanded": 23605.26,
+      "units_turned_away": 0.0,
+      "revenue": 283263.13,
+      "variable_cost": 124369.52,
+      "wages": 94018.79,
+      "rent": 33050.0,
+      "operating_profit": 24399.82,
+      "investment": 0.0,
+      "net_profit": 24399.82,
+      "service_load": 0.719,
+      "advertising_spend": 0.0,
+      "solicitation_spend": 0.0,
+      "solicitation_gain": 0.0,
+      "solicitation_loss": 0.0,
+      "contract_revenue": 0.0,
+      "contract_meals": 0,
+      "acquisition_paid": 0.0,
+      "sale_proceeds": 0.0
+    },
+    "revenue_by_customer_district": {
+      "North": 22661.74,
+      "East": 92295.91,
+      "South": 50360.54,
+      "West": 43108.73,
+      "Central": 74836.21
+    },
+    "awareness": {
+      "North": {
+        "unit": "index",
+        "before": 0.95,
+        "delta": 0.0,
+        "after": 0.95,
+        "sources": []
+      },
+      "East": {
+        "unit": "index",
+        "before": 0.9759,
+        "delta": -0.0018,
+        "after": 0.9741,
+        "sources": [
+          {
+            "kind": "engine",
+            "rule": "awareness fades toward its initial level",
+            "effect": -0.0018
+          }
+        ]
+      },
+      "South": {
+        "unit": "index",
+        "before": 0.95,
+        "delta": 0.0,
+        "after": 0.95,
+        "sources": []
+      },
+      "West": {
+        "unit": "index",
+        "before": 0.95,
+        "delta": 0.0,
+        "after": 0.95,
+        "sources": []
+      },
+      "Central": {
+        "unit": "index",
+        "before": 0.97,
+        "delta": 0.0,
+        "after": 0.97,
+        "sources": []
+      }
+    }
+  },
+  "books_by_daypart": {
+    "month": 3,
+    "bands": {
+      "night 00-05": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "breakfast 06-09": {
+        "hours_open": 4,
+        "meals": 6401.4,
+        "revenue": 76817.04,
+        "wages": 21670.76,
+        "utilities": 1650.0,
+        "food_packaging_other": 33727.29,
+        "contribution": 19768.99
+      },
+      "late_morning 10-11": {
+        "hours_open": 2,
+        "meals": 2065.8,
+        "revenue": 24789.96,
+        "wages": 10835.38,
+        "utilities": 825.0,
+        "food_packaging_other": 10884.28,
+        "contribution": 2245.3
+      },
+      "lunch 12-14": {
+        "hours_open": 3,
+        "meals": 5279.3,
+        "revenue": 63351.96,
+        "wages": 18844.14,
+        "utilities": 1237.5,
+        "food_packaging_other": 27815.31,
+        "contribution": 15455.01
+      },
+      "afternoon 15-17": {
+        "hours_open": 3,
+        "meals": 2524.9,
+        "revenue": 30298.8,
+        "wages": 13325.5,
+        "utilities": 1237.5,
+        "food_packaging_other": 13302.99,
+        "contribution": 2432.81
+      },
+      "dinner 18-21": {
+        "hours_open": 4,
+        "meals": 6503.5,
+        "revenue": 78042.24,
+        "wages": 25304.99,
+        "utilities": 1650.0,
+        "food_packaging_other": 34265.23,
+        "contribution": 16822.03
+      },
+      "late_evening 22-23": {
+        "hours_open": 2,
+        "meals": 830.3,
+        "revenue": 9963.12,
+        "wages": 4038.03,
+        "utilities": 825.0,
+        "food_packaging_other": 4374.41,
+        "contribution": 725.68
+      }
+    },
+    "total": {
+      "meals": 23605.2,
+      "revenue": 283263.12,
+      "wages": 94018.8,
+      "utilities": 7425.0,
+      "food_packaging_other": 124369.51,
+      "contribution": 57449.82
+    },
+    "note": "contribution = revenue - food, packaging and other operating cost - wages of the staff on duty in those hours - utilities of those hours; occupancy cost and one-off spending are not allocated to hours; a closed band shows no custom because the restaurant was shut then, not because there was none"
+  }
+}

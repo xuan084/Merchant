@@ -1,0 +1,71 @@
+{
+  "restaurant_id": "MCD-2",
+  "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+  "neighbourhood": "Foggy Bottom",
+  "brand": {
+    "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+    "archetype": "Fast-casual leader, company-operated unit",
+    "positioning": "Burritos, bowls, tacos and salads built to order from a short list of fresh ingredients, at a mid-range check and in a few minutes.",
+    "public_description": "The Chipotle in the Western Market building at 2000 Pennsylvania Avenue is the campus Chipotle: a lunch and dinner line of students and staff from the university across the street and office workers from the blocks east of it, with a large share of orders placed in the app for pick-up or delivery.",
+    "history": "Chipotle opened at 2000 Pennsylvania Avenue in October 2013 as its thirteenth restaurant in the District, in a 1982 building owned by the university and redeveloped as the Western Market food hall in 2021. Chipotle operates all of its 3,700 restaurants itself; in 2024 the average restaurant sold 3.21 million dollars, comparable sales rose 7.4% with 5.3% more transactions, 35% of sales came through digital orders and the company ran a restaurant-level margin of 26.7%.",
+    "business_philosophy": "'Food with integrity': a short menu of responsibly sourced ingredients prepared in the restaurant, generous portions, throughput on the line as the main operating metric, digital ordering and a loyalty programme to grow visits, and only modest menu price increases so that a burrito stays an everyday purchase.",
+    "product_positioning": "Burritos, bowls, tacos, quesadillas and salads with chicken, steak, carnitas, barbacoa or sofritas; chips, guacamole and drinks; a mid-range average check with guacamole and double meat as the main upsells.",
+    "target_customers": "Students and young professionals, office workers at lunch, gym-goers and health-minded customers; digital-first customers who order ahead.",
+    "competitive_advantages": [
+      "The best-known fast-casual brand among students and young professionals, right across from the campus",
+      "High restaurant-level margins: a lean kitchen, no table service and a short menu",
+      "A strong app, loyalty programme and pick-up shelf that capture a third of sales without a line"
+    ],
+    "competitive_weaknesses": [
+      "Service quality in this restaurant is rated below the brand's standard: dirty tables, items running out, slow lines",
+      "Only 33 seats, so lunch trade depends on take-away and pick-up",
+      "The campus empties in summer and over the winter break"
+    ],
+    "operating_challenges": [
+      "Keeping the line moving at the lunch peak with a crew sized for the whole day",
+      "Winning back customers who moved to the second Chipotle on Connecticut Avenue or to CAVA and sweetgreen"
+    ],
+    "operating_risks": [
+      "Beef, avocado and tariff-driven ingredient costs squeezing the margin",
+      "Street works on Pennsylvania Avenue and a quieter campus reducing walk-in trade"
+    ],
+    "operating_history": "2024 was a strong year for Chipotle nationally (comparable sales +7.4%, transactions +5.3%, menu prices +2.9% during the year and about 2% more in December); this restaurant entered 2025 with the brand's typical cost structure and a crew of about 17 full-time equivalents."
+  },
+  "facts": {
+    "address": "2000 Pennsylvania Avenue NW, Lobby 15, Washington, DC 20006 (The Shops at 2000 Penn / Western Market, at the George Washington University campus)",
+    "format": "Chipotle company-operated restaurant, assembly line counter, 33 seats, in-store pick-up shelves and delivery; no drive-thru lane",
+    "opened": "October 2013",
+    "opening_hours_2025": "10:45 to 23:00 every day",
+    "ratings_early_2025": "about 3.4 of 5 on map and review sites from about 500 reviews; 4.5 on delivery apps; reviewers complain about dirty tables, items running out and slow lines at lunch"
+  },
+  "capabilities": {
+    "dayparts_served": [
+      "late_morning",
+      "lunch",
+      "afternoon",
+      "dinner",
+      "late_evening"
+    ],
+    "max_daily_hours": 18,
+    "delivery": true,
+    "seats": 33,
+    "notes": "no breakfast menu (the kitchen opens for the lunch line); opens 10:45 in 2025"
+  },
+  "economics": {
+    "food_cost_rate": 0.26,
+    "packaging_cost_rate": 0.038,
+    "other_operating_cost_rate": 0.114,
+    "occupancy_cost_per_month": 13388.0,
+    "meals_per_employee_per_day": 34.933,
+    "utility_cost_per_open_hour": 18.6,
+    "reference_price": 17.0,
+    "brand_appeal": 1.1621
+  },
+  "calibration": {
+    "monthly_revenue_target": 267750.0,
+    "labor_share_target": 0.247,
+    "utilization_target": 0.85,
+    "basis": "FY2024 average restaurant sales 3,213,000 (10-K) / 12; average check 17 estimated (BTIG survey core entree 10.31, guacamole 2.81, drinks and sides); food, beverage and packaging 29.8%, labour 24.7%, occupancy 5.0% and other operating 13.9% from the FY2024 10-K, other operating split into 2.5% utilities (per open hour) and 11.4% card fees, delivery commissions, marketing, repairs and supplies; cash = 1.5 months of revenue (not disclosed); reputation 0.94 from a 3.4 rating; awareness highest on campus",
+    "basis_zh": "年销售额 3,213,000 取 FY2024 10-K 平均单店销售额；食材饮料包装 29.8%、人工 24.7%、占用 5.0%、其他经营 13.9% 取 10-K，其他经营拆为水电 2.5% 与刷卡、配送佣金、营销、维修 11.4%；客单价 17 据 BTIG 2025 调查主菜 10.31 加配料饮料估算；现金 1.5 个月收入为估算；10-K 披露每店约 34.6 人（含兼职），引擎用的是全职当量。"
+  }
+}

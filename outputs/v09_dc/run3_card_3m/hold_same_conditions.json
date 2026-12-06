@@ -1,0 +1,27 @@
+{
+ "months": 3,
+ "hold_net_profit": {
+  "MCD-1": 111948.48,
+  "MCD-2": 200778.85,
+  "MCD-3": 193850.21,
+  "MCD-4": 169516.6,
+  "MCD-5": 40001.77
+ },
+ "hold_town": 716095.91,
+ "run_net_profit": {
+  "MCD-1": 31819.6,
+  "MCD-2": 167122.61,
+  "MCD-3": 160881.96,
+  "MCD-4": 136755.47,
+  "MCD-5": 14866.32
+ },
+ "run_town": 511445.96,
+ "difference_run_minus_hold": {
+  "MCD-1": -80128.88,
+  "MCD-2": -33656.24,
+  "MCD-3": -32968.25,
+  "MCD-4": -32761.13,
+  "MCD-5": -25135.45
+ },
+ "note": "every store holds for the replayed months under the same monthly conditions the environment set in this run (macro and neighbourhood multipliers, migration, cost indices); deterministic, no model calls"
+}

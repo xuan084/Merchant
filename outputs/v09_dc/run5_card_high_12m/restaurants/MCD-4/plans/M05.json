@@ -1,0 +1,79 @@
+{
+  "month": 5,
+  "proposal": {
+    "action": "Reduce the average check from $15.00 to $14.50 for May as a further value-pricing test. Retain all 18 full-time-equivalent employees, hiring 0, and maintain daily opening from 10:00 to 24:00. Make no new one-off expenditures.",
+    "parameters": {
+      "price": 14.5,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "Card and ledger reviewed. Keep midnight: April's 23:00 hour contributed approximately $1,100 after variable costs, wages and utilities. Retain installed equipment; incremental ROI remains unresolved. April's price cut coincided with 5.1% more meals and $2,005 higher profit. Test another modest reduction with staffing and hours fixed. Rain and campus departures temper expectations; noon capacity argues against layoffs.",
+    "expected_effect": "Target 18,500–19,500 meals and approximately $64,000–$71,000 profit, conditional on May demand and costs. Increase customer share while monitoring peak-hour overload, turnaways and reputation.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $14.50 average check is within $5–$60; retaining 18 employees is valid; 10:00–24:00 covers supported dayparts and is 14 hours, below the 16-hour maximum. No spending proposed.",
+    "reason": "The price reduction and retained staffing and hours are admissible; a lower average check does not also earn promotional appeal.",
+    "public_summary": "CAVA lowers its average check to $14.50 while retaining 18 employees and daily 10:00–24:00 service.",
+    "effects": {
+      "price": 14.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut check $15→$14.50; kept 18 staff, 10–24 hours and no one-off spending. Meals rose 4.1% to 18,784; sales rose ~$1,590 to $272,362. Costs rose ~$634 to $206,013; wages held $72,348. Operating/net profit rose ~$956 to $66,349. Reputation stayed 1.0; load reached 87.5%, with 3.3 meals turned away. Retain $14.50 provisionally and avoid staff cuts; reported demand and rival changes confound price attribution. Positive late-evening contribution still does not isolate midnight's added hour.",
+    "ledger_review": [
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 upgrade raised quality 1.18→1.2116; quality remains 1.2116 in M5 with $0 new investment and reputation 1.0. Operating/net profit reached $66,348.63, versus $65,392.58 in M4. Persistence is established, but price, hours, staffing and market changes prevent isolating the upgrade's incremental profit or payback."
+      },
+      {
+        "id": "D03-1",
+        "verdict": "need_more_data",
+        "evidence": "M5's combined 22–24 band served about 906 meals, earning $13,136.85 revenue and $2,773.06 contribution before rent, after $5,239.77 food/other costs, $4,038.03 wages and $1,086 utilities. This supports late-evening service overall but does not isolate the added 23–24 hour or establish its targeted $500–$1,500 incremental profit. Keep the current window pending hourly evidence."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

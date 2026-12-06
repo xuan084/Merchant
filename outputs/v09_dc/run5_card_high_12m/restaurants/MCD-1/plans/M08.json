@@ -1,0 +1,74 @@
+{
+  "month": 8,
+  "proposal": {
+    "action": "Reduce staffing by 1 full-time-equivalent employee, from 17 to 16, as a further payroll-efficiency test. Maintain the $11.00 average check and daily opening window of 06:00–24:00. Make no one-off expenditures or other changes this month.",
+    "parameters": {
+      "price": 11,
+      "layoff": 1,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "reasoning": "July utilization was 84.2%, with no turnaways. June's previous one-person reduction coincided with $5,223 lower payroll, steady volume and unchanged reputation. At 16 staff, July demand would use approximately 89.5% of aggregate capacity, though breakfast and lunch peaks remain tight. August's downtown disruption argues against expansion. Retain value pricing and profitable breakfast service.",
+    "expected_effect": "Save approximately $5,360 monthly payroll at July wage rates, before demand or cost changes. Preserve all existing dayparts. Check next month's hourly loads, turnaways and reputation before retaining the reduction or restoring staffing.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $11 average check is within $5–60; reducing staff by one leaves 16, within 4–60. The retained 06:00–24:00 window lasts 18 hours, within the format’s 24-hour maximum, and all dayparts are served. No spending or other changes requested.",
+    "reason": "The one-person reduction meets staffing limits; hourly capacity rules still apply. Price and opening hours remain unchanged.",
+    "public_summary": "McDonald’s reduces staffing to 16 while retaining its $11 average check and daily 06:00–24:00 service.",
+    "effects": {
+      "price": 11.0,
+      "one_off_spend": 0.0,
+      "employees_delta": -1,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut staff 17→16; held $11/06–24, no ads/investment. Meals fell 2.2% to 25,534; sales $280,872 (−$6,291). Costs fell $7,300 to $252,118, including wages $85,745 (~−$5,359). Operating/net profit rose $1,009 to $28,754; cash $694,508. Reputation stayed 1.0; load rose 84.2%→87.5%, with no turnaways. Breakfast contributed $21,933 before rent. Retain 16 provisionally, $11 and early hours; publicly reported demand and rival changes prevent clean causal attribution.",
+    "ledger_review": [
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 M1 renovation's quality increase persists at 1.0316, with $0 new investment in M8; reputation remains 1.0. M8 revenue was $280,871.51 and operating/net profit $28,753.52. These books show sustained quality but do not isolate incremental renovation sales or establish payback."
+      },
+      {
+        "id": "D06-1",
+        "verdict": "keep",
+        "evidence": "M5→M6's 18→17 cut coincided with wages falling about $5,223 to $88,796, meals rising 27,160→27,192 and net profit increasing $32,178.59→$36,681.95, without turnaways or reputation loss. M8's separate reduction to 16 produced $85,745.14 wages, 87.5% load, zero turnaways and reputation 1.0. Keep the first reduction; the current 16-person level remains provisional, and demand/rival changes limit causal attribution."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

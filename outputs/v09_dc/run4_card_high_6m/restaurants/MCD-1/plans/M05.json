@@ -1,0 +1,74 @@
+{
+  "month": 5,
+  "proposal": {
+    "action": "Test reducing the average check from $11.50 to $11.00 for May. Retain all 16 employees with zero hires or layoffs, and continue daily service from 06:00 to 24:00. Make no discretionary expenditures this month.",
+    "parameters": {
+      "price": 11,
+      "hire": 0,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "reasoning": "The higher check coincided with lower March revenue despite market recovery, although rival changes confound attribution. Retest $11 with the leaner staffing. April's 88.4% aggregate load and zero turnaways provide some headroom; May's campus departures and weak sentiment favour value. Change only price and assess revenue, contribution and peak-hour service.",
+    "expected_effect": "Recover visits and seek higher operating profit through additional revenue without additional payroll. Preserve customer-volume leadership, while checking whether lunch-hour capacity limits the benefit.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: $11 average check is within $5–$60; unchanged staffing of 16 is within limits; 06:00–24:00 is 18 hours, within the 24-hour format maximum and supported dayparts. No discretionary spending.",
+    "reason": "The lower average check and retained staffing and hours satisfy all applicable limits.",
+    "public_summary": "McDonald's lowers its average check to $11 while retaining 16 employees and daily 06:00–24:00 service.",
+    "effects": {
+      "price": 11.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut check $11.50→$11; kept 16 staff, 06:00–24:00 and no discretionary spend. Versus M04, meals rose 25,799→27,467 (+6.5%); sales $296,686→$302,142; costs ~$255,218→$257,630 (wages $83,572 unchanged); operating/net profit $41,468→$44,512. Reputation held 1.0; load rose 88.4%→94.3%, with 53 meals turned away. Favor $11 provisionally and monitor capacity; publicly reported demand shifts and rival cuts confound price attribution. Breakfast/22:00–24:00 contributed $25,579/$1,134 before rent.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The M01 $20,000 renovation raised quality from 1.0 to 1.0243, still maintained in M05; reputation remains 1.0. M05 operating/net profit was $44,511.53, but price changed and meals rose to 27,467.42. These books do not isolate incremental renovation earnings or establish its payback."
+      },
+      {
+        "id": "D03-1",
+        "verdict": "drop",
+        "evidence": "The original $11→$11.50 test coincided with M02→M03 profit falling $36,430→$33,906. Reversing to $11 in M05, with staffing and hours unchanged from M04, coincided with meals rising 25,799→27,467, revenue $296,686→$302,142 and profit $41,468→$44,512. Publicly reported market and rival changes limit c"
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

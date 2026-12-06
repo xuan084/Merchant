@@ -1,0 +1,89 @@
+{
+  "month": 11,
+  "proposal": {
+    "action": "Maintain the average check at $14.00, retain all 16 full-time-equivalent employees with no hiring or layoffs, and continue opening daily from 10:00 to 24:00. Retain the installed equipment and make no new one-off expenditures. Keep staffing unchanged while assessing the return of office customers after the shutdown.",
+    "parameters": {
+      "price": 14,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "Card and ledger reviewed. Keep $14 provisionally; its advantage over $14.50 remains unisolated. October earned $45,058 with zero turnaways and reputation 1.0. Retain 16 staff pending reopening results: noon was near its turnaway ceiling, ruling out further cuts or paid demand stimulation. The 23:00 hour contributed approximately $800 before rent, supporting midnight closing. Retain equipment without claiming proven investment payback.",
+    "expected_effect": "Preserve cash and value positioning while capturing a possible office-demand recovery. Target 16,500–17,800 meals and $46,000–$57,000 profit, conditional on demand and rival actions. Watch noon turnaways closely.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $14 is within 5–60; retaining 16 employees satisfies staffing limits; 10:00–24:00 is 14 hours within the 16-hour format and serves supported dayparts. Keeping installed equipment is not a new investment; no expenditure is requested.",
+    "reason": "Existing settings satisfy all limits; retaining equipment provides no additional quality gain without a new investment.",
+    "public_summary": "CAVA retains its $14 average check, 16 employees, existing equipment and daily 10:00–24:00 service without new spending.",
+    "effects": {
+      "price": 14.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $14, 16 staff, 10–24 and equipment; $0 one-offs. Meals/sales rose 5.8% to 17,270.68/$241,789.48. Total costs rose ~$5,345 to $188,869.44; wages held $65,981.40. Operating/net profit rose $7,861.88 to $52,920.04; cash reached $957,917.41. Reputation stayed 1.0; load reached 91.05%, with 100.81 meals turned away versus zero in M10. Keep staffing provisional: recovery exposed peak limits. Public reports describe recovering demand and rival cuts, not proof of our pricing, equipment or midnight returns.",
+    "ledger_review": [
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "M11 quality remained 1.2116 versus 1.18 before the $30,000 upgrade, with $0 new investment and reputation 1.0. Operating/net profit rose from $45,058.16 to $52,920.04. The quality gain persists, but aggregate earnings do not identify the equipment's incremental profit or payback."
+      },
+      {
+        "id": "D03-1",
+        "verdict": "need_more_data",
+        "evidence": "M11's combined 22–24 band served 822.8 meals: $11,519.34 revenue less $4,662.11 food/other costs, $3,682.68 wages and $1,086 utilities yielded $2,088.55 contribution before rent, versus $1,679.77 in M10. This supports late-evening service overall but does not isolate 23–24 or establish its targeted 300–400 incremental meals and $500–$1,500 incremental profit."
+      },
+      {
+        "id": "D07-1",
+        "verdict": "need_more_data",
+        "evidence": "At $14, M11 sold 17,270.68 meals and earned $52,920.04, below the original conditional targets of 19,000–20,000 meals and $62,000–$69,000 profit. Earlier comparisons remain mixed: M7 profit fell from $65,212.89 to $62,452.99 after cutting to $14, while M9's $14 retest improved profit to $57,797.82. M11 supplies no new $14.50 comparison."
+      },
+      {
+        "id": "D08-1",
+        "verdict": "need_more_data",
+        "evidence": "M8 at $14.50 earned $51,535.13; M9 at $14 earned $57,797.82 with wages unchanged at $74,229.08. M11 at $14 earned $52,920.04, but wages were now $65,981.40 with 16 rather than 18 staff. These comparisons do not establish whether restoring $14.50 would protect profit."
+      },
+      {
+        "id": "D09-1",
+        "verdict": "need_more_data",
+        "evidence": "With $14, 16 staff and 10–24 unchanged from M10, M11 meals rose from 16,327.32 to 17,270.68 and operating/net profit from $45,058.16 to $52,920.04. Reputation held at 1.0, but turnaways rose from zero to 100.81 meals. Results remain below the original conditional targets of 18,000–19,500 meals and $54,000–$63,000 profit; unchanged pricing this month cannot isolate the discount's return."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

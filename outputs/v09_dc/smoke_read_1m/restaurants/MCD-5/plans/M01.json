@@ -1,0 +1,72 @@
+{
+  "month": 1,
+  "proposal": {
+    "action": "Keep the average check at $27, retain all 9 employees with no hiring or layoffs, and continue opening daily from 10:00 to 24:00. Invest $15,000 in insulated, temperature-controlled delivery holding equipment to address cold-pizza complaints. Spend $3,000 advertising our existing delivery and carry-out service to West End apartment residents and hotel guests, emphasizing hot food and convenient ord",
+    "parameters": {
+      "price": 27,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24,
+      "quality_investment": 15000,
+      "advertising": 3000
+    },
+    "reasoning": "Reference operations earn about $15,050 monthly at 85% capacity use. January's cold and disrupted travel favor delivery but make demand uncertain. Preserve the profitable baseline and cash buffer rather than cut prices or add recurring payroll. Address the brand's cold-food weakness with lasting equipment and test a modest local advertising campaign.",
+    "expected_effect": "Improve delivery quality and customer satisfaction, modestly increase West End orders, and retain substantial cash reserves. Assess actual hourly capacity, advertising response and operating profit before expanding staff or hours.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: unchanged $27 check, nine employees and 10:00–24:00 window within the 18-hour format. Delivery holding equipment improves existing delivery rather than changing format. Investment and West End advertising total $18,000, within limits.",
+    "reason": "Delivery equipment qualifies as quality investment, and the West End publicity campaign is explicit and affordable.",
+    "public_summary": "Domino's maintains price, staffing and hours while investing in hot-food holding equipment and West End advertising.",
+    "effects": {
+      "price": 27.0,
+      "one_off_spend": 15000.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.01,
+      "attractiveness_adjustment": 0.0,
+      "advertising": {
+        "spend": 3000.0,
+        "district": "West"
+      },
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": [
+      "quality_delta set to 0.0197 by the town's rule for a spend of 15000"
+    ]
+  },
+  "review": {
+    "lesson": "Kept $27, 9 staff and 10:00–24:00; spent $15,000 on holding equipment and $3,000 on West End ads. Sales were $109,711 on 4,063 meals versus reference $114,701/4,248. Variable costs were $51,564, wages $36,567 and rent $6,881; operating profit $12,406 became a $5,594 net loss after spending. Quality rose .95→.9697; reputation stayed 1.0. West End awareness rose .92→.9345; no customers were turned away at 81.3% load. Equipment's complaint impact and ad payback remain unproven; avoid expansion with spare capacity.",
+    "ledger_review": [],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

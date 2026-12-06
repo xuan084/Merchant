@@ -1,0 +1,3 @@
+RUN INCOMPLETE: run incomplete: restaurant model unavailable in month 1: every call failed ({'model': 'openai/gpt-6.1-sol', 'attempts': [{'attempt': 1, 'status': 'http_error', 'error': 'HTTP 402: Payment Required {"error":{"message":"This request requires more credits, or fewer max_tokens. Y)
+Month 01 | restaurant model unavailable; run stopped before the environment call
+exit 3

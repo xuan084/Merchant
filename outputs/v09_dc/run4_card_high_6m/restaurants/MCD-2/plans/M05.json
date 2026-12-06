@@ -1,0 +1,79 @@
+{
+  "month": 5,
+  "proposal": {
+    "action": "Test a lower average check of $16.00 for May to encourage repeat visits as the campus enters summer. Retain all 18 employees with zero hires or layoffs and maintain daily service from 10:00 to 24:00. Make no new discretionary expenditures. Compare profit, meals sold and peak-hour turnaways against April, accounting for campus departures, weather and visitor demand.",
+    "parameters": {
+      "price": 16,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "April's price cut coincided with 5.7% more meals and $3,447 more profit, although demand changes and rival moves confound attribution. This further cut needs more than 3.125% additional volume to raise revenue before capacity effects. Summer campus departures favor a reversible value test rather than hiring. Retain staffing because lunch already has turnaways; positive late-evening contribution supports retaining midnight closing.",
+    "expected_effect": "Seek 4–7% more meals than holding at $16.50, cushioning summer demand losses and modestly improving profit versus unchanged pricing. Preserve cash and monitor peak-hour overload; total sales may still decline from April.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: $16 average check is within $5–$60; unchanged staffing of 18 is within limits; 10:00–24:00 is 14 hours, within the 18-hour format maximum and supported dayparts. No discretionary spending; monitoring has no modeled effect.",
+    "reason": "The price reduction and unchanged operations are admissible; performance monitoring adds no separate modeled effect.",
+    "public_summary": "Chipotle lowers its average check to $16 while retaining 18 employees and daily 10:00–24:00 service.",
+    "effects": {
+      "price": 16.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut check $16.50→$16; held 18 staff/10–24, no new spend. Meals 18,036 (+1.2%), sales $288,582 (-1.9%); food/other $120,616 versus $122,946, wages $72,348, utilities $7,812 and rent $13,388 unchanged. Operating/net profit $74,418 (-4.2%); reputation 1.0 and quality 1.1116 unchanged. Load 90.8%; total turnaways 104 versus 69. Extra volume did not protect profit; reported demand and rival shifts confound price attribution. Keep midnight on $2,510 combined 22–24 contribution, not proof of the added hour's return.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "M1's $30,000 training raised quality 1.08→1.1116, sustained through M5 without further investment; reputation remains 1.0. M5 operating/net profit was $74,418.34 versus M4's $77,662.89, with another price cut. Durable quality improvement is established, but incremental training profit and payback re"
+      },
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "Following M1's $8,000 campaign, Foggy Bottom awareness faded from .9824 to .9730; this month it fell from .9743 without new advertising. Local sales fell $128,439.35→$121,321.50 while our check fell $16.50→$16. These observations do not isolate advertising's incremental sales or profit; no automatic"
+      },
+      {
+        "id": "D03-1",
+        "verdict": "keep",
+        "evidence": "M5's combined 22–24 band served 823 meals: $13,168 revenue less $5,503.70 food/other, $4,038.03 wages and $1,116 utilities left $2,510.27 contribution, versus about $2,645 in M4 and $2,336 in M3. This supports retaining midnight, although the books still do not isolate 23–24 profitability or displac"
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

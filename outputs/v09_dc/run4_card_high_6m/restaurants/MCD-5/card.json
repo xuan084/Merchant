@@ -1,0 +1,267 @@
+{
+  "month_being_planned": 7,
+  "sections": {
+    "goals_and_constraints": {
+      "text": "M7 goals: grow sustainable net profit while preserving quality/reputation; require credible incremental-profit evidence for discretionary spending. Maintain a positive operating reserve; no numerical floor is established in the briefing. M7 official briefing: open; cash $234,445.81; check $25; 10 FTE; 10:00–23:00; quality .9577; reputation 1.0. M6 books: 87.16% load and zero turnaways do not establish that staffing cuts are safe. Card entries implement nothing; changes require the M7 monthly plan.",
+      "version": 5,
+      "ref": "sections/goals_and_constraints"
+    },
+    "market_and_rivals": {
+      "text": "M6 public report/M7 rival briefing: all five open. McDonald's $11, 05:00–24:00 (+1h), 16 staff, quality 1.02, ~74 meals refused; Chipotle $16, 10:00–24:00, 18 staff, quality 1.11, ~113 refused; Shake Shack $17.50 (from $18), 10:00–03:00, 23 staff, quality 1.27, ~517 refused; CAVA $14.75, 10:00–24:00, 18 staff, quality 1.21. Our $25 is highest and .9577 quality lowest (M7 briefing). M6 public report: economy .9589→.9685; populations/customer-equivalents unchanged; food/packaging 103%, wages 100% of starting costs. Recovery and rival changes confound our price result (M6 lesson); rivals' refusals do not prove transferable demand.",
+      "version": 6,
+      "ref": "sections/market_and_rivals"
+    },
+    "tested_facts": {
+      "text": "M5→M6 books/lesson: cut check $25.50→$25; held 10 FTE, 10:00–23:00; no new spend. Meals 4,444.04→4,680.93 (+5.3%); sales $113,323.13→$117,023.34 (+$3,700.21); variable costs $53,987.14→$56,124.39 (+$2,137.25). Wages $39,296.01, rent $6,881 and utilities $2,129.40 held. Operating/net profit $11,029.58→$12,592.54 (+$1,562.96); cash $234,445.81. Load 82.75%→87.16%; zero turnaways; quality .9577/reputation 1.0 held. M6 lesson/ledger: 22:00–23:00 contributed $151.05 versus M5's $108.43. M6 ledger: M4's 24:00→23:00 closing saved $1,200.19 wages/$163.80 utilities versus M3; the total-profit comparison did not isolate hours.",
+      "version": 6,
+      "ref": "sections/tested_facts"
+    },
+    "standing_decisions_and_open_questions": {
+      "text": "M7 intent: retain $25, 10 FTE and 10:00–23:00; no new discretionary spend without incremental-profit evidence. M6 lesson: $25 is workable, not proven optimal; demand recovery and rival changes confound attribution. Monitor meals, contribution, load and service before testing one change at a time. M6 ledger/lesson supports retaining 23:00 closing; the final hour's positive contribution argues against an untested further cut. M6 ledger: M1's $5,000 upgrade raised quality .95→.9577, sustained through M6; incremental earnings/payback remain unresolved. M3 ledger: M1's $2,000 ads have no isolated return. Implement only through the M7 monthly plan.",
+      "version": 6,
+      "ref": "sections/standing_decisions_and_open_questions"
+    },
+    "recent_experiences": {
+      "text": "M4: Held $25.50 and 10 FTE; closed at 23:00, not midnight. Meals -3.3% to 4,635.61; sales $122,221.19→$118,208.16. Variable costs fell $1,520.71 to $56,314.36; wages saved $1,200.19, utilities $163.80. Operating/net profit fell $1,128.33 to $13,587.39; c | M5: Held $25.50, 10 FTE and 10:00–23:00; no new spend. Meals fell 4.1% to 4,444.04; sales $118,208.16→$113,323.13. Variable costs fell $2,327.22 to $53,987.14; wages $39,296.01, rent $6,881 and utilities $2,129.40 held. Operating/net profit fell $2,557.8 | M6: Cut check $25.50→$25; kept 10 FTE/10:00–23:00, no new spend. Meals +5.3% to 4,680.93; sales +$3,700.21 to $117,023.34. Variable costs +$2,137.25 to $56,124.39; wages $39,296.01, rent $6,881 and utilities $2,129.40 held. Operating/net profit +$1,562.9",
+      "version": 0,
+      "ref": "sections/recent_experiences"
+    }
+  },
+  "references": {
+    "note": "addresses of your own records kept by the bookkeeper; a reference is not the record: put up to 3 addresses in 'read' to receive those records before you answer",
+    "profile": "profile",
+    "sections": [
+      "sections/goals_and_constraints",
+      "sections/market_and_rivals",
+      "sections/tested_facts",
+      "sections/standing_decisions_and_open_questions",
+      "sections/recent_experiences"
+    ],
+    "lessons": [
+      {
+        "ref": "lessons/M01",
+        "overview": "Held $27 and 10:00–24:00, hired to 10 FTE, spent $5,000 on heat retention and $2,000 on West End ads. Sold 3,945.73 meal"
+      },
+      {
+        "ref": "lessons/M02",
+        "overview": "Tested $26 vs $27; kept 10 FTE and 10:00–24:00. Meals rose 11.1% to 4,383.02; sales rose 7.0% to $113,958.53. Wages held"
+      },
+      {
+        "ref": "lessons/M03",
+        "overview": "Cut check $26→$25.50; held 10 FTE and 10:00–24:00. Meals +9.4% to 4,792.99; sales +7.3% to $122,221.19. Variable costs +"
+      },
+      {
+        "ref": "lessons/M04",
+        "overview": "Held $25.50 and 10 FTE; closed at 23:00, not midnight. Meals -3.3% to 4,635.61; sales $122,221.19→$118,208.16. Variable "
+      },
+      {
+        "ref": "lessons/M05",
+        "overview": "Held $25.50, 10 FTE and 10:00–23:00; no new spend. Meals fell 4.1% to 4,444.04; sales $118,208.16→$113,323.13. Variable "
+      },
+      {
+        "ref": "lessons/M06",
+        "overview": "Cut check $25.50→$25; kept 10 FTE/10:00–23:00, no new spend. Meals +5.3% to 4,680.93; sales +$3,700.21 to $117,023.34. V"
+      }
+    ],
+    "books": [
+      {
+        "ref": "books/M00",
+        "overview": "meals 4,248, revenue 114,701, net profit 15,050, load 85% (reference month, bookkeeper's estimate)"
+      },
+      {
+        "ref": "books/M01",
+        "overview": "meals 3,946, revenue 106,535, net profit -207, load 71%"
+      },
+      {
+        "ref": "books/M02",
+        "overview": "meals 4,383, revenue 113,959, net profit 10,728, load 79%"
+      },
+      {
+        "ref": "books/M03",
+        "overview": "meals 4,793, revenue 122,221, net profit 14,716, load 87%"
+      },
+      {
+        "ref": "books/M04",
+        "overview": "meals 4,636, revenue 118,208, net profit 13,587, load 86%"
+      },
+      {
+        "ref": "books/M05",
+        "overview": "meals 4,444, revenue 113,323, net profit 11,030, load 83%"
+      },
+      {
+        "ref": "books/M06",
+        "overview": "meals 4,681, revenue 117,023, net profit 12,593, load 87%"
+      }
+    ],
+    "plans": [
+      {
+        "ref": "plans/M01",
+        "overview": "Keep the average check at $27 and operate daily from 10:00 to 24:00. Hire 1 FTE cross-trained for pi -> executed"
+      },
+      {
+        "ref": "plans/M02",
+        "overview": "Reduce the average check from $27 to $26 for a one-month price test using the existing menu. Retain  -> executed"
+      },
+      {
+        "ref": "plans/M03",
+        "overview": "Lower the average check from $26 to $25.50 for a one-month price test using the existing menu. Retai -> executed"
+      },
+      {
+        "ref": "plans/M04",
+        "overview": "Keep the average check at $25.50 and retain 10 FTE, with 0 hires. Test operating daily from 10:00 to -> executed"
+      },
+      {
+        "ref": "plans/M05",
+        "overview": "Hold the average check at $25.50 and retain 10 FTE, hiring 0 people. Continue delivery and carry-out -> executed"
+      },
+      {
+        "ref": "plans/M06",
+        "overview": "Test a lower average check of $25.00 this month using the existing menu. Retain 10 FTE, hiring 0 peo -> executed"
+      }
+    ],
+    "ledger": [
+      {
+        "ref": "ledger/D01-2",
+        "overview": "quality_investment: spent 5,000 on quality; quality 0.95 -> 0.9577 [provisional]"
+      },
+      {
+        "ref": "ledger/D04-1",
+        "overview": "opening_window: opens from 10:00 for 13 hours a day (was from 10:00 for 14 hours) [kept]"
+      },
+      {
+        "ref": "ledger/D06-1",
+        "overview": "average_check: average check 25.5 -> 25.0 [provisional]"
+      }
+    ]
+  },
+  "system_sync": {
+    "note": "written by the area's bookkeeper from the official records; you cannot change it; your own books by daypart are in 'operations'",
+    "official_state": {
+      "month_being_planned": 7,
+      "status": "open",
+      "average_check": 25.0,
+      "employees": 10,
+      "opening_window": "10:00-23:00",
+      "quality": 0.9577,
+      "reputation": 1.0,
+      "cash": 234445.81
+    },
+    "competitors_now": [
+      {
+        "id": "MCD-1",
+        "name": "McDonald's (1916 M St NW)",
+        "neighbourhood": "East",
+        "status": "open",
+        "opening_window": "05:00-00:00 (past midnight)",
+        "average_check": 11.0,
+        "employees": 16,
+        "last_action": "McDonald’s opens at 05:00, retaining its $11 check, 16 employees and midnight closing. [price -> 11.0, hours +1, open 05-00]"
+      },
+      {
+        "id": "MCD-2",
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "neighbourhood": "South",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 16.0,
+        "employees": 18,
+        "last_action": "Chipotle retains its $16 check, 18 employees and daily 10:00–24:00 service. [price -> 16.0]"
+      },
+      {
+        "id": "MCD-3",
+        "name": "Shake Shack (Dupont Circle)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-03:00 (past midnight)",
+        "average_check": 17.5,
+        "employees": 23,
+        "last_action": "Shake Shack lowers its regular check to $17.50, retaining 23 employees and 10:00–03:00 service. [price -> 17.5]"
+      },
+      {
+        "id": "MCD-4",
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 14.75,
+        "employees": 18,
+        "last_action": "CAVA retains its $14.75 check, 18 employees and daily 10:00–24:00 service. [price -> 14.75]"
+      }
+    ],
+    "decision_ledger": {
+      "note": "every change the area carried out for you is recorded here with the reason and expected effect you gave; an entry comes up for review 2 months after the change, in your month-end review, where you keep it, drop it or ask for more data; dropping an entry changes nothing by itself",
+      "active": [
+        {
+          "id": "D01-2",
+          "month": 1,
+          "kind": "quality_investment",
+          "what": "spent 5,000 on quality; quality 0.95 -> 0.9577",
+          "reason": "Reference sales imply 85% capacity use and about $15,050 monthly profit. Add modest capacity before advertising rather than risk peak overload. Cold weather supports delivery, but snow and the partial campus month warrant restrained spendin",
+          "expected": "Modest order growth from West End, more peak-service headroom and better delivery temperature. Aim to remain profitable after the $7,000 investment and campaign while establishing actual demand and staffing needs.",
+          "status": "provisional",
+          "review_month": 7,
+          "verdicts": [
+            {
+              "month": 3,
+              "verdict": "need_more_data",
+              "evidence": "The $5,000 investment raised quality from .95 to .9577 in M1; .9577 persists through M3 without further spending, while reputation remains 1.0. Net profit moved from -$207.04 in M1 to $10,727.62 in M2 and $14,715.72 in M3, but concurrent pricing and demand changes prevent isolating the upgrade's inc",
+              "books": "books/M03"
+            },
+            {
+              "month": 4,
+              "verdict": "need_more_data",
+              "evidence": "The $5,000 upgrade raised quality .95→.9577 in M1; .9577 persists through M4 without further investment, while reputation remains 1.0. M4 net profit was $13,587.39, but pricing and operating hours have also changed. Durability is demonstrated; incremental earnings and recovery of the $5,000 remain u",
+              "books": "books/M04"
+            },
+            {
+              "month": 5,
+              "verdict": "need_more_data",
+              "evidence": "The $5,000 upgrade raised quality .95→.9577 in M1; quality remains .9577 in M5 without further investment, and reputation remains 1.0. M5 operating/net profit was $11,029.58 with zero turnaways at 82.75% load. Durability is demonstrated, but these books do not isolate incremental earnings or establi",
+              "books": "books/M05"
+            },
+            {
+              "month": 6,
+              "verdict": "need_more_data",
+              "evidence": "The $5,000 M1 upgrade raised quality .95→.9577; quality remains .9577 through M6 without further investment, with reputation 1.0. M6 operating/net profit was $12,592.54, versus $11,029.58 in M5, but price also changed $25.50→$25. Durability is demonstrated; the books still do not isolate incremental",
+              "books": "books/M06"
+            }
+          ]
+        },
+        {
+          "id": "D06-1",
+          "month": 6,
+          "kind": "average_check",
+          "what": "average check 25.5 -> 25.0",
+          "reason": "Earlier cuts coincided with stronger volume and profit, although market changes confound attribution. This cut needs 2% more orders to preserve revenue at unchanged cost shares. Aggregate load is 82.8%, but lunch is already tight, so retain",
+          "expected": "Target 2–4% incremental orders versus holding $25.50, preserving or modestly increasing contribution while growing customer share. Maintain positive operating cash flow; monitor lunch turnaways and reputation before further cuts.",
+          "status": "provisional",
+          "review_month": 8
+        }
+      ],
+      "due_for_review_this_month": [
+        "D01-2"
+      ],
+      "plan_parts_not_carried_out_last_month": [],
+      "closed_last_month": [
+        {
+          "id": "D04-1",
+          "month": 4,
+          "kind": "opening_window",
+          "what": "opens from 10:00 for 13 hours a day (was from 10:00 for 14 hours)",
+          "reason": "March's final hour served approximately 2.9 orders daily, generating about $1,170 monthly contribution before wages and utilities, against approximately $1,364 in those costs. Close only that loss-making hour. Hold price and headcount to is",
+          "expected": "At March demand, avoid approximately $1,364 in monthly wages and utilities while foregoing 87 orders and $2,220 revenue. After avoided variable costs, profit improves about $200. Monitor total profit, demand and peak service load.",
+          "status": "kept",
+          "review_month": 6,
+          "verdicts": [
+            {
+              "month": 6,
+              "verdict": "keep",
+              "evidence": "Retain 10:00–23:00. M4 closing earlier saved $1,200.19 in wages and $163.80 in utilities versus M3; M6 wages remain $39,296.01 and utilities $2,129.40. M6 served all 4,680.93 meals demanded at 87.16% load, with quality .9577 and reputation 1.0. The remaining 22:00–23:00 hour contributed $151.05, ver",
+              "books": "books/M06"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

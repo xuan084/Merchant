@@ -1,0 +1,17 @@
+environment model openai/gpt-6.1-sol at https://openrouter.ai/api/v1 (chat_reasoning, key from ENV_API_KEY (saved))
+environment client stats: {"calls": 15, "attempts": 15, "successes": 15, "failures": 0, "prompt_tokens": 67182, "completion_tokens": 14945, "latency_seconds": 173.108, "cached_tokens": 23492, "reasoning_tokens": 924, "cost_usd_estimate": 0.239182, "cost_usd_reported": 0.261001, "budget_usd": 1.5, "budget_exhausted": false, "api": "chat_reasoning", "reasoning_effort": "low"}
+# Mapper evaluation: openai_gpt-6.1-sol_chat_reasoning_scripted
+
+73 labelled plans x 1 repeat(s) = 73 judgements; 15 environment calls; validation issues in 3 calls; tokens in/out 67,182/14,945; estimated cost 0.2392 USD; mean latency 11.5 s. 'raw' = the model's effects as validated; 'guarded' = what the engine would execute (basis guard, bounds, duplicate-spend rule). A price equal to the current price counts as no effect.
+
+- **raw**: 61/73 plans interpreted exactly as labelled (84%); invented effects 0, missed effects 20, wrong value/district 0.
+- **guarded**: 61/73 plans interpreted exactly as labelled (84%); invented effects 0, missed effects 20, wrong value/district 0.
+- No-channel plans (9): explicitly rejected 9, approved with zero effect 0, translated into something else after the guard 0 (before the guard: 0).
+- Hold-like plans (7): zero effects after the guard in 7, before the guard in 7.
+
+| effect | expected | found (raw) | invented (raw) | invented (guarded) | missed (guarded) |
+|---|---|---|---|---|---|
+| price | 14 | 9 | 0 | 0 | 5 |
+
+... written to C:\Users\wjtoh\Desktop\Merchant\小镇\town_agentopia_prototype\eval\mapper_eval_openai_gpt-6.1-sol_chat_reasoning_scripted.md
+eval rc 0

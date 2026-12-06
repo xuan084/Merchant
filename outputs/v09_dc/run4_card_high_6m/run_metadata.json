@@ -1,0 +1,121 @@
+{
+  "command": "python town.py --mode llm --months 6 --seed 1 --role-model openai/gpt-6.1-sol --role-base-url https://openrouter.ai/api/v1 --role-api chat_reasoning --role-reasoning-effort high --role-max-tokens 16000 --role-budget-usd 10.0 --allow-remote-role --json-mode --env-model openai/gpt-6.1-sol --env-reasoning-effort high --env-max-output-tokens 16000 --env-fallback abort --role-fallback abort --reflection --memory-mode card --restaurant-profiles profiles/dc_foggy_dupont_2025.json --scenario scenarios/dc_2025.json --brand-stories --plan-detail specific --history-months 6 --timeout 900 --max-retries 2 --api-budget-usd 2.0 --output-dir outputs/v09_dc/run4_card_high_6m",
+  "commands": [
+    "python town.py --mode llm --months 6 --seed 1 --role-model openai/gpt-6.1-sol --role-base-url https://openrouter.ai/api/v1 --role-api chat_reasoning --role-reasoning-effort high --role-max-tokens 16000 --role-budget-usd 10.0 --allow-remote-role --json-mode --env-model openai/gpt-6.1-sol --env-reasoning-effort high --env-max-output-tokens 16000 --env-fallback abort --role-fallback abort --reflection --memory-mode card --restaurant-profiles profiles/dc_foggy_dupont_2025.json --scenario scenarios/dc_2025.json --brand-stories --plan-detail specific --history-months 6 --timeout 900 --max-retries 2 --api-budget-usd 2.0 --output-dir outputs/v09_dc/run4_card_high_6m"
+  ],
+  "segments": [
+    6
+  ],
+  "started_at_utc": "2026-11-25T09:46:02.314928+00:00",
+  "finished_at_utc": "2026-11-25T10:50:35.436367+00:00",
+  "duration_seconds": 3873.085,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.9.1",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "dc_foggy_dupont_2025",
+  "seed": "",
+  "months": 6,
+  "role_model": "openai/gpt-6.1-sol",
+  "env_model": "openai/gpt-6.1-sol",
+  "base_url": "https://openrouter.ai/api/v1",
+  "llm_stats": {
+    "role_model": {
+      "calls": 113,
+      "attempts": 113,
+      "successes": 113,
+      "failures": 0,
+      "prompt_tokens": 1343576,
+      "completion_tokens": 157713,
+      "latency_seconds": 3538.538,
+      "cached_tokens": 100845,
+      "reasoning_tokens": 112180,
+      "cost_usd_estimate": 4.072672,
+      "cost_usd_reported": 4.69388,
+      "budget_usd": 10.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "high"
+    },
+    "environment_model": {
+      "calls": 6,
+      "attempts": 6,
+      "successes": 6,
+      "failures": 0,
+      "prompt_tokens": 87586,
+      "completion_tokens": 20127,
+      "latency_seconds": 332.463,
+      "cached_tokens": 15265,
+      "reasoning_tokens": 7895,
+      "cost_usd_estimate": 0.347437,
+      "cost_usd_reported": 0.383589,
+      "budget_usd": 2.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "high"
+    }
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "free",
+  "mechanism_disclosure": "hidden",
+  "market_channels_enabled": true,
+  "role_policy": null,
+  "oracle_horizon": null,
+  "reflection_enabled": true,
+  "memory_mode": "card",
+  "capability_cards_enabled": true,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0,
+  "status": "complete",
+  "endpoints": {
+    "role": {
+      "model": "openai/gpt-6.1-sol",
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_source": "ENV_API_KEY (process) (shared with the restaurants: same host)",
+      "api": "chat_reasoning",
+      "local": false
+    },
+    "env": {
+      "model": "openai/gpt-6.1-sol",
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_source": "ENV_API_KEY (process)",
+      "api": "chat_reasoning",
+      "local": false
+    }
+  },
+  "env_api": "chat_reasoning",
+  "env_reasoning_effort": "high",
+  "env_fallback": "abort",
+  "role_fallback": "abort",
+  "api_budget_usd": 2.0,
+  "api_cost_usd_estimate": 0.347437,
+  "restaurant_profiles": "profiles/dc_foggy_dupont_2025.json",
+  "profile_set": {
+    "name": "dc_foggy_dupont_2025",
+    "rotation": 0,
+    "assignment": {
+      "MCD-1": "mcdonalds_1916_m_st",
+      "MCD-2": "chipotle_2000_penn",
+      "MCD-3": "shake_shack_dupont",
+      "MCD-4": "cava_dupont",
+      "MCD-5": "dominos_2029_k_st"
+    }
+  },
+  "owner_assignment": {
+    "mode": "neutral",
+    "rotation": 0,
+    "assignment": {},
+    "owner_profiles": null
+  },
+  "brand_stories_shown": true,
+  "plan_detail": "specific",
+  "hours_model": "dayparts",
+  "district_rent_multiplier": {},
+  "feedback_mode": "basic",
+  "distance_decay": 0.7,
+  "quality_investment_mode": "diminishing",
+  "env_shocks_source": "model",
+  "scripted_plans": 0
+}

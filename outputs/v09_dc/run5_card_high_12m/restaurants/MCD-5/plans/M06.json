@@ -1,0 +1,74 @@
+{
+  "month": 6,
+  "proposal": {
+    "action": "Let go of 1 full-time-equivalent employee, reducing staffing from 10 to 9. Maintain the $24.50 average check and daily delivery and carry-out hours of 10:00–22:00. Continue using the existing heated dispatch cabinet.",
+    "parameters": {
+      "layoff": 1,
+      "price": 24.5,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "reasoning": "Keep D04-1 provisionally: April's price cut coincided with $936 higher profit; May's decline is confounded by market weakness. At May demand, nine staff would leave aggregate load just below capacity. Hourly caps suggest roughly 100 additional monthly turnaways, costing about $1,300 contribution versus $3,795 wage savings. Test the leaner crew while holding price and hours constant.",
+    "expected_effect": "Target approximately $2,000 higher monthly profit after lost-sales effects. Peak turnaways may rise despite adequate aggregate capacity; review hourly losses, total load and reputation before retaining nine staff.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: one employee reduction, leaving nine within the 4–60 range; unchanged $24.50 average check; 10:00–22:00 opening, 12 hours within the 18-hour format maximum and served dayparts. Existing delivery and carry-out remain unchanged. Continuing cabinet use earns no new quality gain. No spending requested.",
+    "reason": "The one-person reduction is within limits; existing equipment adds no investment effect, and hourly capacity rules govern the leaner crew.",
+    "public_summary": "Domino’s reduces staffing from 10 to nine while retaining its $24.50 average check and daily 10:00–22:00 service.",
+    "effects": {
+      "price": 24.5,
+      "one_off_spend": 0.0,
+      "employees_delta": -1,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut staff 10→9; kept $24.50, 10:00–22:00 and cabinet; no new spend. Meals fell 2.4% to 4,499.63; sales fell $2,681.45 to $110,240.86. Variable costs fell $924.68 to $52,871.51; wages fell $3,795 to $34,155; rent held $6,881. Operating/net profit rose $2,038.23 to $14,367.75; cash $236,467.76. Quality 0.9577/reputation 1.0 held, but load rose 89%→98.61% and turnaways 6.79→103.42. Wage savings outweighed lost contribution, but capacity is tight: diagnose peaks before further cuts. Price review remains open.",
+    "ledger_review": [
+      {
+        "id": "D04-1",
+        "verdict": "need_more_data",
+        "evidence": "The $25.50→$24.50 cut initially coincided with meals rising 4,507.46→4,793.08 and profit $13,753.88→$14,690.03 at unchanged staffing/hours. M5 then fell to 4,609.07 meals and $12,329.52 profit. M6 sold 4,499.63 meals; revenue less variable costs fell $1,756.77 to $57,369.35. Profit recovered to $14,367.75 because wages fell $3,795, not because contribution recovered. Reputation held 1.0, but turnaways rose 6.79→103.42. Initial price evidence was favorable, but subsequent results are mixed and this month's staffing change confounds the comparison; reassess next month."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

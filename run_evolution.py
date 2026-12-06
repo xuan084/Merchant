@@ -37,7 +37,8 @@ FLAGS = {"disclosure": "--disclosure", "env_style": "--env-style", "env_kind": "
          "distance_decay": "--distance-decay", "quality_mode": "--quality-mode", "env_shocks": "--env-shocks",
          "env_fallback": "--env-fallback", "role_base_url": "--role-base-url", "env_base_url": "--env-base-url",
          "env_api": "--env-api", "env_reasoning_effort": "--env-reasoning-effort",
-         "env_max_output_tokens": "--env-max-output-tokens", "api_budget_usd": "--api-budget-usd"}
+         "env_max_output_tokens": "--env-max-output-tokens", "api_budget_usd": "--api-budget-usd",
+         "plan_detail": "--plan-detail", "hours_model": "--hours-model", "role_fallback": "--role-fallback"}
 SWITCHES = {"reflection": "--reflection", "reveal_scenario": "--reveal-scenario", "json_mode": "--json-mode",
             "role_think": "--role-think", "brand_stories": "--brand-stories", "allow_remote_role": "--allow-remote-role"}
 

@@ -1,0 +1,67 @@
+{
+  "month": 5,
+  "proposal": {
+    "action": "Maintain the $24.50 average check, retain all 10 employees, and continue daily delivery and carry-out service from 10:00 to 22:00. Continue using the existing heated dispatch cabinet.",
+    "parameters": {
+      "price": 24.5,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "reasoning": "April earned $14,690 with 39 meals turned away. Hiring another employee would cost more than the contribution recoverable from those lost orders. Avoid another price cut while peak hours are constrained. May's campus departures and weak sentiment favor holding, despite commencement and WorldPride visitors.",
+    "expected_effect": "Preserve positive profit and cash generation. Maintain staffing through uneven May demand; compare peak-hour turnaways, service load and contribution before changing staffing or price.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $24.50 average check and 10 employees remain within limits; 10:00–22:00 is a supported 12-hour window, below the 18-hour maximum. Existing delivery and cabinet use require no format change or new investment.",
+    "reason": "Maintaining current operations is admissible; continued use of the existing cabinet receives no new quality credit.",
+    "public_summary": "Domino's maintains its $24.50 average check, 10 employees, daily 10:00–22:00 service and existing dispatch cabinet.",
+    "effects": {
+      "price": 24.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $24.50, 10 staff, 10:00–22:00 and cabinet; no new spend. Meals fell 3.8% to 4,609.07; sales fell $4,508.23 to $112,922.31. Variable costs fell $2,147.72 to $53,796.19; wages $37,950 and rent $6,881 held. Operating/net profit fell $2,360.51 to $12,329.52; cash $222,100.01. Reputation 1.0/quality 0.9577 held; load 89%, turnaways 6.79 vs 39.15. All open dayparts contributed positively before rent. Retain setup; reassess peak relief before spending. Publicly reported demand weakness and rival cuts prevent isolating price effects.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "month": 3,
+  "proposal": {
+    "action": "Lower the average check from $26 to $25.50 for a one-month price test using the existing menu. Retain 10 FTE, hiring 0 people, and continue operating daily from 10:00 to 24:00.",
+    "parameters": {
+      "price": 25.5,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "February's price cut coincided with 11.1% more orders and 7% higher revenue, although local recovery confounds attribution. This smaller cut needs 1.96% additional orders to preserve revenue at unchanged cost rates. Keep staffing unchanged: aggregate load is 79.2%, but lunch already exceeds nominal hourly capacity. Retain the installed heat-retention equipment while gathering more evidence of its return.",
+    "expected_effect": "Target 2–4% incremental orders versus holding $26, preserving or modestly increasing contribution without adding payroll. Monitor peak-hour overload and turnaways; expect positive monthly profit and cash growth.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "The $25.50 check is within limits; retaining 10 employees is admissible. The 10:00–24:00 window lasts 14 hours, below its 18-hour maximum, with served dayparts. No spending or menu change is proposed.",
+    "reason": "The price test and retained settings are admissible; no promotion, equipment purchase or national menu launch is added.",
+    "public_summary": "Domino's tests a $25.50 average check while retaining 10 employees and daily 10:00–24:00 service.",
+    "effects": {
+      "price": 25.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut check $26→$25.50; held 10 FTE and 10:00–24:00. Meals +9.4% to 4,792.99; sales +7.3% to $122,221.19. Variable costs +8.0% to $57,835.07; wages unchanged at $40,496.20. Operating/net profit +$3,988.10 to $14,715.72; cash $197,236.30. Quality .9577 and reputation 1.0 held; load 86.63%, 1.50 meals turned away. Keep staffing; profit gains cannot be attributed solely to price given publicly reported recovery and rival changes. Late-evening contribution $51→$1.48 warrants an earlier-close test.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "keep",
+        "evidence": "With 10 staff, load rose from 71.29% in M1 to 79.20% in M2 and 86.63% in M3. M3 served 4,792.99 meals but turned away 1.50 despite aggregate spare capacity. Wages remained $40,496.20 and net profit reached $14,715.72. Retain 10; average load alone does not establish a safe staffing cut."
+      },
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The $5,000 investment raised quality from .95 to .9577 in M1; .9577 persists through M3 without further spending, while reputation remains 1.0. Net profit moved from -$207.04 in M1 to $10,727.62 in M2 and $14,715.72 in M3, but concurrent pricing and demand changes prevent isolating the upgrade's inc"
+      },
+      {
+        "id": "D01-3",
+        "verdict": "drop",
+        "evidence": "The $2,000 campaign raised West End awareness from .92 to .93 in M1; it has faded to .9249. West End revenue rose from $36,963.55 in M1 to $38,667.39 in M2 and $41,818.79 in M3 without repeat advertising, but these totals do not isolate advertising's contribution or demonstrate payback. I no longer "
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ],
+        "returned": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

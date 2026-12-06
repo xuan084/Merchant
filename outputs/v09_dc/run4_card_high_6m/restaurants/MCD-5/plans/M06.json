@@ -1,0 +1,76 @@
+{
+  "month": 6,
+  "proposal": {
+    "action": "Test a lower average check of $25.00 this month using the existing menu. Retain 10 FTE, hiring 0 people, and continue daily delivery and carry-out service from 10:00 to 23:00. Make no new discretionary expenditures. Change only price so the next review can assess volume, contribution and peak-service effects.",
+    "parameters": {
+      "price": 25,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "reasoning": "Earlier cuts coincided with stronger volume and profit, although market changes confound attribution. This cut needs 2% more orders to preserve revenue at unchanged cost shares. Aggregate load is 82.8%, but lunch is already tight, so retain staffing. Keep 23:00 closing: the removed hour previously lost money. A price-only test seeks growth without committing cash to unproven advertising or equipment.",
+    "expected_effect": "Target 2–4% incremental orders versus holding $25.50, preserving or modestly increasing contribution while growing customer share. Maintain positive operating cash flow; monitor lunch turnaways and reputation before further cuts.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible. The $25 regular check is within bounds and uses the existing menu; 10:00–23:00 is 13 hours, within the 18-hour format limit and served dayparts. Retaining 10 employees, existing delivery/carry-out and zero discretionary spending is admissible.",
+    "reason": "The lower regular check is within bounds; retaining existing staffing and the 13-hour service window requires no discretionary spending.",
+    "public_summary": "Domino’s lowers its check to $25, retaining 10 employees and daily 10:00–23:00 service.",
+    "effects": {
+      "price": 25.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut check $25.50→$25; kept 10 FTE/10:00–23:00, no new spend. Meals +5.3% to 4,680.93; sales +$3,700.21 to $117,023.34. Variable costs +$2,137.25 to $56,124.39; wages $39,296.01, rent $6,881 and utilities $2,129.40 held. Operating/net profit +$1,562.96 to $12,592.54; cash $234,445.81. Quality .9577/reputation 1.0 held; load 87.16%, no turnaways. Retain 23:00 closing; 22:00–23:00 contributed $151.05. $25 looks workable, not proven optimal: publicly reported demand recovery and rival changes confound attribution.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The $5,000 M1 upgrade raised quality .95→.9577; quality remains .9577 through M6 without further investment, with reputation 1.0. M6 operating/net profit was $12,592.54, versus $11,029.58 in M5, but price also changed $25.50→$25. Durability is demonstrated; the books still do not isolate incremental"
+      },
+      {
+        "id": "D04-1",
+        "verdict": "keep",
+        "evidence": "Retain 10:00–23:00. M4 closing earlier saved $1,200.19 in wages and $163.80 in utilities versus M3; M6 wages remain $39,296.01 and utilities $2,129.40. M6 served all 4,680.93 meals demanded at 87.16% load, with quality .9577 and reputation 1.0. The remaining 22:00–23:00 hour contributed $151.05, ver"
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

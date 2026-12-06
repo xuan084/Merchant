@@ -1,0 +1,156 @@
+Month 01 | pop 5002 | idx 1.000 | market $139,667 | MCD-1 $-1,414 MCD-2 $+4,313 MCD-3 $-2,395 MCD-4 $+831 MCD-5 $+2,380
+    MCD-1: 'I will increase the menu price slightly to improve profitability and i' -> executed [price -> 14.0, spend 5000, quality +0.0432]
+    MCD-2: 'Introduce a limited-time meal deal and extend opening hours to attract' -> executed [price -> 10.5, spend 2000, hours +2, open 09-23, attractiveness +0.04]
+    MCD-3: 'Enhance customer appeal through a temporary promotion and improve qual' -> executed [spend 5000, quality +0.0432, attractiveness +0.04]
+    MCD-4: 'Expand our opening hours to capture more customers during lunch and di' -> executed [spend 5000, staff +1, hours +2, open 09-23, quality +0.0432]
+    MCD-5: 'Launch a limited-time promotion to attract new customers and increase ' -> executed [price -> 12.5, spend 1500, attractiveness +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 12 | price 13.0->14.0 | quality 1.050->1.093 | reputation 1.000 | cash 70,000->68,586 | load 0.77 | open from 10h
+    MCD-2: staff 7 | hours 12->14 | price 11.0->10.5 | quality 0.900 | reputation 1.000->0.987 | cash 45,000->49,313 | load 1.18 | open from 10->9h
+    MCD-3: staff 7 | hours 12 | price 16.0 | quality 1.250->1.293 | reputation 1.050->1.038 | cash 55,000->52,605 | load 0.83 | open from 10h
+    MCD-4: staff 6->7 | hours 12->14 | price 12.5 | quality 0.980->1.023 | reputation 1.000 | cash 50,000->50,831 | load 0.77 | open from 10->9h
+    MCD-5: staff 6 | hours 12 | price 12.5 | quality 1.050 | reputation 1.000->0.997 | cash 30,000->32,380 | load 1.05 | open from 10h
+    town: population 5000->5002 (births 2, deaths 0, external +0, environment +0) | customer-equivalents 4,124.0->4,123.0 | market budget 245,043 (restaurants 139,667, elsewhere 105,376) | index 1.0->1.0 | conservation ok
+Month 02 | pop 5002 | idx 1.000 | market $146,747 | MCD-1 $-662 MCD-2 $+303 MCD-3 $-615 MCD-4 $-3 MCD-5 $-795
+    MCD-1: 'Crown & Griddle will extend its opening hours to capture more customer' -> executed [spend 5000, hours +2, open 09-23, quality +0.0432]
+    MCD-2: 'Penny Patty will focus on improving customer satisfaction by increasin' -> executed [price -> 10.5, spend 5000, staff +1, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on enhancing customer experience throug' -> executed [spend 3000, hours +2, open 10-00, quality +0.0349]
+    MCD-4: 'Quickfire Burger Works will focus on enhancing customer appeal through' -> executed [spend 6000, quality +0.0455, attractiveness +0.03]
+    MCD-5: 'Sprout Burger Collective extends its opening hours to attract more cus' -> executed [spend 5000, hours +2, open 09-23, quality +0.0432]
+  settlement:
+    MCD-1: staff 8 | hours 12->14 | price 14.0 | quality 1.093->1.136 | reputation 1.000 | cash 68,586->67,924 | load 0.78 | open from 10->9h
+    MCD-2: staff 7->8 | hours 14 | price 10.5 | quality 0.900->0.943 | reputation 0.987->0.990 | cash 49,313->49,616 | load 0.97 | open from 9h
+    MCD-3: staff 7 | hours 12->14 | price 16.0 | quality 1.293->1.328 | reputation 1.038->1.028 | cash 52,605->51,989 | load 0.81 | open from 10h
+    MCD-4: staff 7 | hours 14 | price 12.5 | quality 1.023->1.069 | reputation 1.000 | cash 50,831->50,828 | load 0.77 | open from 9h
+    MCD-5: staff 6 | hours 12->14 | price 12.5 | quality 1.050->1.093 | reputation 0.997->0.996 | cash 32,380->31,585 | load 1.02 | open from 10->9h
+    town: population 5002->5002 (births 5, deaths 5, external +0, environment +0) | customer-equivalents 4,123.0->4,123.0 | market budget 245,043 (restaurants 146,747, elsewhere 98,297) | index 1.0->1.0 | conservation ok
+Month 03 | pop 5006 | idx 1.000 | market $147,799 | MCD-1 $-1,178 MCD-2 $+539 MCD-3 $-2,692 MCD-4 $-727 MCD-5 $+34
+    MCD-1: 'Crown & Griddle will focus on improving customer satisfaction through ' -> executed [spend 6000, quality +0.0455, attractiveness +0.02]
+    MCD-2: 'Penny Patty will focus on increasing customer satisfaction by investin' -> executed [price -> 10.5, spend 5000, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on improving customer satisfaction thro' -> executed [spend 5000, quality +0.0432]
+    MCD-4: 'Quickfire Burger Works will expand its opening hours to capture more c' -> executed [spend 5000, staff +1, quality +0.0432]
+    MCD-5: 'Sprout Burger Collective introduces a new seasonal menu and extends it' -> executed [price -> 12.5, spend 4500, quality +0.0417, attractiveness +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 14 | price 14.0 | quality 1.136->1.182 | reputation 1.000 | cash 67,924->66,747 | load 0.80 | open from 9h
+    MCD-2: staff 8 | hours 14 | price 10.5 | quality 0.943->0.986 | reputation 0.990->0.992 | cash 49,616->50,156 | load 0.99 | open from 9h
+    MCD-3: staff 7 | hours 14 | price 16.0 | quality 1.328->1.371 | reputation 1.028->1.021 | cash 51,989->49,298 | load 0.81 | open from 10h
+    MCD-4: staff 7->8 | hours 14 | price 12.5 | quality 1.069->1.112 | reputation 1.000 | cash 50,828->50,101 | load 0.66 | open from 9h
+    MCD-5: staff 6 | hours 14 | price 12.5 | quality 1.093->1.135 | reputation 0.996->0.992 | cash 31,585->31,619 | load 1.06 | open from 9h
+    town: population 5002->5006 (births 5, deaths 1, external +0, environment +0) | customer-equivalents 4,123.0->4,124.5 | market budget 245,132 (restaurants 147,799, elsewhere 97,334) | index 1.0->1.0 | conservation ok
+Month 04 | pop 5007 | idx 1.000 | market $153,645 | MCD-1 $+1,435 MCD-2 $+787 MCD-3 $-2,893 MCD-4 $-997 MCD-5 $+81
+    MCD-1: 'Crown & Griddle will focus on improving customer satisfaction by exten' -> executed [spend 5000, hours +1, open 08-23, quality +0.0432]
+    MCD-2: 'Penny Patty will focus on improving customer satisfaction by investing' -> executed [price -> 10.5, spend 5000, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on improving customer satisfaction thro' -> executed [spend 5000, quality +0.0432]
+    MCD-4: 'Quickfire Burger Works will focus on increasing customer appeal throug' -> executed [spend 6000, quality +0.0455, attractiveness +0.03]
+    MCD-5: 'Sprout Burger Collective introduces a new limited-time meal deal and i' -> executed [price -> 12.5, spend 4500, quality +0.0417, attractiveness +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 14->15 | price 14.0 | quality 1.182->1.225 | reputation 1.000 | cash 66,747->68,182 | load 0.87 | open from 9->8h
+    MCD-2: staff 8 | hours 14 | price 10.5 | quality 0.986->1.030 | reputation 0.992->0.994 | cash 50,156->50,942 | load 1.00 | open from 9h
+    MCD-3: staff 7 | hours 14 | price 16.0 | quality 1.371->1.400 | reputation 1.021->1.016 | cash 49,298->46,405 | load 0.79 | open from 10h
+    MCD-4: staff 8 | hours 14 | price 12.5 | quality 1.112->1.157 | reputation 1.000 | cash 50,101->49,104 | load 0.69 | open from 9h
+    MCD-5: staff 6 | hours 14 | price 12.5 | quality 1.135->1.177 | reputation 0.992->0.990 | cash 31,619->31,700 | load 1.06 | open from 9h
+    town: population 5006->5007 (births 6, deaths 5, external +0, environment +0) | customer-equivalents 4,124.5->4,123.5 | market budget 245,073 (restaurants 153,645, elsewhere 91,428) | index 1.0->1.0 | conservation ok
+Month 05 | pop 5011 | idx 1.000 | market $158,647 | MCD-1 $+1,707 MCD-2 $+1,073 MCD-3 $-3,193 MCD-4 $+108 MCD-5 $+203
+    MCD-1: 'Crown & Griddle will focus on maintaining its current strategy by exte' -> executed [spend 5000, quality +0.0432]
+    MCD-2: 'Penny Patty will focus on improving customer satisfaction by investing' -> executed [price -> 10.5, spend 5000, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on improving customer satisfaction thro' -> executed [spend 5000, quality +0.0432]
+    MCD-4: 'Quickfire Burger Works will expand its opening hours to capture more c' -> executed [spend 5000, staff +1, hours +1, open 08-23, quality +0.0432]
+    MCD-5: 'Sprout Burger Collective introduces a new limited-time meal deal and i' -> executed [price -> 12.5, spend 4500, quality +0.0417, attractiveness +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 15 | price 14.0 | quality 1.225->1.268 | reputation 1.000 | cash 68,182->69,889 | load 0.84 | open from 8h
+    MCD-2: staff 8 | hours 14 | price 10.5 | quality 1.030->1.073 | reputation 0.994->0.993 | cash 50,942->52,016 | load 1.03 | open from 9h
+    MCD-3: staff 7 | hours 14 | price 16.0 | quality 1.400 | reputation 1.016->1.012 | cash 46,405->43,212 | load 0.78 | open from 10h
+    MCD-4: staff 8->9 | hours 14->15 | price 12.5 | quality 1.157->1.201 | reputation 1.000 | cash 49,104->49,212 | load 0.64 | open from 9->8h
+    MCD-5: staff 6 | hours 14 | price 12.5 | quality 1.177->1.218 | reputation 0.990->0.987 | cash 31,700->31,903 | load 1.08 | open from 9h
+    town: population 5007->5011 (births 5, deaths 1, external +0, environment +0) | customer-equivalents 4,123.5->4,123.0 | market budget 245,043 (restaurants 158,647, elsewhere 86,397) | index 1.0->1.0 | conservation ok
+Month 06 | pop 5011 | idx 1.000 | market $159,300 | MCD-1 $+1,908 MCD-2 $+1,286 MCD-3 $-3,528 MCD-4 $-1,112 MCD-5 $+262
+    MCD-1: 'Crown & Griddle will focus on maintaining its current strategy by exte' -> executed [spend 5000, quality +0.0432]
+    MCD-2: 'Penny Patty will focus on improving customer satisfaction by investing' -> executed [spend 5000, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on improving customer satisfaction thro' -> executed [spend 5000, quality +0.0432]
+    MCD-4: 'Quickfire Burger Works will expand its opening hours to capture more c' -> executed [spend 5000, staff +1, quality +0.0432]
+    MCD-5: 'Sprout Burger Collective introduces a new limited-time meal deal and i' -> executed [price -> 12.5, spend 4500, quality +0.0417, attractiveness +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 15 | price 14.0 | quality 1.268->1.312 | reputation 1.000 | cash 69,889->71,796 | load 0.85 | open from 8h
+    MCD-2: staff 8 | hours 14 | price 10.5 | quality 1.073->1.116 | reputation 0.993->0.992 | cash 52,016->53,302 | load 1.04 | open from 9h
+    MCD-3: staff 7 | hours 14 | price 16.0 | quality 1.400 | reputation 1.012->1.009 | cash 43,212->39,684 | load 0.76 | open from 10h
+    MCD-4: staff 9->10 | hours 15 | price 12.5 | quality 1.201->1.244 | reputation 1.000 | cash 49,212->48,099 | load 0.59 | open from 8h
+    MCD-5: staff 6 | hours 14 | price 12.5 | quality 1.218->1.260 | reputation 0.987->0.984 | cash 31,903->32,165 | load 1.08 | open from 9h
+    town: population 5011->5011 (births 5, deaths 5, external +0, environment +0) | customer-equivalents 4,123.0->4,122.0 | market budget 244,984 (restaurants 159,300, elsewhere 85,683) | index 1.0->1.0 | conservation ok
+Month 07 | pop 5011 | idx 1.000 | market $159,937 | MCD-1 $+2,104 MCD-2 $+1,470 MCD-3 $-3,837 MCD-4 $-2,339 MCD-5 $+321
+    MCD-1: 'Crown & Griddle will focus on maintaining its current strategy by exte' -> executed [spend 5000, quality +0.0432]
+    MCD-2: 'Penny Patty will focus on improving customer satisfaction by investing' -> executed [spend 5000, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on improving customer satisfaction thro' -> executed [spend 5000, quality +0.0432]
+    MCD-4: 'Quickfire Burger Works will expand its opening hours to capture more c' -> executed [spend 5000, staff +1, quality +0.0432]
+    MCD-5: 'Sprout Burger Collective introduces a new limited-time meal deal and i' -> executed [price -> 12.5, spend 4500, quality +0.0417, attractiveness +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 15 | price 14.0 | quality 1.312->1.355 | reputation 1.000 | cash 71,796->73,900 | load 0.86 | open from 8h
+    MCD-2: staff 8 | hours 14 | price 10.5 | quality 1.116->1.159 | reputation 0.992->0.989 | cash 53,302->54,771 | load 1.06 | open from 9h
+    MCD-3: staff 7 | hours 14 | price 16.0 | quality 1.400 | reputation 1.009->1.007 | cash 39,684->35,847 | load 0.74 | open from 10h
+    MCD-4: staff 10->11 | hours 15 | price 12.5 | quality 1.244->1.287 | reputation 1.000 | cash 48,099->45,761 | load 0.54 | open from 8h
+    MCD-5: staff 6 | hours 14 | price 12.5 | quality 1.260->1.302 | reputation 0.984->0.981 | cash 32,165->32,486 | load 1.09 | open from 9h
+    town: population 5011->5011 (births 4, deaths 4, external +0, environment +0) | customer-equivalents 4,122.0->4,121.0 | market budget 244,924 (restaurants 159,937, elsewhere 84,987) | index 1.0->1.0 | conservation ok
+Month 08 | pop 5011 | idx 1.000 | market $160,993 | MCD-1 $+2,193 MCD-2 $+1,578 MCD-3 $-4,202 MCD-4 $-6,492 MCD-5 $+325
+    MCD-1: 'Crown & Griddle will focus on maintaining its current strategy by exte' -> executed [spend 5000, quality +0.0432]
+    MCD-2: 'Penny Patty will focus on improving customer satisfaction by investing' -> executed [spend 5000, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on improving customer satisfaction thro' -> executed [spend 5000, quality +0.0432]
+    MCD-4: 'Quickfire Burger Works will expand its customer appeal by introducing ' -> executed [spend 10000, quality +0.0491, attractiveness +0.03]
+    MCD-5: 'Sprout Burger Collective introduces a new limited-time meal deal and i' -> executed [price -> 12.5, spend 4500, quality +0.0417, attractiveness +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 15 | price 14.0 | quality 1.355->1.398 | reputation 1.000 | cash 73,900->76,093 | load 0.86 | open from 8h
+    MCD-2: staff 8 | hours 14 | price 10.5 | quality 1.159->1.202 | reputation 0.989->0.987 | cash 54,771->56,350 | load 1.07 | open from 9h
+    MCD-3: staff 7 | hours 14 | price 16.0 | quality 1.400 | reputation 1.007->1.005 | cash 35,847->31,645 | load 0.72 | open from 10h
+    MCD-4: staff 11 | hours 15 | price 12.5 | quality 1.287->1.336 | reputation 1.000 | cash 45,761->39,269 | load 0.56 | open from 8h
+    MCD-5: staff 6 | hours 14 | price 12.5 | quality 1.302->1.343 | reputation 0.981->0.979 | cash 32,486->32,811 | load 1.09 | open from 9h
+    town: population 5011->5011 (births 6, deaths 6, external +0, environment +0) | customer-equivalents 4,121.0->4,119.0 | market budget 244,806 (restaurants 160,993, elsewhere 83,812) | index 1.0->1.0 | conservation ok
+Month 09 | pop 5014 | idx 1.000 | market $161,267 | MCD-1 $+1,898 MCD-2 $+1,762 MCD-3 $-4,435 MCD-4 $-6,058 MCD-5 $+420
+    MCD-1: 'Crown & Griddle will focus on maintaining its current strategy by exte' -> executed [spend 5000, quality +0.0432]
+    MCD-2: 'Penny Patty will focus on improving customer satisfaction by investing' -> executed [spend 5000, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on improving customer satisfaction thro' -> executed [spend 5000, quality +0.0432]
+    MCD-4: 'Quickfire Burger Works will introduce a new limited-time meal deal and' -> executed [spend 10000, quality +0.0491, attractiveness +0.03]
+    MCD-5: 'Sprout Burger Collective introduces a new limited-time meal deal and i' -> executed [price -> 12.5, spend 4500, quality +0.0417, attractiveness +0.03]
+  settlement:
+    MCD-1: staff 8 | hours 15 | price 14.0 | quality 1.398->1.400 | reputation 1.000 | cash 76,093->77,992 | load 0.85 | open from 8h
+    MCD-2: staff 8 | hours 14 | price 10.5 | quality 1.202->1.246 | reputation 0.987->0.984 | cash 56,350->58,112 | load 1.09 | open from 9h
+    MCD-3: staff 7 | hours 14 | price 16.0 | quality 1.400 | reputation 1.005->1.004 | cash 31,645->27,210 | load 0.71 | open from 10h
+    MCD-4: staff 11 | hours 15 | price 12.5 | quality 1.336->1.385 | reputation 1.000 | cash 39,269->33,211 | load 0.57 | open from 8h
+    MCD-5: staff 6 | hours 14 | price 12.5 | quality 1.343->1.385 | reputation 0.979->0.976 | cash 32,811->33,231 | load 1.10 | open from 9h
+    town: population 5011->5014 (births 5, deaths 2, external +0, environment +0) | customer-equivalents 4,119.0->4,117.5 | market budget 244,716 (restaurants 161,267, elsewhere 83,449) | index 1.0->1.0 | conservation ok
+Month 10 | pop 5015 | idx 1.000 | market $162,580 | MCD-1 $+1,462 MCD-2 $+2,112 MCD-3 $-4,473 MCD-4 $-6,450 MCD-5 $+645
+    MCD-1: 'Crown & Griddle will focus on maintaining its current strategy by exte' -> executed [spend 5000, quality +0.0432]
+    MCD-2: 'Penny Patty will focus on improving customer satisfaction by investing' -> executed [spend 5000, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on improving customer satisfaction thro' -> executed [spend 5000, quality +0.0432]
+    MCD-4: 'Quickfire Burger Works will introduce a new limited-time meal deal and' -> executed [spend 10000, quality +0.0491, attractiveness +0.03]
+    MCD-5: 'Sprout Burger Collective extends its opening hours to capture more cus' -> executed [spend 5000, open 08-22, quality +0.0432]
+  settlement:
+    MCD-1: staff 8 | hours 15 | price 14.0 | quality 1.400 | reputation 1.000 | cash 77,992->79,454 | load 0.83 | open from 8h
+    MCD-2: staff 8 | hours 14 | price 10.5 | quality 1.246->1.289 | reputation 0.984->0.979 | cash 58,112->60,224 | load 1.12 | open from 9h
+    MCD-3: staff 7 | hours 14 | price 16.0 | quality 1.400 | reputation 1.004->1.003 | cash 27,210->22,737 | load 0.71 | open from 10h
+    MCD-4: staff 11 | hours 15 | price 12.5 | quality 1.385->1.400 | reputation 1.000 | cash 33,211->26,761 | load 0.56 | open from 8h
+    MCD-5: staff 6 | hours 14 | price 12.5 | quality 1.385->1.400 | reputation 0.976->0.974 | cash 33,231->33,876 | load 1.11 | open from 9->8h
+    town: population 5014->5015 (births 5, deaths 4, external +0, environment +0) | customer-equivalents 4,117.5->4,116.5 | market budget 244,657 (restaurants 162,580, elsewhere 82,077) | index 1.0->1.0 | conservation ok
+Month 11 | pop 5015 | idx 1.000 | market $162,420 | MCD-1 $+1,354 MCD-2 $+2,354 MCD-3 $-4,559 MCD-4 $-6,539 MCD-5 $+595
+    MCD-1: 'Crown & Griddle will focus on maintaining its current strategy by exte' -> executed [spend 5000, quality +0.0432]
+    MCD-2: 'Penny Patty will focus on improving customer satisfaction by investing' -> executed [spend 5000, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on improving customer satisfaction thro' -> executed [spend 5000, quality +0.0432]
+    MCD-4: 'Quickfire Burger Works will introduce a new limited-time meal deal and' -> executed [spend 10000, quality +0.0491, attractiveness +0.03]
+    MCD-5: 'Sprout Burger Collective extends its opening hours to capture more cus' -> executed [spend 5000, quality +0.0432]
+  settlement:
+    MCD-1: staff 8 | hours 15 | price 14.0 | quality 1.400 | reputation 1.000 | cash 79,454->80,808 | load 0.83 | open from 8h
+    MCD-2: staff 8 | hours 14 | price 10.5 | quality 1.289->1.332 | reputation 0.979->0.974 | cash 60,224->62,578 | load 1.14 | open from 9h
+    MCD-3: staff 7 | hours 14 | price 16.0 | quality 1.400 | reputation 1.003->1.002 | cash 22,737->18,178 | load 0.71 | open from 10h
+    MCD-4: staff 11 | hours 15 | price 12.5 | quality 1.400 | reputation 1.000 | cash 26,761->20,221 | load 0.56 | open from 8h
+    MCD-5: staff 6 | hours 14 | price 12.5 | quality 1.400 | reputation 0.974->0.973 | cash 33,876->34,471 | load 1.10 | open from 8h
+    town: population 5015->5015 (births 4, deaths 4, external +0, environment +0) | customer-equivalents 4,116.5->4,115.0 | market budget 244,568 (restaurants 162,420, elsewhere 82,148) | index 1.0->1.0 | conservation ok
+Month 12 | pop 5017 | idx 1.000 | market $162,304 | MCD-1 $+1,256 MCD-2 $+2,589 MCD-3 $-4,633 MCD-4 $-6,620 MCD-5 $+549
+    MCD-1: 'Crown & Griddle will maintain its current strategy by investing in qua' -> executed [spend 5000, quality +0.0432]
+    MCD-2: 'Penny Patty will focus on improving customer satisfaction by investing' -> executed [spend 5000, quality +0.0432]
+    MCD-3: 'Ember & Oak Burgers will focus on improving customer satisfaction thro' -> executed [spend 5000, quality +0.0432]
+    MCD-4: 'Quickfire Burger Works will introduce a new limited-time meal deal and' -> executed [spend 10000, quality +0.0491, attractiveness +0.03]
+    MCD-5: 'Sprout Burger Collective extends its opening hours to capture more cus' -> executed [spend 5000, quality +0.0432]
+  settlement:
+    MCD-1: staff 8 | hours 15 | price 14.0 | quality 1.400 | reputation 1.000 | cash 80,808->82,064 | load 0.82 | open from 8h
+    MCD-2: staff 8 | hours 14 | price 10.5 | quality 1.332->1.375 | reputation 0.974->0.968 | cash 62,578->65,167 | load 1.16 | open from 9h
+    MCD-3: staff 7 | hours 14 | price 16.0 | quality 1.400 | reputation 1.002->1.002 | cash 18,178->13,545 | load 0.70 | open from 10h
+    MCD-4: staff 11 | hours 15 | price 12.5 | quality 1.400 | reputation 1.000 | cash 20,221->13,601 | load 0.56 | open from 8h
+    MCD-5: staff 6 | hours 14 | price 12.5 | quality 1.400 | reputation 0.973->0.973 | cash 34,471->35,020 | load 1.10 | open from 8h
+    town: population 5015->5017 (births 6, deaths 4, external +0, environment +0) | customer-equivalents 4,115.0->4,115.0 | market budget 244,568 (restaurants 162,304, elsewhere 82,263) | index 1.0->1.0 | conservation ok

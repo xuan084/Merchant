@@ -1,0 +1,74 @@
+{
+  "month": 12,
+  "proposal": {
+    "action": "Reduce staffing by 1 full-time-equivalent employee, from 14 to 13, to match December's expected decline in office and campus trade. Maintain the $11.00 average check and daily opening window of 06:00–24:00, preserving breakfast, lunch and dinner service. Make no one-off expenditures or other changes this month.",
+    "parameters": {
+      "price": 11,
+      "layoff": 1,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "reasoning": "M11 served 23,385 meals without turnaways at 14 staff; 13 provides approximately 23,710 aggregate capacity. Winter break, severe cold and holiday office absences suggest lower December demand. A one-person reduction saves about $5,360 monthly at unchanged wages. Keep value pricing and positive-contribution dayparts; aggregate capacity does not guarantee adequate peak-hour service.",
+    "expected_effect": "Save approximately $5,300 in monthly payroll at unchanged wage rates, cushioning seasonal sales weakness while retaining our customer-volume lead. Check hourly turnaways, service load and reputation before retaining the smaller crew beyond December.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $11 is within the price range; laying off one leaves 13 employees within staffing limits; 06:00–24:00 is 18 hours, below the 24-hour format maximum, with all dayparts served. No spending or other changes requested.",
+    "reason": "The one-position reduction meets staffing limits; retained pricing and hours are admissible, but peak-hour capacity is not guaranteed.",
+    "public_summary": "McDonald’s reduces staffing to 13 while retaining its $11 average check and daily 06:00–24:00 service without new spending.",
+    "effects": {
+      "price": 11.0,
+      "one_off_spend": 0.0,
+      "employees_delta": -1,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut staff 14→13; held $11/06–24, no new spending. Meals fell 5.5% to 22,095.9; sales fell $14,179.32 to $243,054.85. Costs fell $11,680.28 to $219,124.36; wages fell $5,324.54 to $69,702.45. Operating/net profit fell $2,499.04 to $23,930.49; cash reached $791,262.60. Reputation held 1.0; load 93.15%, zero turnaways. Retain 13 provisionally and monitor capacity; breakfast contributed $19,863.61 before rent. Publicly reported cold/holiday weakness and rival cuts prevent clean attribution.",
+    "ledger_review": [
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "M12 quality remains 1.0316 after M1's $30,000 investment, with $0 new investment; reputation remains 1.0. Revenue was $243,054.85 and operating/net profit $23,930.49. Sustained quality is established, but these books do not isolate incremental renovation sales or demonstrate payback."
+      },
+      {
+        "id": "D10-1",
+        "verdict": "keep",
+        "evidence": "At 14 staff, M10–M11 wages were $75,026.99 versus approximately $85,745 at 16 staff in M9, saving about $10,718 monthly. Both months had zero turnaways; M11 served 23,384.92 meals at 91.58% load with reputation 1.0. M12's further reduction to 13 served all 22,095.9 demanded meals at 93.15% load, retaining reputation 1.0. Keep the earlier two-position reduction, but these results do not establish sufficient capacity for stronger demand."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

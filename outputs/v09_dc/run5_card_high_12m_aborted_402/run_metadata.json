@@ -1,0 +1,160 @@
+{
+  "command": "python town.py --mode llm --months 12 --seed 1 --role-model openai/gpt-6.1-sol --role-base-url https://openrouter.ai/api/v1 --role-api chat_reasoning --role-reasoning-effort high --role-max-tokens 16000 --role-budget-usd 20.0 --allow-remote-role --json-mode --env-model openai/gpt-6.1-sol --env-reasoning-effort high --env-max-output-tokens 16000 --env-fallback abort --role-fallback abort --reflection --memory-mode card --restaurant-profiles profiles/dc_foggy_dupont_2025.json --scenario scenarios/dc_2025.json --brand-stories --plan-detail specific --history-months 6 --timeout 900 --max-retries 2 --api-budget-usd 4.0 --output-dir outputs/v09_dc/run5_card_high_12m",
+  "commands": [
+    "python town.py --mode llm --months 12 --seed 1 --role-model openai/gpt-6.1-sol --role-base-url https://openrouter.ai/api/v1 --role-api chat_reasoning --role-reasoning-effort high --role-max-tokens 16000 --role-budget-usd 20.0 --allow-remote-role --json-mode --env-model openai/gpt-6.1-sol --env-reasoning-effort high --env-max-output-tokens 16000 --env-fallback abort --role-fallback abort --reflection --memory-mode card --restaurant-profiles profiles/dc_foggy_dupont_2025.json --scenario scenarios/dc_2025.json --brand-stories --plan-detail specific --history-months 6 --timeout 900 --max-retries 2 --api-budget-usd 4.0 --output-dir outputs/v09_dc/run5_card_high_12m"
+  ],
+  "segments": [
+    0
+  ],
+  "started_at_utc": "2026-11-27T01:35:37.581949+00:00",
+  "finished_at_utc": "2026-11-27T01:35:57.668361+00:00",
+  "duration_seconds": 20.086,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "town_version": "0.9.2",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "dc_foggy_dupont_2025",
+  "seed": "",
+  "months": 0,
+  "role_model": "openai/gpt-6.1-sol",
+  "env_model": "openai/gpt-6.1-sol",
+  "base_url": "https://openrouter.ai/api/v1",
+  "llm_stats": {
+    "role_model": {
+      "calls": 5,
+      "attempts": 15,
+      "successes": 0,
+      "failures": 5,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_seconds": 5.021,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "cost_usd_reported": 0.0,
+      "budget_usd": 20.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "high"
+    },
+    "environment_model": {
+      "calls": 0,
+      "attempts": 0,
+      "successes": 0,
+      "failures": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_seconds": 0.0,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "cost_usd_reported": 0.0,
+      "budget_usd": 4.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "high"
+    }
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "free",
+  "mechanism_disclosure": "hidden",
+  "market_channels_enabled": true,
+  "role_policy": null,
+  "oracle_horizon": null,
+  "reflection_enabled": true,
+  "memory_mode": "card",
+  "capability_cards_enabled": true,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0,
+  "status": "incomplete",
+  "incomplete": {
+    "month": 1,
+    "reason": "restaurant model unavailable in month 1: every call failed ({'model': 'openai/gpt-6.1-sol', 'attempts': [{'attempt': 1, 'status': 'http_error', 'error': 'HTTP 402: Payment Required {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. Y)",
+    "detail": {
+      "agents": [
+        "MCD-1",
+        "MCD-2",
+        "MCD-3",
+        "MCD-4",
+        "MCD-5"
+      ],
+      "last_error": {
+        "model": "openai/gpt-6.1-sol",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "http_error",
+            "error": "HTTP 402: Payment Required {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 16000 tokens, but can only afford 6695. To increase, visit https://openrouter.ai/workspaces/default/keys/bc0a52b5064849e9a3586dc6033eb31bf65e594874d38101a8832c32ac58973f and adjust the key's total limit\",\"code\":402,\"metadata\":{\"limit_source\":\"openrouter_credits\",\"remedy_hint\":\"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\",\"pr",
+            "latency_s": 0.568
+          },
+          {
+            "attempt": 2,
+            "status": "http_error",
+            "error": "HTTP 402: Payment Required {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 16000 tokens, but can only afford 6695. To increase, visit https://openrouter.ai/workspaces/default/keys/bc0a52b5064849e9a3586dc6033eb31bf65e594874d38101a8832c32ac58973f and adjust the key's total limit\",\"code\":402,\"metadata\":{\"limit_source\":\"openrouter_credits\",\"remedy_hint\":\"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\",\"pr",
+            "latency_s": 0.315
+          },
+          {
+            "attempt": 3,
+            "status": "http_error",
+            "error": "HTTP 402: Payment Required {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 16000 tokens, but can only afford 6695. To increase, visit https://openrouter.ai/workspaces/default/keys/bc0a52b5064849e9a3586dc6033eb31bf65e594874d38101a8832c32ac58973f and adjust the key's total limit\",\"code\":402,\"metadata\":{\"limit_source\":\"openrouter_credits\",\"remedy_hint\":\"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\",\"pr",
+            "latency_s": 0.313
+          }
+        ],
+        "status": "failed"
+      }
+    },
+    "note": "role_fallback='abort' forbids substitute holds; no environment call was made for this month; the months before this one are complete and the checkpoint allows --resume"
+  },
+  "endpoints": {
+    "role": {
+      "model": "openai/gpt-6.1-sol",
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_source": "ENV_API_KEY (process) (shared with the restaurants: same host)",
+      "api": "chat_reasoning",
+      "local": false
+    },
+    "env": {
+      "model": "openai/gpt-6.1-sol",
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_source": "ENV_API_KEY (process)",
+      "api": "chat_reasoning",
+      "local": false
+    }
+  },
+  "env_api": "chat_reasoning",
+  "env_reasoning_effort": "high",
+  "role_reasoning_effort": "high",
+  "env_fallback": "abort",
+  "role_fallback": "abort",
+  "api_budget_usd": 4.0,
+  "api_cost_usd_estimate": 0.0,
+  "restaurant_profiles": "profiles/dc_foggy_dupont_2025.json",
+  "profile_set": {
+    "name": "dc_foggy_dupont_2025",
+    "rotation": 0,
+    "assignment": {
+      "MCD-1": "mcdonalds_1916_m_st",
+      "MCD-2": "chipotle_2000_penn",
+      "MCD-3": "shake_shack_dupont",
+      "MCD-4": "cava_dupont",
+      "MCD-5": "dominos_2029_k_st"
+    }
+  },
+  "owner_assignment": {
+    "mode": "neutral",
+    "rotation": 0,
+    "assignment": {},
+    "owner_profiles": null
+  },
+  "brand_stories_shown": true,
+  "plan_detail": "specific",
+  "hours_model": "dayparts",
+  "district_rent_multiplier": {},
+  "feedback_mode": "basic",
+  "distance_decay": 0.7,
+  "quality_investment_mode": "diminishing",
+  "env_shocks_source": "model",
+  "scripted_plans": 0
+}

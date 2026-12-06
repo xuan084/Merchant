@@ -1,0 +1,66 @@
+{
+  "month": 1,
+  "proposal": {
+    "action": "Keep the average check at $17 and retain all 18 employees. Open daily from 10:00 to 23:00, adding an early lunch hour without introducing breakfast. Invest $20,000 in service quality: $12,000 for hot-holding and ingredient-preparation equipment to reduce stockouts, and $8,000 for crew training in lunch-line throughput, food safety, replenishment and dining-room cleaning.",
+    "parameters": {
+      "price": 17,
+      "open_from": 10,
+      "open_to": 23,
+      "quality_equipment": 12000,
+      "quality_training": 8000
+    },
+    "reasoning": "The reference month suggests profitable operations at 85% capacity, so retain staffing and price until actual winter demand is known. Address documented stockouts, cleanliness and slow service through lasting investment. The extra late-morning hour serves our existing menu; avoid breakfast and overnight hours that poorly fit the format. Cash remains ample.",
+    "expected_effect": "Capture additional early lunch orders, improve consistency and customer satisfaction, and establish actual demand and hourly profitability before changing staffing or pricing.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: unchanged $17 check and 18 employees; 10:00–23:00 is 13 hours within the 18-hour format and serves late morning, not breakfast; combined $20,000 equipment and training investment meets spending limits.",
+    "reason": "The extra late-morning hour fits the existing menu, and equipment and training qualify as funded quality investments.",
+    "public_summary": "Chipotle opens one hour earlier and invests in equipment and training while maintaining price and staffing.",
+    "effects": {
+      "price": 17.0,
+      "one_off_spend": 20000.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.01,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": [
+      "quality_delta set to 0.0243 by the town's rule for a spend of 20000"
+    ]
+  },
+  "review": {
+    "lesson": "Kept $17 and 18 staff, opened 10–23 and spent $20,000 on quality (1.08→1.1043). Sold 15,986.97 meals, revenue $271,778, versus estimated M00 15,751/$267,764. Wages were $70,733; food/other $111,973; rent $13,388; utilities $7,254. Operating profit $68,431; net $48,431 versus estimated $70,262. Reputation stayed 1.0; no customers turned away, load 81.85%. The 10–11 band contributed $7,616, but does not isolate the added hour. Sales rose modestly; neither hours nor quality has an isolated return yet.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

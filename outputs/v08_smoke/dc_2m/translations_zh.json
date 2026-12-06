@@ -1,0 +1,26 @@
+{
+ "actions": {
+  "Introduce a new value meal and extend operating hours to attract more customers during off-peak times.": "推出新的超值套餐并延长营业时间，吸引非高峰时段顾客（窗口写的是 0–24，与现状相同）",
+  "Introduce a limited-time offer to boost customer traffic and enhance our reputation during the busy lunch hours.": "推出限时优惠，提升午餐高峰客流和口碑（窗口写的是 11–23，与现状相同）",
+  "Introduce a limited-time menu item and extend evening hours to attract more customers.": "推出限时新品并延长晚间营业到凌晨 2 点吸引更多顾客；提价到 21；质量投入 3 万、广告 2 万、促销 2 万",
+  "Introduce a new lunch special and extend opening hours to capture more customers during peak times.": "推出午餐特惠并延长营业时间（10–23）抓住高峰客流；降价到 14.5；质量投入 2.5 万、促销 1.5 万",
+  "Introduce a new lunch deal to attract office workers and students, extend opening hours to capture more of the lunch rush, and improve the store's reputation through a small quality investment.": "推出午餐优惠吸引上班族和学生，延长营业时间抓午餐高峰（窗口却写成 9–22，比现状少 1 小时），小额质量投入改善口碑；客单价写成 14",
+  "McDonald's introduces a new breakfast menu and extends operating hours to capture more morning traffic.": "推出新早餐菜单并\"延长营业时间\"抓早高峰（窗口写成 6–24，实际比全天少 6 小时）",
+  "Chipotle introduces a new lunch special and extends its opening hours to capture more of the daytime traffic.": "推出午餐特惠并把窗口延长到 10–23 抓白天客流；降价到 15.5；质量投入 2.5 万、促销 2.5 万",
+  "Introduce a limited-time menu item and extend evening hours to attract more customers, with targeted advertising in Dupont Circle.": "推出限时新品、延长晚间营业到凌晨 2 点，并在杜邦环岛做定向广告；提价到 21；质量 3 万、广告 2 万、促销 2 万（与上月同样超支）",
+  "CAVA introduces a new lunch special, extends opening hours, and invests in staff training to improve service efficiency.": "推出午餐特惠、\"延长营业时间\"（窗口写的 10–23 与现状相同）、投入员工培训提高服务效率；质量投入 3 万、培训 1 万",
+  "Domino's introduces a new lunch deal to attract office workers and students, extends opening hours to capture more of the lunch rush, and invests in quality to improve the store's reputation.": "推出午餐优惠吸引上班族和学生，\"延长营业时间\"（窗口写的 9–22 与上月相同），投入质量改善口碑；客单价仍写 14"
+ },
+ "reasons": {
+  "The value offer and investment meet spending limits; the requested window preserves existing round-the-clock operation.": "超值优惠和投入在支出上限内；写明的窗口就是现有的 24 小时营业。",
+  "The limited-time offer is affordable and permitted; 11–23 matches the existing opening window rather than extending it.": "限时优惠可负担且允许；11–23 与现有窗口相同，并非延长。",
+  "Requested quality investment, advertising and promotion total 70,000, exceeding the 60,000 combined spending limit.": "质量投入、广告和促销合计 70,000，超过 60,000 的总支出上限。",
+  "The lunch special, quality investment and longer daily window fit the permitted limits.": "午餐特惠、质量投入和更长的营业窗口都在允许范围内。",
+  "The lunch deal and investment are permitted; the explicit 09–22 window shortens total daily hours despite the extension wording.": "午餐优惠和投入允许；尽管文字说延长，写明的 09–22 窗口实际缩短了每日营业时间。",
+  "Spending is affordable and within limits; the explicit window shortens rather than extends existing opening.": "支出可负担且在上限内；写明的窗口是缩短而不是延长了现有营业时间。",
+  "Separate quality and promotion allocations total 50000, within limits; the explicit window governs hours.": "分别写明的质量和促销投入合计 50,000，在上限内；营业时间以写明的窗口为准。",
+  "Combined quality investment, advertising and promotion total 70000, exceeding the 60000 spending limit.": "质量投入、广告和促销合计 70,000，超过 60,000 的支出上限。",
+  "Quality investment, training and a modest lunch special fit the limits; specified hours match the existing window.": "质量投入、培训和一个小额午餐特惠都在上限内；写明的营业时间与现有窗口相同。",
+  "The total budget covers quality investment and a small lunch deal; stated hours are unchanged.": "总预算覆盖质量投入和一个小额午餐优惠；写明的营业时间不变。"
+ }
+}

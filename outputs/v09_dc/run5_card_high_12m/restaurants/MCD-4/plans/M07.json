@@ -1,0 +1,79 @@
+{
+  "month": 7,
+  "proposal": {
+    "action": "Reduce the average check from $14.50 to $14.00 as a further value-pricing test. Retain all 18 full-time-equivalent employees, hiring 0. Maintain daily opening from 10:00 to 24:00. Make no one-off expenditures this month.",
+    "parameters": {
+      "price": 14,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "Card and ledger reviewed. Earlier price cuts coincided with higher visits and profit, though market changes confound attribution. Test another modest reduction while holding staffing and hours fixed. Noon is near its turnaway ceiling, ruling out layoffs. July disruption and higher wages argue against speculative spending; installed equipment remains useful but its incremental return is unresolved.",
+    "expected_effect": "Target 19,000–20,000 meals and $62,000–$69,000 profit, conditional on July demand, costs and rival actions. Increase customer share while monitoring peak-hour turnaways and reputation.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $14 check is within limits; retaining 18 employees satisfies staffing bounds; 10:00–24:00 is a 14-hour window within the 16-hour format maximum. No new spending.",
+    "reason": "The price reduction is admissible; unchanged staffing and hours remain valid, with no separate promotional adjustment.",
+    "public_summary": "CAVA lowers its average check to $14, retaining 18 employees and daily 10:00–24:00 service.",
+    "effects": {
+      "price": 14.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut $14.50→$14; kept 18 staff, 10–24 and $0 one-offs. Meals rose 3.0% to 19,309, but sales fell ~$1,469 to $270,328. Costs rose ~$1,291 to $207,875, including wages +~$1,881 to $74,229; operating/net profit fell $2,760 to $62,453. Reputation held 1.0; load reached 90.4%, with 94 meals turned away. Extra volume did not offset the lower check and higher costs. Prefer $14.50 for the next plan; retain staffing. Publicly reported demand weakness and rival changes prevent isolating the price effect.",
+    "ledger_review": [
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 upgrade's quality increase from 1.18 to 1.2116 persists in M7 with $0 new investment; reputation remains 1.0. Operating/net profit was $62,452.99 versus M6's $65,212.89. Persistence is established, but aggregate profits amid pricing, wage and market changes do not isolate the upgrade's incremental return or payback."
+      },
+      {
+        "id": "D03-1",
+        "verdict": "need_more_data",
+        "evidence": "M7's combined 22:00–24:00 band served 917.2 meals and generated $12,841.22 revenue, less $5,159.47 food/other costs, $4,143.02 wages and $1,086 utilities: $2,452.73 contribution before rent. This supports late-evening service overall but does not isolate 23:00–24:00 or establish its targeted 300–400 additional meals and $500–$1,500 incremental profit."
+      },
+      {
+        "id": "D05-1",
+        "verdict": "keep",
+        "evidence": "At $14.50, M5 served 18,784 meals and earned $66,348.63, meeting the 18,500–19,500 meal and $64,000–$71,000 profit targets. M6 held that check and delivered 18,745 meals/$65,212.89 profit. M4 at $15 earned $65,392.58 on 18,051 meals. M7's $14 delivered 19,309 meals but only $62,452.99 profit with higher wages. Keep $14.50 as the preferred standing check, without claiming a price-only causal gain; restoring it requires a future plan."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+Month 01 | pop 79100 | idx 0.960 | market $1,218,238 | MCD-1 $+12,347 MCD-2 $+26,677 MCD-3 $+32,957 MCD-4 $+13,224 MCD-5 $-207
+    MCD-1: 'Open daily from 06:00 to 24:00, ending overnight service. Keep the ave' -> executed [price -> 11.0, spend 20000, hours -6, open 06-00, quality +0.0243]
+    MCD-2: 'Keep the average check at $17 and retain the existing 18 employees, wi' -> executed [price -> 17.0, spend 30000, hours +1, open 10-23, quality +0.0316, advertising Foggy Bottom 8000]
+    MCD-3: 'Keep the average check at $19, retain all 23 employees with no hiring ' -> executed [price -> 19.0, spend 20000, quality +0.0243, advertising Dupont Circle 5000]
+    MCD-4: 'Set the average check to $15.75. Hire 1 full-time-equivalent employee,' -> executed [price -> 15.75, spend 30000, staff +1, hours +2, open 10-23, quality +0.0316, advertising Golden Triangle 8000]
+    MCD-5: 'Keep the average check at $27 and operate daily from 10:00 to 24:00. H' -> executed [price -> 27.0, spend 5000, staff +1, quality +0.0077, advertising West End 2000]
+  settlement:
+    MCD-1: staff 18 | hours 24->18 | price 11.0 | quality 1.000->1.024 | reputation 1.000 | cash 500,000->512,347 | load 0.82 | open from 0->6h
+    MCD-2: staff 18 | hours 12->13 | price 17.0 | quality 1.080->1.112 | reputation 1.000 | cash 400,000->426,677 | load 0.80 | ads 8,000 | open from 11->10h
+    MCD-3: staff 23 | hours 14 | price 19.0 | quality 1.250->1.274 | reputation 1.000 | cash 495,000->527,957 | load 0.80 | ads 5,000 | open from 10h
+    MCD-4: staff 17->18 | hours 11->13 | price 15.5->15.75 | quality 1.180->1.212 | reputation 1.000 | cash 360,000->373,224 | load 0.73 | ads 8,000 | open from 11->10h
+    MCD-5: staff 9->10 | hours 14 | price 27.0 | quality 0.950->0.958 | reputation 1.000 | cash 172,000->171,793 | load 0.71 | ads 2,000 | open from 10h
+    town: population 79100->79100 (births 0, deaths 0, external +0, environment +0) | customer-equivalents 74,707.0->74,707.0 | market budget 3,676,985 (restaurants 1,218,238, elsewhere 2,458,747) | index 1.0->0.96 | conservation ok
+Month 02 | pop 79100 | idx 0.950 | market $1,255,269 | MCD-1 $+36,430 MCD-2 $+68,130 MCD-3 $+63,020 MCD-4 $+53,892 MCD-5 $+10,728
+    MCD-1: 'Hold: keep the average check at $11, retain all 18 employees with zero' -> executed [price -> 11.0]
+    MCD-2: 'Keep the average check at $17, retain all 18 employees with zero hires' -> executed [price -> 17.0]
+    MCD-3: 'Test one additional trading hour: open daily from 10:00 to 01:00 the f' -> executed [price -> 19.0, hours +1, open 10-01]
+    MCD-4: 'hold' -> executed [no change]
+    MCD-5: 'Reduce the average check from $27 to $26 for a one-month price test us' -> executed [price -> 26.0]
+  settlement:
+    MCD-1: staff 18 | hours 18 | price 11.0 | quality 1.024 | reputation 1.000 | cash 512,347->548,777 | load 0.84 | open from 6h
+    MCD-2: staff 18 | hours 13 | price 17.0 | quality 1.112 | reputation 1.000 | cash 426,677->494,808 | load 0.82 | open from 10h
+    MCD-3: staff 23 | hours 14->15 | price 19.0 | quality 1.274 | reputation 1.000 | cash 527,957->590,977 | load 0.82 | open from 10h
+    MCD-4: staff 18 | hours 13 | price 15.75 | quality 1.212 | reputation 1.000 | cash 373,224->427,116 | load 0.74 | open from 10h
+    MCD-5: staff 10 | hours 14 | price 27.0->26.0 | quality 0.958 | reputation 1.000 | cash 171,793->182,521 | load 0.79 | open from 10h
+    town: population 79100->79100 (births 0, deaths 0, external +0, environment +0) | customer-equivalents 74,707.0->74,707.0 | market budget 3,762,056 (restaurants 1,255,269, elsewhere 2,506,788) | index 0.96->0.9504 | conservation ok
+Month 03 | pop 79100 | idx 0.988 | market $1,319,298 | MCD-1 $+33,906 MCD-2 $+74,216 MCD-3 $+77,426 MCD-4 $+61,439 MCD-5 $+14,716
+    MCD-1: 'Test an average check of $11.50, up from $11. Retain all 18 employees ' -> executed [price -> 11.5]
+    MCD-2: 'Keep the average check at $17 and retain all 18 employees, with zero h' -> executed [price -> 17.0, hours +1, open 10-00]
+    MCD-3: 'Test an average check of $18.50 this month to attract value-conscious ' -> executed [price -> 18.5]
+    MCD-4: 'Test one additional late-evening hour by opening daily from 10:00 to 2' -> executed [price -> 15.75, hours +1, open 10-00]
+    MCD-5: 'Lower the average check from $26 to $25.50 for a one-month price test ' -> executed [price -> 25.5]
+  settlement:
+    MCD-1: staff 18 | hours 18 | price 11.0->11.5 | quality 1.024 | reputation 1.000 | cash 548,777->582,684 | load 0.80 | open from 6h
+    MCD-2: staff 18 | hours 13->14 | price 17.0 | quality 1.112 | reputation 1.000 | cash 494,808->569,024 | load 0.84 | open from 10h
+    MCD-3: staff 23 | hours 15 | price 19.0->18.5 | quality 1.274 | reputation 1.000 | cash 590,977->668,403 | load 0.91 | open from 10h
+    MCD-4: staff 18 | hours 13->14 | price 15.75 | quality 1.212 | reputation 1.000 | cash 427,116->488,554 | load 0.78 | open from 10h
+    MCD-5: staff 10 | hours 14 | price 26.0->25.5 | quality 0.958 | reputation 1.000 | cash 182,521->197,236 | load 0.87 | open from 10h
+    town: population 79100->79100 (births 0, deaths 0, external +0, environment +0) | customer-equivalents 74,707.0->74,707.0 | market budget 3,948,906 (restaurants 1,319,298, elsewhere 2,629,608) | index 0.9504->0.9884 | conservation ok
+Month 04 | pop 79100 | idx 0.979 | market $1,334,771 | MCD-1 $+41,468 MCD-2 $+77,663 MCD-3 $+79,648 MCD-4 $+64,969 MCD-5 $+13,587
+    MCD-1: 'Reduce headcount from 18 to 16 employees by laying off 2 full-time-equ' -> executed [price -> 11.5, staff -2]
+    MCD-2: 'Test a lower average check of $16.50 to encourage repeat student visit' -> executed [price -> 16.5]
+    MCD-3: 'Test an $18.00 average check and extend daily service from 10:00 until' -> executed [price -> 18.0, hours +1, open 10-02]
+    MCD-4: 'Test a $15.25 average check for April on the existing menu. Retain 18 ' -> executed [price -> 15.25]
+    MCD-5: 'Keep the average check at $25.50 and retain 10 FTE, with 0 hires. Test' -> executed [price -> 25.5, hours -1, open 10-23]
+  settlement:
+    MCD-1: staff 18->16 | hours 18 | price 11.5 | quality 1.024 | reputation 1.000 | cash 582,684->624,151 | load 0.88 | open from 6h
+    MCD-2: staff 18 | hours 14 | price 17.0->16.5 | quality 1.112 | reputation 1.000 | cash 569,024->646,687 | load 0.90 | open from 10h
+    MCD-3: staff 23 | hours 15->16 | price 18.5->18.0 | quality 1.274 | reputation 1.000 | cash 668,403->748,051 | load 0.96 | open from 10h
+    MCD-4: staff 18 | hours 14 | price 15.75->15.25 | quality 1.212 | reputation 1.000 | cash 488,554->553,524 | load 0.83 | open from 10h
+    MCD-5: staff 10 | hours 14->13 | price 25.5 | quality 0.958 | reputation 1.000 | cash 197,236->210,824 | load 0.86 | open from 10h
+    town: population 79100->79100 (births 0, deaths 0, external +0, environment +0) | customer-equivalents 74,707.0->74,707.0 | market budget 3,936,570 (restaurants 1,334,771, elsewhere 2,601,799) | index 0.9884->0.9785 | conservation ok
+Month 05 | pop 79100 | idx 0.959 | market $1,325,529 | MCD-1 $+44,512 MCD-2 $+74,418 MCD-3 $+74,101 MCD-4 $+66,256 MCD-5 $+11,030
+    MCD-1: 'Test reducing the average check from $11.50 to $11.00 for May. Retain ' -> executed [price -> 11.0]
+    MCD-2: 'Test a lower average check of $16.00 for May to encourage repeat visit' -> executed [price -> 16.0]
+    MCD-3: 'Test one additional late-night hour: open daily from 10:00 until 03:00' -> executed [price -> 18.0, hours +1, open 10-03]
+    MCD-4: 'Test a $14.75 average check on the existing menu. Retain 18 employees,' -> executed [price -> 14.75]
+    MCD-5: 'Hold the average check at $25.50 and retain 10 FTE, hiring 0 people. C' -> executed [price -> 25.5]
+  settlement:
+    MCD-1: staff 16 | hours 18 | price 11.5->11.0 | quality 1.024 | reputation 1.000 | cash 624,151->668,663 | load 0.94 | open from 6h
+    MCD-2: staff 18 | hours 14 | price 16.5->16.0 | quality 1.112 | reputation 1.000 | cash 646,687->721,105 | load 0.91 | open from 10h
+    MCD-3: staff 23 | hours 16->17 | price 18.0 | quality 1.274 | reputation 1.000 | cash 748,051->822,151 | load 0.92 | open from 10h
+    MCD-4: staff 18 | hours 14 | price 15.25->14.75 | quality 1.212 | reputation 1.000 | cash 553,524->619,780 | load 0.86 | open from 10h
+    MCD-5: staff 10 | hours 13 | price 25.5 | quality 0.958 | reputation 1.000 | cash 210,824->221,853 | load 0.83 | open from 10h
+    town: population 79100->79100 (births 0, deaths 0, external +0, environment +0) | customer-equivalents 74,707.0->74,707.0 | market budget 3,818,416 (restaurants 1,325,529, elsewhere 2,492,887) | index 0.9785->0.9589 | conservation ok
+Month 06 | pop 79100 | idx 0.969 | market $1,348,681 | MCD-1 $+45,318 MCD-2 $+74,074 MCD-3 $+79,149 MCD-4 $+66,803 MCD-5 $+12,593
+    MCD-1: 'Test opening one hour earlier: serve daily from 05:00 to 24:00, adding' -> executed [price -> 11.0, hours +1, open 05-00]
+    MCD-2: 'Hold: retain the $16 average check, all 18 employees with zero hires o' -> executed [price -> 16.0]
+    MCD-3: 'Set the regular average check to $17.50 per customer. Retain all 23 em' -> executed [price -> 17.5]
+    MCD-4: 'Hold the average check at $14.75, retain 18 employees with 0 hires, an' -> executed [price -> 14.75]
+    MCD-5: 'Test a lower average check of $25.00 this month using the existing men' -> executed [price -> 25.0]
+  settlement:
+    MCD-1: staff 16 | hours 18->19 | price 11.0 | quality 1.024 | reputation 1.000 | cash 668,663->713,981 | load 0.95 | open from 6->5h
+    MCD-2: staff 18 | hours 14 | price 16.0 | quality 1.112 | reputation 1.000 | cash 721,105->795,179 | load 0.91 | open from 10h
+    MCD-3: staff 23 | hours 17 | price 18.0->17.5 | quality 1.274 | reputation 1.000 | cash 822,151->901,301 | load 0.99 | open from 10h
+    MCD-4: staff 18 | hours 14 | price 14.75 | quality 1.212 | reputation 1.000 | cash 619,780->686,582 | load 0.87 | open from 10h
+    MCD-5: staff 10 | hours 13 | price 25.5->25.0 | quality 0.958 | reputation 1.000 | cash 221,853->234,446 | load 0.87 | open from 10h
+    town: population 79100->79100 (births 0, deaths 0, external +0, environment +0) | customer-equivalents 74,707.0->74,707.0 | market budget 3,866,243 (restaurants 1,348,681, elsewhere 2,517,562) | index 0.9589->0.9685 | conservation ok
+exit 0

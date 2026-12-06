@@ -1,0 +1,107 @@
+{
+  "month": 3,
+  "proposal": {
+    "action": "Test one additional late-evening hour by opening daily from 10:00 to 24:00, serving our existing menu through counter service, pickup and delivery. Retain the $15.75 average check and 18 employees; hire 0 people.",
+    "parameters": {
+      "price": 15.75,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "February's 22:00 hour contributed $1,101 after variable costs, labor and utilities. The next hour has roughly two-thirds as much baseline demand, suggesting a modest positive contribution. Warm weather and returning visitors support a controlled test within our existing late-evening format. Keep price and staffing unchanged to isolate the extension.",
+    "expected_effect": "Approximately 250–350 additional meals and $400–$1,000 incremental monthly contribution. Review the added hour's actual contribution and peak-hour service load before retaining it.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "The retained $15.75 check and 18 employees are admissible. The 10:00–24:00 window lasts 14 hours, below its 16-hour maximum. Existing counter, pickup and delivery service require no format change.",
+    "reason": "Midnight closing fits the permitted late-evening format; unchanged staffing does not exempt the extension from hourly labor and utility costs.",
+    "public_summary": "CAVA extends daily closing to midnight while retaining its $15.75 average check, 18 employees and existing service channels.",
+    "effects": {
+      "price": 15.75,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Extended 10-23 to 10-24 at $15.75 with 18 staff and no new spend. Meals/sales rose 7.0% to 16,693/$262,913; operating costs rose 5.1% to $201,474, including $72,348 wages. Operating/net profit rose 14.0% to $61,439. Reputation stayed 1.0; load was 77.77%, with no turnaways. Late-evening contribution before rent rose $1,101->$1,966, but its two-hour band does not isolate the extra hour's return. The public briefing also reports demand recovery. Retain price, avoid capacity expansion and keep midnight provisional pending marginal-hour evidence.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "keep",
+        "evidence": "At $15.75, meals rose from 15,318 in M01 to 15,597 in M02 and 16,693 in M03; M03 sales were $262,912.63 and operating/net profit $61,438.60. Reputation remained 1.0 and no demand was turned away. These results support retaining the check, although bundled changes and changing market conditions preve"
+      },
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "With 18 staff, load was 73.00%, 74.33% and 77.77% in M01-M03, with no turnaways. M03 capacity was 21,463.63 meals against 16,692.87 sold. Wages rose from $70,732.82 to $72,348.03 as hours increased despite unchanged headcount. Aggregate spare capacity argues against more hiring, but does not establi"
+      },
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The original added 22:00-23:00 hour contributed $1,028.17 in M01 and $1,100.92 in M02 before rent. M03's expanded 22:00-24:00 band contributed $1,966.07. However, the 10:00-12:00 band's $7,221.85 contribution does not isolate the added 10:00-11:00 hour. Retaining the entire original extension still "
+      },
+      {
+        "id": "D01-4",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 M01 equipment investment raised quality from 1.18 to 1.2116, which persisted through M03; reputation remained 1.0. M01-M03 operating profits were $51,223.97, $53,891.87 and $61,438.60, but concurrent price, staffing, hours and market changes prevent identifying the equipment's incrementa"
+      },
+      {
+        "id": "D01-5",
+        "verdict": "drop",
+        "evidence": "The $8,000 campaign raised Golden Triangle awareness from .9000 to .9413; without repeat spending it faded to .9289 in M02 and .9202 in M03. District revenue nevertheless rose from $67,061.92 to $72,081.37 in M03. Neither revenue nor awareness identifies contribution attributable to advertising. I n"
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ],
+        "returned": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

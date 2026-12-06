@@ -1,0 +1,71 @@
+{
+  "restaurant_id": "MCD-3",
+  "name": "Shake Shack (Dupont Circle)",
+  "neighbourhood": "Dupont Circle",
+  "brand": {
+    "name": "Shake Shack (Dupont Circle)",
+    "archetype": "Premium 'fine casual' burger brand, company-operated unit",
+    "positioning": "A better burger: all-natural Angus beef, crinkle fries, frozen custard shakes and beer at a premium check, in a modern restaurant that people treat as a destination.",
+    "public_description": "The Dupont Circle Shake Shack at 18th Street and Jefferson Place was the brand's first Washington restaurant and remains one of its busiest in the city: lunch from the offices on M and L Street, evening and late-night trade from Dupont Circle's bars and apartments, and tourists at the weekend.",
+    "history": "Shake Shack opened at 1216 18th Street in May 2011 in a former Fuddruckers; it now operates 329 company restaurants, seven of them in the District. In 2024 the average Shack sold 76,000 dollars a week (3.9 million a year); same-Shack sales rose 3.6% on price and mix while traffic fell 0.7%; the company's restaurant-level margin was 21.4% and more than a third of sales came through its app, kiosks and delivery partners. The restaurant extended its hours to midnight and to 2 a.m. at weekends.",
+    "business_philosophy": "'Stand for something good': premium ingredients and hospitality at a price above fast food, culinary innovation with limited-time menu items, and growth of restaurant-level margins through kiosks, labour scheduling and price increases taken a few percent at a time. Hospitality (the 'Shack team') is treated as the brand's edge.",
+    "product_positioning": "ShackBurgers, SmokeShack, Chicken Shack, crinkle-cut fries, frozen custard shakes and concretes, beer and wine; the highest average check of the four counter-service restaurants.",
+    "target_customers": "Young professionals, office workers who want a better lunch, evening and weekend diners, tourists and visitors; customers who pay for quality and atmosphere.",
+    "competitive_advantages": [
+      "The highest food quality and the strongest reputation among the five burger and bowl restaurants",
+      "Late hours and alcohol capture evening trade that the others do not serve",
+      "A destination brand: people come from other neighbourhoods and from out of town"
+    ],
+    "competitive_weaknesses": [
+      "The highest check of the counter-service restaurants and a brand that has been raising prices for two years while visits fell",
+      "The highest occupancy cost per month among the five (a premium corner site) and a large hourly crew",
+      "Dependent on evening, weekend and visitor trade, which falls first when the city is unsettled"
+    ],
+    "operating_challenges": [
+      "Keeping lunch queues short enough for office workers on a 45-minute break",
+      "Covering 16 opening hours a day without letting labour run above the brand's 28% of sales"
+    ],
+    "operating_risks": [
+      "Beef prices rising faster than the company's planned price increases",
+      "A fall in downtown visitors and tourism hitting evening and weekend sales"
+    ],
+    "operating_history": "2024 ended with same-Shack sales up 4.3% in the fourth quarter on price increases of about 4.5% in the restaurant, traffic slightly down, and a restaurant-level margin of 22.7%; the restaurant entered 2025 with the brand's plan for about 3% further price increases over the year."
+  },
+  "facts": {
+    "address": "1216 18th Street NW, Washington, DC 20036 (18th Street and Jefferson Place, just south of Dupont Circle)",
+    "format": "Shake Shack company-operated restaurant, counter service with kiosks, dining room and outdoor tables; delivery and app pick-up; no drive-thru",
+    "opened": "May 2011, Shake Shack's first restaurant in Washington, DC",
+    "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 2:00 Friday and Saturday",
+    "ratings_early_2025": "about 4.2 of 5 on map sites from about 3,000 reviews, 3.4 on Yelp, 4.4 on travel sites; reviewers praise the staff and the burgers and complain about prices and lunch waits"
+  },
+  "capabilities": {
+    "dayparts_served": [
+      "night",
+      "late_morning",
+      "lunch",
+      "afternoon",
+      "dinner",
+      "late_evening"
+    ],
+    "max_daily_hours": 20,
+    "delivery": true,
+    "notes": "no breakfast menu; late-night service until midnight and until 2:00 at weekends"
+  },
+  "economics": {
+    "food_cost_rate": 0.245,
+    "packaging_cost_rate": 0.037,
+    "other_operating_cost_rate": 0.123,
+    "occupancy_cost_per_month": 25359.0,
+    "meals_per_employee_per_day": 27.904,
+    "utility_cost_per_open_hour": 19.6,
+    "reference_price": 19.0,
+    "brand_appeal": 1.3963
+  },
+  "calibration": {
+    "monthly_revenue_target": 329333.0,
+    "labor_share_target": 0.281,
+    "utilization_target": 0.85,
+    "basis": "FY2024 average weekly Shack sales 76,000 (10-K) x 52 / 12; average check 19 estimated from the delivery menu (ShackBurger 9.99, fries 6.29, shakes 8.19, delivery prices run 10-20% above the counter); food and paper 28.2%, labour 28.1%, occupancy 7.7% and other operating 14.8% from the FY2024 10-K, other operating split into 2.5% utilities and 12.3% delivery commissions, marketing, card fees, repairs and supplies; cash = 1.5 months of revenue (not disclosed); reputation 1.02 from a 4.2 rating; the weekday window 10:00-24:00 is used (the 2 a.m. weekend close is not modelled)",
+    "basis_zh": "周销 76,000 取 FY2024 10-K 公司店平均周销，×52÷12；食材包装 28.2%、人工 28.1%、占用 7.7%、其他经营 14.8% 取 10-K，拆出水电 2.5%；客单价 19 据本店外卖菜单（ShackBurger 9.99、薯条 6.29、奶昔 8.19，外卖价高 10–20%）估算；现金为估算；用工作日窗口 10–24，周末到凌晨 2 点未建模；10-K 披露每店约 37.9 人（含兼职）。"
+  }
+}

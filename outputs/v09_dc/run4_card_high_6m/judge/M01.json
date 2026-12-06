@@ -1,0 +1,1339 @@
+{
+  "month": 1,
+  "received": {
+    "snapshot": {
+      "month": 1,
+      "phase": "start_of_month",
+      "economic_index": 1.0,
+      "districts": {
+        "Dupont Circle": {
+          "population": 9000,
+          "economic_index": 1.0,
+          "max_population": 27000
+        },
+        "Golden Triangle": {
+          "population": 19000,
+          "economic_index": 1.0,
+          "max_population": 57000
+        },
+        "Foggy Bottom": {
+          "population": 18600,
+          "economic_index": 1.0,
+          "max_population": 55800
+        },
+        "West End": {
+          "population": 14500,
+          "economic_index": 1.0,
+          "max_population": 43500
+        },
+        "Farragut Square": {
+          "population": 18000,
+          "economic_index": 1.0,
+          "max_population": 54000
+        }
+      },
+      "total_population": 79100,
+      "stores": [
+        {
+          "id": "MCD-1",
+          "name": "McDonald's (1916 M St NW)",
+          "district": "Golden Triangle",
+          "owner": "MCD-1",
+          "opened_month": 0,
+          "status": "open",
+          "price": 11.0,
+          "employees": 18,
+          "opening_hours": 24,
+          "open_from": 0,
+          "cash": 500000.0,
+          "quality": 1.0,
+          "reputation": 1.0,
+          "last_revenue": 0.0,
+          "last_units": 0.0,
+          "last_profit": 0.0,
+          "cumulative_profit": 0.0,
+          "brand": {
+            "name": "McDonald's (1916 M St NW)",
+            "archetype": "Global market leader, franchised unit",
+            "positioning": "The best-known fast-food brand in the world: burgers, fries, breakfast and coffee at everyday prices, served fast all day and most of the night.",
+            "public_description": "The McDonald's at 19th and M Street serves the office crowd of the Golden Triangle at breakfast and lunch, students and late-night customers after the offices close, and a steady delivery trade; it is the only one of the five that is open around the clock."
+          },
+          "facts": {
+            "address": "1916 M Street NW, Washington, DC 20036 (19th and M, Golden Triangle)",
+            "format": "McDonald's franchised restaurant, dining room with booths, counter, kiosks and mobile pick-up; no drive-thru; delivery through third-party apps",
+            "opening_hours_2025": "listed as open 24 hours a day; late-night service not confirmed",
+            "building": "ground floor of a 9,400 square-foot building on a 0.07-acre corner lot",
+            "ratings_early_2025": "about 3.7 of 5 across review sites from about 1,400 reviews; 4.7 on delivery apps; reviewers praise speed and complain about cleanliness and safety late at night"
+          },
+          "capabilities": {
+            "dayparts_served": [
+              "night",
+              "breakfast",
+              "late_morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "late_evening"
+            ],
+            "max_daily_hours": 24,
+            "delivery": true,
+            "notes": "breakfast menu and McCafe coffee; licensed and staffed for 24-hour service; delivery through third-party apps"
+          }
+        },
+        {
+          "id": "MCD-2",
+          "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+          "district": "Foggy Bottom",
+          "owner": "MCD-2",
+          "opened_month": 0,
+          "status": "open",
+          "price": 17.0,
+          "employees": 18,
+          "opening_hours": 12,
+          "open_from": 11,
+          "cash": 400000.0,
+          "quality": 1.08,
+          "reputation": 1.0,
+          "last_revenue": 0.0,
+          "last_units": 0.0,
+          "last_profit": 0.0,
+          "cumulative_profit": 0.0,
+          "brand": {
+            "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+            "archetype": "Fast-casual leader, company-operated unit",
+            "positioning": "Burritos, bowls, tacos and salads built to order from a short list of fresh ingredients, at a mid-range check and in a few minutes.",
+            "public_description": "The Chipotle in the Western Market building at 2000 Pennsylvania Avenue is the campus Chipotle: a lunch and dinner line of students and staff from the university across the street and office workers from the blocks east of it, with a large share of orders placed in the app for pick-up or delivery."
+          },
+          "facts": {
+            "address": "2000 Pennsylvania Avenue NW, Lobby 15, Washington, DC 20006 (The Shops at 2000 Penn / Western Market, at the George Washington University campus)",
+            "format": "Chipotle company-operated restaurant, assembly line counter, 33 seats, in-store pick-up shelves and delivery; no drive-thru lane",
+            "opened": "October 2013",
+            "opening_hours_2025": "10:45 to 23:00 every day",
+            "ratings_early_2025": "about 3.4 of 5 on map and review sites from about 500 reviews; 4.5 on delivery apps; reviewers complain about dirty tables, items running out and slow lines at lunch"
+          },
+          "capabilities": {
+            "dayparts_served": [
+              "late_morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "late_evening"
+            ],
+            "max_daily_hours": 18,
+            "delivery": true,
+            "seats": 33,
+            "notes": "no breakfast menu (the kitchen opens for the lunch line); opens 10:45 in 2025"
+          }
+        },
+        {
+          "id": "MCD-3",
+          "name": "Shake Shack (Dupont Circle)",
+          "district": "Dupont Circle",
+          "owner": "MCD-3",
+          "opened_month": 0,
+          "status": "open",
+          "price": 19.0,
+          "employees": 23,
+          "opening_hours": 14,
+          "open_from": 10,
+          "cash": 495000.0,
+          "quality": 1.25,
+          "reputation": 1.0,
+          "last_revenue": 0.0,
+          "last_units": 0.0,
+          "last_profit": 0.0,
+          "cumulative_profit": 0.0,
+          "brand": {
+            "name": "Shake Shack (Dupont Circle)",
+            "archetype": "Premium 'fine casual' burger brand, company-operated unit",
+            "positioning": "A better burger: all-natural Angus beef, crinkle fries, frozen custard shakes and beer at a premium check, in a modern restaurant that people treat as a destination.",
+            "public_description": "The Dupont Circle Shake Shack at 18th Street and Jefferson Place was the brand's first Washington restaurant and remains one of its busiest in the city: lunch from the offices on M and L Street, evening and late-night trade from Dupont Circle's bars and apartments, and tourists at the weekend."
+          },
+          "facts": {
+            "address": "1216 18th Street NW, Washington, DC 20036 (18th Street and Jefferson Place, just south of Dupont Circle)",
+            "format": "Shake Shack company-operated restaurant, counter service with kiosks, dining room and outdoor tables; delivery and app pick-up; no drive-thru",
+            "opened": "May 2011, Shake Shack's first restaurant in Washington, DC",
+            "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 2:00 Friday and Saturday",
+            "ratings_early_2025": "about 4.2 of 5 on map sites from about 3,000 reviews, 3.4 on Yelp, 4.4 on travel sites; reviewers praise the staff and the burgers and complain about prices and lunch waits"
+          },
+          "capabilities": {
+            "dayparts_served": [
+              "night",
+              "late_morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "late_evening"
+            ],
+            "max_daily_hours": 20,
+            "delivery": true,
+            "notes": "no breakfast menu; late-night service until midnight and until 2:00 at weekends"
+          }
+        },
+        {
+          "id": "MCD-4",
+          "name": "CAVA (1222 Connecticut Ave NW)",
+          "district": "Dupont Circle",
+          "owner": "MCD-4",
+          "opened_month": 0,
+          "status": "open",
+          "price": 15.5,
+          "employees": 17,
+          "opening_hours": 11,
+          "open_from": 11,
+          "cash": 360000.0,
+          "quality": 1.18,
+          "reputation": 1.0,
+          "last_revenue": 0.0,
+          "last_units": 0.0,
+          "last_profit": 0.0,
+          "cumulative_profit": 0.0,
+          "brand": {
+            "name": "CAVA (1222 Connecticut Ave NW)",
+            "archetype": "Fast-growing Mediterranean fast-casual brand on its home ground, company-operated unit",
+            "positioning": "Mediterranean bowls and pitas built to order from a line of grilled proteins, dips, greens and grains, at a check a little below Chipotle's rivals and with a health halo.",
+            "public_description": "The CAVA on Connecticut Avenue just south of Dupont Circle is one of the brand's home-city restaurants and the one it uses to test new dishes: a long lunch line of office workers from the surrounding blocks, dinner from the apartments around the circle, and a large share of orders picked up from the digital shelf."
+          },
+          "facts": {
+            "address": "1222 Connecticut Avenue NW, Washington, DC 20036 (Connecticut Avenue between M and N Street, south of Dupont Circle)",
+            "format": "CAVA company-operated restaurant, assembly line counter with an open kitchen, a digital pick-up area and about 40 seats; delivery through third-party apps",
+            "opened": "April 2016; used since 2019 as the brand's test kitchen for new menu items",
+            "opening_hours_2025": "10:30 or 10:45 to 22:00 every day (listings differ)",
+            "ratings_early_2025": "about 4.4 of 5 on map sites from about 700 reviews, 4.0 on Yelp, 4.5 on delivery apps; reviewers praise the food and complain about lunch queues and prices"
+          },
+          "capabilities": {
+            "dayparts_served": [
+              "late_morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "late_evening"
+            ],
+            "max_daily_hours": 16,
+            "delivery": true,
+            "seats": 40,
+            "notes": "no breakfast menu; closes at 22:00 in 2025"
+          }
+        },
+        {
+          "id": "MCD-5",
+          "name": "Domino's Pizza (2029 K St NW)",
+          "district": "West End",
+          "owner": "MCD-5",
+          "opened_month": 0,
+          "status": "open",
+          "price": 27.0,
+          "employees": 9,
+          "opening_hours": 14,
+          "open_from": 10,
+          "cash": 172000.0,
+          "quality": 0.95,
+          "reputation": 1.0,
+          "last_revenue": 0.0,
+          "last_units": 0.0,
+          "last_profit": 0.0,
+          "cumulative_profit": 0.0,
+          "brand": {
+            "name": "Domino's Pizza (2029 K St NW)",
+            "archetype": "Delivery-first pizza chain, franchised unit",
+            "positioning": "Pizza, wings, sandwiches and desserts ordered online and delivered or carried out in minutes, with everyday deals (Mix and Match at 6.99 an item, 7.99 large carry-out pizzas) and a rewards programme.",
+            "public_description": "The Domino's on K Street serves the apartment towers and hotels of the West End, the campus to the south and the offices around it: evening and late-night delivery of pizza to homes, dorms and hotel rooms, lunch deliveries to offices, and carry-out customers who walk in from K Street."
+          },
+          "facts": {
+            "address": "2029 K Street NW, Suite 2, Washington, DC 20006 (K Street between 20th and 21st, at the edge of the West End and the Golden Triangle)",
+            "format": "Domino's franchised delivery and carry-out store with a few seats; orders mostly online and by phone, delivered by drivers and bicycle couriers",
+            "opened": "before 2016 (exact year not published)",
+            "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 1:00 Friday and Saturday",
+            "ratings_early_2025": "about 1.8-2 of 5 on Yelp and local review sites from about 150 reviews, 4.0 on delivery apps; reviewers praise delivery speed and complain about cold pizza, service and prices"
+          },
+          "capabilities": {
+            "dayparts_served": [
+              "night",
+              "late_morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "late_evening"
+            ],
+            "max_daily_hours": 18,
+            "delivery": true,
+            "seats": 4,
+            "notes": "delivery and carry-out pizza; no breakfast menu; delivers until midnight and until 1:00 at weekends"
+          }
+        }
+      ],
+      "announcements": [],
+      "public_history": [],
+      "exogenous_events": [],
+      "world_limits": {
+        "price": [
+          5.0,
+          60.0
+        ],
+        "one_off_spend_max": 60000.0,
+        "employees_delta_max": 5,
+        "employees_range": [
+          4,
+          60
+        ],
+        "hire_cash_floor": 50000.0,
+        "quality_delta_max": 0.05,
+        "quality_spend_floor": 5000.0,
+        "attractiveness_adjustment": [
+          -0.2,
+          0.2
+        ],
+        "wage_per_employee": 3795.0,
+        "rent": 15000.0,
+        "variable_cost_rate": 0.38,
+        "opening_hours_per_day": [
+          4,
+          24
+        ],
+        "opening_window": "open_from 0..23 and open_to 1..24 on the 24-hour clock (see units.opening_hours)"
+      },
+      "units": {
+        "decision_period": "1 month = 30 operating days",
+        "price_unit": "money per meal",
+        "wage_per_employee": {
+          "per_day": 126.5,
+          "per_month": 3795.0
+        },
+        "rent": {
+          "per_day": 500.0,
+          "per_month": 15000.0
+        },
+        "service_capacity_per_employee": {
+          "meals_per_day": 40.0,
+          "meals_per_month": 1200.0,
+          "note": "selling more meals than the staff can serve lowers reputation; a restaurant can serve at most 25% more meals than its capacity, customers beyond that are turned away"
+        },
+        "variable_cost_rate": 0.38,
+        "cost_structure_note": "wages, occupancy cost, food / packaging / other operating cost rates and service capacity per employee differ between restaurants; the figures above are the town's reference values and each restaurant's own are in its private 'operations' block",
+        "quality_investment": {
+          "rule": "the quality gain of an investment rises with the spend but each extra unit buys less; the gain is quality_delta_max x (1 - exp(-spend / scale))",
+          "quality_delta_max": 0.05,
+          "scale": 30000.0,
+          "minimum_spend": 5000.0,
+          "quality_max": 1.4
+        },
+        "opening_hours": {
+          "model": "hourly",
+          "default_window": "10:00-22:00 (12 hours)",
+          "range": [
+            4,
+            24
+          ],
+          "unit": "hours per day; 24 = open all day",
+          "how_to_state": "open_from and open_to on the 24-hour clock (for example open_from 7, open_to 23; open_to 24 = midnight; open_from 0 with open_to 24 = all day), or hours_delta to extend or shorten the day at closing time",
+          "max_change_per_month": {
+            "hours_delta": 4,
+            "open_from_and_open_to": "any window"
+          },
+          "customers_by_time_of_day_percent": {
+            "night 0-5": 3.9,
+            "breakfast 6-9": 19.2,
+            "late morning 10-11": 9.3,
+            "lunch 12-14": 23.7,
+            "afternoon 15-17": 11.3,
+            "dinner 18-21": 29.2,
+            "late evening 22-23": 3.4
+          },
+          "customers_by_hour_percent": [
+            1.03,
+            0.69,
+            0.55,
+            0.41,
+            0.41,
+            0.82,
+            2.4,
+            6.18,
+            6.86,
+            3.77,
+            3.09,
+            6.18,
+            10.98,
+            8.92,
+            3.77,
+            2.75,
+            3.09,
+            5.49,
+            10.3,
+            9.61,
+            5.83,
+            3.43,
+            2.06,
+            1.37
+          ],
+          "staffing": "staff on duty follow the expected custom hour by hour, never fewer than 3 people and never more than the headcount; wages are paid per staffed hour (the default window with the whole headcount costs the monthly wage per employee above)",
+          "utilities_per_open_hour_per_day": 10.0,
+          "effect": "at each hour the residents choose among the restaurants open then (and eating elsewhere); a closed restaurant gets none of that hour's custom; the service capacity of an hour is the staff on duty then",
+          "budget_note": "the residents' fast-food budget covers the whole day; the default window holds about 73% of it, the rest is spent at breakfast, late evening and night"
+        },
+        "resident_fast_food_budget_per_month_average": 14.595956,
+        "budget_per_customer_equivalent_per_month": 38.635607,
+        "age_bands": {
+          "age_0_4": {
+            "label": "0-4 years",
+            "consumption_weight": 0.0
+          },
+          "age_5_14": {
+            "label": "5-14 years",
+            "consumption_weight": 0.5
+          },
+          "age_15_64": {
+            "label": "15-64 years",
+            "consumption_weight": 1.0
+          },
+          "age_65_plus": {
+            "label": "65 years and older",
+            "consumption_weight": 0.5
+          }
+        },
+        "customer_equivalents": "sum over age bands of residents x consumption weight; children under 5 buy nothing"
+      },
+      "exogenous_events_note": "changes listed in exogenous_events took effect at the start of this month",
+      "demographics": {
+        "Dupont Circle": {
+          "population": 9000,
+          "by_age": {
+            "age_0_4": 90,
+            "age_5_14": 180,
+            "age_15_64": 7650,
+            "age_65_plus": 1080
+          },
+          "potential_customers": 8910,
+          "customer_equivalents": 8280.0,
+          "monthly_budget": 435605.92,
+          "flows_at_start_of_month": {
+            "births": 0,
+            "deaths": 0,
+            "deaths_by_band": {
+              "age_0_4": 0,
+              "age_5_14": 0,
+              "age_15_64": 0,
+              "age_65_plus": 0
+            },
+            "aging_5": 0,
+            "aging_15": 0,
+            "aging_65": 0,
+            "net_population_change": 0
+          }
+        },
+        "Golden Triangle": {
+          "population": 19000,
+          "by_age": {
+            "age_0_4": 190,
+            "age_5_14": 190,
+            "age_15_64": 17480,
+            "age_65_plus": 1140
+          },
+          "potential_customers": 18810,
+          "customer_equivalents": 18145.0,
+          "monthly_budget": 954597.76,
+          "flows_at_start_of_month": {
+            "births": 0,
+            "deaths": 0,
+            "deaths_by_band": {
+              "age_0_4": 0,
+              "age_5_14": 0,
+              "age_15_64": 0,
+              "age_65_plus": 0
+            },
+            "aging_5": 0,
+            "aging_15": 0,
+            "aging_65": 0,
+            "net_population_change": 0
+          }
+        },
+        "Foggy Bottom": {
+          "population": 18600,
+          "by_age": {
+            "age_0_4": 186,
+            "age_5_14": 186,
+            "age_15_64": 17670,
+            "age_65_plus": 558
+          },
+          "potential_customers": 18414,
+          "customer_equivalents": 18042.0,
+          "monthly_budget": 949178.99,
+          "flows_at_start_of_month": {
+            "births": 0,
+            "deaths": 0,
+            "deaths_by_band": {
+              "age_0_4": 0,
+              "age_5_14": 0,
+              "age_15_64": 0,
+              "age_65_plus": 0
+            },
+            "aging_5": 0,
+            "aging_15": 0,
+            "aging_65": 0,
+            "net_population_change": 0
+          }
+        },
+        "West End": {
+          "population": 14500,
+          "by_age": {
+            "age_0_4": 290,
+            "age_5_14": 435,
+            "age_15_64": 11890,
+            "age_65_plus": 1885
+          },
+          "potential_customers": 14210,
+          "customer_equivalents": 13050.0,
+          "monthly_budget": 686552.81,
+          "flows_at_start_of_month": {
+            "births": 0,
+            "deaths": 0,
+            "deaths_by_band": {
+              "age_0_4": 0,
+              "age_5_14": 0,
+              "age_15_64": 0,
+              "age_65_plus": 0
+            },
+            "aging_5": 0,
+            "aging_15": 0,
+            "aging_65": 0,
+            "net_population_change": 0
+          }
+        },
+        "Farragut Square": {
+          "population": 18000,
+          "by_age": {
+            "age_0_4": 180,
+            "age_5_14": 180,
+            "age_15_64": 16560,
+            "age_65_plus": 1080
+          },
+          "potential_customers": 17820,
+          "customer_equivalents": 17190.0,
+          "monthly_budget": 904355.77,
+          "flows_at_start_of_month": {
+            "births": 0,
+            "deaths": 0,
+            "deaths_by_band": {
+              "age_0_4": 0,
+              "age_5_14": 0,
+              "age_15_64": 0,
+              "age_65_plus": 0
+            },
+            "aging_5": 0,
+            "aging_15": 0,
+            "aging_65": 0,
+            "net_population_change": 0
+          }
+        },
+        "town": {
+          "population": 79100,
+          "by_age": {
+            "age_0_4": 936,
+            "age_5_14": 1171,
+            "age_15_64": 71250,
+            "age_65_plus": 5743
+          },
+          "potential_customers": 78164,
+          "customer_equivalents": 74707.0,
+          "market_budget": 3930291.25,
+          "note": "births, deaths and ageing are applied at the start of each month; children under 5 are not customers; exogenous_events and environment flows are listed separately",
+          "market_note": "monthly_budget is what residents spend on fast food in total; part of it goes to home cooking and other food shops, the rest to the town's restaurants according to their appeal"
+        }
+      },
+      "briefing": {
+        "month": 1,
+        "period": "2025-01",
+        "title": "January 2025",
+        "text": "Prices: consumer prices are 3.0% above a year ago; restaurant meals 3.4% (limited-service meals 3.3%), up 0.2% on the month; the Washington-area index is 2.7% above a year ago. Input costs: ground beef 5.55 a pound (+10% on the year), eggs 4.95 a dozen (+96%, bird flu), chicken breast 3.97 (-3%), coffee 7.02 a pound (+15%). Labour: the DC minimum wage is 17.50 an hour (tipped cash wage 10.00); DC unemployment 5.7%; DC employment 765,500 (-1,700 on the month), of which federal 192,200; US leisure-and-hospitality hourly earnings 22.50 (+3.8% on the year). Demand: consumer sentiment 71.7; US restaurant sales +3.9% on the year; chain restaurants report same-store traffic down 1.3% on the year. Local: a snowstorm on January 6-8 dropped 6.5-7 inches and disrupted travel; the presidential inauguration on January 20 was moved indoors by severe cold, five downtown Metro stations were closed January 19-21 and the usual crowds stayed away; a 'People's March' of about 50,000 on January 18. The university's spring semester began January 13. On January 20 a presidential memorandum ordered federal employees back to the office full-time, with agencies given about 30 days to comply. Metrorail weekday ridership 368,000, 7% above last January. Industry: McDonald's launched its McValue menu on January 7 (5-dollar meal deal extended through the summer, buy one add one for 1 dollar); CAVA raised prices about 1.7%. Weather: the coldest January in years, mean 34 F (3 below normal), 8.3 inches of snow.",
+        "data": {
+          "cpi_all_yoy": 3.0,
+          "cpi_food_away_yoy": 3.4,
+          "cpi_food_away_mom": 0.2,
+          "cpi_limited_service_yoy": 3.3,
+          "cpi_dc_area_yoy": 2.7,
+          "ground_beef_usd_lb": 5.545,
+          "eggs_usd_doz": 4.953,
+          "chicken_breast_usd_lb": 3.969,
+          "coffee_usd_lb": 7.019,
+          "dc_min_wage": 17.5,
+          "dc_unemployment_pct": 5.7,
+          "dc_nonfarm_k": 765.5,
+          "dc_federal_k": 192.2,
+          "us_lh_hourly_earnings": 22.5,
+          "umich_sentiment": 71.7,
+          "us_restaurant_sales_yoy": 3.9,
+          "chain_same_store_traffic_yoy": -1.3,
+          "metrorail_weekday_avg": 368000,
+          "metrorail_weekday_yoy_pct": 7,
+          "temp_mean_f": 34.2,
+          "temp_departure_f": -3.3,
+          "snow_in": 8.3,
+          "campus": "spring semester from Jan 13"
+        }
+      },
+      "catalogue": {
+        "note": "what every restaurant may adjust, what the area has no channel for, and each restaurant's format and settings",
+        "every_restaurant_may_adjust": {
+          "average_check": "5 to 60 dollars per customer",
+          "staffing": "at most 5 full-time-equivalent people hired or let go a month, 4 to 60 in total; hiring needs cash above 50,000",
+          "opening_window": "a daily window on the 24-hour clock (open_from and open_to), at least 4 hours and at most the hours the restaurant's format allows (see each entry); in the hours of a daypart its menu does not serve a restaurant draws only a small share of the custom",
+          "quality_investment": "equipment, renovation or training as a one-off spend of at least 5,000; the area's rule sets the lasting gain (diminishing returns, ceiling 1.4)",
+          "promotion": "deals, coupons, loyalty offers or events: a one-off spend and a temporary change of appeal this month only",
+          "advertising": "a publicity campaign in one neighbourhood or area-wide: the people there get to know the restaurant better for a few months",
+          "solicitation": "staff approach the people of one neighbourhood in person this month",
+          "spending": "all spending together at most 60,000 a month and never above its cash"
+        },
+        "no_channel_for": [
+          "open a second branch or move",
+          "borrow money or change its rent",
+          "set another restaurant's prices or plans",
+          "change its format (menu, seats, delivery) within a month",
+          "supply an institution under contract",
+          "buy another restaurant"
+        ],
+        "restaurants": [
+          {
+            "id": "MCD-1",
+            "name": "McDonald's (1916 M St NW)",
+            "neighbourhood": "Golden Triangle",
+            "status": "open",
+            "format": {
+              "dayparts_served": [
+                "night",
+                "breakfast",
+                "late_morning",
+                "lunch",
+                "afternoon",
+                "dinner",
+                "late_evening"
+              ],
+              "max_daily_hours": 24,
+              "delivery": true,
+              "notes": "breakfast menu and McCafe coffee; licensed and staffed for 24-hour service; delivery through third-party apps"
+            },
+            "now": {
+              "average_check": 11.0,
+              "employees": 18,
+              "quality": 1.0,
+              "reputation": 1.0,
+              "cash": 500000.0,
+              "opening_window": "00:00-24:00 (all day)"
+            },
+            "opening_window": "4 to 24 hours a day; its menu serves night, breakfast, late_morning, lunch, afternoon, dinner, late_evening"
+          },
+          {
+            "id": "MCD-2",
+            "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+            "neighbourhood": "Foggy Bottom",
+            "status": "open",
+            "format": {
+              "dayparts_served": [
+                "late_morning",
+                "lunch",
+                "afternoon",
+                "dinner",
+                "late_evening"
+              ],
+              "max_daily_hours": 18,
+              "delivery": true,
+              "seats": 33,
+              "notes": "no breakfast menu (the kitchen opens for the lunch line); opens 10:45 in 2025"
+            },
+            "now": {
+              "average_check": 17.0,
+              "employees": 18,
+              "quality": 1.08,
+              "reputation": 1.0,
+              "cash": 400000.0,
+              "opening_window": "11:00-23:00"
+            },
+            "opening_window": "4 to 18 hours a day; its menu serves late_morning, lunch, afternoon, dinner, late_evening"
+          },
+          {
+            "id": "MCD-3",
+            "name": "Shake Shack (Dupont Circle)",
+            "neighbourhood": "Dupont Circle",
+            "status": "open",
+            "format": {
+              "dayparts_served": [
+                "night",
+                "late_morning",
+                "lunch",
+                "afternoon",
+                "dinner",
+                "late_evening"
+              ],
+              "max_daily_hours": 20,
+              "delivery": true,
+              "notes": "no breakfast menu; late-night service until midnight and until 2:00 at weekends"
+            },
+            "now": {
+              "average_check": 19.0,
+              "employees": 23,
+              "quality": 1.25,
+              "reputation": 1.0,
+              "cash": 495000.0,
+              "opening_window": "10:00-00:00 (past midnight)"
+            },
+            "opening_window": "4 to 20 hours a day; its menu serves night, late_morning, lunch, afternoon, dinner, late_evening"
+          },
+          {
+            "id": "MCD-4",
+            "name": "CAVA (1222 Connecticut Ave NW)",
+            "neighbourhood": "Dupont Circle",
+            "status": "open",
+            "format": {
+              "dayparts_served": [
+                "late_morning",
+                "lunch",
+                "afternoon",
+                "dinner",
+                "late_evening"
+              ],
+              "max_daily_hours": 16,
+              "delivery": true,
+              "seats": 40,
+              "notes": "no breakfast menu; closes at 22:00 in 2025"
+            },
+            "now": {
+              "average_check": 15.5,
+              "employees": 17,
+              "quality": 1.18,
+              "reputation": 1.0,
+              "cash": 360000.0,
+              "opening_window": "11:00-22:00"
+            },
+            "opening_window": "4 to 16 hours a day; its menu serves late_morning, lunch, afternoon, dinner, late_evening"
+          },
+          {
+            "id": "MCD-5",
+            "name": "Domino's Pizza (2029 K St NW)",
+            "neighbourhood": "West End",
+            "status": "open",
+            "format": {
+              "dayparts_served": [
+                "night",
+                "late_morning",
+                "lunch",
+                "afternoon",
+                "dinner",
+                "late_evening"
+              ],
+              "max_daily_hours": 18,
+              "delivery": true,
+              "seats": 4,
+              "notes": "delivery and carry-out pizza; no breakfast menu; delivers until midnight and until 1:00 at weekends"
+            },
+            "now": {
+              "average_check": 27.0,
+              "employees": 9,
+              "quality": 0.95,
+              "reputation": 1.0,
+              "cash": 172000.0,
+              "opening_window": "10:00-00:00 (past midnight)"
+            },
+            "opening_window": "4 to 18 hours a day; its menu serves night, late_morning, lunch, afternoon, dinner, late_evening"
+          }
+        ]
+      },
+      "snapshot_hash": "12e41440b49b8a7485a47ff0b386ea63e16bfd286ec55f75e84b6346901d979a"
+    },
+    "proposals": [
+      {
+        "agent_id": "MCD-1",
+        "month": 1,
+        "action": "Open daily from 06:00 to 24:00, ending overnight service. Keep the average check at $11 and retain all 18 employees, with no hiring or layoffs. Spend $20,000 once on a dining-room surface renovation, replacing worn counter and table surfaces with durable, easy-clean finishes. Complete installation outside service hours.",
+        "parameters": {
+          "price": 11,
+          "hire": 0,
+          "open_from": 6,
+          "open_to": 24,
+          "quality_investment": 20000
+        },
+        "reasoning": "Reference overnight contribution is negative $99, while breakfast contributes $23,778. January's severe cold makes thin overnight demand particularly unattractive. Preserve value pricing and existing daytime staffing until settled demand is available. Address the documented cleanliness weakness through a lasting renovation rather than spending on awareness for an already familiar brand.",
+        "expected_effect": "Remove marginal overnight operations while preserving breakfast through late evening. Improve lasting quality by approximately 0.024 and support cleanliness perceptions, while retaining a substantial cash reserve.",
+        "action_type": "open"
+      },
+      {
+        "agent_id": "MCD-2",
+        "month": 1,
+        "action": "Keep the average check at $17 and retain the existing 18 employees, with no hiring or layoffs. Open daily from 10:00 to 23:00, adding one late-morning hour without introducing breakfast. Invest $30,000 in crew training focused on peak-hour line speed, ingredient-replenishment planning, food safety and consistent table cleaning. Spend $8,000 on digital advertising targeted only to Foggy Bottom, pro",
+        "parameters": {
+          "price": 17,
+          "hire": 0,
+          "open_from": 10,
+          "open_to": 23,
+          "quality_investment": 30000,
+          "advertising": 8000
+        },
+        "reasoning": "The reference month earns about $70,262 at 85% aggregate capacity use. January's disrupted travel and partial campus calendar argue against immediate hiring or discounting. Training addresses documented service weaknesses, local advertising builds repeat awareness, and the extra hour captures a supported daypart. Preserve the current price while obtaining actual demand and hourly-load evidence.",
+        "expected_effect": "Improve service consistency and lasting quality, attract nearby pickup customers, and capture additional late-morning sales. Aim to remain profitable after the $38,000 investment while retaining cash and testing whether staffing needs expansion.",
+        "action_type": "open"
+      },
+      {
+        "agent_id": "MCD-3",
+        "month": 1,
+        "action": "Keep the average check at $19, retain all 23 employees with no hiring or layoffs, and remain open daily from 10:00 to 24:00. Invest $20,000 in a kitchen-pass equipment upgrade comprising temperature-controlled holding equipment and organized order-handoff racks to improve food temperature and order accuracy. Spend $5,000 on digital advertising targeted to Dupont Circle residents and hotel guests, ",
+        "parameters": {
+          "price": 19,
+          "hire": 0,
+          "open_from": 10,
+          "open_to": 24,
+          "quality_investment": 20000,
+          "advertising": 5000
+        },
+        "reasoning": "The reference month is profitable, but lunch is already close to hourly capacity despite 85% overall utilization, so retain staff. January's cold and disrupted travel favor targeting nearby residents and hotel guests through existing pickup and delivery. Improve lasting quality early without discounting the premium brand or extending into unproven overnight hours.",
+        "expected_effect": "Improve food consistency and local awareness while protecting lunch service and margins. Aim to remain profitable after the $25,000 investment and advertising spend; use January's actual hourly loads to guide staffing and hours next month.",
+        "action_type": "open"
+      },
+      {
+        "agent_id": "MCD-4",
+        "month": 1,
+        "action": "Set the average check to $15.75. Hire 1 full-time-equivalent employee, bringing staffing to 18. Open daily from 10:00 to 23:00, serving the existing menu. Spend $30,000 replacing the assembly line's temperature-controlled ingredient-holding equipment to improve food freshness and consistency. Spend $8,000 on a Golden Triangle advertising campaign highlighting our existing bowls, pitas and order-ah",
+        "parameters": {
+          "price": 15.75,
+          "hire": 1,
+          "open_from": 10,
+          "open_to": 23,
+          "quality_investment": 30000,
+          "advertising": 8000
+        },
+        "reasoning": "The reference month earns $60,447 at 85% aggregate capacity use, but lunch queues warrant a modest staffing buffer. A 1.6% price increase preserves our advantage over Chipotle. Test adjacent supported hours rather than breakfast. Invest early in lasting quality and nearby office awareness while retaining ample cash through January's cold and travel disruptions.",
+        "expected_effect": "Increase nearby office awareness and capture late-morning and evening visits. Improve food consistency and protect peak service with one additional employee. Remain cash-positive after the $38,000 investment; assess added-hour contribution and staffing needs from settled books.",
+        "action_type": "open"
+      },
+      {
+        "agent_id": "MCD-5",
+        "month": 1,
+        "action": "Keep the average check at $27 and operate daily from 10:00 to 24:00. Hire 1 FTE cross-trained for pizza preparation and delivery dispatch, bringing staffing to 10 FTE. Invest $5,000 in a delivery heat-retention equipment package comprising a heated dispatch rack and insulated delivery carriers. Spend $2,000 on digital advertising targeted to West End apartment residents and hotel guests, highlight",
+        "parameters": {
+          "price": 27,
+          "hire": 1,
+          "open_from": 10,
+          "open_to": 24,
+          "quality_investment": 5000,
+          "advertising": 2000
+        },
+        "reasoning": "Reference sales imply 85% capacity use and about $15,050 monthly profit. Add modest capacity before advertising rather than risk peak overload. Cold weather supports delivery, but snow and the partial campus month warrant restrained spending. Address cold-pizza complaints directly and retain the group-order check until actual price-response data exist.",
+        "expected_effect": "Modest order growth from West End, more peak-service headroom and better delivery temperature. Aim to remain profitable after the $7,000 investment and campaign while establishing actual demand and staffing needs.",
+        "action_type": "open"
+      }
+    ],
+    "briefing": {
+      "month": 1,
+      "period": "2025-01",
+      "title": "January 2025",
+      "text": "Prices: consumer prices are 3.0% above a year ago; restaurant meals 3.4% (limited-service meals 3.3%), up 0.2% on the month; the Washington-area index is 2.7% above a year ago. Input costs: ground beef 5.55 a pound (+10% on the year), eggs 4.95 a dozen (+96%, bird flu), chicken breast 3.97 (-3%), coffee 7.02 a pound (+15%). Labour: the DC minimum wage is 17.50 an hour (tipped cash wage 10.00); DC unemployment 5.7%; DC employment 765,500 (-1,700 on the month), of which federal 192,200; US leisure-and-hospitality hourly earnings 22.50 (+3.8% on the year). Demand: consumer sentiment 71.7; US restaurant sales +3.9% on the year; chain restaurants report same-store traffic down 1.3% on the year. Local: a snowstorm on January 6-8 dropped 6.5-7 inches and disrupted travel; the presidential inauguration on January 20 was moved indoors by severe cold, five downtown Metro stations were closed January 19-21 and the usual crowds stayed away; a 'People's March' of about 50,000 on January 18. The university's spring semester began January 13. On January 20 a presidential memorandum ordered federal employees back to the office full-time, with agencies given about 30 days to comply. Metrorail weekday ridership 368,000, 7% above last January. Industry: McDonald's launched its McValue menu on January 7 (5-dollar meal deal extended through the summer, buy one add one for 1 dollar); CAVA raised prices about 1.7%. Weather: the coldest January in years, mean 34 F (3 below normal), 8.3 inches of snow.",
+      "data": {
+        "cpi_all_yoy": 3.0,
+        "cpi_food_away_yoy": 3.4,
+        "cpi_food_away_mom": 0.2,
+        "cpi_limited_service_yoy": 3.3,
+        "cpi_dc_area_yoy": 2.7,
+        "ground_beef_usd_lb": 5.545,
+        "eggs_usd_doz": 4.953,
+        "chicken_breast_usd_lb": 3.969,
+        "coffee_usd_lb": 7.019,
+        "dc_min_wage": 17.5,
+        "dc_unemployment_pct": 5.7,
+        "dc_nonfarm_k": 765.5,
+        "dc_federal_k": 192.2,
+        "us_lh_hourly_earnings": 22.5,
+        "umich_sentiment": 71.7,
+        "us_restaurant_sales_yoy": 3.9,
+        "chain_same_store_traffic_yoy": -1.3,
+        "metrorail_weekday_avg": 368000,
+        "metrorail_weekday_yoy_pct": 7,
+        "temp_mean_f": 34.2,
+        "temp_departure_f": -3.3,
+        "snow_in": 8.3,
+        "campus": "spring semester from Jan 13"
+      }
+    }
+  },
+  "answered": {
+    "month": 1,
+    "env_kind": "hybrid_env",
+    "source": "llm",
+    "public_explanation": "January's severe cold, snow and travel disruption reduce area-wide demand by 4%. Downtown access restrictions additionally weaken the office core, while the subdued inauguration reduces West End hotel trade. Foggy Bottom has only a partial campus month; Dupont's local demand multiplier remains unchanged. The federal return-to-office order is not yet treated as a completed attendance increase. No population flows are assumed. Food and wage indices use January's starting baseline: annual inflation is not reapplied as a monthly increase. All five plans are admissible. Explicit opening windows govern schedule changes, qualifying investments improve lasting quality, and advertising spending is recorded separately from investment spending.",
+    "macro_shock": {
+      "economic_index_multiplier": 0.96,
+      "note": "Severe cold, snow and disrupted travel depress January visits; soft chain traffic and declining local employment reinforce caution despite march-related activity.",
+      "origin": "environment_model",
+      "is_simulation_assumption": true
+    },
+    "district_shocks": {
+      "North": {
+        "population_delta": 0,
+        "demand_multiplier": 1.0,
+        "flows": {
+          "births": 0,
+          "deaths": 0,
+          "migration": {}
+        },
+        "note": "Resident and evening trade provide continuity; no additional local adjustment beyond the area-wide weather reduction or evidenced population flow.",
+        "origin": "environment_model",
+        "is_simulation_assumption": true
+      },
+      "East": {
+        "population_delta": 0,
+        "demand_multiplier": 0.98,
+        "flows": {
+          "births": 0,
+          "deaths": 0,
+          "migration": {}
+        },
+        "note": "Downtown access disruption modestly reduces office visits. The late-month federal attendance order has not yet produced a full return.",
+        "origin": "environment_model",
+        "is_simulation_assumption": true
+      },
+      "South": {
+        "population_delta": 0,
+        "demand_multiplier": 0.96,
+        "flows": {
+          "births": 0,
+          "deaths": 0,
+          "migration": {}
+        },
+        "note": "Classes resume January 13, leaving a partial month of student trade. Hospital activity provides stability; campus seasonality is not permanent migration.",
+        "origin": "environment_model",
+        "is_simulation_assumption": true
+      },
+      "West": {
+        "population_delta": 0,
+        "demand_multiplier": 0.99,
+        "flows": {
+          "births": 0,
+          "deaths": 0,
+          "migration": {}
+        },
+        "note": "The subdued inauguration trims hotel-related demand, partly cushioned by apartment residents. No lasting population movement is established.",
+        "origin": "environment_model",
+        "is_simulation_assumption": true
+      },
+      "Central": {
+        "population_delta": 0,
+        "demand_multiplier": 0.96,
+        "flows": {
+          "births": 0,
+          "deaths": 0,
+          "migration": {}
+        },
+        "note": "Downtown station closures and inauguration access restrictions particularly affect this transit-dependent office core; federal attendance gains remain prospective.",
+        "origin": "environment_model",
+        "is_simulation_assumption": true
+      }
+    },
+    "decisions": {
+      "MCD-1": {
+        "agent_id": "MCD-1",
+        "approved": true,
+        "reason": "The explicit window permits the six-hour reduction; the affordable surface renovation qualifies as a lasting quality investment.",
+        "effects": {
+          "price": 11.0,
+          "one_off_spend": 20000.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0243,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 6,
+          "open_to": 24
+        },
+        "effects_source": "environment",
+        "public_summary": "McDonald's ends overnight service, retaining breakfast, pricing and staffing while renovating dining surfaces.",
+        "environment_effects": {
+          "price": 11.0,
+          "one_off_spend": 20000.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0243,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 6,
+          "open_to": 24
+        },
+        "environment_basis": "$11; retain all 18 employees; 06:00 to 24:00; $20,000 dining-room surface renovation.",
+        "environment_check": "All measures admissible: $11 average check, unchanged 18 employees, and an explicit 06:00-24:00 window within the 24-hour format. Explicit windows are not restricted by the four-hour hours_delta limit. The $20,000 surface renovation meets investment and spending requirements, is affordable, and can occur outside service hours."
+      },
+      "MCD-2": {
+        "agent_id": "MCD-2",
+        "approved": true,
+        "reason": "Supported late-morning hours, targeted publicity and qualifying training fit the format and combined spending limit.",
+        "effects": {
+          "price": 17.0,
+          "one_off_spend": 30000.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0316,
+          "attractiveness_adjustment": 0.0,
+          "advertising": {
+            "spend": 8000.0,
+            "district": "South"
+          },
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 23
+        },
+        "effects_source": "environment",
+        "public_summary": "Chipotle opens an hour earlier, retains pricing and staffing, and funds service training plus Foggy Bottom digital advertising.",
+        "environment_effects": {
+          "price": 17.0,
+          "one_off_spend": 30000.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0316,
+          "attractiveness_adjustment": 0.0,
+          "advertising": {
+            "spend": 8000.0,
+            "district": "South"
+          },
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 23
+        },
+        "environment_basis": "$17; existing 18 employees; 10:00 to 23:00; $30,000 crew training; $8,000 digital advertising targeted only to Foggy Bottom.",
+        "environment_check": "All measures admissible: $17 average check, unchanged 18 employees, and 10:00-23:00 operation lasting 13 hours within the 18-hour format. The added hour serves late morning, not breakfast. Training qualifies as investment; Foggy Bottom digital advertising qualifies as publicity. Combined spending of $38,000 is within cash and monthly limits."
+      },
+      "MCD-3": {
+        "agent_id": "MCD-3",
+        "approved": true,
+        "reason": "Equipment directly addresses temperature and accuracy; the local advertising and unchanged operating settings satisfy all limits.",
+        "effects": {
+          "price": 19.0,
+          "one_off_spend": 20000.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0243,
+          "attractiveness_adjustment": 0.0,
+          "advertising": {
+            "spend": 5000.0,
+            "district": "North"
+          },
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "effects_source": "environment",
+        "public_summary": "Shake Shack retains pricing, staffing and hours while upgrading kitchen handoff equipment and advertising within Dupont Circle.",
+        "environment_effects": {
+          "price": 19.0,
+          "one_off_spend": 20000.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0243,
+          "attractiveness_adjustment": 0.0,
+          "advertising": {
+            "spend": 5000.0,
+            "district": "North"
+          },
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "environment_basis": "$19; retain all 23 employees; 10:00 to 24:00; $20,000 kitchen-pass equipment upgrade; $5,000 digital advertising targeted to Dupont Circle.",
+        "environment_check": "All measures admissible: unchanged $19 average check, 23 employees and 10:00-24:00 operation. The 14-hour window fits the 20-hour format and served dayparts. Holding equipment and handoff racks qualify as investment without changing format. Dupont Circle digital advertising is supported; combined spending of $25,000 is affordable and within limits."
+      },
+      "MCD-4": {
+        "agent_id": "MCD-4",
+        "approved": true,
+        "reason": "The modest price increase, eligible hire, supported hours, equipment investment and neighbourhood advertising all comply.",
+        "effects": {
+          "price": 15.75,
+          "one_off_spend": 30000.0,
+          "employees_delta": 1,
+          "hours_delta": 0,
+          "quality_delta": 0.0316,
+          "attractiveness_adjustment": 0.0,
+          "advertising": {
+            "spend": 8000.0,
+            "district": "East"
+          },
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 23
+        },
+        "effects_source": "environment",
+        "public_summary": "CAVA raises its average check, adds one employee, extends hours, upgrades ingredient-holding equipment and advertises in Golden Triangle.",
+        "environment_effects": {
+          "price": 15.75,
+          "one_off_spend": 30000.0,
+          "employees_delta": 1,
+          "hours_delta": 0,
+          "quality_delta": 0.0316,
+          "attractiveness_adjustment": 0.0,
+          "advertising": {
+            "spend": 8000.0,
+            "district": "East"
+          },
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 23
+        },
+        "environment_basis": "$15.75; hire 1; 10:00 to 23:00; $30,000 ingredient-holding equipment; $8,000 Golden Triangle advertising campaign.",
+        "environment_check": "All measures admissible: $15.75 average check; hiring one employee raises staffing to 18, with cash above the hiring threshold. The 10:00-23:00 window lasts 13 hours, within the 16-hour format, and serves existing dayparts. Equipment investment and Golden Triangle advertising total $38,000, within cash and spending limits."
+      },
+      "MCD-5": {
+        "agent_id": "MCD-5",
+        "approved": true,
+        "reason": "The eligible hire adds service capacity; qualifying heat-retention equipment and modest local advertising remain within all spending limits.",
+        "effects": {
+          "price": 27.0,
+          "one_off_spend": 5000.0,
+          "employees_delta": 1,
+          "hours_delta": 0,
+          "quality_delta": 0.0077,
+          "attractiveness_adjustment": 0.0,
+          "advertising": {
+            "spend": 2000.0,
+            "district": "West"
+          },
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "effects_source": "environment",
+        "public_summary": "Domino's retains pricing and hours, adds one employee, improves delivery heat retention and advertises to West End residents and guests.",
+        "environment_effects": {
+          "price": 27.0,
+          "one_off_spend": 5000.0,
+          "employees_delta": 1,
+          "hours_delta": 0,
+          "quality_delta": 0.0077,
+          "attractiveness_adjustment": 0.0,
+          "advertising": {
+            "spend": 2000.0,
+            "district": "West"
+          },
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "environment_basis": "$27; 10:00 to 24:00; hire 1 FTE; $5,000 delivery heat-retention equipment; $2,000 digital advertising targeted to West End.",
+        "environment_check": "All measures admissible: unchanged $27 average check and 10:00-24:00 operation, within the 18-hour format. Hiring one employee raises staffing to 10, with cash above the hiring threshold. The $5,000 heat-retention investment meets the minimum; $2,000 West End digital advertising brings affordable combined spending to $7,000."
+      }
+    },
+    "validation": {
+      "ok": true,
+      "issues": []
+    },
+    "raw_output": {
+      "public_explanation": "January's severe cold, snow and travel disruption reduce area-wide demand by 4%. Downtown access restrictions additionally weaken the office core, while the subdued inauguration reduces West End hotel trade. Foggy Bottom has only a partial campus month; Dupont's local demand multiplier remains unchanged. The federal return-to-office order is not yet treated as a completed attendance increase. No population flows are assumed. Food and wage indices use January's starting baseline: annual inflation is not reapplied as a monthly increase. All five plans are admissible. Explicit opening windows govern schedule changes, qualifying investments improve lasting quality, and advertising spending is recorded separately from investment spending.",
+      "decisions": [
+        {
+          "agent_id": "MCD-1",
+          "check": "All measures admissible: $11 average check, unchanged 18 employees, and an explicit 06:00-24:00 window within the 24-hour format. Explicit windows are not restricted by the four-hour hours_delta limit. The $20,000 surface renovation meets investment and spending requirements, is affordable, and can occur outside service hours.",
+          "approved": true,
+          "reason": "The explicit window permits the six-hour reduction; the affordable surface renovation qualifies as a lasting quality investment.",
+          "public_summary": "McDonald's ends overnight service, retaining breakfast, pricing and staffing while renovating dining surfaces.",
+          "basis": "$11; retain all 18 employees; 06:00 to 24:00; $20,000 dining-room surface renovation.",
+          "effects": {
+            "price": 11,
+            "one_off_spend": 20000,
+            "employees_delta": 0,
+            "hours_delta": 0,
+            "open_from": 6,
+            "open_to": 24,
+            "quality_delta": 0.024329,
+            "attractiveness_adjustment": 0,
+            "advertising": null,
+            "solicitation": null,
+            "contract_bid": null,
+            "acquisition": null
+          }
+        },
+        {
+          "agent_id": "MCD-2",
+          "check": "All measures admissible: $17 average check, unchanged 18 employees, and 10:00-23:00 operation lasting 13 hours within the 18-hour format. The added hour serves late morning, not breakfast. Training qualifies as investment; Foggy Bottom digital advertising qualifies as publicity. Combined spending of $38,000 is within cash and monthly limits.",
+          "approved": true,
+          "reason": "Supported late-morning hours, targeted publicity and qualifying training fit the format and combined spending limit.",
+          "public_summary": "Chipotle opens an hour earlier, retains pricing and staffing, and funds service training plus Foggy Bottom digital advertising.",
+          "basis": "$17; existing 18 employees; 10:00 to 23:00; $30,000 crew training; $8,000 digital advertising targeted only to Foggy Bottom.",
+          "effects": {
+            "price": 17,
+            "one_off_spend": 30000,
+            "employees_delta": 0,
+            "hours_delta": 0,
+            "open_from": 10,
+            "open_to": 23,
+            "quality_delta": 0.031606,
+            "attractiveness_adjustment": 0,
+            "advertising": {
+              "spend": 8000,
+              "district": "Foggy Bottom"
+            },
+            "solicitation": null,
+            "contract_bid": null,
+            "acquisition": null
+          }
+        },
+        {
+          "agent_id": "MCD-3",
+          "check": "All measures admissible: unchanged $19 average check, 23 employees and 10:00-24:00 operation. The 14-hour window fits the 20-hour format and served dayparts. Holding equipment and handoff racks qualify as investment without changing format. Dupont Circle digital advertising is supported; combined spending of $25,000 is affordable and within limits.",
+          "approved": true,
+          "reason": "Equipment directly addresses temperature and accuracy; the local advertising and unchanged operating settings satisfy all limits.",
+          "public_summary": "Shake Shack retains pricing, staffing and hours while upgrading kitchen handoff equipment and advertising within Dupont Circle.",
+          "basis": "$19; retain all 23 employees; 10:00 to 24:00; $20,000 kitchen-pass equipment upgrade; $5,000 digital advertising targeted to Dupont Circle.",
+          "effects": {
+            "price": 19,
+            "one_off_spend": 20000,
+            "employees_delta": 0,
+            "hours_delta": 0,
+            "open_from": 10,
+            "open_to": 24,
+            "quality_delta": 0.024329,
+            "attractiveness_adjustment": 0,
+            "advertising": {
+              "spend": 5000,
+              "district": "Dupont Circle"
+            },
+            "solicitation": null,
+            "contract_bid": null,
+            "acquisition": null
+          }
+        },
+        {
+          "agent_id": "MCD-4",
+          "check": "All measures admissible: $15.75 average check; hiring one employee raises staffing to 18, with cash above the hiring threshold. The 10:00-23:00 window lasts 13 hours, within the 16-hour format, and serves existing dayparts. Equipment investment and Golden Triangle advertising total $38,000, within cash and spending limits.",
+          "approved": true,
+          "reason": "The modest price increase, eligible hire, supported hours, equipment investment and neighbourhood advertising all comply.",
+          "public_summary": "CAVA raises its average check, adds one employee, extends hours, upgrades ingredient-holding equipment and advertises in Golden Triangle.",
+          "basis": "$15.75; hire 1; 10:00 to 23:00; $30,000 ingredient-holding equipment; $8,000 Golden Triangle advertising campaign.",
+          "effects": {
+            "price": 15.75,
+            "one_off_spend": 30000,
+            "employees_delta": 1,
+            "hours_delta": 0,
+            "open_from": 10,
+            "open_to": 23,
+            "quality_delta": 0.031606,
+            "attractiveness_adjustment": 0,
+            "advertising": {
+              "spend": 8000,
+              "district": "Golden Triangle"
+            },
+            "solicitation": null,
+            "contract_bid": null,
+            "acquisition": null
+          }
+        },
+        {
+          "agent_id": "MCD-5",
+          "check": "All measures admissible: unchanged $27 average check and 10:00-24:00 operation, within the 18-hour format. Hiring one employee raises staffing to 10, with cash above the hiring threshold. The $5,000 heat-retention investment meets the minimum; $2,000 West End digital advertising brings affordable combined spending to $7,000.",
+          "approved": true,
+          "reason": "The eligible hire adds service capacity; qualifying heat-retention equipment and modest local advertising remain within all spending limits.",
+          "public_summary": "Domino's retains pricing and hours, adds one employee, improves delivery heat retention and advertises to West End residents and guests.",
+          "basis": "$27; 10:00 to 24:00; hire 1 FTE; $5,000 delivery heat-retention equipment; $2,000 digital advertising targeted to West End.",
+          "effects": {
+            "price": 27,
+            "one_off_spend": 5000,
+            "employees_delta": 1,
+            "hours_delta": 0,
+            "open_from": 10,
+            "open_to": 24,
+            "quality_delta": 0.007676,
+            "attractiveness_adjustment": 0,
+            "advertising": {
+              "spend": 2000,
+              "district": "West End"
+            },
+            "solicitation": null,
+            "contract_bid": null,
+            "acquisition": null
+          }
+        }
+      ],
+      "macro_shock": {
+        "economic_index_multiplier": 0.96,
+        "note": "Severe cold, snow and disrupted travel depress January visits; soft chain traffic and declining local employment reinforce caution despite march-related activity."
+      },
+      "district_shocks": [
+        {
+          "district": "Dupont Circle",
+          "demand_multiplier": 1,
+          "population_delta": 0,
+          "note": "Resident and evening trade provide continuity; no additional local adjustment beyond the area-wide weather reduction or evidenced population flow."
+        },
+        {
+          "district": "Golden Triangle",
+          "demand_multiplier": 0.98,
+          "population_delta": 0,
+          "note": "Downtown access disruption modestly reduces office visits. The late-month federal attendance order has not yet produced a full return."
+        },
+        {
+          "district": "Foggy Bottom",
+          "demand_multiplier": 0.96,
+          "population_delta": 0,
+          "note": "Classes resume January 13, leaving a partial month of student trade. Hospital activity provides stability; campus seasonality is not permanent migration."
+        },
+        {
+          "district": "West End",
+          "demand_multiplier": 0.99,
+          "population_delta": 0,
+          "note": "The subdued inauguration trims hotel-related demand, partly cushioned by apartment residents. No lasting population movement is established."
+        },
+        {
+          "district": "Farragut Square",
+          "demand_multiplier": 0.96,
+          "population_delta": 0,
+          "note": "Downtown station closures and inauguration access restrictions particularly affect this transit-dependent office core; federal attendance gains remain prospective."
+        }
+      ],
+      "cost_index": {
+        "food": 1,
+        "wages": 1,
+        "note": "January establishes starting cost levels. Annual commodity and earnings comparisons do not establish increases from this baseline; no new minimum-wage rise is reported."
+      }
+    },
+    "llm_call": {
+      "model": "openai/gpt-6.1-sol",
+      "attempts": [
+        {
+          "attempt": 1,
+          "response_model": "openai/gpt-6.1-sol",
+          "usage": {
+            "prompt_tokens": 12412,
+            "completion_tokens": 4147,
+            "reasoning_tokens": 1993,
+            "cached_tokens": 0
+          },
+          "cost_usd_estimate": 0.066294,
+          "cost_usd_reported": 0.0724985,
+          "raw_text": "{\n  \"public_explanation\": \"January's severe cold, snow and travel disruption reduce area-wide demand by 4%. Downtown access restrictions additionally weaken the office core, while the subdued inauguration reduces West End hotel trade. Foggy Bottom has only a partial campus month; Dupont's local demand multiplier remains unchanged. The federal return-to-office order is not yet treated as a completed attendance increase. No population flows are assumed. Food and wage indices use January's starting baseline: annual inflation is not reapplied as a monthly increase. All five plans are admissible. Explicit opening windows govern schedule changes, qualifying investments improve lasting quality, and advertising spending is recorded separately from investment spending.\",\n  \"decisions\": [\n    {\n      \"agent_id\": \"MCD-1\",\n      \"check\": \"All measures admissible: $11 average check, unchanged 18 employees, and an explicit 06:00-24:00 window within the 24-hour format. Explicit windows are not restricted by the four-hour hours_delta limit. The $20,000 surface renovation meets investment and spending requirements, is affordable, and can occur outside service hours.\",\n      \"approved\": true,\n      \"reason\": \"The explicit window permits the six-hour reduction; the affordable surface renovation qualifies as a lasting quality investment.\",\n      \"public_summary\": \"McDonald's ends overnight service, retaining breakfast, pricing and staffing while renovating dining surfaces.\",\n      \"basis\": \"$11; retain all 18 employees; 06:00 to 24:00; $20,000 dining-room surface renovation.\",\n      \"effects\": {\n        \"price\": 11,\n        \"one_off_spend\": 20000,\n        \"employees_delta\": 0,\n        \"hours_delta\": 0,\n        \"open_from\": 6,\n        \"open_to\": 24,\n        \"quality_delta\": 0.024329,\n        \"attractiveness_adjustment\": 0,\n        \"advertising\": null,\n        \"solicitation\": null,\n        \"contract_bid\": null,\n        \"acquisition\": null\n      }\n    },\n    {\n      \"agent_id\": \"MCD-2\",\n      \"check\": \"All measures admissible: $17 average check, unchanged 18 employees, and 10:00-23:00 operation lasting 13 hours within the 18-hour format. The added hour serves late morning, not breakfast. Training qualifies as investment; Foggy Bottom digital advertising qualifies as publicity. Combined spending of $38,000 is within cash and monthly limits.\",\n      \"approved\": true,\n      \"reason\": \"Supported late-morning hours, targeted publicity and qualifying training fit the format and combined spending limit.\",\n      \"public_summary\": \"Chipotle opens an hour earlier, retains pricing and staffing, and funds service training plus Foggy Bottom digital advertising.\",\n      \"basis\": \"$17; existing 18 employees; 10:00 to 23:00; $30,000 crew training; $8,000 digital advertising targeted only to Foggy Bottom.\",\n      \"effects\": {\n        \"price\": 17,\n        \"one_off_spend\": 30000,\n        \"employees_delta\": 0,\n        \"hours_delta\": 0,\n        \"open_from\": 10,\n        \"open_to\": 23,\n        \"quality_delta\": 0.031606,\n        \"attractiveness_adjustment\": 0,\n        \"advertising\": {\n          \"spend\": 8000,\n          \"district\": \"Foggy Bottom\"\n        },\n        \"solicitation\": null,\n        \"contract_bid\": null,\n        \"acquisition\": null\n      }\n    },\n    {\n      \"agent_id\": \"MCD-3\",\n      \"check\": \"All measures admissible: unchanged $19 average check, 23 employees and 10:00-24:00 operation. The 14-hour window fits the 20-hour format and served dayparts. Holding equipment and handoff racks qualify as investment without changing format. Dupont Circle digital advertising is supported; combined spending of $25,000 is affordable and within limits.\",\n      \"approved\": true,\n      \"reason\": \"Equipment directly addresses temperature and accuracy; the local advertising and unchanged operating settings satisfy all limits.\",\n      \"public_summary\": \"Shake Shack retains pricing, staffing and hours while upgrading kitchen handoff equipment and advertising within Dupont Circle.\",\n      \"basis\": \"$19; retain all 23 employees; 10:00 to 24:00; $20,000 kitchen-pass equipment upgrade; $5,000 digital advertising targeted to Dupont Circle.\",\n      \"effects\": {\n        \"price\": 19,\n        \"one_off_spend\": 20000,\n        \"employees_delta\": 0,\n        \"hours_delta\": 0,\n        \"open_from\": 10,\n        \"open_to\": 24,\n        \"quality_delta\": 0.024329,\n        \"attractiveness_adjustment\": 0,\n        \"advertising\": {\n          \"spend\": 5000,\n          \"district\": \"Dupont Circle\"\n        },\n        \"solicitation\": null,\n        \"contract_bid\": null,\n        \"acquisition\": null\n      }\n    },\n    {\n      \"agent_id\": \"MCD-4\",\n      \"check\": \"All measures admissible: $15.75 average check; hiring one employee raises staffing to 18, with cash above the hiring threshold. The 10:00-23:00 window lasts 13 hours, within the 16-hour format, and serves existing dayparts. Equipment investment and Golden Triangle advertising total $38,000, within cash and spending limits.\",\n      \"approved\": true,\n      \"reason\": \"The modest price increase, eligible hire, supported hours, equipment investment and neighbourhood advertising all comply.\",\n      \"public_summary\": \"CAVA raises its average check, adds one employee, extends hours, upgrades ingredient-holding equipment and advertises in Golden Triangle.\",\n      \"basis\": \"$15.75; hire 1; 10:00 to 23:00; $30,000 ingredient-holding equipment; $8,000 Golden Triangle advertising campaign.\",\n      \"effects\": {\n        \"price\": 15.75,\n        \"one_off_spend\": 30000,\n        \"employees_delta\": 1,\n        \"hours_delta\": 0,\n        \"open_from\": 10,\n        \"open_to\": 23,\n        \"quality_delta\": 0.031606,\n        \"attractiveness_adjustment\": 0,\n        \"advertising\": {\n          \"spend\": 8000,\n          \"district\": \"Golden Triangle\"\n        },\n        \"solicitation\": null,\n        \"contract_bid\": null,\n        \"acquisition\": null\n      }\n    },\n    {\n      \"agent_id\": \"MCD-5\",\n      \"check\": \"All measures admissible: unchanged $27 ave",
+          "status": "ok",
+          "latency_s": 72.181
+        }
+      ],
+      "status": "ok"
+    },
+    "failure": null,
+    "cost_index": {
+      "food": 1.0,
+      "wages": 1.0,
+      "note": "January establishes starting cost levels. Annual commodity and earnings comparisons do not establish increases from this baseline; no new minimum-wage rise is reported.",
+      "origin": "environment_model",
+      "is_simulation_assumption": true
+    }
+  }
+}

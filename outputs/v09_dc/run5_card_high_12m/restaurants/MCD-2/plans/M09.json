@@ -1,0 +1,75 @@
+{
+  "month": 9,
+  "proposal": {
+    "action": "Lower the average check from $15.50 to $15.00 for a one-month value-pricing retest. Retain all 20 employees, daily opening from 10:00 to 23:00, and existing equipment. Make no new one-off expenditures.",
+    "parameters": {
+      "price": 15,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "reasoning": "Reviewed card and ledger. July's $15 check earned $63,145 versus August's $54,635 at $15.50, although market and cost changes confound attribution. Retest $15 with staffing, hours and spending fixed. Retain 20 employees because noon demand already exceeds normal hourly capacity. Keep D01-2 provisionally: reported 10:00 meals and staffing imply approximately $1,700 monthly contribution, though this is not a controlled comparison.",
+    "expected_effect": "At comparable underlying demand, seek 4–7% more meals and modestly higher revenue and profit. Preserve cash and peak staffing; compare hourly loads, turnaways, reputation and net profit before retaining the lower check.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $15 check is within $5–$60; retaining 20 employees is within 4–60; 10:00–23:00 is 13 hours, below the 18-hour format maximum and within served dayparts. Existing equipment is retained without a new investment. The price retest does not separately request promotion.",
+    "reason": "The lower average check is admissible; the pricing retest receives no separate promotional adjustment.",
+    "public_summary": "Chipotle lowers its average check to $15 while retaining 20 employees, existing equipment and daily 10:00–23:00 service.",
+    "effects": {
+      "price": 15.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Retested $15 (from $15.50), holding 20 staff, 10-23 and equipment; no one-offs. Meals rose 8.5% to 18,954; sales $270,643->$284,308; operating costs $216,009->$221,801 (wages $80,635 unchanged); operating/net profit $54,635->$62,507; cash $903,311. Reputation stayed 1.0; load 87.33%, no turnaways. Keep $15 provisionally, not as a proven optimum: July's cut hurt profit, and publicly reported campus recovery and rival changes confound this retest. The added 10:00 hour remains unproved.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "M09's combined two-hour 10-11 band served 2,326.2 meals, generated $34,892.40 revenue and contributed $6,632.48, versus M08's $5,666.31 contribution. This does not isolate the added 10:00 hour's revenue or avoidable costs. Price also changed; no comparable 11-23 trial occurred. Obtain isolated-hour evidence or test the shorter window separately."
+      },
+      {
+        "id": "D07-1",
+        "verdict": "keep",
+        "evidence": "Keep $15 provisionally. M09's $15.50->$15 retest held staffing, hours and equipment fixed: meals rose 17,461->18,953.9, revenue $270,643->$284,308.43 and operating/net profit $54,634.76->$62,506.99. Wages stayed $80,635.41; reputation stayed 1.0, with no turnaways at 87.33% load. Evidence remains mixed: the M07 cut reduced profit $66,373->$63,145. Publicly reported market and rival changes prevent attributing M09's improvement solely to price."
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

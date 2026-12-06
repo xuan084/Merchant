@@ -1,0 +1,230 @@
+{
+  "version": "0.9.2",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "dc_foggy_dupont_2025",
+  "status": "incomplete",
+  "incomplete": {
+    "month": 1,
+    "reason": "restaurant model unavailable in month 1: every call failed ({'model': 'openai/gpt-6.1-sol', 'attempts': [{'attempt': 1, 'status': 'http_error', 'error': 'HTTP 402: Payment Required {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. Y)",
+    "detail": {
+      "agents": [
+        "MCD-1",
+        "MCD-2",
+        "MCD-3",
+        "MCD-4",
+        "MCD-5"
+      ],
+      "last_error": {
+        "model": "openai/gpt-6.1-sol",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "http_error",
+            "error": "HTTP 402: Payment Required {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 16000 tokens, but can only afford 6695. To increase, visit https://openrouter.ai/workspaces/default/keys/bc0a52b5064849e9a3586dc6033eb31bf65e594874d38101a8832c32ac58973f and adjust the key's total limit\",\"code\":402,\"metadata\":{\"limit_source\":\"openrouter_credits\",\"remedy_hint\":\"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\",\"pr",
+            "latency_s": 0.568
+          },
+          {
+            "attempt": 2,
+            "status": "http_error",
+            "error": "HTTP 402: Payment Required {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 16000 tokens, but can only afford 6695. To increase, visit https://openrouter.ai/workspaces/default/keys/bc0a52b5064849e9a3586dc6033eb31bf65e594874d38101a8832c32ac58973f and adjust the key's total limit\",\"code\":402,\"metadata\":{\"limit_source\":\"openrouter_credits\",\"remedy_hint\":\"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\",\"pr",
+            "latency_s": 0.315
+          },
+          {
+            "attempt": 3,
+            "status": "http_error",
+            "error": "HTTP 402: Payment Required {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 16000 tokens, but can only afford 6695. To increase, visit https://openrouter.ai/workspaces/default/keys/bc0a52b5064849e9a3586dc6033eb31bf65e594874d38101a8832c32ac58973f and adjust the key's total limit\",\"code\":402,\"metadata\":{\"limit_source\":\"openrouter_credits\",\"remedy_hint\":\"Add credits at https://openrouter.ai/settings/credits, or lower max_tokens / prompt size to fit your remaining balance.\",\"pr",
+            "latency_s": 0.313
+          }
+        ],
+        "status": "failed"
+      }
+    },
+    "note": "role_fallback='abort' forbids substitute holds; no environment call was made for this month; the months before this one are complete and the checkpoint allows --resume"
+  },
+  "seed": "",
+  "months": 0,
+  "segments": [
+    0
+  ],
+  "economic_index": 1.0,
+  "final_total_population": 79100,
+  "population_by_district": {
+    "North": 9000,
+    "East": 19000,
+    "South": 18600,
+    "West": 14500,
+    "Central": 18000
+  },
+  "population_by_age": {
+    "age_0_4": 936,
+    "age_5_14": 1171,
+    "age_15_64": 71250,
+    "age_65_plus": 5743
+  },
+  "customer_equivalents": 74707.0,
+  "population_accounting": {
+    "initial_total": 79100,
+    "exogenous_delta_cumulative": 0,
+    "environment_delta_cumulative": 0,
+    "baseline_demographics_delta_cumulative": 0,
+    "current_total": 79100
+  },
+  "total_market_revenue_last_month": null,
+  "ledger_totals": {
+    "revenue": 0.0,
+    "variable_cost": 0.0,
+    "wages": 0.0,
+    "rent": 0.0,
+    "investment": 0.0,
+    "net_profit": 0.0
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "status": "open",
+      "cash": 500000.0,
+      "price": 11.0,
+      "employees": 18,
+      "opening_hours": 24,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "cumulative_profit": 0.0
+    },
+    {
+      "id": "MCD-2",
+      "status": "open",
+      "cash": 400000.0,
+      "price": 17.0,
+      "employees": 18,
+      "opening_hours": 12,
+      "quality": 1.08,
+      "reputation": 1.0,
+      "cumulative_profit": 0.0
+    },
+    {
+      "id": "MCD-3",
+      "status": "open",
+      "cash": 495000.0,
+      "price": 19.0,
+      "employees": 23,
+      "opening_hours": 14,
+      "quality": 1.25,
+      "reputation": 1.0,
+      "cumulative_profit": 0.0
+    },
+    {
+      "id": "MCD-4",
+      "status": "open",
+      "cash": 360000.0,
+      "price": 15.5,
+      "employees": 17,
+      "opening_hours": 11,
+      "quality": 1.18,
+      "reputation": 1.0,
+      "cumulative_profit": 0.0
+    },
+    {
+      "id": "MCD-5",
+      "status": "open",
+      "cash": 172000.0,
+      "price": 27.0,
+      "employees": 9,
+      "opening_hours": 14,
+      "quality": 0.95,
+      "reputation": 1.0,
+      "cumulative_profit": 0.0
+    }
+  ],
+  "owners": {
+    "MCD-1": {
+      "stores": [
+        "MCD-1"
+      ],
+      "cash": 500000.0,
+      "cumulative_profit": 0.0
+    },
+    "MCD-2": {
+      "stores": [
+        "MCD-2"
+      ],
+      "cash": 400000.0,
+      "cumulative_profit": 0.0
+    },
+    "MCD-3": {
+      "stores": [
+        "MCD-3"
+      ],
+      "cash": 495000.0,
+      "cumulative_profit": 0.0
+    },
+    "MCD-4": {
+      "stores": [
+        "MCD-4"
+      ],
+      "cash": 360000.0,
+      "cumulative_profit": 0.0
+    },
+    "MCD-5": {
+      "stores": [
+        "MCD-5"
+      ],
+      "cash": 172000.0,
+      "cumulative_profit": 0.0
+    }
+  },
+  "contracts": {},
+  "owner_exits": [],
+  "counts": {
+    "proposals": 0,
+    "manual_proposals": 0,
+    "executed": 0,
+    "no_effect": 0,
+    "rejected_by_environment": 0,
+    "rejected_by_engine": 0,
+    "fallback_holds": 0,
+    "environment_fallbacks": 0,
+    "bankruptcies": 0,
+    "entries": 0,
+    "reflections": 0,
+    "reflection_failures": 0
+  },
+  "llm_stats": {
+    "role_model": {
+      "calls": 5,
+      "attempts": 15,
+      "successes": 0,
+      "failures": 5,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_seconds": 5.021,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "cost_usd_reported": 0.0,
+      "budget_usd": 20.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "high"
+    },
+    "environment_model": {
+      "calls": 0,
+      "attempts": 0,
+      "successes": 0,
+      "failures": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "latency_seconds": 0.0,
+      "cached_tokens": 0,
+      "reasoning_tokens": 0,
+      "cost_usd_estimate": 0.0,
+      "cost_usd_reported": 0.0,
+      "budget_usd": 4.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "high"
+    }
+  },
+  "final_world_hash": "9da540bd6562eb4f56476e97e6961b099b08bda91bb33138e45a1658da8079a5",
+  "disclaimer": "Synthetic toy simulation. Mock-mode results only verify the pipeline; they are not model-performance findings. No real McDonald's data is used."
+}

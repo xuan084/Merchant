@@ -1,0 +1,380 @@
+{
+  "month_being_planned": 13,
+  "sections": {
+    "goals_and_constraints": {
+      "text": "",
+      "version": 0,
+      "ref": "sections/goals_and_constraints"
+    },
+    "market_and_rivals": {
+      "text": "M12 public report/M13 briefing: all five open. McDonald's $11, 14→13 staff, 06:00–24:00; Chipotle $15, 16→15 staff, 10:00–23:00; CAVA $14, 16→14 staff, 10:00–24:00; Domino's $23.50, 8 staff, close 23:00→22:00 (opens 10:00). Rival prices held; promotions undisclosed. Our $17 exceeds Chipotle/CAVA; 02:00 close remains latest; McDonald's serves breakfast. M12 report: turnaways ~379 Chipotle, 388 CAVA, 104 Domino's; economic index .8593→.8421, populations/customer-equivalents unchanged; food/packaging 104%, wages 103% of initial levels. Weaker economy and rival capacity changes complicate demand comparisons; rival sales/shares undisclosed.",
+      "version": 12,
+      "ref": "sections/market_and_rivals"
+    },
+    "tested_facts": {
+      "text": "M12 vs M11 books/lesson: staff 22→20; held $17 and 10:00–02:00. Meals 18,435→17,321 (-6.0%); sales $313,391→$294,463 (-$18,928). Wages $93,475→$85,089 (-$8,386); variable costs $130,458→$122,579 (-$7,879); rent/utilities held $25,359/$9,408. Net $54,690.53→$52,027.60 (-$2,662.93); reputation held 1.0. Load 92.41%→96.28%; turnaways 136→292 despite lower meals. Midnight–02:00 contribution before rent $1,839→$1,668 supports late service. Savings cushioned weaker sales, not proof cuts improved profit; M12 lesson's cold/holiday weakness prevents isolating staffing's sales effect. M13 briefing: open, 20 staff, cash $1,204,100.88.",
+      "version": 12,
+      "ref": "sections/tested_facts"
+    },
+    "standing_decisions_and_open_questions": {
+      "text": "M13 intentions only—execute via monthly plan: retain $17 and 10:00–02:00; hold 20 staff pending hourly peak review, no further cuts or automatic spending. M12 books: 96.28% load/292 turnaways warrant testing targeted peak coverage with price/hours fixed; $1,668 late contribution supports staying open. M12 ledger: earlier 24→22 payroll savings do not validate 22→20. M12 ledger's M6→M7 $17→$16.50 test lifted meals 1.7% but cut revenue less variable costs $2,804.59: do not repeat discount. M12 ledger/M13 briefing: M1 $30,000 equipment gain persists, quality 1.2816; earnings/payback unresolved. M1–M3 books: awareness .9743→.9670→.9619 without repeat ads; $10,000 campaign payback unresolved; no automatic ads.",
+      "version": 12,
+      "ref": "sections/standing_decisions_and_open_questions"
+    },
+    "recent_experiences": {
+      "text": "M10: Raised $16.50→$17, cut staff 24→22, kept 10:00–02:00. Meals fell 17.4% to 17,455; sales fell ~$52,017 to $296,739. Wages fell ~$8,386 to $93,475; variable costs fell ~$21,654 to $123,526; rent $25,359/utilities $9,408 held. Net fell $21,977.96 to $44 | M11: Held $17, 22 staff and 10:00–02:00; no new spending. Meals rose 5.6% to 18,435; sales rose ~$16,652 to $313,391. Variable costs rose ~$6,932 to $130,458; wages $93,475, rent $25,359 and utilities $9,408 held. Net rose $9,720 to $54,691; reputation st | M12: Cut staff 22→20; held $17 and 10:00–02:00. Meals fell 6.0% to 17,321; sales fell $18,928 to $294,463. Wages fell $8,386 to $85,089; variable costs fell $7,879 to $122,579; rent/utilities held $25,359/$9,408. Net fell $2,663 to $52,028; reputation hel",
+      "version": 0,
+      "ref": "sections/recent_experiences"
+    }
+  },
+  "references": {
+    "note": "addresses of your own records kept by the bookkeeper; a reference is not the record: put up to 3 addresses in 'read' to receive those records before you answer",
+    "profile": "profile",
+    "sections": [
+      "sections/market_and_rivals",
+      "sections/tested_facts",
+      "sections/standing_decisions_and_open_questions",
+      "sections/recent_experiences"
+    ],
+    "lessons": [
+      {
+        "ref": "lessons/M03",
+        "overview": "Kept $19/23 staff; extended service to 10:00–02:00. Meals rose 7.9% to 17,888; sales $339,876 (+$25,007). Wages $95,193 "
+      },
+      {
+        "ref": "lessons/M04",
+        "overview": "Cut $19→$18, raised staff 23→25 and kept 10:00–02:00. Meals rose 10.6% to 19,791; sales $356,232 (+$16,356). Wages $103,"
+      },
+      {
+        "ref": "lessons/M05",
+        "overview": "Held $18, 25 staff and 10:00–02:00. Meals fell 3.8% to 19,039; sales $342,697 (-$13,535). Variable costs fell ~$5,558 to"
+      },
+      {
+        "ref": "lessons/M06",
+        "overview": "Cut $18→$17; kept 25 staff and 10:00–02:00. Meals rose 12.6% to 21,443; sales rose $21,828 to $364,525. Variable costs r"
+      },
+      {
+        "ref": "lessons/M07",
+        "overview": "Cut $17→$16.50; kept 25 staff, 10:00–02:00. Meals rose 1.7% to 21,803, but sales fell $4,782 to $359,744. Variable costs"
+      },
+      {
+        "ref": "lessons/M08",
+        "overview": "Held $16.50, 25 staff and 10:00–02:00; no new spending. Meals fell 1.7% to 21,441; sales $353,777 (-$5,967). Variable co"
+      },
+      {
+        "ref": "lessons/M09",
+        "overview": "Cut staff 25→24; held $16.50 and 10:00–02:00. Meals fell 1.4% to 21,137; sales fell $5,021 to $348,756. Wages fell $4,19"
+      },
+      {
+        "ref": "lessons/M10",
+        "overview": "Raised $16.50→$17, cut staff 24→22, kept 10:00–02:00. Meals fell 17.4% to 17,455; sales fell ~$52,017 to $296,739. Wages"
+      },
+      {
+        "ref": "lessons/M11",
+        "overview": "Held $17, 22 staff and 10:00–02:00; no new spending. Meals rose 5.6% to 18,435; sales rose ~$16,652 to $313,391. Variabl"
+      },
+      {
+        "ref": "lessons/M12",
+        "overview": "Cut staff 22→20; held $17 and 10:00–02:00. Meals fell 6.0% to 17,321; sales fell $18,928 to $294,463. Wages fell $8,386 "
+      }
+    ],
+    "books": [
+      {
+        "ref": "books/M00",
+        "overview": "meals 17,334, revenue 329,349, net profit 69,927, load 85% (reference month, bookkeeper's estimate)"
+      },
+      {
+        "ref": "books/M01",
+        "overview": "meals 16,340, revenue 310,452, net profit 10,645, load 74%"
+      },
+      {
+        "ref": "books/M02",
+        "overview": "meals 16,572, revenue 314,869, net profit 61,311, load 81%"
+      },
+      {
+        "ref": "books/M03",
+        "overview": "meals 17,888, revenue 339,876, net profit 71,308, load 85%"
+      },
+      {
+        "ref": "books/M04",
+        "overview": "meals 19,791, revenue 356,232, net profit 71,816, load 87%"
+      },
+      {
+        "ref": "books/M05",
+        "overview": "meals 19,039, revenue 342,697, net profit 63,839, load 84%"
+      },
+      {
+        "ref": "books/M06",
+        "overview": "meals 21,443, revenue 364,525, net profit 75,676, load 95%"
+      },
+      {
+        "ref": "books/M07",
+        "overview": "meals 21,803, revenue 359,744, net profit 70,183, load 98%"
+      },
+      {
+        "ref": "books/M08",
+        "overview": "meals 21,441, revenue 353,777, net profit 65,686, load 95%"
+      },
+      {
+        "ref": "books/M09",
+        "overview": "meals 21,137, revenue 348,756, net profit 66,948, load 99%"
+      },
+      {
+        "ref": "books/M10",
+        "overview": "meals 17,455, revenue 296,739, net profit 44,970, load 87%"
+      },
+      {
+        "ref": "books/M11",
+        "overview": "meals 18,435, revenue 313,391, net profit 54,691, load 92%"
+      },
+      {
+        "ref": "books/M12",
+        "overview": "meals 17,321, revenue 294,463, net profit 52,028, load 96%"
+      }
+    ],
+    "plans": [
+      {
+        "ref": "plans/M03",
+        "overview": "Keep the average check at $19 and retain all 23 full-time-equivalent employees. Extend daily opening -> executed"
+      },
+      {
+        "ref": "plans/M04",
+        "overview": "Lower the average check from $19 to $18 for a value-and-volume test, retaining the existing menu. Hi -> executed"
+      },
+      {
+        "ref": "plans/M05",
+        "overview": "Keep the average check at $18, retain all 25 full-time-equivalent employees, and continue daily serv -> executed"
+      },
+      {
+        "ref": "plans/M06",
+        "overview": "Lower the average check from $18 to $17 as a standalone value-and-volume test using the existing men -> executed"
+      },
+      {
+        "ref": "plans/M07",
+        "overview": "Lower the average check from $17 to $16.50 by adjusting prices on the existing menu. Retain all 25 f -> executed"
+      },
+      {
+        "ref": "plans/M08",
+        "overview": "hold -> executed"
+      },
+      {
+        "ref": "plans/M09",
+        "overview": "Lay off 1 full-time-equivalent employee, reducing headcount from 25 to 24 as a measured labour-cost  -> executed"
+      },
+      {
+        "ref": "plans/M10",
+        "overview": "Raise the average check from $16.50 to $17 by adjusting prices on the existing menu. Lay off 2 full- -> executed"
+      },
+      {
+        "ref": "plans/M11",
+        "overview": "hold -> executed"
+      },
+      {
+        "ref": "plans/M12",
+        "overview": "Lay off 2 full-time-equivalent employees, reducing headcount from 22 to 20 to match weaker expected  -> executed"
+      }
+    ],
+    "ledger": [
+      {
+        "ref": "ledger/D01-2",
+        "overview": "quality_investment: spent 30,000 on quality; quality 1.25 -> 1.2816 [provisional]"
+      },
+      {
+        "ref": "ledger/D10-1",
+        "overview": "average_check: average check 16.5 -> 17.0 [kept]"
+      },
+      {
+        "ref": "ledger/D10-2",
+        "overview": "staffing: staff 24 -> 22 people [kept]"
+      },
+      {
+        "ref": "ledger/D12-1",
+        "overview": "staffing: staff 22 -> 20 people [provisional]"
+      }
+    ]
+  },
+  "system_sync": {
+    "note": "written by the area's bookkeeper from the official records; you cannot change it; your own books by daypart are in 'operations'",
+    "official_state": {
+      "month_being_planned": 13,
+      "status": "open",
+      "average_check": 17.0,
+      "employees": 20,
+      "opening_window": "10:00-02:00 (past midnight)",
+      "quality": 1.2816,
+      "reputation": 1.0,
+      "cash": 1204100.88
+    },
+    "competitors_now": [
+      {
+        "id": "MCD-1",
+        "name": "McDonald's (1916 M St NW)",
+        "neighbourhood": "East",
+        "status": "open",
+        "opening_window": "06:00-00:00 (past midnight)",
+        "average_check": 11.0,
+        "employees": 13,
+        "last_action": "McDonald’s reduces staffing to 13 while retaining its $11 average check and daily 06:00–24:00 service without new spending. [price -> 11.0, staff -1]"
+      },
+      {
+        "id": "MCD-2",
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "neighbourhood": "South",
+        "status": "open",
+        "opening_window": "10:00-23:00",
+        "average_check": 15.0,
+        "employees": 15,
+        "last_action": "Chipotle reduces staffing to 15 while retaining its $15 average check, existing equipment and daily 10:00–23:00 service. [price -> 15.0, staff -1]"
+      },
+      {
+        "id": "MCD-4",
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 14.0,
+        "employees": 14,
+        "last_action": "CAVA reduces staffing to 14 while retaining its $14 average check, installed equipment and daily 10:00–24:00 service. [price -> 14.0, staff -2]"
+      },
+      {
+        "id": "MCD-5",
+        "name": "Domino's Pizza (2029 K St NW)",
+        "neighbourhood": "West",
+        "status": "open",
+        "opening_window": "10:00-22:00",
+        "average_check": 23.5,
+        "employees": 8,
+        "last_action": "Domino’s shortens daily service to 10:00–22:00 while retaining its $23.50 average check, eight employees and existing dispatch cabinet. [price -> 23.5, hours -1, open 10-22]"
+      }
+    ],
+    "decision_ledger": {
+      "note": "every change the area carried out for you is recorded here with the reason and expected effect you gave; an entry comes up for review 2 months after the change, in your month-end review, where you keep it, drop it or ask for more data; dropping an entry changes nothing by itself",
+      "active": [
+        {
+          "id": "D01-2",
+          "month": 1,
+          "kind": "quality_investment",
+          "what": "spent 30,000 on quality; quality 1.25 -> 1.2816",
+          "reason": "Reference books estimate 17,334 meals, 85% capacity use and $69,927 profit. Preserve the premium check and profitable opening window. Add modest staffing headroom for campaign-driven demand while avoiding aggressive expansion during January's cold and travel disruption. Invest in lasting quality and local awareness rather than a discount war.",
+          "expected": "Target quality near 1.282 and monthly capacity near 22,200 meals. Increase local evening and weekend visits while protecting service and reputation. Aim to remain profitable after the $40,000 investment and campaign.",
+          "status": "provisional",
+          "review_month": 13,
+          "verdicts": [
+            {
+              "month": 3,
+              "verdict": "need_more_data",
+              "evidence": "The $30,000 equipment investment raised quality from 1.25 to 1.2816 in M1; quality remained 1.2816 through M3 without additional investment. That establishes a durable quality gain, not financial payback. M1 net profit was $10,644.72 after $40,000 combined equipment/advertising spending; M3 net profit of $71,308.19 does not isolate the equipment's incremental contribution. Defer the return verdict; do not infer that another purchase is warranted.",
+              "books": "books/M03"
+            },
+            {
+              "month": 4,
+              "verdict": "need_more_data",
+              "evidence": "The $30,000 M1 investment raised quality from 1.25 to 1.2816; quality remained 1.2816 through M4 with no further investment. This confirms persistence, not financial payback. M4 net profit of $71,815.63 under a changed price and staffing level does not isolate the equipment's incremental earnings.",
+              "books": "books/M04"
+            },
+            {
+              "month": 5,
+              "verdict": "need_more_data",
+              "evidence": "The $30,000 M1 investment raised quality from 1.25 to 1.2816; M5 quality remained 1.2816 with $0 additional investment. This confirms persistence, not financial payback. M5 net profit of $63,838.83, versus $71,815.63 in M4, does not identify the equipment's incremental earnings.",
+              "books": "books/M05"
+            },
+            {
+              "month": 6,
+              "verdict": "need_more_data",
+              "evidence": "M1's $30,000 investment raised quality from 1.25 to 1.2816; M6 quality remains 1.2816 with $0 additional investment. The gain persists, but M6 net profit of $75,675.58 under a changed price does not isolate equipment earnings or establish payback.",
+              "books": "books/M06"
+            },
+            {
+              "month": 7,
+              "verdict": "need_more_data",
+              "evidence": "M1's $30,000 equipment investment raised quality from 1.25 to 1.2816. M7 quality remains 1.2816 with $0 additional investment, confirming persistence. M7 net profit of $70,183.47 versus M6's $75,675.58, with price and wage costs changing, does not isolate equipment earnings or establish payback.",
+              "books": "books/M07"
+            },
+            {
+              "month": 8,
+              "verdict": "need_more_data",
+              "evidence": "M1's $30,000 equipment investment raised quality from 1.25 to 1.2816. M8 quality remains 1.2816 with $0 additional investment and reputation 1.0. This confirms persistence, but M8 net profit of $65,686.29 versus M7's $70,183.47 does not isolate equipment earnings or establish payback.",
+              "books": "books/M08"
+            },
+            {
+              "month": 9,
+              "verdict": "need_more_data",
+              "evidence": "The $30,000 M1 equipment investment raised quality from 1.25 to 1.2816. M9 quality remains 1.2816 with $0 additional investment and reputation 1.0, confirming persistence. Net profit of $66,948.34, versus $65,686.29 in M8, includes a staffing reduction and does not isolate equipment earnings or establish payback.",
+              "books": "books/M09"
+            },
+            {
+              "month": 10,
+              "verdict": "need_more_data",
+              "evidence": "M1's $30,000 investment raised quality from 1.25 to 1.2816; M10 quality remains 1.2816 with $0 additional investment and reputation 1.0. The quality gain persists, but net profit of $44,970.38 versus M9's $66,948.34, alongside price $16.50→$17 and staffing 24→22, does not isolate equipment earnings or establish payback.",
+              "books": "books/M10"
+            },
+            {
+              "month": 11,
+              "verdict": "need_more_data",
+              "evidence": "M1's $30,000 investment raised quality from 1.25 to 1.2816; M11 quality remains 1.2816 with $0 additional investment and reputation 1.0. The quality gain persists. Net profit rose from $44,970.38 in M10 to $54,690.53 in M11 with price, staffing and hours unchanged, but these books do not isolate equipment earnings or establish payback.",
+              "books": "books/M11"
+            },
+            {
+              "month": 12,
+              "verdict": "need_more_data",
+              "evidence": "M1's $30,000 investment raised quality 1.25→1.2816. M12 quality remains 1.2816 with $0 additional investment and reputation 1.0, confirming persistence. Net profit of $52,027.60 versus M11's $54,690.53, alongside a staffing change, does not isolate equipment earnings or establish payback.",
+              "books": "books/M12"
+            }
+          ]
+        },
+        {
+          "id": "D12-1",
+          "month": 12,
+          "kind": "staffing",
+          "what": "staff 22 -> 20 people",
+          "reason": "November payroll was $93,475, with 92.4% aggregate load and 136 lunch turnaways. Cold weather, campus departures and weaker downtown traffic support a two-person reduction, although peak-hour losses remain a risk. Retain $17 rather than repeat the weak $16.50 discount test. Keep late hours, which contributed $1,839 before occupancy costs.",
+          "expected": "Save approximately $8,400 in monthly payroll at unchanged wage rates, partly offset by peak-hour lost sales. Protect profitability during softer demand while retaining late-night service. Monitor turnaways and reputation before further cuts.",
+          "status": "provisional",
+          "review_month": 14
+        }
+      ],
+      "due_for_review_this_month": [
+        "D01-2"
+      ],
+      "plan_parts_not_carried_out_last_month": [],
+      "closed_last_month": [
+        {
+          "id": "D10-1",
+          "month": 10,
+          "kind": "average_check",
+          "what": "average check 16.5 -> 17.0",
+          "reason": "The shutdown threatens office and visitor spending; Golden Triangle and Farragut Square supplied 53% of September revenue. Reduce staffing cautiously to match weaker expected demand. Restore $17 because the $16.50 test delivered little additional volume and weaker margins, although comparisons are confounded. Retain late hours: midnight–02:00 contributed $2,440 before occupancy costs.",
+          "expected": "Reduce monthly payroll by approximately $8,400 at unchanged wage rates. The higher check improves contribution per meal, but visits may fall. Protect profitability during weaker demand while monitoring hourly turnaways and reputation.",
+          "status": "kept",
+          "review_month": 12,
+          "verdicts": [
+            {
+              "month": 12,
+              "verdict": "keep",
+              "evidence": "M6→M7's $17→$16.50 test, with 25 staff and unchanged hours, increased meals only 1.7% (21,442.66→21,802.65). Revenue fell $364,525.28→$359,743.69; revenue less variable costs fell $213,808.66→$211,004.07. M12 at $17 earned $52,027.60 with reputation 1.0. Retain $17 rather than repeat the weak discount; changing demand and M10's simultaneous staffing cut prevent measuring the increase's isolated benefit.",
+              "books": "books/M12"
+            }
+          ]
+        },
+        {
+          "id": "D10-2",
+          "month": 10,
+          "kind": "staffing",
+          "what": "staff 24 -> 22 people",
+          "reason": "The shutdown threatens office and visitor spending; Golden Triangle and Farragut Square supplied 53% of September revenue. Reduce staffing cautiously to match weaker expected demand. Restore $17 because the $16.50 test delivered little additional volume and weaker margins, although comparisons are confounded. Retain late hours: midnight–02:00 contributed $2,440 before occupancy costs.",
+          "expected": "Reduce monthly payroll by approximately $8,400 at unchanged wage rates. The higher check improves contribution per meal, but visits may fall. Protect profitability during weaker demand while monitoring hourly turnaways and reputation.",
+          "status": "kept",
+          "review_month": 12,
+          "verdicts": [
+            {
+              "month": 12,
+              "verdict": "keep",
+              "evidence": "Payroll fell from about $101,861 at 24 staff in M9 to $93,475 at 22 in M10–11, saving about $8,386 monthly. M11 at 22 staff earned $54,690.53, with 92.41% load, 135.78 meals turned away and reputation 1.0. This supports retaining the earlier reduction, not unrestricted cuts. M12's separate reduction to 20 raised load to 96.28% and turnaways to 291.74 despite lower demand; that cut warrants separate review.",
+              "books": "books/M12"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

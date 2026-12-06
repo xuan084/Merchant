@@ -1,0 +1,745 @@
+month,entity,field,unit,before,delta,after,sources
+1,MCD-1,employees,people,8,0,8,
+1,MCD-1,opening_hours,hours/day,12,-2,10,kind=plan; text=Shorten daily opening hours by 2; approved_by=environment; effect=hours_delta -2
+1,MCD-1,open_from,hour,10,0,10,kind=plan; text=Shorten daily opening hours by 2; approved_by=environment; effect=open 10-20
+1,MCD-1,price,money/meal,13.0,0.0,13.0,
+1,MCD-1,quality,index,1.05,0.0,1.05,
+1,MCD-1,reputation,index,1.0,0.0,1.0,
+1,MCD-1,service_capacity,meals/month,2640.0,-421.36,2218.64,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-1,cash,money,70000.0,4427.71,74427.71,kind=engine; item=operating_profit; amount=4427.71
+1,MCD-2,employees,people,7,0,7,
+1,MCD-2,opening_hours,hours/day,12,-2,10,kind=plan; text=Shorten daily opening hours by 2; approved_by=environment; effect=hours_delta -2
+1,MCD-2,open_from,hour,10,0,10,kind=plan; text=Shorten daily opening hours by 2; approved_by=environment; effect=open 10-20
+1,MCD-2,price,money/meal,11.0,0.0,11.0,
+1,MCD-2,quality,index,0.9,0.0,0.9,
+1,MCD-2,reputation,index,1.0,-0.0041,0.9959,"kind=engine; rule=service load 1.05: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-2,service_capacity,meals/month,2537.5,-405.0,2132.5,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-2,cash,money,45000.0,4351.82,49351.82,kind=engine; item=operating_profit; amount=4351.82
+1,MCD-3,employees,people,7,0,7,
+1,MCD-3,opening_hours,hours/day,12,-2,10,kind=plan; text=Shorten daily opening hours by 2; approved_by=environment; effect=hours_delta -2
+1,MCD-3,open_from,hour,10,0,10,kind=plan; text=Shorten daily opening hours by 2; approved_by=environment; effect=open 10-20
+1,MCD-3,price,money/meal,16.0,0.0,16.0,
+1,MCD-3,quality,index,1.25,0.0,1.25,
+1,MCD-3,reputation,index,1.05,-0.0125,1.0375,"kind=engine; rule=service load 0.83: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-3,service_capacity,meals/month,1925.0,-307.24,1617.76,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-3,cash,money,55000.0,1838.61,56838.61,kind=engine; item=operating_profit; amount=1838.61
+1,MCD-4,employees,people,6,0,6,
+1,MCD-4,opening_hours,hours/day,12,-2,10,kind=plan; text=Shorten daily opening hours by 2; approved_by=environment; effect=hours_delta -2
+1,MCD-4,open_from,hour,10,0,10,kind=plan; text=Shorten daily opening hours by 2; approved_by=environment; effect=open 10-20
+1,MCD-4,price,money/meal,12.5,0.0,12.5,
+1,MCD-4,quality,index,0.98,0.0,0.98,
+1,MCD-4,reputation,index,1.0,0.0,1.0,
+1,MCD-4,service_capacity,meals/month,2400.0,-383.05,2016.95,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-4,cash,money,50000.0,4908.44,54908.44,kind=engine; item=operating_profit; amount=4908.44
+1,MCD-5,employees,people,6,0,6,
+1,MCD-5,opening_hours,hours/day,12,-2,10,kind=plan; text=Shorten daily opening hours by 2; approved_by=environment; effect=hours_delta -2
+1,MCD-5,open_from,hour,10,0,10,kind=plan; text=Shorten daily opening hours by 2; approved_by=environment; effect=open 10-20
+1,MCD-5,price,money/meal,12.5,0.0,12.5,
+1,MCD-5,quality,index,1.05,0.0,1.05,
+1,MCD-5,reputation,index,1.0,-0.0061,0.9939,"kind=engine; rule=service load 1.08: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-5,service_capacity,meals/month,1980.0,-316.02,1663.98,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-5,cash,money,30000.0,3259.97,33259.97,kind=engine; item=operating_profit; amount=3259.97
+1,town,economic_index,index,1.0,0.0,1.0,
+1,town,customer_equivalents,customer-equivalents,4124.0,-1.0,4123.0,
+1,North,population,people,900,0,900,
+1,North,potential_customers,people,855,0,855,
+1,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+1,North,district_index,index,1.0,0.0,1.0,
+1,East,population,people,1050,1,1051,kind=engine; rule=baseline births and deaths
+1,East,potential_customers,people,997,0,997,
+1,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+1,East,district_index,index,1.0,0.0,1.0,
+1,South,population,people,850,0,850,
+1,South,potential_customers,people,807,0,807,
+1,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+1,South,district_index,index,1.0,0.0,1.0,
+1,West,population,people,950,0,950,
+1,West,potential_customers,people,902,0,902,
+1,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+1,West,district_index,index,1.0,0.0,1.0,
+1,Central,population,people,1250,1,1251,kind=engine; rule=baseline births and deaths
+1,Central,potential_customers,people,1187,1,1188,
+1,Central,customer_equivalents,customer-equivalents,1031.0,0.5,1031.5,
+1,Central,district_index,index,1.0,0.0,1.0,
+2,MCD-1,employees,people,8,0,8,
+2,MCD-1,opening_hours,hours/day,10,0,10,
+2,MCD-1,open_from,hour,10,0,10,
+2,MCD-1,price,money/meal,13.0,0.0,13.0,
+2,MCD-1,quality,index,1.05,0.0165,1.0665,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+2,MCD-1,reputation,index,1.0,0.0,1.0,
+2,MCD-1,service_capacity,meals/month,2218.64,0.0,2218.64,
+2,MCD-1,cash,money,74427.71,3632.07,78059.78,kind=engine; item=operating_profit; amount=4632.07 | kind=plan; item=investment; amount=-1000.0
+2,MCD-2,employees,people,7,1,8,kind=plan; text=Hire 1 employee; approved_by=environment; effect=employees_delta +1
+2,MCD-2,opening_hours,hours/day,10,0,10,
+2,MCD-2,open_from,hour,10,0,10,
+2,MCD-2,price,money/meal,11.0,0.0,11.0,
+2,MCD-2,quality,index,0.9,0.0,0.9,
+2,MCD-2,reputation,index,0.9959,0.001,0.9969,"kind=engine; rule=service load 0.92: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-2,service_capacity,meals/month,2132.5,304.64,2437.14,kind=derived; from=staff on duty by hour x meals per staffed hour
+2,MCD-2,cash,money,49351.82,3768.19,53120.01,kind=engine; item=operating_profit; amount=3768.19
+2,MCD-3,employees,people,7,0,7,
+2,MCD-3,opening_hours,hours/day,10,0,10,
+2,MCD-3,open_from,hour,10,0,10,
+2,MCD-3,price,money/meal,16.0,0.0,16.0,
+2,MCD-3,quality,index,1.25,0.0,1.25,
+2,MCD-3,reputation,index,1.0375,-0.0094,1.0281,"kind=engine; rule=service load 0.82: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+2,MCD-3,cash,money,56838.61,1711.25,58549.86,kind=engine; item=operating_profit; amount=1711.25
+2,MCD-4,employees,people,6,0,6,
+2,MCD-4,opening_hours,hours/day,10,0,10,
+2,MCD-4,open_from,hour,10,0,10,
+2,MCD-4,price,money/meal,12.5,0.0,12.5,
+2,MCD-4,quality,index,0.98,0.0,0.98,
+2,MCD-4,reputation,index,1.0,0.0,1.0,
+2,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+2,MCD-4,cash,money,54908.44,4922.62,59831.06,kind=engine; item=operating_profit; amount=4922.62
+2,MCD-5,employees,people,6,1,7,kind=plan; text=Hire 1 employee; approved_by=environment; effect=employees_delta +1
+2,MCD-5,opening_hours,hours/day,10,0,10,
+2,MCD-5,open_from,hour,10,0,10,
+2,MCD-5,price,money/meal,12.5,0.0,12.5,
+2,MCD-5,quality,index,1.05,0.0,1.05,
+2,MCD-5,reputation,index,0.9939,0.0015,0.9954,"kind=engine; rule=service load 0.92: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-5,service_capacity,meals/month,1663.98,277.33,1941.31,kind=derived; from=staff on duty by hour x meals per staffed hour
+2,MCD-5,cash,money,33259.97,2721.31,35981.28,kind=engine; item=operating_profit; amount=2721.31
+2,town,economic_index,index,1.0,0.0,1.0,
+2,town,customer_equivalents,customer-equivalents,4123.0,0.0,4123.0,
+2,North,population,people,900,0,900,kind=engine; rule=baseline births and deaths
+2,North,potential_customers,people,855,0,855,
+2,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+2,North,district_index,index,1.0,0.0,1.0,
+2,East,population,people,1051,0,1051,kind=engine; rule=baseline births and deaths
+2,East,potential_customers,people,997,0,997,
+2,East,customer_equivalents,customer-equivalents,865.5,0.0,865.5,
+2,East,district_index,index,1.0,0.0,1.0,
+2,South,population,people,850,0,850,kind=engine; rule=baseline births and deaths
+2,South,potential_customers,people,807,0,807,
+2,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+2,South,district_index,index,1.0,0.0,1.0,
+2,West,population,people,950,0,950,kind=engine; rule=baseline births and deaths
+2,West,potential_customers,people,902,0,902,
+2,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+2,West,district_index,index,1.0,0.0,1.0,
+2,Central,population,people,1251,0,1251,kind=engine; rule=baseline births and deaths
+2,Central,potential_customers,people,1188,0,1188,
+2,Central,customer_equivalents,customer-equivalents,1031.5,0.0,1031.5,
+2,Central,district_index,index,1.0,0.0,1.0,
+3,MCD-1,employees,people,8,0,8,
+3,MCD-1,opening_hours,hours/day,10,0,10,
+3,MCD-1,open_from,hour,10,0,10,
+3,MCD-1,price,money/meal,13.0,0.0,13.0,
+3,MCD-1,quality,index,1.0665,0.0165,1.083,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+3,MCD-1,reputation,index,1.0,0.0,1.0,
+3,MCD-1,service_capacity,meals/month,2218.64,0.0,2218.64,
+3,MCD-1,cash,money,78059.78,3809.84,81869.62,kind=engine; item=operating_profit; amount=4809.84 | kind=plan; item=investment; amount=-1000.0
+3,MCD-2,employees,people,8,0,8,
+3,MCD-2,opening_hours,hours/day,10,0,10,
+3,MCD-2,open_from,hour,10,0,10,
+3,MCD-2,price,money/meal,11.0,0.0,11.0,
+3,MCD-2,quality,index,0.9,0.0,0.9,
+3,MCD-2,reputation,index,0.9969,0.0008,0.9977,"kind=engine; rule=service load 0.92: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-2,service_capacity,meals/month,2437.14,0.0,2437.14,
+3,MCD-2,cash,money,53120.01,3764.17,56884.18,kind=engine; item=operating_profit; amount=3764.17
+3,MCD-3,employees,people,7,0,7,
+3,MCD-3,opening_hours,hours/day,10,0,10,
+3,MCD-3,open_from,hour,10,0,10,
+3,MCD-3,price,money/meal,16.0,0.0,16.0,
+3,MCD-3,quality,index,1.25,0.0,1.25,
+3,MCD-3,reputation,index,1.0281,-0.007,1.0211,"kind=engine; rule=service load 0.82: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+3,MCD-3,cash,money,58549.86,1598.98,60148.84,kind=engine; item=operating_profit; amount=1598.98
+3,MCD-4,employees,people,6,0,6,
+3,MCD-4,opening_hours,hours/day,10,0,10,
+3,MCD-4,open_from,hour,10,0,10,
+3,MCD-4,price,money/meal,12.5,0.0,12.5,
+3,MCD-4,quality,index,0.98,0.0,0.98,
+3,MCD-4,reputation,index,1.0,0.0,1.0,
+3,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+3,MCD-4,cash,money,59831.06,4911.53,64742.59,kind=engine; item=operating_profit; amount=4911.53
+3,MCD-5,employees,people,7,0,7,
+3,MCD-5,opening_hours,hours/day,10,0,10,
+3,MCD-5,open_from,hour,10,0,10,
+3,MCD-5,price,money/meal,12.5,0.0,12.5,
+3,MCD-5,quality,index,1.05,0.0,1.05,
+3,MCD-5,reputation,index,0.9954,0.0011,0.9965,"kind=engine; rule=service load 0.92: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-5,service_capacity,meals/month,1941.31,0.0,1941.31,
+3,MCD-5,cash,money,35981.28,2714.36,38695.64,kind=engine; item=operating_profit; amount=2714.36
+3,town,economic_index,index,1.0,0.0,1.0,
+3,town,customer_equivalents,customer-equivalents,4123.0,1.5,4124.5,
+3,North,population,people,900,1,901,kind=engine; rule=baseline births and deaths
+3,North,potential_customers,people,855,1,856,
+3,North,customer_equivalents,customer-equivalents,742.0,0.5,742.5,
+3,North,district_index,index,1.0,0.0,1.0,
+3,East,population,people,1051,1,1052,kind=engine; rule=baseline births and deaths
+3,East,potential_customers,people,997,1,998,
+3,East,customer_equivalents,customer-equivalents,865.5,0.5,866.0,
+3,East,district_index,index,1.0,0.0,1.0,
+3,South,population,people,850,1,851,kind=engine; rule=baseline births and deaths
+3,South,potential_customers,people,807,1,808,
+3,South,customer_equivalents,customer-equivalents,701.0,0.5,701.5,
+3,South,district_index,index,1.0,0.0,1.0,
+3,West,population,people,950,1,951,kind=engine; rule=baseline births and deaths
+3,West,potential_customers,people,902,1,903,
+3,West,customer_equivalents,customer-equivalents,783.0,0.5,783.5,
+3,West,district_index,index,1.0,0.0,1.0,
+3,Central,population,people,1251,0,1251,kind=engine; rule=baseline births and deaths
+3,Central,potential_customers,people,1188,0,1188,
+3,Central,customer_equivalents,customer-equivalents,1031.5,-0.5,1031.0,
+3,Central,district_index,index,1.0,0.0,1.0,
+4,MCD-1,employees,people,8,1,9,kind=plan; text=Hire 1 employee; approved_by=environment; effect=employees_delta +1
+4,MCD-1,opening_hours,hours/day,10,0,10,
+4,MCD-1,open_from,hour,10,0,10,
+4,MCD-1,price,money/meal,13.0,0.0,13.0,
+4,MCD-1,quality,index,1.083,0.0,1.083,
+4,MCD-1,reputation,index,1.0,0.0,1.0,
+4,MCD-1,service_capacity,meals/month,2218.64,277.33,2495.97,kind=derived; from=staff on duty by hour x meals per staffed hour
+4,MCD-1,cash,money,81869.62,3836.21,85705.83,kind=engine; item=operating_profit; amount=3836.21
+4,MCD-2,employees,people,8,0,8,
+4,MCD-2,opening_hours,hours/day,10,0,10,
+4,MCD-2,open_from,hour,10,0,10,
+4,MCD-2,price,money/meal,11.0,0.0,11.0,
+4,MCD-2,quality,index,0.9,0.0,0.9,
+4,MCD-2,reputation,index,0.9977,0.0006,0.9983,"kind=engine; rule=service load 0.92: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-2,service_capacity,meals/month,2437.14,0.0,2437.14,
+4,MCD-2,cash,money,56884.18,3733.66,60617.84,kind=engine; item=operating_profit; amount=3733.66
+4,MCD-3,employees,people,7,0,7,
+4,MCD-3,opening_hours,hours/day,10,0,10,
+4,MCD-3,open_from,hour,10,0,10,
+4,MCD-3,price,money/meal,16.0,0.0,16.0,
+4,MCD-3,quality,index,1.25,0.0165,1.2665,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+4,MCD-3,reputation,index,1.0211,-0.0053,1.0158,"kind=engine; rule=service load 0.82: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+4,MCD-3,cash,money,60148.84,620.27,60769.11,kind=engine; item=operating_profit; amount=1620.27 | kind=plan; item=investment; amount=-1000.0
+4,MCD-4,employees,people,6,0,6,
+4,MCD-4,opening_hours,hours/day,10,0,10,
+4,MCD-4,open_from,hour,10,0,10,
+4,MCD-4,price,money/meal,12.5,0.0,12.5,
+4,MCD-4,quality,index,0.98,0.0165,0.9965,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+4,MCD-4,reputation,index,1.0,0.0,1.0,
+4,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+4,MCD-4,cash,money,64742.59,4078.58,68821.17,kind=engine; item=operating_profit; amount=5078.58 | kind=plan; item=investment; amount=-1000.0
+4,MCD-5,employees,people,7,0,7,
+4,MCD-5,opening_hours,hours/day,10,0,10,
+4,MCD-5,open_from,hour,10,0,10,
+4,MCD-5,price,money/meal,12.5,0.0,12.5,
+4,MCD-5,quality,index,1.05,0.0,1.05,
+4,MCD-5,reputation,index,0.9965,0.0009,0.9974,"kind=engine; rule=service load 0.92: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-5,service_capacity,meals/month,1941.31,0.0,1941.31,
+4,MCD-5,cash,money,38695.64,2687.45,41383.09,kind=engine; item=operating_profit; amount=2687.45
+4,town,economic_index,index,1.0,0.0,1.0,
+4,town,customer_equivalents,customer-equivalents,4124.5,-1.0,4123.5,
+4,North,population,people,901,0,901,kind=engine; rule=baseline births and deaths
+4,North,potential_customers,people,856,0,856,
+4,North,customer_equivalents,customer-equivalents,742.5,0.0,742.5,
+4,North,district_index,index,1.0,0.0,1.0,
+4,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+4,East,potential_customers,people,998,0,998,
+4,East,customer_equivalents,customer-equivalents,866.0,0.0,866.0,
+4,East,district_index,index,1.0,0.0,1.0,
+4,South,population,people,851,0,851,kind=engine; rule=baseline births and deaths
+4,South,potential_customers,people,808,-1,807,
+4,South,customer_equivalents,customer-equivalents,701.5,-1.0,700.5,
+4,South,district_index,index,1.0,0.0,1.0,
+4,West,population,people,951,0,951,kind=engine; rule=baseline births and deaths
+4,West,potential_customers,people,903,0,903,
+4,West,customer_equivalents,customer-equivalents,783.5,0.0,783.5,
+4,West,district_index,index,1.0,0.0,1.0,
+4,Central,population,people,1251,1,1252,kind=engine; rule=baseline births and deaths
+4,Central,potential_customers,people,1188,0,1188,
+4,Central,customer_equivalents,customer-equivalents,1031.0,0.0,1031.0,
+4,Central,district_index,index,1.0,0.0,1.0,
+5,MCD-1,employees,people,9,0,9,
+5,MCD-1,opening_hours,hours/day,10,0,10,
+5,MCD-1,open_from,hour,10,0,10,
+5,MCD-1,price,money/meal,13.0,0.0,13.0,
+5,MCD-1,quality,index,1.083,0.0165,1.0995,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+5,MCD-1,reputation,index,1.0,0.0,1.0,
+5,MCD-1,service_capacity,meals/month,2495.97,0.0,2495.97,
+5,MCD-1,cash,money,85705.83,2929.75,88635.58,kind=engine; item=operating_profit; amount=3929.75 | kind=plan; item=investment; amount=-1000.0
+5,MCD-2,employees,people,8,0,8,
+5,MCD-2,opening_hours,hours/day,10,0,10,
+5,MCD-2,open_from,hour,10,0,10,
+5,MCD-2,price,money/meal,11.0,0.0,11.0,
+5,MCD-2,quality,index,0.9,0.0165,0.9165,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+5,MCD-2,reputation,index,0.9983,0.0004,0.9987,"kind=engine; rule=service load 0.92: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-2,service_capacity,meals/month,2437.14,0.0,2437.14,
+5,MCD-2,cash,money,60617.84,2843.17,63461.01,kind=engine; item=operating_profit; amount=3843.17 | kind=plan; item=investment; amount=-1000.0
+5,MCD-3,employees,people,7,0,7,
+5,MCD-3,opening_hours,hours/day,10,0,10,
+5,MCD-3,open_from,hour,10,0,10,
+5,MCD-3,price,money/meal,16.0,0.0,16.0,
+5,MCD-3,quality,index,1.2665,0.0165,1.283,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+5,MCD-3,reputation,index,1.0158,-0.004,1.0118,"kind=engine; rule=service load 0.82: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+5,MCD-3,cash,money,60769.11,603.66,61372.77,kind=engine; item=operating_profit; amount=1603.66 | kind=plan; item=investment; amount=-1000.0
+5,MCD-4,employees,people,6,0,6,
+5,MCD-4,opening_hours,hours/day,10,0,10,
+5,MCD-4,open_from,hour,10,0,10,
+5,MCD-4,price,money/meal,12.5,0.0,12.5,
+5,MCD-4,quality,index,0.9965,0.0165,1.013,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+5,MCD-4,reputation,index,1.0,0.0,1.0,
+5,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+5,MCD-4,cash,money,68821.17,4184.59,73005.76,kind=engine; item=operating_profit; amount=5184.59 | kind=plan; item=investment; amount=-1000.0
+5,MCD-5,employees,people,7,0,7,
+5,MCD-5,opening_hours,hours/day,10,0,10,
+5,MCD-5,open_from,hour,10,0,10,
+5,MCD-5,price,money/meal,12.5,0.0,12.5,
+5,MCD-5,quality,index,1.05,0.0,1.05,
+5,MCD-5,reputation,index,0.9974,0.0006,0.998,"kind=engine; rule=service load 0.91: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-5,service_capacity,meals/month,1941.31,0.0,1941.31,
+5,MCD-5,cash,money,41383.09,2592.67,43975.76,kind=engine; item=operating_profit; amount=2592.67
+5,town,economic_index,index,1.0,0.0,1.0,
+5,town,customer_equivalents,customer-equivalents,4123.5,-0.5,4123.0,
+5,North,population,people,901,1,902,kind=engine; rule=baseline births and deaths
+5,North,potential_customers,people,856,0,856,
+5,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+5,North,district_index,index,1.0,0.0,1.0,
+5,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+5,East,potential_customers,people,998,0,998,
+5,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+5,East,district_index,index,1.0,0.0,1.0,
+5,South,population,people,851,1,852,kind=engine; rule=baseline births and deaths
+5,South,potential_customers,people,807,1,808,
+5,South,customer_equivalents,customer-equivalents,700.5,0.5,701.0,
+5,South,district_index,index,1.0,0.0,1.0,
+5,West,population,people,951,1,952,kind=engine; rule=baseline births and deaths
+5,West,potential_customers,people,903,1,904,
+5,West,customer_equivalents,customer-equivalents,783.5,0.0,783.5,
+5,West,district_index,index,1.0,0.0,1.0,
+5,Central,population,people,1252,1,1253,kind=engine; rule=baseline births and deaths
+5,Central,potential_customers,people,1188,1,1189,
+5,Central,customer_equivalents,customer-equivalents,1031.0,0.0,1031.0,
+5,Central,district_index,index,1.0,0.0,1.0,
+6,MCD-1,employees,people,9,0,9,
+6,MCD-1,opening_hours,hours/day,10,0,10,
+6,MCD-1,open_from,hour,10,0,10,
+6,MCD-1,price,money/meal,13.0,0.0,13.0,
+6,MCD-1,quality,index,1.0995,0.0165,1.116,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+6,MCD-1,reputation,index,1.0,0.0,1.0,
+6,MCD-1,service_capacity,meals/month,2495.97,0.0,2495.97,
+6,MCD-1,cash,money,88635.58,3022.62,91658.2,kind=engine; item=operating_profit; amount=4022.62 | kind=plan; item=investment; amount=-1000.0
+6,MCD-2,employees,people,8,0,8,
+6,MCD-2,opening_hours,hours/day,10,0,10,
+6,MCD-2,open_from,hour,10,0,10,
+6,MCD-2,price,money/meal,11.0,0.0,11.0,
+6,MCD-2,quality,index,0.9165,0.0165,0.933,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+6,MCD-2,reputation,index,0.9987,0.0003,0.999,"kind=engine; rule=service load 0.93: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-2,service_capacity,meals/month,2437.14,0.0,2437.14,
+6,MCD-2,cash,money,63461.01,2951.09,66412.1,kind=engine; item=operating_profit; amount=3951.09 | kind=plan; item=investment; amount=-1000.0
+6,MCD-3,employees,people,7,0,7,
+6,MCD-3,opening_hours,hours/day,10,0,10,
+6,MCD-3,open_from,hour,10,0,10,
+6,MCD-3,price,money/meal,16.0,0.0,16.0,
+6,MCD-3,quality,index,1.283,0.0165,1.2995,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+6,MCD-3,reputation,index,1.0118,-0.0029,1.0089,"kind=engine; rule=service load 0.82: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+6,MCD-3,cash,money,61372.77,596.52,61969.29,kind=engine; item=operating_profit; amount=1596.52 | kind=plan; item=investment; amount=-1000.0
+6,MCD-4,employees,people,6,0,6,
+6,MCD-4,opening_hours,hours/day,10,0,10,
+6,MCD-4,open_from,hour,10,0,10,
+6,MCD-4,price,money/meal,12.5,0.0,12.5,
+6,MCD-4,quality,index,1.013,0.0165,1.0295,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+6,MCD-4,reputation,index,1.0,0.0,1.0,
+6,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+6,MCD-4,cash,money,73005.76,4280.87,77286.63,kind=engine; item=operating_profit; amount=5280.87 | kind=plan; item=investment; amount=-1000.0
+6,MCD-5,employees,people,7,0,7,
+6,MCD-5,opening_hours,hours/day,10,0,10,
+6,MCD-5,open_from,hour,10,0,10,
+6,MCD-5,price,money/meal,12.5,0.0,12.5,
+6,MCD-5,quality,index,1.05,0.0,1.05,
+6,MCD-5,reputation,index,0.998,0.0005,0.9985,"kind=engine; rule=service load 0.90: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-5,service_capacity,meals/month,1941.31,0.0,1941.31,
+6,MCD-5,cash,money,43975.76,2485.53,46461.29,kind=engine; item=operating_profit; amount=2485.53
+6,town,economic_index,index,1.0,0.0,1.0,
+6,town,customer_equivalents,customer-equivalents,4123.0,-1.0,4122.0,
+6,North,population,people,902,0,902,kind=engine; rule=baseline births and deaths
+6,North,potential_customers,people,856,0,856,
+6,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+6,North,district_index,index,1.0,0.0,1.0,
+6,East,population,people,1052,1,1053,kind=engine; rule=baseline births and deaths
+6,East,potential_customers,people,998,1,999,
+6,East,customer_equivalents,customer-equivalents,865.5,0.5,866.0,
+6,East,district_index,index,1.0,0.0,1.0,
+6,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+6,South,potential_customers,people,808,0,808,
+6,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+6,South,district_index,index,1.0,0.0,1.0,
+6,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+6,West,potential_customers,people,904,-1,903,
+6,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+6,West,district_index,index,1.0,0.0,1.0,
+6,Central,population,people,1253,-1,1252,kind=engine; rule=baseline births and deaths
+6,Central,potential_customers,people,1189,-1,1188,
+6,Central,customer_equivalents,customer-equivalents,1031.0,-1.0,1030.0,
+6,Central,district_index,index,1.0,0.0,1.0,
+7,MCD-1,employees,people,9,0,9,
+7,MCD-1,opening_hours,hours/day,10,0,10,
+7,MCD-1,open_from,hour,10,0,10,
+7,MCD-1,price,money/meal,13.0,0.0,13.0,
+7,MCD-1,quality,index,1.116,0.0165,1.1325,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+7,MCD-1,reputation,index,1.0,0.0,1.0,
+7,MCD-1,service_capacity,meals/month,2495.97,0.0,2495.97,
+7,MCD-1,cash,money,91658.2,3114.04,94772.24,kind=engine; item=operating_profit; amount=4114.04 | kind=plan; item=investment; amount=-1000.0
+7,MCD-2,employees,people,8,0,8,
+7,MCD-2,opening_hours,hours/day,10,0,10,
+7,MCD-2,open_from,hour,10,0,10,
+7,MCD-2,price,money/meal,11.0,0.0,11.0,
+7,MCD-2,quality,index,0.933,0.0165,0.9495,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+7,MCD-2,reputation,index,0.999,0.0002,0.9992,"kind=engine; rule=service load 0.94: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-2,service_capacity,meals/month,2437.14,0.0,2437.14,
+7,MCD-2,cash,money,66412.1,3047.73,69459.83,kind=engine; item=operating_profit; amount=4047.73 | kind=plan; item=investment; amount=-1000.0
+7,MCD-3,employees,people,7,0,7,
+7,MCD-3,opening_hours,hours/day,10,0,10,
+7,MCD-3,open_from,hour,10,0,10,
+7,MCD-3,price,money/meal,16.0,0.0,16.0,
+7,MCD-3,quality,index,1.2995,0.0165,1.316,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+7,MCD-3,reputation,index,1.0089,-0.0022,1.0067,"kind=engine; rule=service load 0.82: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+7,MCD-3,cash,money,61969.29,598.23,62567.52,kind=engine; item=operating_profit; amount=1598.23 | kind=plan; item=investment; amount=-1000.0
+7,MCD-4,employees,people,6,0,6,
+7,MCD-4,opening_hours,hours/day,10,0,10,
+7,MCD-4,open_from,hour,10,0,10,
+7,MCD-4,price,money/meal,12.5,0.0,12.5,
+7,MCD-4,quality,index,1.0295,0.0165,1.046,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+7,MCD-4,reputation,index,1.0,0.0,1.0,
+7,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+7,MCD-4,cash,money,77286.63,4377.57,81664.2,kind=engine; item=operating_profit; amount=5377.57 | kind=plan; item=investment; amount=-1000.0
+7,MCD-5,employees,people,7,0,7,
+7,MCD-5,opening_hours,hours/day,10,0,10,
+7,MCD-5,open_from,hour,10,0,10,
+7,MCD-5,price,money/meal,12.5,0.0,12.5,
+7,MCD-5,quality,index,1.05,0.0,1.05,
+7,MCD-5,reputation,index,0.9985,0.0004,0.9989,"kind=engine; rule=service load 0.90: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-5,service_capacity,meals/month,1941.31,0.0,1941.31,
+7,MCD-5,cash,money,46461.29,2381.84,48843.13,kind=engine; item=operating_profit; amount=2381.84
+7,town,economic_index,index,1.0,0.0,1.0,
+7,town,customer_equivalents,customer-equivalents,4122.0,-1.0,4121.0,
+7,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+7,North,potential_customers,people,856,1,857,
+7,North,customer_equivalents,customer-equivalents,742.0,0.5,742.5,
+7,North,district_index,index,1.0,0.0,1.0,
+7,East,population,people,1053,-1,1052,kind=engine; rule=baseline births and deaths
+7,East,potential_customers,people,999,-1,998,
+7,East,customer_equivalents,customer-equivalents,866.0,-1.0,865.0,
+7,East,district_index,index,1.0,0.0,1.0,
+7,South,population,people,852,0,852,
+7,South,potential_customers,people,808,1,809,
+7,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+7,South,district_index,index,1.0,0.0,1.0,
+7,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+7,West,potential_customers,people,903,0,903,
+7,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+7,West,district_index,index,1.0,0.0,1.0,
+7,Central,population,people,1252,0,1252,kind=engine; rule=baseline births and deaths
+7,Central,potential_customers,people,1188,0,1188,
+7,Central,customer_equivalents,customer-equivalents,1030.0,-0.5,1029.5,
+7,Central,district_index,index,1.0,0.0,1.0,
+8,MCD-1,employees,people,9,0,9,
+8,MCD-1,opening_hours,hours/day,10,0,10,
+8,MCD-1,open_from,hour,10,0,10,
+8,MCD-1,price,money/meal,13.0,0.0,13.0,
+8,MCD-1,quality,index,1.1325,0.0165,1.149,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+8,MCD-1,reputation,index,1.0,0.0,1.0,
+8,MCD-1,service_capacity,meals/month,2495.97,0.0,2495.97,
+8,MCD-1,cash,money,94772.24,3216.52,97988.76,kind=engine; item=operating_profit; amount=4216.52 | kind=plan; item=investment; amount=-1000.0
+8,MCD-2,employees,people,8,0,8,
+8,MCD-2,opening_hours,hours/day,10,0,10,
+8,MCD-2,open_from,hour,10,0,10,
+8,MCD-2,price,money/meal,11.0,0.0,11.0,
+8,MCD-2,quality,index,0.9495,0.0165,0.966,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+8,MCD-2,reputation,index,0.9992,0.0002,0.9994,"kind=engine; rule=service load 0.95: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-2,service_capacity,meals/month,2437.14,0.0,2437.14,
+8,MCD-2,cash,money,69459.83,3163.67,72623.5,kind=engine; item=operating_profit; amount=4163.67 | kind=plan; item=investment; amount=-1000.0
+8,MCD-3,employees,people,7,0,7,
+8,MCD-3,opening_hours,hours/day,10,0,10,
+8,MCD-3,open_from,hour,10,0,10,
+8,MCD-3,price,money/meal,16.0,0.0,16.0,
+8,MCD-3,quality,index,1.316,0.0,1.316,
+8,MCD-3,reputation,index,1.0067,-0.0017,1.005,"kind=engine; rule=service load 0.81: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+8,MCD-3,cash,money,62567.52,1481.64,64049.16,kind=engine; item=operating_profit; amount=1481.64
+8,MCD-4,employees,people,6,0,6,
+8,MCD-4,opening_hours,hours/day,10,0,10,
+8,MCD-4,open_from,hour,10,0,10,
+8,MCD-4,price,money/meal,12.5,0.0,12.5,
+8,MCD-4,quality,index,1.046,0.0165,1.0625,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+8,MCD-4,reputation,index,1.0,0.0,1.0,
+8,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+8,MCD-4,cash,money,81664.2,4476.65,86140.85,kind=engine; item=operating_profit; amount=5476.65 | kind=plan; item=investment; amount=-1000.0
+8,MCD-5,employees,people,7,0,7,
+8,MCD-5,opening_hours,hours/day,10,0,10,
+8,MCD-5,open_from,hour,10,0,10,
+8,MCD-5,price,money/meal,12.5,0.0,12.5,
+8,MCD-5,quality,index,1.05,0.0,1.05,
+8,MCD-5,reputation,index,0.9989,0.0003,0.9992,"kind=engine; rule=service load 0.89: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-5,service_capacity,meals/month,1941.31,0.0,1941.31,
+8,MCD-5,cash,money,48843.13,2292.81,51135.94,kind=engine; item=operating_profit; amount=2292.81
+8,town,economic_index,index,1.0,0.0,1.0,
+8,town,customer_equivalents,customer-equivalents,4121.0,-2.0,4119.0,
+8,North,population,people,903,-1,902,kind=engine; rule=baseline births and deaths
+8,North,potential_customers,people,857,-1,856,
+8,North,customer_equivalents,customer-equivalents,742.5,-1.0,741.5,
+8,North,district_index,index,1.0,0.0,1.0,
+8,East,population,people,1052,0,1052,kind=engine; rule=baseline births and deaths
+8,East,potential_customers,people,998,0,998,
+8,East,customer_equivalents,customer-equivalents,865.0,0.0,865.0,
+8,East,district_index,index,1.0,0.0,1.0,
+8,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+8,South,potential_customers,people,809,-1,808,
+8,South,customer_equivalents,customer-equivalents,701.0,-0.5,700.5,
+8,South,district_index,index,1.0,0.0,1.0,
+8,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+8,West,potential_customers,people,903,0,903,
+8,West,customer_equivalents,customer-equivalents,783.0,-0.5,782.5,
+8,West,district_index,index,1.0,0.0,1.0,
+8,Central,population,people,1252,1,1253,kind=engine; rule=baseline births and deaths
+8,Central,potential_customers,people,1188,0,1188,
+8,Central,customer_equivalents,customer-equivalents,1029.5,0.0,1029.5,
+8,Central,district_index,index,1.0,0.0,1.0,
+9,MCD-1,employees,people,9,0,9,
+9,MCD-1,opening_hours,hours/day,10,0,10,
+9,MCD-1,open_from,hour,10,0,10,
+9,MCD-1,price,money/meal,13.0,0.0,13.0,
+9,MCD-1,quality,index,1.149,0.0165,1.1655,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+9,MCD-1,reputation,index,1.0,0.0,1.0,
+9,MCD-1,service_capacity,meals/month,2495.97,0.0,2495.97,
+9,MCD-1,cash,money,97988.76,3319.91,101308.67,kind=engine; item=operating_profit; amount=4319.91 | kind=plan; item=investment; amount=-1000.0
+9,MCD-2,employees,people,8,0,8,
+9,MCD-2,opening_hours,hours/day,10,0,10,
+9,MCD-2,open_from,hour,10,0,10,
+9,MCD-2,price,money/meal,11.0,0.0,11.0,
+9,MCD-2,quality,index,0.966,0.0165,0.9825,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+9,MCD-2,reputation,index,0.9994,0.0001,0.9995,"kind=engine; rule=service load 0.96: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-2,service_capacity,meals/month,2437.14,0.0,2437.14,
+9,MCD-2,cash,money,72623.5,3275.88,75899.38,kind=engine; item=operating_profit; amount=4275.88 | kind=plan; item=investment; amount=-1000.0
+9,MCD-3,employees,people,7,0,7,
+9,MCD-3,opening_hours,hours/day,10,0,10,
+9,MCD-3,open_from,hour,10,0,10,
+9,MCD-3,price,money/meal,16.0,0.0,16.0,
+9,MCD-3,quality,index,1.316,0.0,1.316,
+9,MCD-3,reputation,index,1.005,-0.0013,1.0037,"kind=engine; rule=service load 0.80: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+9,MCD-3,cash,money,64049.16,1372.43,65421.59,kind=engine; item=operating_profit; amount=1372.43
+9,MCD-4,employees,people,6,0,6,
+9,MCD-4,opening_hours,hours/day,10,0,10,
+9,MCD-4,open_from,hour,10,0,10,
+9,MCD-4,price,money/meal,12.5,0.0,12.5,
+9,MCD-4,quality,index,1.0625,0.0165,1.079,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+9,MCD-4,reputation,index,1.0,0.0,1.0,
+9,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+9,MCD-4,cash,money,86140.85,4572.91,90713.76,kind=engine; item=operating_profit; amount=5572.91 | kind=plan; item=investment; amount=-1000.0
+9,MCD-5,employees,people,7,0,7,
+9,MCD-5,opening_hours,hours/day,10,0,10,
+9,MCD-5,open_from,hour,10,0,10,
+9,MCD-5,price,money/meal,12.5,0.0,12.5,
+9,MCD-5,quality,index,1.05,0.0,1.05,
+9,MCD-5,reputation,index,0.9992,0.0002,0.9994,"kind=engine; rule=service load 0.88: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-5,service_capacity,meals/month,1941.31,0.0,1941.31,
+9,MCD-5,cash,money,51135.94,2205.45,53341.39,kind=engine; item=operating_profit; amount=2205.45
+9,town,economic_index,index,1.0,0.0,1.0,
+9,town,customer_equivalents,customer-equivalents,4119.0,-1.5,4117.5,
+9,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+9,North,potential_customers,people,856,0,856,
+9,North,customer_equivalents,customer-equivalents,741.5,-0.5,741.0,
+9,North,district_index,index,1.0,0.0,1.0,
+9,East,population,people,1052,1,1053,kind=engine; rule=baseline births and deaths
+9,East,potential_customers,people,998,1,999,
+9,East,customer_equivalents,customer-equivalents,865.0,-0.5,864.5,
+9,East,district_index,index,1.0,0.0,1.0,
+9,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+9,South,potential_customers,people,808,0,808,
+9,South,customer_equivalents,customer-equivalents,700.5,-0.5,700.0,
+9,South,district_index,index,1.0,0.0,1.0,
+9,West,population,people,952,0,952,kind=engine; rule=baseline births and deaths
+9,West,potential_customers,people,903,0,903,
+9,West,customer_equivalents,customer-equivalents,782.5,0.0,782.5,
+9,West,district_index,index,1.0,0.0,1.0,
+9,Central,population,people,1253,1,1254,kind=engine; rule=baseline births and deaths
+9,Central,potential_customers,people,1188,1,1189,
+9,Central,customer_equivalents,customer-equivalents,1029.5,0.0,1029.5,
+9,Central,district_index,index,1.0,0.0,1.0,
+10,MCD-1,employees,people,9,0,9,
+10,MCD-1,opening_hours,hours/day,10,0,10,
+10,MCD-1,open_from,hour,10,0,10,
+10,MCD-1,price,money/meal,13.0,0.0,13.0,
+10,MCD-1,quality,index,1.1655,0.0165,1.182,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+10,MCD-1,reputation,index,1.0,0.0,1.0,
+10,MCD-1,service_capacity,meals/month,2495.97,0.0,2495.97,
+10,MCD-1,cash,money,101308.67,3473.89,104782.56,kind=engine; item=operating_profit; amount=4473.89 | kind=plan; item=investment; amount=-1000.0
+10,MCD-2,employees,people,8,1,9,kind=plan; text=Hire 1 employee; approved_by=environment; effect=employees_delta +1
+10,MCD-2,opening_hours,hours/day,10,0,10,
+10,MCD-2,open_from,hour,10,0,10,
+10,MCD-2,price,money/meal,11.0,0.0,11.0,
+10,MCD-2,quality,index,0.9825,0.0,0.9825,
+10,MCD-2,reputation,index,0.9995,0.0001,0.9996,"kind=engine; rule=service load 0.85: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-2,service_capacity,meals/month,2437.14,304.65,2741.79,kind=derived; from=staff on duty by hour x meals per staffed hour
+10,MCD-2,cash,money,75899.38,3268.97,79168.35,kind=engine; item=operating_profit; amount=3268.97
+10,MCD-3,employees,people,7,0,7,
+10,MCD-3,opening_hours,hours/day,10,0,10,
+10,MCD-3,open_from,hour,10,0,10,
+10,MCD-3,price,money/meal,16.0,0.0,16.0,
+10,MCD-3,quality,index,1.316,0.0,1.316,
+10,MCD-3,reputation,index,1.0037,-0.0009,1.0028,"kind=engine; rule=service load 0.80: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+10,MCD-3,cash,money,65421.59,1305.04,66726.63,kind=engine; item=operating_profit; amount=1305.04
+10,MCD-4,employees,people,6,0,6,
+10,MCD-4,opening_hours,hours/day,10,0,10,
+10,MCD-4,open_from,hour,10,0,10,
+10,MCD-4,price,money/meal,12.5,0.0,12.5,
+10,MCD-4,quality,index,1.079,0.0165,1.0955,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+10,MCD-4,reputation,index,1.0,0.0,1.0,
+10,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+10,MCD-4,cash,money,90713.76,4691.83,95405.59,kind=engine; item=operating_profit; amount=5691.83 | kind=plan; item=investment; amount=-1000.0
+10,MCD-5,employees,people,7,0,7,
+10,MCD-5,opening_hours,hours/day,10,0,10,
+10,MCD-5,open_from,hour,10,0,10,
+10,MCD-5,price,money/meal,12.5,0.0,12.5,
+10,MCD-5,quality,index,1.05,0.0,1.05,
+10,MCD-5,reputation,index,0.9994,0.0001,0.9995,"kind=engine; rule=service load 0.88: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-5,service_capacity,meals/month,1941.31,0.0,1941.31,
+10,MCD-5,cash,money,53341.39,2143.94,55485.33,kind=engine; item=operating_profit; amount=2143.94
+10,town,economic_index,index,1.0,0.0,1.0,
+10,town,customer_equivalents,customer-equivalents,4117.5,-1.0,4116.5,
+10,North,population,people,903,0,903,kind=engine; rule=baseline births and deaths
+10,North,potential_customers,people,856,0,856,
+10,North,customer_equivalents,customer-equivalents,741.0,0.0,741.0,
+10,North,district_index,index,1.0,0.0,1.0,
+10,East,population,people,1053,0,1053,kind=engine; rule=baseline births and deaths
+10,East,potential_customers,people,999,-1,998,
+10,East,customer_equivalents,customer-equivalents,864.5,-0.5,864.0,
+10,East,district_index,index,1.0,0.0,1.0,
+10,South,population,people,852,0,852,kind=engine; rule=baseline births and deaths
+10,South,potential_customers,people,808,0,808,
+10,South,customer_equivalents,customer-equivalents,700.0,0.0,700.0,
+10,South,district_index,index,1.0,0.0,1.0,
+10,West,population,people,952,1,953,kind=engine; rule=baseline births and deaths
+10,West,potential_customers,people,903,1,904,
+10,West,customer_equivalents,customer-equivalents,782.5,-0.5,782.0,
+10,West,district_index,index,1.0,0.0,1.0,
+10,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+10,Central,potential_customers,people,1189,0,1189,
+10,Central,customer_equivalents,customer-equivalents,1029.5,0.0,1029.5,
+10,Central,district_index,index,1.0,0.0,1.0,
+11,MCD-1,employees,people,9,0,9,
+11,MCD-1,opening_hours,hours/day,10,0,10,
+11,MCD-1,open_from,hour,10,0,10,
+11,MCD-1,price,money/meal,13.0,0.0,13.0,
+11,MCD-1,quality,index,1.182,0.0165,1.1985,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+11,MCD-1,reputation,index,1.0,0.0,1.0,
+11,MCD-1,service_capacity,meals/month,2495.97,0.0,2495.97,
+11,MCD-1,cash,money,104782.56,3576.21,108358.77,kind=engine; item=operating_profit; amount=4576.21 | kind=plan; item=investment; amount=-1000.0
+11,MCD-2,employees,people,9,0,9,
+11,MCD-2,opening_hours,hours/day,10,0,10,
+11,MCD-2,open_from,hour,10,0,10,
+11,MCD-2,price,money/meal,11.0,0.0,11.0,
+11,MCD-2,quality,index,0.9825,0.0165,0.999,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+11,MCD-2,reputation,index,0.9996,0.0001,0.9997,"kind=engine; rule=service load 0.85: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-2,service_capacity,meals/month,2741.79,0.0,2741.79,
+11,MCD-2,cash,money,79168.35,2403.21,81571.56,kind=engine; item=operating_profit; amount=3403.21 | kind=plan; item=investment; amount=-1000.0
+11,MCD-3,employees,people,7,0,7,
+11,MCD-3,opening_hours,hours/day,10,0,10,
+11,MCD-3,open_from,hour,10,0,10,
+11,MCD-3,price,money/meal,16.0,0.0,16.0,
+11,MCD-3,quality,index,1.316,0.0,1.316,
+11,MCD-3,reputation,index,1.0028,-0.0007,1.0021,"kind=engine; rule=service load 0.79: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+11,MCD-3,cash,money,66726.63,1206.19,67932.82,kind=engine; item=operating_profit; amount=1206.19
+11,MCD-4,employees,people,6,0,6,
+11,MCD-4,opening_hours,hours/day,10,0,10,
+11,MCD-4,open_from,hour,10,0,10,
+11,MCD-4,price,money/meal,12.5,0.0,12.5,
+11,MCD-4,quality,index,1.0955,0.0165,1.112,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+11,MCD-4,reputation,index,1.0,0.0,1.0,
+11,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+11,MCD-4,cash,money,95405.59,4780.98,100186.57,kind=engine; item=operating_profit; amount=5780.98 | kind=plan; item=investment; amount=-1000.0
+11,MCD-5,employees,people,7,0,7,
+11,MCD-5,opening_hours,hours/day,10,0,10,
+11,MCD-5,open_from,hour,10,0,10,
+11,MCD-5,price,money/meal,12.5,0.0,12.5,
+11,MCD-5,quality,index,1.05,0.0,1.05,
+11,MCD-5,reputation,index,0.9995,0.0001,0.9996,"kind=engine; rule=service load 0.87: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-5,service_capacity,meals/month,1941.31,0.0,1941.31,
+11,MCD-5,cash,money,55485.33,2053.31,57538.64,kind=engine; item=operating_profit; amount=2053.31
+11,town,economic_index,index,1.0,0.0,1.0,
+11,town,customer_equivalents,customer-equivalents,4116.5,-1.5,4115.0,
+11,North,population,people,903,-1,902,kind=engine; rule=baseline births and deaths
+11,North,potential_customers,people,856,0,856,
+11,North,customer_equivalents,customer-equivalents,741.0,0.0,741.0,
+11,North,district_index,index,1.0,0.0,1.0,
+11,East,population,people,1053,0,1053,kind=engine; rule=baseline births and deaths
+11,East,potential_customers,people,998,0,998,
+11,East,customer_equivalents,customer-equivalents,864.0,0.0,864.0,
+11,East,district_index,index,1.0,0.0,1.0,
+11,South,population,people,852,1,853,kind=engine; rule=baseline births and deaths
+11,South,potential_customers,people,808,0,808,
+11,South,customer_equivalents,customer-equivalents,700.0,-0.5,699.5,
+11,South,district_index,index,1.0,0.0,1.0,
+11,West,population,people,953,0,953,kind=engine; rule=baseline births and deaths
+11,West,potential_customers,people,904,-1,903,
+11,West,customer_equivalents,customer-equivalents,782.0,-0.5,781.5,
+11,West,district_index,index,1.0,0.0,1.0,
+11,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+11,Central,potential_customers,people,1189,0,1189,
+11,Central,customer_equivalents,customer-equivalents,1029.5,-0.5,1029.0,
+11,Central,district_index,index,1.0,0.0,1.0,
+12,MCD-1,employees,people,9,0,9,
+12,MCD-1,opening_hours,hours/day,10,0,10,
+12,MCD-1,open_from,hour,10,0,10,
+12,MCD-1,price,money/meal,13.0,0.0,13.0,
+12,MCD-1,quality,index,1.1985,0.0165,1.215,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+12,MCD-1,reputation,index,1.0,0.0,1.0,
+12,MCD-1,service_capacity,meals/month,2495.97,0.0,2495.97,
+12,MCD-1,cash,money,108358.77,3682.87,112041.64,kind=engine; item=operating_profit; amount=4682.87 | kind=plan; item=investment; amount=-1000.0
+12,MCD-2,employees,people,9,0,9,
+12,MCD-2,opening_hours,hours/day,10,0,10,
+12,MCD-2,open_from,hour,10,0,10,
+12,MCD-2,price,money/meal,11.0,0.0,11.0,
+12,MCD-2,quality,index,0.999,0.0165,1.0155,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+12,MCD-2,reputation,index,0.9997,0.0001,0.9998,"kind=engine; rule=service load 0.86: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-2,service_capacity,meals/month,2741.79,0.0,2741.79,
+12,MCD-2,cash,money,81571.56,2542.61,84114.17,kind=engine; item=operating_profit; amount=3542.61 | kind=plan; item=investment; amount=-1000.0
+12,MCD-3,employees,people,7,0,7,
+12,MCD-3,opening_hours,hours/day,10,0,10,
+12,MCD-3,open_from,hour,10,0,10,
+12,MCD-3,price,money/meal,16.0,0.0,16.0,
+12,MCD-3,quality,index,1.316,0.0,1.316,
+12,MCD-3,reputation,index,1.0021,-0.0005,1.0016,"kind=engine; rule=service load 0.78: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-3,service_capacity,meals/month,1617.76,0.0,1617.76,
+12,MCD-3,cash,money,67932.82,1116.62,69049.44,kind=engine; item=operating_profit; amount=1116.62
+12,MCD-4,employees,people,6,0,6,
+12,MCD-4,opening_hours,hours/day,10,0,10,
+12,MCD-4,open_from,hour,10,0,10,
+12,MCD-4,price,money/meal,12.5,0.0,12.5,
+12,MCD-4,quality,index,1.112,0.0165,1.1285,kind=plan; text=Invest 1000 in kitchen equipment and staff training to raise quality; approved_by=environment; effect=quality_delta +0.0165 (spend 1000)
+12,MCD-4,reputation,index,1.0,0.0,1.0,
+12,MCD-4,service_capacity,meals/month,2016.95,0.0,2016.95,
+12,MCD-4,cash,money,100186.57,4872.98,105059.55,kind=engine; item=operating_profit; amount=5872.98 | kind=plan; item=investment; amount=-1000.0
+12,MCD-5,employees,people,7,0,7,
+12,MCD-5,opening_hours,hours/day,10,0,10,
+12,MCD-5,open_from,hour,10,0,10,
+12,MCD-5,price,money/meal,12.5,0.0,12.5,
+12,MCD-5,quality,index,1.05,0.0,1.05,
+12,MCD-5,reputation,index,0.9996,0.0001,0.9997,"kind=engine; rule=service load 0.87: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-5,service_capacity,meals/month,1941.31,0.0,1941.31,
+12,MCD-5,cash,money,57538.64,1964.68,59503.32,kind=engine; item=operating_profit; amount=1964.68
+12,town,economic_index,index,1.0,0.0,1.0,
+12,town,customer_equivalents,customer-equivalents,4115.0,0.0,4115.0,
+12,North,population,people,902,1,903,kind=engine; rule=baseline births and deaths
+12,North,potential_customers,people,856,1,857,
+12,North,customer_equivalents,customer-equivalents,741.0,0.5,741.5,
+12,North,district_index,index,1.0,0.0,1.0,
+12,East,population,people,1053,1,1054,kind=engine; rule=baseline births and deaths
+12,East,potential_customers,people,998,1,999,
+12,East,customer_equivalents,customer-equivalents,864.0,0.5,864.5,
+12,East,district_index,index,1.0,0.0,1.0,
+12,South,population,people,853,0,853,kind=engine; rule=baseline births and deaths
+12,South,potential_customers,people,808,0,808,
+12,South,customer_equivalents,customer-equivalents,699.5,0.0,699.5,
+12,South,district_index,index,1.0,0.0,1.0,
+12,West,population,people,953,0,953,kind=engine; rule=baseline births and deaths
+12,West,potential_customers,people,903,0,903,
+12,West,customer_equivalents,customer-equivalents,781.5,0.0,781.5,
+12,West,district_index,index,1.0,0.0,1.0,
+12,Central,population,people,1254,0,1254,kind=engine; rule=baseline births and deaths
+12,Central,potential_customers,people,1189,-1,1188,
+12,Central,customer_equivalents,customer-equivalents,1029.0,-1.0,1028.0,
+12,Central,district_index,index,1.0,0.0,1.0,

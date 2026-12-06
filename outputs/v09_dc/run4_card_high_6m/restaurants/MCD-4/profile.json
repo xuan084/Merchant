@@ -1,0 +1,71 @@
+{
+  "restaurant_id": "MCD-4",
+  "name": "CAVA (1222 Connecticut Ave NW)",
+  "neighbourhood": "Dupont Circle",
+  "brand": {
+    "name": "CAVA (1222 Connecticut Ave NW)",
+    "archetype": "Fast-growing Mediterranean fast-casual brand on its home ground, company-operated unit",
+    "positioning": "Mediterranean bowls and pitas built to order from a line of grilled proteins, dips, greens and grains, at a check a little below Chipotle's rivals and with a health halo.",
+    "public_description": "The CAVA on Connecticut Avenue just south of Dupont Circle is one of the brand's home-city restaurants and the one it uses to test new dishes: a long lunch line of office workers from the surrounding blocks, dinner from the apartments around the circle, and a large share of orders picked up from the digital shelf.",
+    "history": "CAVA started in the Washington suburbs in 2011 and keeps its headquarters in the District; the Connecticut Avenue restaurant opened in April 2016 and became the brand's test kitchen in 2019. CAVA operates all of its 367 restaurants itself; in 2024 the average restaurant sold 2.87 million dollars, same-restaurant sales rose 13.4% with 8.7% more guests, 36% of sales were digital and the restaurant-level margin was 25.0%. The company raised menu prices about 1.7% in January 2025 and said it would hold prices for the rest of the year.",
+    "business_philosophy": "Grow guest traffic rather than the check: keep prices nearly flat, invest in portions, staff wages and new dishes, use the loyalty app and the digital pick-up shelf to add visits, and treat each restaurant's throughput at the lunch peak as the number that matters.",
+    "product_positioning": "Build-your-own bowls and pitas with chicken, steak, falafel, lamb meatballs, dips and spreads, greens, grains and pita chips; lemonades and teas; a mid-range check with steak and extra proteins as the upsells.",
+    "target_customers": "Office workers at lunch, health-minded residents of Dupont Circle and the West End, students, and loyalty-app customers who order ahead; customers who want a lighter meal than a burger.",
+    "competitive_advantages": [
+      "A home-city brand with strong local awareness and a loyal lunch following",
+      "A reputation for food quality and a health halo that burgers and pizza cannot match",
+      "A low check for the quality, held nearly flat while rivals raised prices, and a growing loyalty programme"
+    ],
+    "competitive_weaknesses": [
+      "The lunch line is the whole business: a quiet office district empties the restaurant",
+      "Limited seating and a long queue at the peak turn some customers away",
+      "A second CAVA six blocks west on I Street and two sweetgreens nearby compete for the same customers"
+    ],
+    "operating_challenges": [
+      "Serving the lunch peak within about 90 minutes without losing customers to the queue",
+      "Holding the price promise while tariffs and steak push ingredient costs up"
+    ],
+    "operating_risks": [
+      "Fewer office workers downtown would hit the lunch trade that makes up most of sales",
+      "Street works around Dupont Circle changing foot traffic on Connecticut Avenue"
+    ],
+    "operating_history": "2024 was CAVA's strongest year (same-restaurant sales +13.4%, guest traffic +8.7%, restaurant-level margin 25.0%); this restaurant entered 2025 at the brand's average volume with its crew of about 16 full-time equivalents and a January price increase of 1.7%."
+  },
+  "facts": {
+    "address": "1222 Connecticut Avenue NW, Washington, DC 20036 (Connecticut Avenue between M and N Street, south of Dupont Circle)",
+    "format": "CAVA company-operated restaurant, assembly line counter with an open kitchen, a digital pick-up area and about 40 seats; delivery through third-party apps",
+    "opened": "April 2016; used since 2019 as the brand's test kitchen for new menu items",
+    "opening_hours_2025": "10:30 or 10:45 to 22:00 every day (listings differ)",
+    "ratings_early_2025": "about 4.4 of 5 on map sites from about 700 reviews, 4.0 on Yelp, 4.5 on delivery apps; reviewers praise the food and complain about lunch queues and prices"
+  },
+  "capabilities": {
+    "dayparts_served": [
+      "late_morning",
+      "lunch",
+      "afternoon",
+      "dinner",
+      "late_evening"
+    ],
+    "max_daily_hours": 16,
+    "delivery": true,
+    "seats": 40,
+    "notes": "no breakfast menu; closes at 22:00 in 2025"
+  },
+  "economics": {
+    "food_cost_rate": 0.255,
+    "packaging_cost_rate": 0.038,
+    "other_operating_cost_rate": 0.1,
+    "occupancy_cost_per_month": 17429.0,
+    "meals_per_employee_per_day": 37.529,
+    "utility_cost_per_open_hour": 18.1,
+    "reference_price": 15.5,
+    "brand_appeal": 1.1852
+  },
+  "calibration": {
+    "monthly_revenue_target": 238750.0,
+    "labor_share_target": 0.259,
+    "utilization_target": 0.85,
+    "basis": "FY2024 average unit volume 2,865,000 (10-K) / 12; average check 15.5 estimated (BTIG survey entree 13.47 plus drinks and sides); food, beverage and packaging 29.3%, labour 25.9%, occupancy 7.3% and other operating 12.5% from the FY2024 10-K, other operating split into 2.5% utilities and 10% delivery commissions, marketing, card fees, repairs and supplies; cash = 1.5 months of revenue (not disclosed); reputation 1.04 from a 4.4 rating; the window 11:00-22:00 is used",
+    "basis_zh": "年销售额 2,865,000 取 FY2024 10-K 平均单店销售额；食材饮料包装 29.3%、人工 25.9%、占用 7.3%、其他经营 12.5% 取 10-K，拆出水电 2.5%；客单价 15.5 据 BTIG 2025 主菜均价 13.47 加饮料估算；现金为估算；窗口取 11–22；10-K 披露每店约 28.1 人（含兼职）。"
+  }
+}

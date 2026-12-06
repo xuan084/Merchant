@@ -1,0 +1,102 @@
+{
+  "month": 3,
+  "proposal": {
+    "action": "Maintain the average check at $15.50. Hire 0 full-time-equivalent employees, retaining the current 18 employees. Extend daily opening from 10:00–23:00 to 10:00–24:00, testing one additional late-evening hour with the existing menu.",
+    "parameters": {
+      "price": 15.5,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "Read the card and ledger. D01 review: retain 18 rather than 19 staff; keep installed equipment, await clearer investment ROI, and do not renew unproven ads. Keep the existing window and test one extra hour. February late evening contributed $1,313 before rent. Warm weather and visitors support the test. Avoid further staffing cuts because noon demand already exceeded hourly capacity.",
+    "expected_effect": "Target 300–400 additional meals and $500–$1,500 incremental monthly profit before broader demand or cost changes. Preserve value positioning and monitor peak loads, reputation and the added hour's contribution.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "The unchanged $15.50 average check and retention of 18 employees are admissible. The requested 10:00–24:00 window lasts 14 hours, within the 16-hour format, and the added hour is a supported late-evening daypart. No discretionary spending is requested; hourly operating costs apply.",
+    "reason": "The additional late-evening hour is within the format's permitted window and uses the existing menu.",
+    "public_summary": "CAVA retains its $15.50 average check and 18 employees, extending daily closing from 23:00 to midnight.",
+    "effects": {
+      "price": 15.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $15.50 and 18 staff; extended closing from 23:00 to midnight with no one-off spend. Meals rose 7.0% to 17,170; sales rose $17,426 to $266,139. Variable costs rose $7,628, wages $1,615 and utilities $543; operating/net profit rose $7,640 to $63,388. Reputation stayed 1.0; no turnaways at 80% load. Late-evening contribution rose $1,313→$2,612 before rent, but the two-hour total does not isolate midnight's added hour. Eighteen staff remain viable; retain earlier hours and keep midnight under review. Public demand/rival changes confound attribution.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "drop",
+        "evidence": "Nineteen staff are not justified as standing practice. At unchanged 10–23 hours, M2's reduction to 18 coincided with wages falling $74,662→$70,733, meals rising 15,859→16,046 and operating profit rising $50,063→$55,748. M3's 18 staff served 17,170 meals over longer hours with zero turnaways and reputation 1.0. This supports retaining 18, not another cut or a claim about peak headroom."
+      },
+      {
+        "id": "D01-2",
+        "verdict": "keep",
+        "evidence": "Retain the original extension to 10–23. Late-morning contribution before rent was $5,789 in M1, $6,586 in M2 and $7,386 in M3; late-evening contribution was $969, $1,313 and $2,612. M1–M2 late evening covered only 22–23, supporting that hour directly. The combined 10–11 band does not isolate opening at 10, and M3's combined 22–23 band does not settle the separate midnight extension."
+      },
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 upgrade raised quality 1.18→1.2116, which persisted through M3 without further investment; reputation remained 1.0. Operating profit was $50,063/$55,748/$63,388 in M1–M3 versus the estimated reference's $60,447. Simultaneous staffing, hours, advertising and market changes prevent identifying the upgrade's incremental profit or payback. Retain installed equipment while postponing endorsement of its return."
+      },
+      {
+        "id": "D01-4",
+        "verdict": "drop",
+        "evidence": "Do not retain $8,000 advertising campaigns as standing practice without measured incremental profit. Golden Triangle awareness rose .9000→.9413 in M1, then faded to .9289 and .9202 without repeat spending. District revenue nevertheless rose $67,305→$68,013→$73,595. The awareness gain is established, but these books do not identify contribution sufficient to cover $8,000; this is not proof that advertising had no benefit."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ],
+        "returned": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

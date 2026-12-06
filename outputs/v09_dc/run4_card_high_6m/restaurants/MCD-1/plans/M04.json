@@ -1,0 +1,69 @@
+{
+  "month": 4,
+  "proposal": {
+    "action": "Reduce headcount from 18 to 16 employees by laying off 2 full-time-equivalent employees. Retain the $11.50 average check and daily opening window of 06:00–24:00. Make no discretionary expenditures this month.",
+    "parameters": {
+      "price": 11.5,
+      "layoff": 2,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "reasoning": "March capacity utilization was 79.5%, with no turnaways. Two fewer employees should leave approximately 29,200 meals of monthly capacity against 26,105 sold, while saving about $10,400 in wages. Lunch-hour headroom will be narrow, so avoid further cuts. Preserve price and all positive-contribution dayparts rather than expand spending during weak consumer sentiment.",
+    "expected_effect": "Improve monthly profit through lower wages while preserving customer-volume leadership and breakfast coverage. Target roughly 90% aggregate capacity utilization at March demand; monitor lunch queues, turnaways and reputation.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: two layoffs are within the monthly limit and leave 16 employees; $11.50 is permitted; 06:00–24:00 is an 18-hour window within the 24-hour format maximum. No discretionary spending.",
+    "reason": "The staffing reduction meets all limits, but fewer employees narrow peak-hour service capacity.",
+    "public_summary": "McDonald's retains pricing and breakfast-to-midnight service while reducing staffing to 16.",
+    "effects": {
+      "price": 11.5,
+      "one_off_spend": 0.0,
+      "employees_delta": -2,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut staff 18→16; held $11.50 and 06:00–24:00, with no discretionary spend. Versus M03, meals fell 1.2% to 25,799 and sales $300,210→$296,686. Costs fell ~$266,304→$255,218, including wages ~$94,019→$83,572; operating/net profit rose $33,906→$41,468. Reputation stayed 1.0; load rose 79.5%→88.4%, with no turnaways. Retain 16 staff provisionally: observed demand was served at lower cost. Publicly reported demand weakness and rival price cuts confound sales attribution.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The M01 $20,000 investment raised quality from 1.0 to 1.0243, maintained through M04; reputation remains 1.0. M04 sales fell from about $300,210 to $296,686 while operating profit rose from about $33,906 to $41,468 and wages fell from about $94,019 to $83,572 after layoffs. These results do not isol"
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "restaurant_id": "MCD-5",
+  "name": "Domino's Pizza (2029 K St NW)",
+  "neighbourhood": "West End",
+  "brand": {
+    "name": "Domino's Pizza (2029 K St NW)",
+    "archetype": "Delivery-first pizza chain, franchised unit",
+    "positioning": "Pizza, wings, sandwiches and desserts ordered online and delivered or carried out in minutes, with everyday deals (Mix and Match at 6.99 an item, 7.99 large carry-out pizzas) and a rewards programme.",
+    "public_description": "The Domino's on K Street serves the apartment towers and hotels of the West End, the campus to the south and the offices around it: evening and late-night delivery of pizza to homes, dorms and hotel rooms, lunch deliveries to offices, and carry-out customers who walk in from K Street.",
+    "history": "Domino's has run its downtown Washington stores through a local franchisee since the 1980s; 2029 K Street is one of nine Domino's in the District. More than 85% of Domino's US sales come through its app and website. In 2024 the average franchised Domino's in the United States sold 26,500 dollars a week (about 1.38 million a year), US same-store sales rose 3.2% with carry-out up 6.2% and delivery up 1.1%, and a franchised store in this sales band earned about 12% of sales before the owner's own costs.",
+    "business_philosophy": "Be the cheapest and fastest way to feed a group: national deals, a rewards programme, a 'fortressing' strategy of many small stores close together so that delivery is fast and cheap, and careful cost control in the store. Price increases are taken in small steps and deals are used to drive order counts.",
+    "product_positioning": "Pizzas, stuffed-crust and specialty pizzas, boneless chicken and wings, sandwiches, pasta, salads, bread sides and desserts; the highest average order among the five because one order feeds two or three people, but the lowest price per person.",
+    "target_customers": "Residents of the apartment towers, students in the dorms, hotel guests, office lunches ordered for groups, late-night customers; families and groups rather than individual diners.",
+    "competitive_advantages": [
+      "Delivery is the business: drivers and cyclists reach the whole area in minutes, which none of the other four offers themselves",
+      "The lowest price per person and the strongest deals, with a rewards programme that brings customers back",
+      "The lowest fixed costs of the five: a small store, a small crew and no dining room to fill"
+    ],
+    "competitive_weaknesses": [
+      "A poor local reputation: the lowest ratings of the five, with complaints about cold pizza and service",
+      "Almost no walk-in or lunch trade compared with the others; sales depend on the evening and on delivery apps",
+      "Thin margins after food, drivers, royalty and the advertising fund"
+    ],
+    "operating_challenges": [
+      "Keeping delivery times short with a small crew at the evening peak",
+      "Turning carry-out deals into profitable orders while cheese and dough costs move"
+    ],
+    "operating_risks": [
+      "Students leaving for the summer and hotel occupancy falling cut evening orders",
+      "Cheese prices and delivery labour rising faster than the deals allow"
+    ],
+    "operating_history": "2024 was a solid year for Domino's in the United States (same-store sales +3.2%, carry-out +6.2%, delivery +1.1%, driven by the rewards programme, national promotions and a new delivery partnership); this store entered 2025 at the brand's average volume with a crew of about 9 full-time equivalents, mostly drivers."
+  },
+  "facts": {
+    "address": "2029 K Street NW, Suite 2, Washington, DC 20006 (K Street between 20th and 21st, at the edge of the West End and the Golden Triangle)",
+    "format": "Domino's franchised delivery and carry-out store with a few seats; orders mostly online and by phone, delivered by drivers and bicycle couriers",
+    "opened": "before 2016 (exact year not published)",
+    "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 1:00 Friday and Saturday",
+    "ratings_early_2025": "about 1.8-2 of 5 on Yelp and local review sites from about 150 reviews, 4.0 on delivery apps; reviewers praise delivery speed and complain about cold pizza, service and prices"
+  },
+  "capabilities": {
+    "dayparts_served": [
+      "night",
+      "late_morning",
+      "lunch",
+      "afternoon",
+      "dinner",
+      "late_evening"
+    ],
+    "max_daily_hours": 18,
+    "delivery": true,
+    "seats": 4,
+    "notes": "delivery and carry-out pizza; no breakfast menu; delivers until midnight and until 1:00 at weekends"
+  },
+  "economics": {
+    "food_cost_rate": 0.28,
+    "packaging_cost_rate": 0.04,
+    "other_operating_cost_rate": 0.15,
+    "occupancy_cost_per_month": 6881.0,
+    "meals_per_employee_per_day": 17.288,
+    "utility_cost_per_open_hour": 5.46,
+    "reference_price": 27.0,
+    "brand_appeal": 0.5698
+  },
+  "calibration": {
+    "monthly_revenue_target": 114690.0,
+    "labor_share_target": 0.31,
+    "utilization_target": 0.85,
+    "basis": "FY2024 average weekly unit sales of a franchised US Domino's, 26,467 (2025 FDD Item 19, calendar 2024, secondary copy) x 52 / 12; average order 27 estimated (delivery orders are 57% of sales and 46% of orders, about 1.56 x a carry-out order; carry-out deals 6.99-7.99 an item); food 28% and packaging 4% (cheese is a quarter of the food basket), labour 31% including drivers, other operating 15% = 5.5% royalty + 6% advertising fund + 3.5% card and technology fees, occupancy 6% of sales, utilities 2% of sales over 14 open hours (franchise disclosure: variable costs about 77% of sales and fixed costs about 13.5% at this volume); cash = 1.5 months of revenue (not disclosed); reputation 0.93 from ratings near 3.3 across sites",
+    "basis_zh": "周销 26,467 取 2025 年 FDD 第 19 项美国加盟传统店 2024 日历年均值（二手转载），×52÷12；食材 28% + 包装 4%（奶酪占食材篓四分之一）、人工 31%（含配送员）、其他经营 15% = 特许费 5.5% + 广告基金 6% + 刷卡技术费 3.5%、占用 6%、水电 2%，按 FDD 加盟店变动成本约 77%、固定约 13.5% 的结构分配；客单价 27 据配送占 57% 销售、46% 订单推算；现金为估算；10-K 推算每店不超过 22 人。"
+  }
+}

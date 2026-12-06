@@ -1,0 +1,119 @@
+{
+  "command": "python town.py --mode llm --months 12 --seed 1 --role-model openai/gpt-6.1-sol --role-base-url https://openrouter.ai/api/v1 --role-api chat_reasoning --role-reasoning-effort low --role-max-tokens 4000 --role-budget-usd 6.0 --allow-remote-role --json-mode --env-model openai/gpt-6.1-sol --env-fallback abort --role-fallback abort --reflection --restaurant-profiles profiles/dc_foggy_dupont_2025.json --scenario scenarios/dc_2025.json --brand-stories --plan-detail specific --history-months 6 --timeout 600 --max-retries 2 --api-budget-usd 1.0 --output-dir outputs/v08_dc/run2_bigmodel_reflection",
+  "commands": [
+    "python town.py --mode llm --months 12 --seed 1 --role-model openai/gpt-6.1-sol --role-base-url https://openrouter.ai/api/v1 --role-api chat_reasoning --role-reasoning-effort low --role-max-tokens 4000 --role-budget-usd 6.0 --allow-remote-role --json-mode --env-model openai/gpt-6.1-sol --env-fallback abort --role-fallback abort --reflection --restaurant-profiles profiles/dc_foggy_dupont_2025.json --scenario scenarios/dc_2025.json --brand-stories --plan-detail specific --history-months 6 --timeout 600 --max-retries 2 --api-budget-usd 1.0 --output-dir outputs/v08_dc/run2_bigmodel_reflection"
+  ],
+  "segments": [
+    12
+  ],
+  "started_at_utc": "2026-11-19T14:01:58.007241+00:00",
+  "finished_at_utc": "2026-11-19T14:32:09.875482+00:00",
+  "duration_seconds": 1811.857,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.8.0",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "dc_foggy_dupont_2025",
+  "seed": 1,
+  "months": 12,
+  "role_model": "openai/gpt-6.1-sol",
+  "env_model": "openai/gpt-6.1-sol",
+  "base_url": "https://openrouter.ai/api/v1",
+  "llm_stats": {
+    "role_model": {
+      "calls": 167,
+      "attempts": 167,
+      "successes": 167,
+      "failures": 0,
+      "prompt_tokens": 2270737,
+      "completion_tokens": 47497,
+      "latency_seconds": 1533.652,
+      "cached_tokens": 223663,
+      "reasoning_tokens": 4140,
+      "cost_usd_estimate": 4.591515,
+      "cost_usd_reported": 5.614776,
+      "budget_usd": 6.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "low"
+    },
+    "environment_model": {
+      "calls": 12,
+      "attempts": 12,
+      "successes": 12,
+      "failures": 0,
+      "prompt_tokens": 166963,
+      "completion_tokens": 20652,
+      "latency_seconds": 275.925,
+      "cached_tokens": 33432,
+      "reasoning_tokens": 218,
+      "cost_usd_estimate": 0.47693,
+      "cost_usd_reported": 0.543675,
+      "budget_usd": 1.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "low"
+    }
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "free",
+  "mechanism_disclosure": "hidden",
+  "market_channels_enabled": true,
+  "role_policy": null,
+  "oracle_horizon": null,
+  "reflection_enabled": true,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0,
+  "status": "complete",
+  "endpoints": {
+    "role": {
+      "model": "openai/gpt-6.1-sol",
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_source": "ENV_API_KEY (process) (shared with the restaurants: same host)",
+      "api": "chat_reasoning",
+      "local": false
+    },
+    "env": {
+      "model": "openai/gpt-6.1-sol",
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_source": "ENV_API_KEY (process)",
+      "api": "chat_reasoning",
+      "local": false
+    }
+  },
+  "env_api": "chat_reasoning",
+  "env_reasoning_effort": "low",
+  "env_fallback": "abort",
+  "role_fallback": "abort",
+  "api_budget_usd": 1.0,
+  "api_cost_usd_estimate": 0.47693,
+  "restaurant_profiles": "profiles/dc_foggy_dupont_2025.json",
+  "profile_set": {
+    "name": "dc_foggy_dupont_2025",
+    "rotation": 0,
+    "assignment": {
+      "MCD-1": "mcdonalds_1916_m_st",
+      "MCD-2": "chipotle_2000_penn",
+      "MCD-3": "shake_shack_dupont",
+      "MCD-4": "cava_dupont",
+      "MCD-5": "dominos_2029_k_st"
+    }
+  },
+  "owner_assignment": {
+    "mode": "neutral",
+    "rotation": 0,
+    "assignment": {},
+    "owner_profiles": null
+  },
+  "brand_stories_shown": true,
+  "plan_detail": "specific",
+  "hours_model": "dayparts",
+  "district_rent_multiplier": {},
+  "feedback_mode": "basic",
+  "distance_decay": 0.7,
+  "quality_investment_mode": "diminishing",
+  "env_shocks_source": "model",
+  "scripted_plans": 0
+}

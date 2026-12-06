@@ -1,0 +1,76 @@
+{
+  "month": 5,
+  "proposal": {
+    "action": "Test one additional late-night hour: open daily from 10:00 until 03:00 the following morning, using our existing menu, pickup and delivery channels. Keep the average check at $18.00 and retain all 23 employees, hiring 0 people. Make no one-off expenditures. Track 02:00–03:00 sales, staffed wages and utilities separately, while monitoring lunch and dinner turnaways.",
+    "parameters": {
+      "price": 18,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 3
+    },
+    "reasoning": "Reviewed the card and ledger. Recovering April's 306 peak turnaways would yield about $3,243 contribution, below roughly $4,100 for another employee at unchanged demand. Hold staffing and price. April's hourly sales suggest 02:00–03:00 could serve about 196 meals and contribute roughly $540 after wages and utilities. WorldPride supports a measured late-night test; rain and campus departures warrant caution.",
+    "expected_effect": "At April demand and costs, approximately 190–200 additional meals and $400–600 incremental monthly profit. Preserve cash and reputation; evaluate the added hour separately from May's market changes.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: unchanged $18 average check and 23 employees are within limits; 10:00–03:00 crosses midnight and lasts 17 hours, within the 20-hour format maximum. The menu serves the added night hour. Existing pickup and delivery remain unchanged. No discretionary spending; monitoring has no modeled effect.",
+    "reason": "The additional night hour fits the format and menu; staffing, price and existing service channels remain unchanged.",
+    "public_summary": "Shake Shack extends daily closing to 03:00 while retaining its $18 average check and 23 employees.",
+    "effects": {
+      "price": 18.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 3
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Extended closing to 03:00 at $18 with 23 staff and no outlay. Meals fell 1.8% to 19,404; sales fell $6,378 to $349,275. Food/other cost $143,426, wages $96,393 (+$1,200), utilities $9,996 (+$588), rent $25,359. Operating/net profit fell $5,547 to $74,101. Reputation held 1.0; load was 91.92%, turnaways 140 versus 306. Midnight–03:00 contributed $2,658 before rent, but 02:00–03:00 was not isolated. The extra hour remains unproven; public-reported demand and rival changes also confound the monthly comparison.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "need_more_data",
+        "evidence": "The $20,000 investment raised quality from 1.25 to 1.2743; M5 quality remains 1.2743 and reputation 1.0. Operating profit was $77,426.08 in M3, $79,647.75 in M4 and $74,100.55 in M5, with price or hours changing across those months. The quality gain persists, but the books still do not isolate incre"
+      },
+      {
+        "id": "D03-1",
+        "verdict": "need_more_data",
+        "evidence": "At unchanged staffing and hours, M2→M3's $19→$18.50 trial coincided with meals rising from 16,912 to 18,767, sales from $321,331 to $347,188 and operating profit from $63,020 to $77,426. This supports the trial but does not isolate its price effect. M4 and M5 instead used $18; M5 sold 19,404 meals a"
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

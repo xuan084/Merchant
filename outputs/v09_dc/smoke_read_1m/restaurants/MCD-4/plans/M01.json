@@ -1,0 +1,70 @@
+{
+  "month": 1,
+  "proposal": {
+    "action": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to strengthen lunch service and digital pickup. Open daily from 10:00 to 22:00, adding a late-morning hour with the existing menu, not breakfast. Invest $20,000 in assembly-line cold-holding equipment and pickup-shelf improvements to improve ingredient consistency and order handoff. Spend $6,000 adver",
+    "parameters": {
+      "price": 15.5,
+      "hire": 2,
+      "open_from": 10,
+      "open_to": 22,
+      "quality_investment": 20000,
+      "advertising": 6000
+    },
+    "reasoning": "The reference month earns $60,447 at 85% aggregate capacity use, but peak-hour capacity is tighter. Two hires provide headroom while equipment improves lasting quality. Maintain the value advantage rather than discount into cold-weather demand weakness. Test one additional supported late-morning hour and locally targeted awareness without a large cash commitment.",
+    "expected_effect": "Increase late-morning visits and local awareness, reduce peak queues and pickup errors, and build lasting quality while retaining ample cash. Initial hiring and investment reduce this month's profit; assess added-hour contribution and service load before expanding further.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: unchanged $15.50 check; two hires yield 19 employees with sufficient cash; 10:00–22:00 fits the 16-hour format and existing menu. Investment and advertising total $26,000. Advertising parameters specify spending but no district; use the permitted area-wide channel.",
+    "reason": "Hiring, earlier opening and equipment investment qualify; advertising is area-wide because no target neighbourhood is specified.",
+    "public_summary": "CAVA adds two employees, opens earlier, improves equipment and funds an area-wide advertising campaign.",
+    "effects": {
+      "price": 15.5,
+      "one_off_spend": 20000.0,
+      "employees_delta": 2,
+      "hours_delta": 0,
+      "quality_delta": 0.01,
+      "attractiveness_adjustment": 0.0,
+      "advertising": {
+        "spend": 6000.0,
+        "district": "all"
+      },
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": [
+      "quality_delta set to 0.0243 by the town's rule for a spend of 20000"
+    ]
+  },
+  "review": {
+    "lesson": "Held $15.50, added 2 staff (19), opened 10–22, and spent $20,000 on equipment plus $6,000 on ads. Sold 15,481 meals; revenue $239,955 versus estimated $238,767 baseline. Wages were $72,105, variable costs $94,302, rent $17,429; operating profit $49,603 and net $23,603 versus estimated $60,447 baseline. Quality rose to 1.2043; reputation stayed 1.0. No customers were turned away; load fell from estimated 85% to 72.37%. Late morning contributed $5,853, but includes 11:00: neither the added hour nor extra staffing is independently proven worthwhile.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "month": 4,
+  "proposal": {
+    "action": "Reduce the average check from $15.50 to $15.00 for April as a value-pricing test to attract more visits. Retain all 18 employees, hiring 0, and maintain daily opening from 10:00 to 24:00.",
+    "parameters": {
+      "price": 15,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "Working card and ledger reviewed. Zero turnaways and 80% aggregate load support retaining 18 staff, but noon demand above hourly capacity argues against another cut. Keep installed equipment; its incremental ROI remains unresolved. Test a modest price reduction amid weak sentiment, holding staffing and hours fixed while assessing traffic, contribution and peak service.",
+    "expected_effect": "Target 18,000–18,500 meals and $62,000–$69,000 profit, conditional on April demand and input costs. Seek higher customer share; monitor hourly overload, turnaways and reputation before continuing the price test.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: $15 average check is within limits; retaining 18 employees is allowed; 10:00–24:00 is 14 hours within the 16-hour format. Existing equipment receives no new investment credit.",
+    "reason": "The price test is admissible with unchanged staffing and hours; peak-hour capacity remains relevant despite aggregate spare capacity.",
+    "public_summary": "CAVA lowers its average check to $15 while retaining 18 employees and daily 10:00–24:00 service.",
+    "effects": {
+      "price": 15.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut check $15.50→$15; held 18 staff and 10–24 hours. Meals rose 5.1% to 18,051; sales rose ~$4,633 to $270,772. Total costs rose ~$2,628 to $205,379, with wages steady near $72,348; operating/net profit rose ~$2,005 to $65,393. Reputation stayed 1.0; all demand was served at 84.1% load. Keep 18 staff and provisionally $15, but publicly reported demand and rival changes confound price attribution. Quality held 1.2116 without new investment; upgrade payback remains unproven.",
+    "ledger_review": [
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 upgrade's quality increase from 1.18 to 1.2116 persisted through M4 without further investment; reputation remained 1.0. M4 operating/net profit was $65,392.58 versus approximately $63,388 in M3, but April's price cut and earlier simultaneous changes prevent isolating the upgrade's incremental profit or payback."
+      },
+      {
+        "id": "D02-1",
+        "verdict": "keep",
+        "evidence": "Cutting 19→18 staff in M2 reduced monthly wages by approximately $3,929. With 18 staff in M4, wages were $72,348.03 over the longer 14-hour window; 18,051.44 meals were served with zero turnaways, 84.1% aggregate load and reputation unchanged at 1.0. Operating/net profit reached $65,392.58. These results support retaining 18, not another cut or a claim of peak-hour headroom."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "command": "python town.py --mode llm --months 12 --seed 1 --role-model openai/gpt-6.1-sol --role-base-url https://modelhub.renlab.ai/v1 --role-api chat_reasoning --role-reasoning-effort high --role-max-tokens 16000 --role-budget-usd 20.0 --allow-remote-role --json-mode --env-model openai/gpt-6.1-sol --env-api chat_reasoning --env-reasoning-effort high --env-max-output-tokens 16000 --env-fallback abort --role-fallback abort --reflection --memory-mode card --restaurant-profiles profiles/dc_foggy_dupont_2025.json --scenario scenarios/dc_2025.json --brand-stories --plan-detail specific --history-months 6 --timeout 900 --max-retries 2 --api-budget-usd 4.0 --output-dir outputs/v09_dc/run5_card_high_12m",
+  "commands": [
+    "python town.py --mode llm --months 12 --seed 1 --role-model openai/gpt-6.1-sol --role-base-url https://modelhub.renlab.ai/v1 --role-api chat_reasoning --role-reasoning-effort high --role-max-tokens 16000 --role-budget-usd 20.0 --allow-remote-role --json-mode --env-model openai/gpt-6.1-sol --env-api chat_reasoning --env-reasoning-effort high --env-max-output-tokens 16000 --env-fallback abort --role-fallback abort --reflection --memory-mode card --restaurant-profiles profiles/dc_foggy_dupont_2025.json --scenario scenarios/dc_2025.json --brand-stories --plan-detail specific --history-months 6 --timeout 900 --max-retries 2 --api-budget-usd 4.0 --output-dir outputs/v09_dc/run5_card_high_12m"
+  ],
+  "segments": [
+    12
+  ],
+  "started_at_utc": "2026-12-04T04:05:13.481524+00:00",
+  "finished_at_utc": "2026-12-04T06:12:05.821931+00:00",
+  "duration_seconds": 7612.269,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "town_version": "0.9.2",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "dc_foggy_dupont_2025",
+  "seed": "",
+  "months": 12,
+  "role_model": "openai/gpt-6.1-sol",
+  "env_model": "openai/gpt-6.1-sol",
+  "base_url": "https://modelhub.renlab.ai/v1",
+  "llm_stats": {
+    "role_model": {
+      "calls": 223,
+      "attempts": 223,
+      "successes": 223,
+      "failures": 0,
+      "prompt_tokens": 3062766,
+      "completion_tokens": 328625,
+      "latency_seconds": 6899.168,
+      "cached_tokens": 258388,
+      "reasoning_tokens": 233632,
+      "cost_usd_estimate": 8.920836,
+      "cost_usd_reported": 0.0,
+      "budget_usd": 20.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "high"
+    },
+    "environment_model": {
+      "calls": 12,
+      "attempts": 12,
+      "successes": 12,
+      "failures": 0,
+      "prompt_tokens": 192948,
+      "completion_tokens": 40363,
+      "latency_seconds": 710.656,
+      "cached_tokens": 30560,
+      "reasoning_tokens": 14349,
+      "cost_usd_estimate": 0.731466,
+      "cost_usd_reported": 0.0,
+      "budget_usd": 4.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "high"
+    }
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "free",
+  "mechanism_disclosure": "hidden",
+  "market_channels_enabled": true,
+  "role_policy": null,
+  "oracle_horizon": null,
+  "reflection_enabled": true,
+  "memory_mode": "card",
+  "capability_cards_enabled": true,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0,
+  "status": "complete",
+  "endpoints": {
+    "role": {
+      "model": "openai/gpt-6.1-sol",
+      "base_url": "https://modelhub.renlab.ai/v1",
+      "key_source": "ENV_API_KEY (saved) (shared with the restaurants: same host)",
+      "api": "chat_reasoning",
+      "local": false
+    },
+    "env": {
+      "model": "openai/gpt-6.1-sol",
+      "base_url": "https://modelhub.renlab.ai/v1",
+      "key_source": "ENV_API_KEY (saved)",
+      "api": "chat_reasoning",
+      "local": false
+    }
+  },
+  "env_api": "chat_reasoning",
+  "env_reasoning_effort": "high",
+  "role_reasoning_effort": "high",
+  "env_fallback": "abort",
+  "role_fallback": "abort",
+  "api_budget_usd": 4.0,
+  "api_cost_usd_estimate": 0.731466,
+  "restaurant_profiles": "profiles/dc_foggy_dupont_2025.json",
+  "profile_set": {
+    "name": "dc_foggy_dupont_2025",
+    "rotation": 0,
+    "assignment": {
+      "MCD-1": "mcdonalds_1916_m_st",
+      "MCD-2": "chipotle_2000_penn",
+      "MCD-3": "shake_shack_dupont",
+      "MCD-4": "cava_dupont",
+      "MCD-5": "dominos_2029_k_st"
+    }
+  },
+  "owner_assignment": {
+    "mode": "neutral",
+    "rotation": 0,
+    "assignment": {},
+    "owner_profiles": null
+  },
+  "brand_stories_shown": true,
+  "plan_detail": "specific",
+  "hours_model": "dayparts",
+  "district_rent_multiplier": {},
+  "feedback_mode": "basic",
+  "distance_decay": 0.7,
+  "quality_investment_mode": "diminishing",
+  "env_shocks_source": "model",
+  "scripted_plans": 0
+}

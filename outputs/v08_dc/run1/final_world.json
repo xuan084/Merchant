@@ -1,0 +1,4704 @@
+{
+  "version": "0.8.0",
+  "month": 12,
+  "seed": 1,
+  "scenario": {
+    "name": "dc_foggy_dupont_2025",
+    "description": "Calendar year 2025 in central Washington, DC (Foggy Bottom, West End, Golden Triangle, Farragut Square, Dupont Circle). No scripted events: the environment model reads the monthly briefing (published prices, employment, consumer sentiment, transit ridership, the campus calendar, weather, events, street works and industry news of that month) and sets the area's demand conditions and input-cost levels itself, within the engine's bounds. Month 1 = January 2025.",
+    "events": []
+  },
+  "profile_set": {
+    "name": "dc_foggy_dupont_2025",
+    "rotation": 0,
+    "assignment": {
+      "MCD-1": "mcdonalds_1916_m_st",
+      "MCD-2": "chipotle_2000_penn",
+      "MCD-3": "shake_shack_dupont",
+      "MCD-4": "cava_dupont",
+      "MCD-5": "dominos_2029_k_st"
+    }
+  },
+  "rules": {
+    "budget_per_person": 14.595956,
+    "distance_decay": 0.7,
+    "price_elasticity": 1.35,
+    "reference_price": 15.0,
+    "price_min": 5.0,
+    "price_max": 60.0,
+    "spend_max": 60000.0,
+    "marketing_min": 0.0,
+    "marketing_max": 40000.0,
+    "hire_min": 1,
+    "hire_max": 5,
+    "hire_cash_floor": 50000.0,
+    "layoff_min": 1,
+    "layoff_max": 5,
+    "employees_delta_max": 5,
+    "employees_min": 4,
+    "employees_max": 60,
+    "renovate_min": 5000.0,
+    "renovate_max": 60000.0,
+    "quality_step": 0.03,
+    "quality_max": 1.4,
+    "quality_spend_floor": 5000.0,
+    "variable_cost_rate": 0.38,
+    "operating_days_per_month": 30,
+    "daily_wage_per_employee": 126.5,
+    "daily_rent": 500.0,
+    "meals_per_employee_per_day": 40.0,
+    "wage_per_employee": 3795.0,
+    "rent": 15000.0,
+    "capacity_per_employee": 1200.0,
+    "opening_hours_default": 12,
+    "opening_hours_min": 8,
+    "opening_hours_max": 18,
+    "hours_delta_max": 4,
+    "hours_appeal_elasticity": 0.25,
+    "service_capacity_cap_enabled": true,
+    "capacity_overload_max": 0.25,
+    "demographics_enabled": false,
+    "age_bands": [
+      "age_0_4",
+      "age_5_14",
+      "age_15_64",
+      "age_65_plus"
+    ],
+    "age_band_labels": {
+      "age_0_4": "0-4 years",
+      "age_5_14": "5-14 years",
+      "age_15_64": "15-64 years",
+      "age_65_plus": "65 years and older"
+    },
+    "age_band_shares": {
+      "age_0_4": 0.05,
+      "age_5_14": 0.1,
+      "age_15_64": 0.7,
+      "age_65_plus": 0.15
+    },
+    "age_band_budget_weight": {
+      "age_0_4": 0.0,
+      "age_5_14": 0.5,
+      "age_15_64": 1.0,
+      "age_65_plus": 0.5
+    },
+    "budget_per_customer_equivalent": 38.635607,
+    "birth_rate_per_month": 0.0,
+    "death_rate_per_month": {
+      "age_0_4": 0.0,
+      "age_5_14": 0.0,
+      "age_15_64": 0.0,
+      "age_65_plus": 0.0
+    },
+    "aging_months": {
+      "age_0_4": 60,
+      "age_5_14": 120,
+      "age_15_64": 600
+    },
+    "environment_birth_death_shock_max_multiple": 2.0,
+    "reputation_min": 0.7,
+    "reputation_max": 1.3,
+    "reputation_speed": 0.25,
+    "overload_penalty": 0.3,
+    "attractiveness_adj_min": -0.2,
+    "attractiveness_adj_max": 0.2,
+    "econ_index_min": 0.6,
+    "econ_index_max": 1.5,
+    "econ_index_step": 0.2,
+    "district_index_min": 0.7,
+    "district_index_max": 1.3,
+    "district_demand_step": 0.1,
+    "district_shock_pct": 0.02,
+    "population_cap_multiplier": 3.0,
+    "public_history_months": 6,
+    "public_history_report_months": 2,
+    "reveal_scenario_to_agents": false,
+    "environment_announcement_style": "free",
+    "market_channels_enabled": true,
+    "outside_option_share_initial": 0.6,
+    "awareness_initial": 0.5,
+    "awareness_max": 1.0,
+    "awareness_decay": 0.3,
+    "awareness_appeal_elasticity": 1.0,
+    "advertising_spend_scale": 15000.0,
+    "solicitation_share_max": 0.15,
+    "solicitation_spend_scale": 10000.0,
+    "solicitation_reputation_cost_per_1000": 0.01,
+    "solicitation_reputation_cost_max": 0.03,
+    "mechanism_disclosure": "hidden",
+    "entry_exit_enabled": true,
+    "bankruptcy_limit_default": 250000.0,
+    "entry_delay_months": 1000,
+    "entrant_cash": 300000.0,
+    "max_stores": 5,
+    "contracts_enabled": false,
+    "institutions": [
+      {
+        "id": "north_school",
+        "name": "the school in North",
+        "district": "North",
+        "meals_per_month": 400,
+        "min_discount": 0.1,
+        "term_months": 6
+      },
+      {
+        "id": "east_factory",
+        "name": "the factory in East",
+        "district": "East",
+        "meals_per_month": 600,
+        "min_discount": 0.15,
+        "term_months": 6
+      },
+      {
+        "id": "south_clinic",
+        "name": "the clinic in South",
+        "district": "South",
+        "meals_per_month": 300,
+        "min_discount": 0.1,
+        "term_months": 6
+      },
+      {
+        "id": "west_office_park",
+        "name": "the office park in West",
+        "district": "West",
+        "meals_per_month": 500,
+        "min_discount": 0.1,
+        "term_months": 6
+      },
+      {
+        "id": "central_university",
+        "name": "the university in Central",
+        "district": "Central",
+        "meals_per_month": 800,
+        "min_discount": 0.15,
+        "term_months": 6
+      }
+    ],
+    "contract_discount_max": 0.5,
+    "contract_substitution_share": 1.0,
+    "acquisitions_enabled": false,
+    "acquisition_counter_tolerance": 0.1,
+    "owner_valuation_profit_months": 6,
+    "initial_cash": 50000.0,
+    "initial_price": 13.0,
+    "initial_employees": 7,
+    "store_profiles_enabled": true,
+    "brand_stories_shown": true,
+    "report_version": 2,
+    "feedback_mode": "basic",
+    "quality_investment_mode": "diminishing",
+    "quality_delta_max": 0.05,
+    "quality_spend_scale": 30000.0,
+    "env_shocks_source": "model",
+    "district_rent_multiplier": {},
+    "plan_detail": "specific",
+    "hours_model": "dayparts",
+    "hourly_demand_profile": [
+      0.15,
+      0.1,
+      0.08,
+      0.06,
+      0.06,
+      0.12,
+      0.35,
+      0.9,
+      1.0,
+      0.55,
+      0.45,
+      0.9,
+      1.6,
+      1.3,
+      0.55,
+      0.4,
+      0.45,
+      0.8,
+      1.5,
+      1.4,
+      0.85,
+      0.5,
+      0.3,
+      0.2
+    ],
+    "open_from_default": 10,
+    "dayparts_hours_min": 4,
+    "dayparts_hours_max": 24,
+    "min_staff_on_duty": 3,
+    "utility_cost_per_open_hour": 10.0,
+    "briefing_audience": "all",
+    "env_cost_index_enabled": true,
+    "food_cost_index_range": [
+      0.85,
+      1.25
+    ],
+    "wage_index_range": [
+      0.9,
+      1.2
+    ],
+    "geography": {
+      "name": "central Washington, DC, between the George Washington University campus and Dupont Circle",
+      "description": "It is the start of 2025. The area is about a mile across: a university campus and hospital on its southern edge, a dense office district of law firms, lobbying firms, consultancies and international organisations in the middle, hotels and apartment towers to the west, and a walkable mixed neighbourhood of rowhouses, apartments, embassies and small offices around Dupont Circle to the north. About 19,000 people live in the area, around 90,000 work in it on a working day (many on hybrid schedules) and about 24,000 students attend the university; the Foggy Bottom-GWU, Farragut North, Farragut West and Dupont Circle Metro stations bring most of them in. Trade is heaviest at weekday lunch, strong at breakfast and after-work dinner near the offices, and in the evening near the campus and Dupont Circle; weekends are quiet in the office district and busy around Dupont Circle.",
+      "districts": {
+        "North": {
+          "label": "Dupont Circle",
+          "note": "the circle and the Connecticut Avenue, 18th and 19th Street blocks between M Street and Q Street: apartments, rowhouses, embassies, hotels, bars and small offices; busy in the evening and at weekends",
+          "population": 9000,
+          "age_band_shares": {
+            "age_0_4": 0.01,
+            "age_5_14": 0.02,
+            "age_15_64": 0.85,
+            "age_65_plus": 0.12
+          },
+          "_basis": "residents about 4,000 (ZCTA 20036 has 4,605; part of it lies south of M Street) plus half of about 10,000 office and hotel workers present on a working day",
+          "label_zh": "杜邦环岛"
+        },
+        "East": {
+          "label": "Golden Triangle",
+          "note": "the office blocks between 16th and 21st Street from Pennsylvania Avenue up to M Street: law, lobbying, consulting and finance offices, two Metro stations; crowded at weekday lunch, empty at weekends",
+          "population": 19000,
+          "age_band_shares": {
+            "age_0_4": 0.01,
+            "age_5_14": 0.01,
+            "age_15_64": 0.92,
+            "age_65_plus": 0.06
+          },
+          "_basis": "about 1,500 residents plus half of about 35,000 office workers present on a working day (the business improvement district counted 89,000 workers in 2018; hybrid work has cut daily attendance since)",
+          "label_zh": "金三角"
+        },
+        "South": {
+          "label": "Foggy Bottom",
+          "note": "the George Washington University campus and its surroundings between Pennsylvania Avenue and the river: students, faculty, the university hospital, the State Department and the World Bank offices to the south-east",
+          "population": 18600,
+          "age_band_shares": {
+            "age_0_4": 0.01,
+            "age_5_14": 0.01,
+            "age_15_64": 0.95,
+            "age_65_plus": 0.03
+          },
+          "_basis": "about 6,100 residents (campus tract and ZCTA 20006, mostly students) plus half of about 25,000 students and staff present on a weekday in term",
+          "label_zh": "雾谷（GWU）"
+        },
+        "West": {
+          "label": "West End",
+          "note": "the blocks west of 21st Street up to Rock Creek: apartment towers, hotels, the university hospital, a cinema and the K Street offices at its eastern edge; residents and hotel guests all week",
+          "population": 14500,
+          "age_band_shares": {
+            "age_0_4": 0.02,
+            "age_5_14": 0.03,
+            "age_15_64": 0.82,
+            "age_65_plus": 0.13
+          },
+          "_basis": "about 7,000 residents (the larger part of ZCTA 20037) plus half of about 15,000 hospital, hotel and office workers present on a working day",
+          "label_zh": "西端"
+        },
+        "Central": {
+          "label": "Farragut Square",
+          "note": "the square at 17th and K Street and the office blocks around it towards the White House: the densest office core, two Metro stations, almost no residents",
+          "population": 18000,
+          "age_band_shares": {
+            "age_0_4": 0.01,
+            "age_5_14": 0.01,
+            "age_15_64": 0.92,
+            "age_65_plus": 0.06
+          },
+          "_basis": "about 500 residents plus half of about 35,000 office workers present on a working day",
+          "label_zh": "法拉格特广场"
+        }
+      },
+      "distances": {
+        "North": {
+          "East": 0.6,
+          "Central": 1.4,
+          "West": 1.2,
+          "South": 1.6
+        },
+        "East": {
+          "Central": 1.0,
+          "West": 0.9,
+          "South": 1.1
+        },
+        "Central": {
+          "West": 1.6,
+          "South": 1.4
+        },
+        "West": {
+          "South": 1.0
+        }
+      },
+      "_distances_basis": "walking distance between the sub-area centres in kilometres divided by 0.5 (one ring step of the synthetic town = about 500 m); the appeal of a restaurant falls by exp(-distance_decay x steps)",
+      "_population_basis": "population here means the people who eat in the area on a typical day: residents plus half of the workers and students present on a working day (they are there five days out of seven and mostly for one meal). Residents from the 2020-2024 American Community Survey (ZCTAs 20036, 20037, 20006); daytime population from the Golden Triangle BID and the Washington DC Economic Partnership, adjusted for hybrid work; GWU enrolment 24,500 (Fall 2025).",
+      "name_zh": "华盛顿特区 Foggy Bottom 至 Dupont Circle 片区"
+    },
+    "reflection_enabled": false
+  },
+  "bankruptcy_limit": 250000.0,
+  "economic_index": 0.8903,
+  "districts": {
+    "North": {
+      "name": "North",
+      "population": 9000,
+      "initial_population": 9000,
+      "max_population": 27000,
+      "economic_index": 1.0073,
+      "age": {
+        "age_0_4": 90,
+        "age_5_14": 180,
+        "age_15_64": 7650,
+        "age_65_plus": 1080
+      },
+      "carry": {},
+      "months_without_open_store": 0,
+      "outside_option_weight": 9.444504
+    },
+    "East": {
+      "name": "East",
+      "population": 18800,
+      "initial_population": 19000,
+      "max_population": 57000,
+      "economic_index": 0.9773,
+      "age": {
+        "age_0_4": 190,
+        "age_5_14": 190,
+        "age_15_64": 17280,
+        "age_65_plus": 1140
+      },
+      "carry": {},
+      "months_without_open_store": 0,
+      "outside_option_weight": 8.154165
+    },
+    "South": {
+      "name": "South",
+      "population": 18750,
+      "initial_population": 18600,
+      "max_population": 55800,
+      "economic_index": 0.8978,
+      "age": {
+        "age_0_4": 186,
+        "age_5_14": 186,
+        "age_15_64": 17820,
+        "age_65_plus": 558
+      },
+      "carry": {},
+      "months_without_open_store": 0,
+      "outside_option_weight": 6.328089
+    },
+    "West": {
+      "name": "West",
+      "population": 14500,
+      "initial_population": 14500,
+      "max_population": 43500,
+      "economic_index": 1.0045,
+      "age": {
+        "age_0_4": 290,
+        "age_5_14": 435,
+        "age_15_64": 11890,
+        "age_65_plus": 1885
+      },
+      "carry": {},
+      "months_without_open_store": 0,
+      "outside_option_weight": 6.328367
+    },
+    "Central": {
+      "name": "Central",
+      "population": 17750,
+      "initial_population": 18000,
+      "max_population": 54000,
+      "economic_index": 0.9451,
+      "age": {
+        "age_0_4": 180,
+        "age_5_14": 180,
+        "age_15_64": 16310,
+        "age_65_plus": 1080
+      },
+      "carry": {},
+      "months_without_open_store": 12,
+      "outside_option_weight": 4.7901
+    }
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "name": "McDonald's (1916 M St NW)",
+      "district": "East",
+      "owner": "MCD-1",
+      "opened_month": 0,
+      "status": "open",
+      "price": 11.0,
+      "employees": 26,
+      "opening_hours": 24,
+      "cash": 591396.76,
+      "quality": 1.1244,
+      "reputation": 1.0,
+      "awareness": {
+        "North": 0.95,
+        "East": 0.97,
+        "South": 0.95,
+        "West": 0.95,
+        "Central": 0.97
+      },
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 314140.61,
+      "last_units": 28558.24,
+      "last_profit": -80957.85,
+      "cumulative_profit": 91396.76,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a value menu and extend opening hours to capture more of the late-night trade.",
+            "parameters": {
+              "price": 10,
+              "open_from": 0,
+              "open_to": 24,
+              "hire": 3,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's lowers its average check, hires three employees and funds quality improvements and a temporary value promotion.",
+            "effects": {
+              "price": 10.0,
+              "one_off_spend": 50000.0,
+              "employees_delta": 3,
+              "hours_delta": 0,
+              "quality_delta": 0.0406,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "McDonald's lowers its average check, hires three employees and funds quality improvements and a temporary value promotion. [price -> 10.0, spend 50000, staff +3, quality +0.0406, attractiveness +0.08]",
+          "price": 10.0,
+          "employees": 21,
+          "opening_hours": 24,
+          "quality": 1.0406,
+          "revenue": 384068.23,
+          "units_sold": 38406.82,
+          "net_profit": 6561.62,
+          "cash": 506561.62,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "McDonald's introduces a new breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+            "parameters": {
+              "price": 10,
+              "open_from": 0,
+              "open_to": 24,
+              "hire": 3,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's retains 24-hour service, hires three employees and funds training and a breakfast promotion.",
+            "effects": {
+              "price": 10.0,
+              "one_off_spend": 50000.0,
+              "employees_delta": 3,
+              "hours_delta": 0,
+              "quality_delta": 0.0406,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "McDonald's retains 24-hour service, hires three employees and funds training and a breakfast promotion. [price -> 10.0, spend 50000, staff +3, quality +0.0406, attractiveness +0.08]",
+          "price": 10.0,
+          "employees": 24,
+          "opening_hours": 24,
+          "quality": 1.0812,
+          "revenue": 399974.76,
+          "units_sold": 39997.48,
+          "net_profit": -2878.61,
+          "cash": 503683.01,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "McDonald's introduces a new breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+            "parameters": {
+              "price": 10,
+              "hire": 3,
+              "quality_investment": 50000,
+              "promotion": 20000,
+              "open_from": 0,
+              "open_to": 24
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: McDonald's introduces a new breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+          "price": 10.0,
+          "employees": 24,
+          "opening_hours": 24,
+          "quality": 1.0812,
+          "revenue": 384946.95,
+          "units_sold": 38494.69,
+          "net_profit": 36381.8,
+          "cash": 540064.81,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+            "parameters": {
+              "price": 10,
+              "hire": 3,
+              "open_from": 6,
+              "open_to": 23,
+              "quality_investment": 50000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+          "price": 10.0,
+          "employees": 24,
+          "opening_hours": 24,
+          "quality": 1.0812,
+          "revenue": 385276.02,
+          "units_sold": 38527.6,
+          "net_profit": 35384.43,
+          "cash": 575449.24,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+            "parameters": {
+              "price": 10,
+              "open_from": 6,
+              "open_to": 23,
+              "hire": 3,
+              "quality_investment": 50000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+          "price": 10.0,
+          "employees": 24,
+          "opening_hours": 24,
+          "quality": 1.0812,
+          "revenue": 374849.12,
+          "units_sold": 37484.91,
+          "net_profit": 29663.18,
+          "cash": 605112.42,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+            "parameters": {
+              "price": 10,
+              "open_from": 6,
+              "open_to": 23,
+              "hire": 3,
+              "quality_investment": 50000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+          "price": 10.0,
+          "employees": 24,
+          "opening_hours": 24,
+          "quality": 1.0812,
+          "revenue": 377585.47,
+          "units_sold": 37758.55,
+          "net_profit": 30009.21,
+          "cash": 635121.63,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 7,
+          "proposed": {
+            "action_type": "open",
+            "action": "McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+            "parameters": {
+              "price": 10,
+              "open_from": 6,
+              "open_to": 23,
+              "hire": 3,
+              "quality_investment": 50000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+          "price": 10.0,
+          "employees": 24,
+          "opening_hours": 24,
+          "quality": 1.0812,
+          "revenue": 362237.98,
+          "units_sold": 36223.8,
+          "net_profit": 18175.27,
+          "cash": 653296.9,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 8,
+          "proposed": {
+            "action_type": "open",
+            "action": "McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+            "parameters": {
+              "price": 10,
+              "hire": 3,
+              "open_from": 6,
+              "open_to": 23,
+              "quality_investment": 50000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+          "price": 10.0,
+          "employees": 24,
+          "opening_hours": 24,
+          "quality": 1.0812,
+          "revenue": 357444.08,
+          "units_sold": 35744.41,
+          "net_profit": 13371.97,
+          "cash": 666668.87,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 9,
+          "proposed": {
+            "action_type": "open",
+            "action": "McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+            "parameters": {
+              "price": 10,
+              "hire": 3,
+              "quality_investment": 50000,
+              "promotion": 20000,
+              "open_from": 6,
+              "open_to": 23
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+          "price": 10.0,
+          "employees": 24,
+          "opening_hours": 24,
+          "quality": 1.0812,
+          "revenue": 361407.4,
+          "units_sold": 36140.74,
+          "net_profit": 15510.26,
+          "cash": 682179.13,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 10,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time breakfast menu, extend opening hours, and invest in staff training to improve service and customer satisfaction.",
+            "parameters": {
+              "price": 10,
+              "hire": 3,
+              "open_from": 6,
+              "open_to": 23,
+              "quality_investment": 50000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: Introduce a limited-time breakfast menu, extend opening hours, and invest in staff training to improve service and customer satisfaction.",
+          "price": 10.0,
+          "employees": 24,
+          "opening_hours": 24,
+          "quality": 1.0812,
+          "revenue": 315066.28,
+          "units_sold": 31506.63,
+          "net_profit": -9491.7,
+          "cash": 672687.43,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 11,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time breakfast menu, extend opening hours, and invest in staff training to improve service and customer satisfaction.",
+            "parameters": {
+              "price": 10,
+              "open_from": 6,
+              "open_to": 23,
+              "hire": 3,
+              "quality_investment": 50000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: Introduce a limited-time breakfast menu, extend opening hours, and invest in staff training to improve service and customer satisfaction.",
+          "price": 10.0,
+          "employees": 24,
+          "opening_hours": 24,
+          "quality": 1.0812,
+          "revenue": 332042.25,
+          "units_sold": 33204.22,
+          "net_profit": -332.82,
+          "cash": 672354.61,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        },
+        {
+          "month": 12,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time premium burger promotion, invest in staff training, and extend opening hours to capture late-night traffic.",
+            "parameters": {
+              "price": 11,
+              "hire": 2,
+              "open_from": 0,
+              "open_to": 24,
+              "quality_investment": 40000,
+              "promotion": 20000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "McDonald's raises its average check, hires two employees, and funds training and a premium-burger promotion while remaining open all day.",
+            "effects": {
+              "price": 11.0,
+              "one_off_spend": 60000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0432,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "McDonald's raises its average check, hires two employees, and funds training and a premium-burger promotion while remaining open all day. [price -> 11.0, spend 60000, staff +2, quality +0.0432, attrac",
+          "price": 11.0,
+          "employees": 26,
+          "opening_hours": 24,
+          "quality": 1.1244,
+          "revenue": 314140.61,
+          "units_sold": 28558.24,
+          "net_profit": -80957.85,
+          "cash": 591396.76,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.97,
+            "South": 0.95,
+            "West": 0.95,
+            "Central": 0.97
+          },
+          "open_from": 0,
+          "utilities": 9900.0
+        }
+      ],
+      "open_from": 0,
+      "awareness_baseline": {
+        "North": 0.95,
+        "East": 0.97,
+        "South": 0.95,
+        "West": 0.95,
+        "Central": 0.97
+      },
+      "economics": {
+        "food_cost_rate": 0.265,
+        "packaging_cost_rate": 0.041,
+        "other_operating_cost_rate": 0.13,
+        "occupancy_cost_per_month": 33050.0,
+        "meals_per_employee_per_day": 44.171,
+        "utility_cost_per_open_hour": 13.75,
+        "reference_price": 11.0,
+        "brand_appeal": 0.9125
+      },
+      "profile_id": "mcdonalds_1916_m_st",
+      "facts": {
+        "address": "1916 M Street NW, Washington, DC 20036 (19th and M, Golden Triangle)",
+        "format": "McDonald's franchised restaurant, dining room with booths, counter, kiosks and mobile pick-up; no drive-thru; delivery through third-party apps",
+        "opening_hours_2025": "listed as open 24 hours a day; late-night service not confirmed",
+        "building": "ground floor of a 9,400 square-foot building on a 0.07-acre corner lot",
+        "ratings_early_2025": "about 3.7 of 5 across review sites from about 1,400 reviews; 4.7 on delivery apps; reviewers praise speed and complain about cleanliness and safety late at night"
+      },
+      "brand_public": {
+        "name": "McDonald's (1916 M St NW)",
+        "archetype": "Global market leader, franchised unit",
+        "positioning": "The best-known fast-food brand in the world: burgers, fries, breakfast and coffee at everyday prices, served fast all day and most of the night.",
+        "public_description": "The McDonald's at 19th and M Street serves the office crowd of the Golden Triangle at breakfast and lunch, students and late-night customers after the offices close, and a steady delivery trade; it is the only one of the five that is open around the clock."
+      },
+      "brand": {
+        "name": "McDonald's (1916 M St NW)",
+        "archetype": "Global market leader, franchised unit",
+        "positioning": "The best-known fast-food brand in the world: burgers, fries, breakfast and coffee at everyday prices, served fast all day and most of the night.",
+        "public_description": "The McDonald's at 19th and M Street serves the office crowd of the Golden Triangle at breakfast and lunch, students and late-night customers after the offices close, and a steady delivery trade; it is the only one of the five that is open around the clock.",
+        "history": "McDonald's has operated in downtown Washington for decades; the 1916 M Street restaurant is one of about 13,500 McDonald's in the United States, 95% of which are run by independent franchisees who pay the company a royalty and rent on sales. In 2024 the average traditional franchised McDonald's in the United States sold about 3.97 million dollars; sales in the company's own US restaurants were flat in 2024, with more spent per visit but fewer visits, and the company ended the year pushing value: a 5-dollar meal deal, a 'McValue' menu and 'buy one, add one for a dollar'.",
+        "business_philosophy": "Volume, speed and consistency: the same menu and the same service in every restaurant, low everyday prices and value bundles that keep lower-income customers coming, and digital ordering, loyalty rewards and delivery to grow visits. Franchisees run the restaurant to the system's standards and compete on execution, hours and local marketing.",
+        "product_positioning": "Burgers, chicken sandwiches and nuggets, fries, breakfast sandwiches and McCafe coffee at the lowest average check among the five; a large menu with value bundles and limited-time items.",
+        "target_customers": "Everyone: office workers at breakfast and lunch, students, families, tourists, shift workers and late-night customers; price-sensitive customers above all.",
+        "competitive_advantages": [
+          "The widest awareness of any restaurant brand: everyone in the area knows the menu and the prices",
+          "The lowest average check and the largest value menu among the five, with loyalty rewards in the app",
+          "Open around the clock and the fastest service, with the largest crew",
+          "Breakfast and coffee trade that the other four hardly compete for"
+        ],
+        "competitive_weaknesses": [
+          "Thin margins: a franchised McDonald's pays rent and royalty to the company as a share of sales and keeps about 13-15% of sales as restaurant-level margin",
+          "A tired, crowded downtown dining room; reviews complain about cleanliness and late-night safety",
+          "Price increases have been pushed back by customers since 2024 and the company itself is steering franchisees towards value pricing"
+        ],
+        "operating_challenges": [
+          "Keeping a 24-hour operation staffed at DC wages when night trade is thin",
+          "Holding the lunch crowd against newer fast-casual rivals that office workers prefer"
+        ],
+        "operating_risks": [
+          "Fewer office workers downtown would hit breakfast and lunch, the two biggest dayparts",
+          "Beef and labour costs rising faster than the prices customers accept"
+        ],
+        "operating_history": "2024 was flat for McDonald's in the United States: comparable sales up 0.2% for the year and down 1.4% in the fourth quarter, with the average check up and guest counts down; the restaurant entered 2025 with the national value campaign and a crew sized for 24-hour service."
+      },
+      "last_sales_by_origin": {
+        "North": 27889.34,
+        "East": 101144.75,
+        "South": 55772.7,
+        "West": 50859.15,
+        "Central": 78474.67
+      },
+      "last_units_demanded": 28558.24,
+      "last_turned_away": 0.0,
+      "last_hourly_units": [
+        359.85,
+        239.9,
+        191.92,
+        163.97,
+        163.97,
+        327.94,
+        956.49,
+        2459.55,
+        2732.83,
+        1503.06,
+        869.58,
+        1544.88,
+        2746.44,
+        2231.49,
+        944.09,
+        686.61,
+        772.44,
+        1373.22,
+        2574.79,
+        2403.14,
+        1459.05,
+        858.26,
+        514.96,
+        479.8
+      ],
+      "last_hourly_turned_away": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "last_ledger": {
+        "month": 12,
+        "store_id": "MCD-1",
+        "district": "East",
+        "status": "open",
+        "price": 11.0,
+        "units_sold": 28558.24,
+        "revenue": 314140.61,
+        "variable_cost": 144655.47,
+        "food_cost": 89907.04,
+        "packaging_cost": 13910.15,
+        "other_operating_cost": 40838.28,
+        "occupancy_cost": 33050.0,
+        "wages": 147492.99,
+        "rent": 33050.0,
+        "investment": 60000.0,
+        "operating_profit": -20957.85,
+        "net_profit": -80957.85,
+        "opening_cash": 672354.61,
+        "ending_cash": 591396.76,
+        "employees": 26,
+        "opening_hours": 24,
+        "quality": 1.1244,
+        "reputation": 1.0,
+        "service_load": 0.5689,
+        "in_overdraft": false,
+        "units_demanded": 28558.24,
+        "units_turned_away": 0.0,
+        "revenue_turned_away": 0.0,
+        "advertising_spend": 0.0,
+        "solicitation_spend": 0.0,
+        "solicitation_gain": 0.0,
+        "solicitation_loss": 0.0,
+        "contract_revenue": 0.0,
+        "contract_meals": 0,
+        "acquisition_paid": 0.0,
+        "sale_proceeds": 0.0,
+        "owner": "MCD-1",
+        "action_status": "executed",
+        "food_cost_index": 1.08,
+        "wage_index": 1.026,
+        "utilities": 9900.0,
+        "open_from": 0,
+        "open_to": 24,
+        "staffed_hours_per_day": 359.33
+      }
+    },
+    {
+      "id": "MCD-2",
+      "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+      "district": "South",
+      "owner": "MCD-2",
+      "opened_month": 0,
+      "status": "open",
+      "price": 15.5,
+      "employees": 38,
+      "opening_hours": 13,
+      "cash": 742860.02,
+      "quality": 1.2547,
+      "reputation": 1.0,
+      "awareness": {
+        "North": 0.8501,
+        "East": 0.9001,
+        "South": 0.9731,
+        "West": 0.9001,
+        "Central": 0.8801
+      },
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 284764.09,
+      "last_units": 18371.88,
+      "last_profit": -24196.79,
+      "cumulative_profit": 342860.02,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture more of the evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "open_from": 10,
+              "open_to": 23,
+              "spend": 20000,
+              "advertising": 2000,
+              "quality_investment": 3000,
+              "hire": 2
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture more of the evenin",
+          "price": 17.0,
+          "employees": 18,
+          "opening_hours": 12,
+          "quality": 1.08,
+          "revenue": 247108.97,
+          "units_sold": 14535.82,
+          "net_profit": 58117.49,
+          "cash": 458117.49,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.9,
+            "South": 0.97,
+            "West": 0.9,
+            "Central": 0.88
+          },
+          "open_from": 11,
+          "utilities": 6696.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture more of the evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "open_from": 10,
+              "open_to": 23,
+              "spend": 20000,
+              "advertising": 2000,
+              "quality_investment": 3000,
+              "hire": 2
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture more of the evenin",
+          "price": 17.0,
+          "employees": 18,
+          "opening_hours": 12,
+          "quality": 1.08,
+          "revenue": 243753.49,
+          "units_sold": 14338.44,
+          "net_profit": 54691.68,
+          "cash": 512809.17,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.9,
+            "South": 0.97,
+            "West": 0.9,
+            "Central": 0.88
+          },
+          "open_from": 11,
+          "utilities": 6696.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture more of the evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "open_from": 10,
+              "open_to": 23,
+              "spend": 20000,
+              "advertising": 2000,
+              "quality_investment": 5000,
+              "hire": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Chipotle lowers its average check, opens at 10 a.m., hires two employees and funds quality improvements, advertising and a lunch offer.",
+            "effects": {
+              "price": 15.5,
+              "one_off_spend": 20000.0,
+              "employees_delta": 2,
+              "hours_delta": 1,
+              "quality_delta": 0.0243,
+              "attractiveness_adjustment": 0.06,
+              "advertising": {
+                "spend": 2000.0,
+                "district": "all"
+              },
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null,
+              "open_from": 10,
+              "open_to": 23
+            }
+          },
+          "action_text": "Chipotle lowers its average check, opens at 10 a.m., hires two employees and funds quality improvements, advertising and a lunch offer. [price -> 15.5, spend 20000, staff +2, hours +1, open 10-23, qua",
+          "price": 15.5,
+          "employees": 20,
+          "opening_hours": 13,
+          "quality": 1.1043,
+          "revenue": 315297.9,
+          "units_sold": 20341.8,
+          "net_profit": 60402.8,
+          "cash": 573211.97,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.8539,
+            "East": 0.9026,
+            "South": 0.9708,
+            "West": 0.9026,
+            "Central": 0.8832
+          },
+          "open_from": 10,
+          "utilities": 7254.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Chipotle lowers its average check, extends its opening hours, hires two employees, funds quality improvements, and runs a lunch-time promotion to attract more customers.",
+            "parameters": {
+              "price": 15.5,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 5000,
+              "advertising": 2000,
+              "spend": 20000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Chipotle hires two employees and funds quality improvements, advertising and a lunch promotion while retaining its price and hours.",
+            "effects": {
+              "price": 15.5,
+              "one_off_spend": 18000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0226,
+              "attractiveness_adjustment": 0.05,
+              "advertising": {
+                "spend": 2000.0,
+                "district": "South"
+              },
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Chipotle hires two employees and funds quality improvements, advertising and a lunch promotion while retaining its price and hours. [price -> 15.5, spend 18000, staff +2, quality +0.0226, attractivene",
+          "price": 15.5,
+          "employees": 22,
+          "opening_hours": 13,
+          "quality": 1.1269,
+          "revenue": 324043.32,
+          "units_sold": 20906.02,
+          "net_profit": 58616.0,
+          "cash": 631827.97,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.8527,
+            "East": 0.9018,
+            "South": 0.9743,
+            "West": 0.9018,
+            "Central": 0.8822
+          },
+          "open_from": 10,
+          "utilities": 7254.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "spend": 18000,
+              "hire": 2,
+              "quality_investment": 5000,
+              "advertising": 2000,
+              "open_from": 10,
+              "open_to": 23
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Chipotle hires two employees and funds quality improvements, Foggy Bottom advertising and a lunch promotion, retaining its price and hours.",
+            "effects": {
+              "price": 15.5,
+              "one_off_spend": 16000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0207,
+              "attractiveness_adjustment": 0.04,
+              "advertising": {
+                "spend": 2000.0,
+                "district": "South"
+              },
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Chipotle hires two employees and funds quality improvements, Foggy Bottom advertising and a lunch promotion, retaining its price and hours. [price -> 15.5, spend 16000, staff +2, quality +0.0207, attr",
+          "price": 15.5,
+          "employees": 24,
+          "opening_hours": 13,
+          "quality": 1.1476,
+          "revenue": 313717.09,
+          "units_sold": 20239.81,
+          "net_profit": 46838.84,
+          "cash": 678666.81,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.8519,
+            "East": 0.9013,
+            "South": 0.9764,
+            "West": 0.9013,
+            "Central": 0.8815
+          },
+          "open_from": 10,
+          "utilities": 7254.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "spend": 16000,
+              "hire": 2,
+              "quality_investment": 5000,
+              "open_from": 10,
+              "open_to": 23
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Chipotle hires two employees and funds quality improvements, Foggy Bottom advertising and a lunch promotion while retaining its price and hours.",
+            "effects": {
+              "price": 15.5,
+              "one_off_spend": 11000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0153,
+              "attractiveness_adjustment": 0.024,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Chipotle hires two employees and funds quality improvements, Foggy Bottom advertising and a lunch promotion while retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153,",
+          "price": 15.5,
+          "employees": 26,
+          "opening_hours": 13,
+          "quality": 1.1629,
+          "revenue": 311956.77,
+          "units_sold": 20126.24,
+          "net_profit": 44041.16,
+          "cash": 722707.97,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.8513,
+            "East": 0.9009,
+            "South": 0.9745,
+            "West": 0.9009,
+            "Central": 0.881
+          },
+          "open_from": 10,
+          "utilities": 7254.0
+        },
+        {
+          "month": 7,
+          "proposed": {
+            "action_type": "open",
+            "action": "Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "spend": 11000,
+              "hire": 2,
+              "quality_investment": 5000,
+              "open_from": 10,
+              "open_to": 23
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Chipotle hires two employees and funds quality work and a lunch promotion while retaining its price and hours.",
+            "effects": {
+              "price": 15.5,
+              "one_off_spend": 11000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0153,
+              "attractiveness_adjustment": 0.03,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Chipotle hires two employees and funds quality work and a lunch promotion while retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153, attractiveness +0.03]",
+          "price": 15.5,
+          "employees": 28,
+          "opening_hours": 13,
+          "quality": 1.1782,
+          "revenue": 301162.68,
+          "units_sold": 19429.85,
+          "net_profit": 27167.29,
+          "cash": 749875.26,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.8509,
+            "East": 0.9006,
+            "South": 0.9731,
+            "West": 0.9006,
+            "Central": 0.8807
+          },
+          "open_from": 10,
+          "utilities": 7254.0
+        },
+        {
+          "month": 8,
+          "proposed": {
+            "action_type": "open",
+            "action": "Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "spend": 11000,
+              "hire": 2,
+              "quality_investment": 5000,
+              "open_from": 10,
+              "open_to": 23
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Chipotle hires two employees and funds quality improvements and a lunch promotion while retaining its price and hours.",
+            "effects": {
+              "price": 15.5,
+              "one_off_spend": 11000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0153,
+              "attractiveness_adjustment": 0.03,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Chipotle hires two employees and funds quality improvements and a lunch promotion while retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153, attractiveness +0.03]",
+          "price": 15.5,
+          "employees": 30,
+          "opening_hours": 13,
+          "quality": 1.1935,
+          "revenue": 306388.71,
+          "units_sold": 19767.01,
+          "net_profit": 20257.14,
+          "cash": 770132.4,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.8506,
+            "East": 0.9004,
+            "South": 0.9722,
+            "West": 0.9004,
+            "Central": 0.8805
+          },
+          "open_from": 10,
+          "utilities": 7254.0
+        },
+        {
+          "month": 9,
+          "proposed": {
+            "action_type": "open",
+            "action": "Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "spend": 11000,
+              "hire": 2,
+              "quality_investment": 5000,
+              "open_from": 10,
+              "open_to": 23
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Chipotle hires two employees and funds quality work and a lunch promotion, retaining its price and hours.",
+            "effects": {
+              "price": 15.5,
+              "one_off_spend": 11000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0153,
+              "attractiveness_adjustment": 0.03,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Chipotle hires two employees and funds quality work and a lunch promotion, retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153, attractiveness +0.03]",
+          "price": 15.5,
+          "employees": 32,
+          "opening_hours": 13,
+          "quality": 1.2088,
+          "revenue": 316771.1,
+          "units_sold": 20436.85,
+          "net_profit": 18050.92,
+          "cash": 788183.32,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.8504,
+            "East": 0.9003,
+            "South": 0.9715,
+            "West": 0.9003,
+            "Central": 0.8803
+          },
+          "open_from": 10,
+          "utilities": 7254.0
+        },
+        {
+          "month": 10,
+          "proposed": {
+            "action_type": "open",
+            "action": "Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 5000,
+              "advertising": 2000,
+              "spend": 20000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Chipotle hires two employees and funds quality work and a lunch promotion while retaining its price and hours.",
+            "effects": {
+              "price": 15.5,
+              "one_off_spend": 11000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0153,
+              "attractiveness_adjustment": 0.03,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Chipotle hires two employees and funds quality work and a lunch promotion while retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153, attractiveness +0.03]",
+          "price": 15.5,
+          "employees": 34,
+          "opening_hours": 13,
+          "quality": 1.2241,
+          "revenue": 281009.12,
+          "units_sold": 18129.62,
+          "net_profit": -10188.09,
+          "cash": 777995.23,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.8503,
+            "East": 0.9002,
+            "South": 0.971,
+            "West": 0.9002,
+            "Central": 0.8802
+          },
+          "open_from": 10,
+          "utilities": 7254.0
+        },
+        {
+          "month": 11,
+          "proposed": {
+            "action_type": "open",
+            "action": "Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "spend": 11000,
+              "hire": 2,
+              "quality_investment": 5000,
+              "advertising": 2000,
+              "open_from": 10,
+              "open_to": 23
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Chipotle hires two employees and funds quality work, a lunch promotion and Foggy Bottom advertising while retaining its price and hours.",
+            "effects": {
+              "price": 15.5,
+              "one_off_spend": 11000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0153,
+              "attractiveness_adjustment": 0.03,
+              "advertising": {
+                "spend": 2000.0,
+                "district": "South"
+              },
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Chipotle hires two employees and funds quality work, a lunch promotion and Foggy Bottom advertising while retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153, attract",
+          "price": 15.5,
+          "employees": 36,
+          "opening_hours": 13,
+          "quality": 1.2394,
+          "revenue": 297517.26,
+          "units_sold": 19194.66,
+          "net_profit": -10938.42,
+          "cash": 767056.81,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.8502,
+            "East": 0.9001,
+            "South": 0.9744,
+            "West": 0.9001,
+            "Central": 0.8801
+          },
+          "open_from": 10,
+          "utilities": 7254.0
+        },
+        {
+          "month": 12,
+          "proposed": {
+            "action_type": "open",
+            "action": "Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.",
+            "parameters": {
+              "price": 15.5,
+              "spend": 11000,
+              "hire": 2,
+              "quality_investment": 5000,
+              "open_from": 10,
+              "open_to": 23
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Chipotle hires two employees and funds quality improvements and a lunch promotion, retaining its price and hours.",
+            "effects": {
+              "price": 15.5,
+              "one_off_spend": 11000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0153,
+              "attractiveness_adjustment": 0.03,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Chipotle hires two employees and funds quality improvements and a lunch promotion, retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153, attractiveness +0.03]",
+          "price": 15.5,
+          "employees": 38,
+          "opening_hours": 13,
+          "quality": 1.2547,
+          "revenue": 284764.09,
+          "units_sold": 18371.88,
+          "net_profit": -24196.79,
+          "cash": 742860.02,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.8501,
+            "East": 0.9001,
+            "South": 0.9731,
+            "West": 0.9001,
+            "Central": 0.8801
+          },
+          "open_from": 10,
+          "utilities": 7254.0
+        }
+      ],
+      "open_from": 10,
+      "awareness_baseline": {
+        "North": 0.85,
+        "East": 0.9,
+        "South": 0.97,
+        "West": 0.9,
+        "Central": 0.88
+      },
+      "economics": {
+        "food_cost_rate": 0.26,
+        "packaging_cost_rate": 0.038,
+        "other_operating_cost_rate": 0.114,
+        "occupancy_cost_per_month": 13388.0,
+        "meals_per_employee_per_day": 34.933,
+        "utility_cost_per_open_hour": 18.6,
+        "reference_price": 17.0,
+        "brand_appeal": 1.1621
+      },
+      "profile_id": "chipotle_2000_penn",
+      "facts": {
+        "address": "2000 Pennsylvania Avenue NW, Lobby 15, Washington, DC 20006 (The Shops at 2000 Penn / Western Market, at the George Washington University campus)",
+        "format": "Chipotle company-operated restaurant, assembly line counter, 33 seats, in-store pick-up shelves and delivery; no drive-thru lane",
+        "opened": "October 2013",
+        "opening_hours_2025": "10:45 to 23:00 every day",
+        "ratings_early_2025": "about 3.4 of 5 on map and review sites from about 500 reviews; 4.5 on delivery apps; reviewers complain about dirty tables, items running out and slow lines at lunch"
+      },
+      "brand_public": {
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "archetype": "Fast-casual leader, company-operated unit",
+        "positioning": "Burritos, bowls, tacos and salads built to order from a short list of fresh ingredients, at a mid-range check and in a few minutes.",
+        "public_description": "The Chipotle in the Western Market building at 2000 Pennsylvania Avenue is the campus Chipotle: a lunch and dinner line of students and staff from the university across the street and office workers from the blocks east of it, with a large share of orders placed in the app for pick-up or delivery."
+      },
+      "brand": {
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "archetype": "Fast-casual leader, company-operated unit",
+        "positioning": "Burritos, bowls, tacos and salads built to order from a short list of fresh ingredients, at a mid-range check and in a few minutes.",
+        "public_description": "The Chipotle in the Western Market building at 2000 Pennsylvania Avenue is the campus Chipotle: a lunch and dinner line of students and staff from the university across the street and office workers from the blocks east of it, with a large share of orders placed in the app for pick-up or delivery.",
+        "history": "Chipotle opened at 2000 Pennsylvania Avenue in October 2013 as its thirteenth restaurant in the District, in a 1982 building owned by the university and redeveloped as the Western Market food hall in 2021. Chipotle operates all of its 3,700 restaurants itself; in 2024 the average restaurant sold 3.21 million dollars, comparable sales rose 7.4% with 5.3% more transactions, 35% of sales came through digital orders and the company ran a restaurant-level margin of 26.7%.",
+        "business_philosophy": "'Food with integrity': a short menu of responsibly sourced ingredients prepared in the restaurant, generous portions, throughput on the line as the main operating metric, digital ordering and a loyalty programme to grow visits, and only modest menu price increases so that a burrito stays an everyday purchase.",
+        "product_positioning": "Burritos, bowls, tacos, quesadillas and salads with chicken, steak, carnitas, barbacoa or sofritas; chips, guacamole and drinks; a mid-range average check with guacamole and double meat as the main upsells.",
+        "target_customers": "Students and young professionals, office workers at lunch, gym-goers and health-minded customers; digital-first customers who order ahead.",
+        "competitive_advantages": [
+          "The best-known fast-casual brand among students and young professionals, right across from the campus",
+          "High restaurant-level margins: a lean kitchen, no table service and a short menu",
+          "A strong app, loyalty programme and pick-up shelf that capture a third of sales without a line"
+        ],
+        "competitive_weaknesses": [
+          "Service quality in this restaurant is rated below the brand's standard: dirty tables, items running out, slow lines",
+          "Only 33 seats, so lunch trade depends on take-away and pick-up",
+          "The campus empties in summer and over the winter break"
+        ],
+        "operating_challenges": [
+          "Keeping the line moving at the lunch peak with a crew sized for the whole day",
+          "Winning back customers who moved to the second Chipotle on Connecticut Avenue or to CAVA and sweetgreen"
+        ],
+        "operating_risks": [
+          "Beef, avocado and tariff-driven ingredient costs squeezing the margin",
+          "Street works on Pennsylvania Avenue and a quieter campus reducing walk-in trade"
+        ],
+        "operating_history": "2024 was a strong year for Chipotle nationally (comparable sales +7.4%, transactions +5.3%, menu prices +2.9% during the year and about 2% more in December); this restaurant entered 2025 with the brand's typical cost structure and a crew of about 17 full-time equivalents."
+      },
+      "last_sales_by_origin": {
+        "North": 13146.07,
+        "East": 46222.35,
+        "South": 122331.44,
+        "West": 45951.0,
+        "Central": 57113.23
+      },
+      "last_units_demanded": 18371.88,
+      "last_turned_away": 0.0,
+      "last_hourly_units": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        829.26,
+        1496.53,
+        2660.49,
+        2161.65,
+        914.54,
+        665.12,
+        748.26,
+        1330.25,
+        2494.21,
+        2327.93,
+        1413.39,
+        831.4,
+        498.84,
+        0.0
+      ],
+      "last_hourly_turned_away": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "last_ledger": {
+        "month": 12,
+        "store_id": "MCD-2",
+        "district": "South",
+        "status": "open",
+        "price": 15.5,
+        "units_sold": 18371.88,
+        "revenue": 284764.09,
+        "variable_cost": 124111.59,
+        "food_cost": 79961.76,
+        "packaging_cost": 11686.72,
+        "other_operating_cost": 32463.11,
+        "occupancy_cost": 13388.0,
+        "wages": 153207.29,
+        "rent": 13388.0,
+        "investment": 11000.0,
+        "operating_profit": -13196.79,
+        "net_profit": -24196.79,
+        "opening_cash": 767056.81,
+        "ending_cash": 742860.02,
+        "employees": 38,
+        "opening_hours": 13,
+        "quality": 1.2547,
+        "reputation": 1.0,
+        "service_load": 0.4455,
+        "in_overdraft": false,
+        "units_demanded": 18371.88,
+        "units_turned_away": 0.0,
+        "revenue_turned_away": 0.0,
+        "advertising_spend": 0.0,
+        "solicitation_spend": 0.0,
+        "solicitation_gain": 0.0,
+        "solicitation_loss": 0.0,
+        "contract_revenue": 0.0,
+        "contract_meals": 0,
+        "acquisition_paid": 0.0,
+        "sale_proceeds": 0.0,
+        "owner": "MCD-2",
+        "action_status": "executed",
+        "food_cost_index": 1.08,
+        "wage_index": 1.026,
+        "utilities": 7254.0,
+        "open_from": 10,
+        "open_to": 23,
+        "staffed_hours_per_day": 373.25
+      }
+    },
+    {
+      "id": "MCD-3",
+      "name": "Shake Shack (Dupont Circle)",
+      "district": "North",
+      "owner": "MCD-3",
+      "opened_month": 0,
+      "status": "open",
+      "price": 22.5,
+      "employees": 23,
+      "opening_hours": 17,
+      "cash": 407428.43,
+      "quality": 1.4,
+      "reputation": 1.0,
+      "awareness": {
+        "North": 0.95,
+        "East": 0.9,
+        "South": 0.85,
+        "West": 0.88,
+        "Central": 0.88
+      },
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 236015.2,
+      "last_units": 10489.56,
+      "last_profit": -39149.68,
+      "cumulative_profit": -87571.57,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time menu item and extend evening hours to attract more customers during the cold winter months.",
+            "parameters": {
+              "price": 21,
+              "open_from": 10,
+              "open_to": 2,
+              "quality_investment": 30000,
+              "promotion": 10000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack raises its average check, closes at 2 a.m. daily and funds quality improvements and a limited-time menu promotion.",
+            "effects": {
+              "price": 21.0,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 2,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.04,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null,
+              "open_from": 10,
+              "open_to": 2
+            }
+          },
+          "action_text": "Shake Shack raises its average check, closes at 2 a.m. daily and funds quality improvements and a limited-time menu promotion. [price -> 21.0, spend 40000, hours +2, open 10-02, quality +0.0368, attra",
+          "price": 21.0,
+          "employees": 23,
+          "opening_hours": 16,
+          "quality": 1.2868,
+          "revenue": 288983.44,
+          "units_sold": 13761.12,
+          "net_profit": 1985.34,
+          "cash": 496985.34,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9408.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the cold winter months.",
+            "parameters": {
+              "price": 21,
+              "open_from": 10,
+              "open_to": 2,
+              "quality_investment": 30000,
+              "promotion": 10000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack retains its existing hours and price while funding quality improvements and a limited-time menu promotion.",
+            "effects": {
+              "price": 21.0,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.04,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Shake Shack retains its existing hours and price while funding quality improvements and a limited-time menu promotion. [price -> 21.0, spend 40000, quality +0.0368, attractiveness +0.04]",
+          "price": 21.0,
+          "employees": 23,
+          "opening_hours": 16,
+          "quality": 1.3236,
+          "revenue": 295234.16,
+          "units_sold": 14058.77,
+          "net_profit": 4039.39,
+          "cash": 501024.73,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9408.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the cold winter months.",
+            "parameters": {
+              "price": 21,
+              "quality_investment": 40000,
+              "attractiveness_adjustment": 0.04,
+              "open_from": 10,
+              "open_to": 2
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack retains its price and hours while funding quality improvements and a limited-time menu promotion.",
+            "effects": {
+              "price": 21.0,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Shake Shack retains its price and hours while funding quality improvements and a limited-time menu promotion. [price -> 21.0, spend 40000, quality +0.0368]",
+          "price": 21.0,
+          "employees": 23,
+          "opening_hours": 16,
+          "quality": 1.3604,
+          "revenue": 301279.23,
+          "units_sold": 14346.63,
+          "net_profit": 5902.9,
+          "cash": 506927.63,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9408.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.",
+            "parameters": {
+              "price": 21,
+              "quality_investment": 40000,
+              "open_from": 10,
+              "open_to": 2,
+              "attractiveness_adjustment": 0.04
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack funds quality improvements and retains its existing price and overnight hours, without a separately funded promotional boost.",
+            "effects": {
+              "price": 21.0,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Shake Shack funds quality improvements and retains its existing price and overnight hours, without a separately funded promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+          "price": 21.0,
+          "employees": 23,
+          "opening_hours": 16,
+          "quality": 1.3972,
+          "revenue": 309104.1,
+          "units_sold": 14719.24,
+          "net_profit": 9598.77,
+          "cash": 516526.4,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9408.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.",
+            "parameters": {
+              "price": 21,
+              "quality_investment": 40000,
+              "open_from": 10,
+              "open_to": 2,
+              "attractiveness_adjustment": 0.04
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack funds quality improvements while retaining its price and overnight hours, without a separately funded promotional boost.",
+            "effects": {
+              "price": 21.0,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Shake Shack funds quality improvements while retaining its price and overnight hours, without a separately funded promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+          "price": 21.0,
+          "employees": 23,
+          "opening_hours": 16,
+          "quality": 1.4,
+          "revenue": 301956.06,
+          "units_sold": 14378.86,
+          "net_profit": 5446.46,
+          "cash": 521972.86,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9408.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.",
+            "parameters": {
+              "price": 21,
+              "quality_investment": 40000,
+              "open_from": 10,
+              "open_to": 2,
+              "attractiveness_adjustment": 0.04
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack funds quality improvements and retains its price and overnight hours, without a separately funded promotional boost.",
+            "effects": {
+              "price": 21.0,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Shake Shack funds quality improvements and retains its price and overnight hours, without a separately funded promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+          "price": 21.0,
+          "employees": 23,
+          "opening_hours": 16,
+          "quality": 1.4,
+          "revenue": 305112.28,
+          "units_sold": 14529.16,
+          "net_profit": 6419.5,
+          "cash": 528392.36,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9408.0
+        },
+        {
+          "month": 7,
+          "proposed": {
+            "action_type": "open",
+            "action": "Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.",
+            "parameters": {
+              "price": 21,
+              "quality_investment": 40000,
+              "open_from": 10,
+              "open_to": 2,
+              "attractiveness_adjustment": 0.04
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack funds quality improvements while retaining its price and overnight hours, without an additional promotional boost.",
+            "effects": {
+              "price": 21.0,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Shake Shack funds quality improvements while retaining its price and overnight hours, without an additional promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+          "price": 21.0,
+          "employees": 23,
+          "opening_hours": 16,
+          "quality": 1.4,
+          "revenue": 290532.95,
+          "units_sold": 13834.9,
+          "net_profit": -4483.53,
+          "cash": 523908.83,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9408.0
+        },
+        {
+          "month": 8,
+          "proposed": {
+            "action_type": "open",
+            "action": "Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.",
+            "parameters": {
+              "price": 21,
+              "quality_investment": 40000,
+              "open_from": 10,
+              "open_to": 2,
+              "attractiveness_adjustment": 0.04
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack funds quality improvements and retains its price and overnight hours without a separately funded promotional boost.",
+            "effects": {
+              "price": 21.0,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Shake Shack funds quality improvements and retains its price and overnight hours without a separately funded promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+          "price": 21.0,
+          "employees": 23,
+          "opening_hours": 16,
+          "quality": 1.4,
+          "revenue": 286356.97,
+          "units_sold": 13636.05,
+          "net_profit": -8512.63,
+          "cash": 515396.2,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9408.0
+        },
+        {
+          "month": 9,
+          "proposed": {
+            "action_type": "open",
+            "action": "Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.",
+            "parameters": {
+              "price": 21,
+              "quality_investment": 40000,
+              "open_from": 10,
+              "open_to": 2,
+              "attractiveness_adjustment": 0.04
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack funds quality improvements while retaining its price and overnight hours, without an additional promotional boost.",
+            "effects": {
+              "price": 21.0,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Shake Shack funds quality improvements while retaining its price and overnight hours, without an additional promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+          "price": 21.0,
+          "employees": 23,
+          "opening_hours": 16,
+          "quality": 1.4,
+          "revenue": 288285.65,
+          "units_sold": 13727.89,
+          "net_profit": -7408.57,
+          "cash": 507987.63,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9408.0
+        },
+        {
+          "month": 10,
+          "proposed": {
+            "action_type": "open",
+            "action": "Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.",
+            "parameters": {
+              "price": 21,
+              "quality_investment": 40000,
+              "open_from": 10,
+              "open_to": 2,
+              "attractiveness_adjustment": 0.04
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack funds quality improvements while retaining its price and overnight hours, without an additional promotional boost.",
+            "effects": {
+              "price": 21.0,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Shake Shack funds quality improvements while retaining its price and overnight hours, without an additional promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+          "price": 21.0,
+          "employees": 23,
+          "opening_hours": 16,
+          "quality": 1.4,
+          "revenue": 252550.87,
+          "units_sold": 12026.23,
+          "net_profit": -27864.6,
+          "cash": 480123.03,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9408.0
+        },
+        {
+          "month": 11,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time premium burger and extend evening hours to attract more customers during the holiday season.",
+            "parameters": {
+              "price": 22.5,
+              "quality_investment": 40000,
+              "open_from": 10,
+              "open_to": 3,
+              "attractiveness_adjustment": 0.05
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack raises its average check, funds premium-burger quality work and extends overnight closing to 3 a.m.",
+            "effects": {
+              "price": 22.5,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 1,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null,
+              "open_from": 10,
+              "open_to": 3
+            }
+          },
+          "action_text": "Shake Shack raises its average check, funds premium-burger quality work and extends overnight closing to 3 a.m. [price -> 22.5, spend 40000, hours +1, open 10-03, quality +0.0368]",
+          "price": 22.5,
+          "employees": 23,
+          "opening_hours": 17,
+          "quality": 1.4,
+          "revenue": 245806.22,
+          "units_sold": 10924.72,
+          "net_profit": -33544.92,
+          "cash": 446578.11,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9996.0
+        },
+        {
+          "month": 12,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time premium burger and extend evening hours to attract more customers during the holiday season.",
+            "parameters": {
+              "price": 22.5,
+              "quality_investment": 40000,
+              "open_from": 10,
+              "open_to": 3
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Shake Shack funds premium-burger quality work while retaining its current price and 3 a.m. closing.",
+            "effects": {
+              "price": 22.5,
+              "one_off_spend": 40000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0368,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Shake Shack funds premium-burger quality work while retaining its current price and 3 a.m. closing. [price -> 22.5, spend 40000, quality +0.0368]",
+          "price": 22.5,
+          "employees": 23,
+          "opening_hours": 17,
+          "quality": 1.4,
+          "revenue": 236015.2,
+          "units_sold": 10489.56,
+          "net_profit": -39149.68,
+          "cash": 407428.43,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.88
+          },
+          "open_from": 10,
+          "utilities": 9996.0
+        }
+      ],
+      "open_from": 10,
+      "awareness_baseline": {
+        "North": 0.95,
+        "East": 0.9,
+        "South": 0.85,
+        "West": 0.88,
+        "Central": 0.88
+      },
+      "economics": {
+        "food_cost_rate": 0.245,
+        "packaging_cost_rate": 0.037,
+        "other_operating_cost_rate": 0.123,
+        "occupancy_cost_per_month": 25359.0,
+        "meals_per_employee_per_day": 27.904,
+        "utility_cost_per_open_hour": 19.6,
+        "reference_price": 19.0,
+        "brand_appeal": 1.3963
+      },
+      "profile_id": "shake_shack_dupont",
+      "facts": {
+        "address": "1216 18th Street NW, Washington, DC 20036 (18th Street and Jefferson Place, just south of Dupont Circle)",
+        "format": "Shake Shack company-operated restaurant, counter service with kiosks, dining room and outdoor tables; delivery and app pick-up; no drive-thru",
+        "opened": "May 2011, Shake Shack's first restaurant in Washington, DC",
+        "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 2:00 Friday and Saturday",
+        "ratings_early_2025": "about 4.2 of 5 on map sites from about 3,000 reviews, 3.4 on Yelp, 4.4 on travel sites; reviewers praise the staff and the burgers and complain about prices and lunch waits"
+      },
+      "brand_public": {
+        "name": "Shake Shack (Dupont Circle)",
+        "archetype": "Premium 'fine casual' burger brand, company-operated unit",
+        "positioning": "A better burger: all-natural Angus beef, crinkle fries, frozen custard shakes and beer at a premium check, in a modern restaurant that people treat as a destination.",
+        "public_description": "The Dupont Circle Shake Shack at 18th Street and Jefferson Place was the brand's first Washington restaurant and remains one of its busiest in the city: lunch from the offices on M and L Street, evening and late-night trade from Dupont Circle's bars and apartments, and tourists at the weekend."
+      },
+      "brand": {
+        "name": "Shake Shack (Dupont Circle)",
+        "archetype": "Premium 'fine casual' burger brand, company-operated unit",
+        "positioning": "A better burger: all-natural Angus beef, crinkle fries, frozen custard shakes and beer at a premium check, in a modern restaurant that people treat as a destination.",
+        "public_description": "The Dupont Circle Shake Shack at 18th Street and Jefferson Place was the brand's first Washington restaurant and remains one of its busiest in the city: lunch from the offices on M and L Street, evening and late-night trade from Dupont Circle's bars and apartments, and tourists at the weekend.",
+        "history": "Shake Shack opened at 1216 18th Street in May 2011 in a former Fuddruckers; it now operates 329 company restaurants, seven of them in the District. In 2024 the average Shack sold 76,000 dollars a week (3.9 million a year); same-Shack sales rose 3.6% on price and mix while traffic fell 0.7%; the company's restaurant-level margin was 21.4% and more than a third of sales came through its app, kiosks and delivery partners. The restaurant extended its hours to midnight and to 2 a.m. at weekends.",
+        "business_philosophy": "'Stand for something good': premium ingredients and hospitality at a price above fast food, culinary innovation with limited-time menu items, and growth of restaurant-level margins through kiosks, labour scheduling and price increases taken a few percent at a time. Hospitality (the 'Shack team') is treated as the brand's edge.",
+        "product_positioning": "ShackBurgers, SmokeShack, Chicken Shack, crinkle-cut fries, frozen custard shakes and concretes, beer and wine; the highest average check of the four counter-service restaurants.",
+        "target_customers": "Young professionals, office workers who want a better lunch, evening and weekend diners, tourists and visitors; customers who pay for quality and atmosphere.",
+        "competitive_advantages": [
+          "The highest food quality and the strongest reputation among the five burger and bowl restaurants",
+          "Late hours and alcohol capture evening trade that the others do not serve",
+          "A destination brand: people come from other neighbourhoods and from out of town"
+        ],
+        "competitive_weaknesses": [
+          "The highest check of the counter-service restaurants and a brand that has been raising prices for two years while visits fell",
+          "The highest occupancy cost per month among the five (a premium corner site) and a large hourly crew",
+          "Dependent on evening, weekend and visitor trade, which falls first when the city is unsettled"
+        ],
+        "operating_challenges": [
+          "Keeping lunch queues short enough for office workers on a 45-minute break",
+          "Covering 16 opening hours a day without letting labour run above the brand's 28% of sales"
+        ],
+        "operating_risks": [
+          "Beef prices rising faster than the company's planned price increases",
+          "A fall in downtown visitors and tourism hitting evening and weekend sales"
+        ],
+        "operating_history": "2024 ended with same-Shack sales up 4.3% in the fourth quarter on price increases of about 4.5% in the restaurant, traffic slightly down, and a restaurant-level margin of 22.7%; the restaurant entered 2025 with the brand's plan for about 3% further price increases over the year."
+      },
+      "last_sales_by_origin": {
+        "North": 42086.88,
+        "East": 63795.72,
+        "South": 35910.96,
+        "West": 38561.54,
+        "Central": 55660.1
+      },
+      "last_units_demanded": 10489.56,
+      "last_turned_away": 0.0,
+      "last_hourly_units": [
+        185.78,
+        123.85,
+        99.08,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        453.19,
+        800.19,
+        1422.55,
+        1155.82,
+        489.0,
+        355.64,
+        400.09,
+        711.28,
+        1333.64,
+        1244.73,
+        755.73,
+        444.55,
+        266.73,
+        247.71
+      ],
+      "last_hourly_turned_away": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "last_ledger": {
+        "month": 12,
+        "store_id": "MCD-3",
+        "district": "North",
+        "status": "open",
+        "price": 22.5,
+        "units_sold": 10489.56,
+        "revenue": 236015.2,
+        "variable_cost": 100910.66,
+        "food_cost": 62449.62,
+        "packaging_cost": 9431.17,
+        "other_operating_cost": 29029.87,
+        "occupancy_cost": 25359.0,
+        "wages": 98899.22,
+        "rent": 25359.0,
+        "investment": 40000.0,
+        "operating_profit": 850.32,
+        "net_profit": -39149.68,
+        "opening_cash": 446578.11,
+        "ending_cash": 407428.43,
+        "employees": 23,
+        "opening_hours": 17,
+        "quality": 1.4,
+        "reputation": 1.0,
+        "service_load": 0.4933,
+        "in_overdraft": false,
+        "units_demanded": 10489.56,
+        "units_turned_away": 0.0,
+        "revenue_turned_away": 0.0,
+        "advertising_spend": 0.0,
+        "solicitation_spend": 0.0,
+        "solicitation_gain": 0.0,
+        "solicitation_loss": 0.0,
+        "contract_revenue": 0.0,
+        "contract_meals": 0,
+        "acquisition_paid": 0.0,
+        "sale_proceeds": 0.0,
+        "owner": "MCD-3",
+        "action_status": "executed",
+        "food_cost_index": 1.08,
+        "wage_index": 1.026,
+        "utilities": 9996.0,
+        "open_from": 10,
+        "open_to": 3,
+        "staffed_hours_per_day": 240.94
+      }
+    },
+    {
+      "id": "MCD-4",
+      "name": "CAVA (1222 Connecticut Ave NW)",
+      "district": "North",
+      "owner": "MCD-4",
+      "opened_month": 0,
+      "status": "open",
+      "price": 14.5,
+      "employees": 17,
+      "opening_hours": 12,
+      "cash": 864288.3,
+      "quality": 1.4,
+      "reputation": 0.9927,
+      "awareness": {
+        "North": 0.95,
+        "East": 0.9,
+        "South": 0.85,
+        "West": 0.88,
+        "Central": 0.9
+      },
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 259762.12,
+      "last_units": 17914.63,
+      "last_profit": 32623.25,
+      "cumulative_profit": 504288.3,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time offer to boost customer traffic and enhance our reputation during the cold and busy winter months.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 20000,
+              "promotion": 20000,
+              "open_from": 11,
+              "open_to": 22
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA lowers its average check and runs a temporary offer while retaining its existing daily hours.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 20000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA lowers its average check and runs a temporary offer while retaining its existing daily hours. [price -> 14.5, spend 20000, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 11,
+          "quality": 1.18,
+          "revenue": 252188.77,
+          "units_sold": 17392.33,
+          "net_profit": 48593.91,
+          "cash": 408593.91,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 5973.0
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a limited-time value menu and extends its opening hours to capture more of the evening trade.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 20000,
+              "promotion": 20000,
+              "open_from": 11,
+              "open_to": 23,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA keeps its average check unchanged, closes at 11 p.m. and runs a temporary value-menu promotion.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 20000.0,
+              "employees_delta": 0,
+              "hours_delta": 1,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null,
+              "open_from": 11,
+              "open_to": 23
+            }
+          },
+          "action_text": "CAVA keeps its average check unchanged, closes at 11 p.m. and runs a temporary value-menu promotion. [price -> 14.5, spend 20000, hours +1, open 11-23, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.18,
+          "revenue": 258958.23,
+          "units_sold": 17859.19,
+          "net_profit": 48354.26,
+          "cash": 456948.17,
+          "reputation": 1.0,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 30000,
+              "promotion": 20000,
+              "quality_investment": 10000,
+              "open_from": 11,
+              "open_to": 23,
+              "hours_delta": 1,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA retains its price and hours and funds staff training and a temporary menu promotion.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 30000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0316,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA retains its price and hours and funds staff training and a temporary menu promotion. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.2116,
+          "revenue": 270168.1,
+          "units_sold": 18632.28,
+          "net_profit": 43509.78,
+          "cash": 500457.95,
+          "reputation": 0.998,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 30000,
+              "quality_investment": 10000,
+              "open_from": 11,
+              "open_to": 23,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA funds staff training and a temporary menu promotion while keeping its current price and hours.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 30000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0316,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA funds staff training and a temporary menu promotion while keeping its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.2432,
+          "revenue": 273796.71,
+          "units_sold": 18882.53,
+          "net_profit": 44867.59,
+          "cash": 545325.54,
+          "reputation": 0.9948,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 30000,
+              "quality_investment": 10000,
+              "open_from": 11,
+              "open_to": 23,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 30000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0316,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.2748,
+          "revenue": 273164.26,
+          "units_sold": 18838.91,
+          "net_profit": 44492.96,
+          "cash": 589818.5,
+          "reputation": 0.9927,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 30000,
+              "quality_investment": 10000,
+              "open_from": 11,
+              "open_to": 23,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 30000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0316,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.3064,
+          "revenue": 278605.93,
+          "units_sold": 19214.2,
+          "net_profit": 46900.02,
+          "cash": 636718.52,
+          "reputation": 0.9885,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        },
+        {
+          "month": 7,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 30000,
+              "quality_investment": 10000,
+              "open_from": 11,
+              "open_to": 23,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 30000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0316,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.338,
+          "revenue": 273615.42,
+          "units_sold": 18870.03,
+          "net_profit": 42310.87,
+          "cash": 679029.39,
+          "reputation": 0.9877,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        },
+        {
+          "month": 8,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 30000,
+              "quality_investment": 10000,
+              "open_from": 11,
+              "open_to": 23,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 30000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0316,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.3696,
+          "revenue": 274905.55,
+          "units_sold": 18959.0,
+          "net_profit": 41460.35,
+          "cash": 720489.74,
+          "reputation": 0.9865,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        },
+        {
+          "month": 9,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 30000,
+              "quality_investment": 10000,
+              "open_from": 11,
+              "open_to": 23,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA funds staff training and a temporary menu promotion while retaining its price and hours.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 30000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0316,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA funds staff training and a temporary menu promotion while retaining its price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.4,
+          "revenue": 279446.17,
+          "units_sold": 19272.15,
+          "net_profit": 44110.07,
+          "cash": 764599.81,
+          "reputation": 0.9834,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        },
+        {
+          "month": 10,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 30000,
+              "quality_investment": 10000,
+              "open_from": 11,
+              "open_to": 23,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 30000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0316,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.4,
+          "revenue": 255621.71,
+          "units_sold": 17629.08,
+          "net_profit": 30207.08,
+          "cash": 794806.89,
+          "reputation": 0.9876,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        },
+        {
+          "month": 11,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 30000,
+              "quality_investment": 10000,
+              "open_from": 11,
+              "open_to": 23,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 30000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0316,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.4,
+          "revenue": 267019.15,
+          "units_sold": 18415.11,
+          "net_profit": 36858.16,
+          "cash": 831665.05,
+          "reputation": 0.9902,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        },
+        {
+          "month": 12,
+          "proposed": {
+            "action_type": "open",
+            "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+            "parameters": {
+              "price": 14.5,
+              "spend": 30000,
+              "quality_investment": 10000,
+              "open_from": 11,
+              "open_to": 23,
+              "attractiveness_adjustment": 0.08
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours.",
+            "effects": {
+              "price": 14.5,
+              "one_off_spend": 30000.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0316,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+          "price": 14.5,
+          "employees": 17,
+          "opening_hours": 12,
+          "quality": 1.4,
+          "revenue": 259762.12,
+          "units_sold": 17914.63,
+          "net_profit": 32623.25,
+          "cash": 864288.3,
+          "reputation": 0.9927,
+          "awareness": {
+            "North": 0.95,
+            "East": 0.9,
+            "South": 0.85,
+            "West": 0.88,
+            "Central": 0.9
+          },
+          "open_from": 11,
+          "utilities": 6516.0
+        }
+      ],
+      "open_from": 11,
+      "awareness_baseline": {
+        "North": 0.95,
+        "East": 0.9,
+        "South": 0.85,
+        "West": 0.88,
+        "Central": 0.9
+      },
+      "economics": {
+        "food_cost_rate": 0.255,
+        "packaging_cost_rate": 0.038,
+        "other_operating_cost_rate": 0.1,
+        "occupancy_cost_per_month": 17429.0,
+        "meals_per_employee_per_day": 37.529,
+        "utility_cost_per_open_hour": 18.1,
+        "reference_price": 15.5,
+        "brand_appeal": 1.1852
+      },
+      "profile_id": "cava_dupont",
+      "facts": {
+        "address": "1222 Connecticut Avenue NW, Washington, DC 20036 (Connecticut Avenue between M and N Street, south of Dupont Circle)",
+        "format": "CAVA company-operated restaurant, assembly line counter with an open kitchen, a digital pick-up area and about 40 seats; delivery through third-party apps",
+        "opened": "April 2016; used since 2019 as the brand's test kitchen for new menu items",
+        "opening_hours_2025": "10:30 or 10:45 to 22:00 every day (listings differ)",
+        "ratings_early_2025": "about 4.4 of 5 on map sites from about 700 reviews, 4.0 on Yelp, 4.5 on delivery apps; reviewers praise the food and complain about lunch queues and prices"
+      },
+      "brand_public": {
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "archetype": "Fast-growing Mediterranean fast-casual brand on its home ground, company-operated unit",
+        "positioning": "Mediterranean bowls and pitas built to order from a line of grilled proteins, dips, greens and grains, at a check a little below Chipotle's rivals and with a health halo.",
+        "public_description": "The CAVA on Connecticut Avenue just south of Dupont Circle is one of the brand's home-city restaurants and the one it uses to test new dishes: a long lunch line of office workers from the surrounding blocks, dinner from the apartments around the circle, and a large share of orders picked up from the digital shelf."
+      },
+      "brand": {
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "archetype": "Fast-growing Mediterranean fast-casual brand on its home ground, company-operated unit",
+        "positioning": "Mediterranean bowls and pitas built to order from a line of grilled proteins, dips, greens and grains, at a check a little below Chipotle's rivals and with a health halo.",
+        "public_description": "The CAVA on Connecticut Avenue just south of Dupont Circle is one of the brand's home-city restaurants and the one it uses to test new dishes: a long lunch line of office workers from the surrounding blocks, dinner from the apartments around the circle, and a large share of orders picked up from the digital shelf.",
+        "history": "CAVA started in the Washington suburbs in 2011 and keeps its headquarters in the District; the Connecticut Avenue restaurant opened in April 2016 and became the brand's test kitchen in 2019. CAVA operates all of its 367 restaurants itself; in 2024 the average restaurant sold 2.87 million dollars, same-restaurant sales rose 13.4% with 8.7% more guests, 36% of sales were digital and the restaurant-level margin was 25.0%. The company raised menu prices about 1.7% in January 2025 and said it would hold prices for the rest of the year.",
+        "business_philosophy": "Grow guest traffic rather than the check: keep prices nearly flat, invest in portions, staff wages and new dishes, use the loyalty app and the digital pick-up shelf to add visits, and treat each restaurant's throughput at the lunch peak as the number that matters.",
+        "product_positioning": "Build-your-own bowls and pitas with chicken, steak, falafel, lamb meatballs, dips and spreads, greens, grains and pita chips; lemonades and teas; a mid-range check with steak and extra proteins as the upsells.",
+        "target_customers": "Office workers at lunch, health-minded residents of Dupont Circle and the West End, students, and loyalty-app customers who order ahead; customers who want a lighter meal than a burger.",
+        "competitive_advantages": [
+          "A home-city brand with strong local awareness and a loyal lunch following",
+          "A reputation for food quality and a health halo that burgers and pizza cannot match",
+          "A low check for the quality, held nearly flat while rivals raised prices, and a growing loyalty programme"
+        ],
+        "competitive_weaknesses": [
+          "The lunch line is the whole business: a quiet office district empties the restaurant",
+          "Limited seating and a long queue at the peak turn some customers away",
+          "A second CAVA six blocks west on I Street and two sweetgreens nearby compete for the same customers"
+        ],
+        "operating_challenges": [
+          "Serving the lunch peak within about 90 minutes without losing customers to the queue",
+          "Holding the price promise while tariffs and steak push ingredient costs up"
+        ],
+        "operating_risks": [
+          "Fewer office workers downtown would hit the lunch trade that makes up most of sales",
+          "Street works around Dupont Circle changing foot traffic on Connecticut Avenue"
+        ],
+        "operating_history": "2024 was CAVA's strongest year (same-restaurant sales +13.4%, guest traffic +8.7%, restaurant-level margin 25.0%); this restaurant entered 2025 at the brand's average volume with its crew of about 16 full-time equivalents and a January price increase of 1.7%."
+      },
+      "last_sales_by_origin": {
+        "North": 46179.7,
+        "East": 70173.81,
+        "South": 39230.17,
+        "West": 42178.19,
+        "Central": 62000.25
+      },
+      "last_units_demanded": 18225.86,
+      "last_turned_away": 311.24,
+      "last_hourly_units": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1554.81,
+        2522.12,
+        2245.84,
+        950.16,
+        691.03,
+        777.41,
+        1382.06,
+        2522.12,
+        2418.6,
+        1468.44,
+        863.78,
+        518.27,
+        0.0
+      ],
+      "last_hourly_turned_away": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        242.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        69.24,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "last_ledger": {
+        "month": 12,
+        "store_id": "MCD-4",
+        "district": "North",
+        "status": "open",
+        "price": 14.5,
+        "units_sold": 17914.63,
+        "revenue": 259762.12,
+        "variable_cost": 108175.34,
+        "food_cost": 71538.49,
+        "packaging_cost": 10660.64,
+        "other_operating_cost": 25976.21,
+        "occupancy_cost": 17429.0,
+        "wages": 65018.53,
+        "rent": 17429.0,
+        "investment": 30000.0,
+        "operating_profit": 62623.25,
+        "net_profit": 32623.25,
+        "opening_cash": 831665.05,
+        "ending_cash": 864288.3,
+        "employees": 17,
+        "opening_hours": 12,
+        "quality": 1.4,
+        "reputation": 0.9927,
+        "service_load": 0.9694,
+        "in_overdraft": false,
+        "units_demanded": 18225.86,
+        "units_turned_away": 311.24,
+        "revenue_turned_away": 4512.91,
+        "advertising_spend": 0.0,
+        "solicitation_spend": 0.0,
+        "solicitation_gain": 0.0,
+        "solicitation_loss": 0.0,
+        "contract_revenue": 0.0,
+        "contract_meals": 0,
+        "acquisition_paid": 0.0,
+        "sale_proceeds": 0.0,
+        "owner": "MCD-4",
+        "action_status": "executed",
+        "food_cost_index": 1.08,
+        "wage_index": 1.026,
+        "utilities": 6516.0,
+        "open_from": 11,
+        "open_to": 23,
+        "staffed_hours_per_day": 158.4
+      }
+    },
+    {
+      "id": "MCD-5",
+      "name": "Domino's Pizza (2029 K St NW)",
+      "district": "West",
+      "owner": "MCD-5",
+      "opened_month": 0,
+      "status": "open",
+      "price": 18.5,
+      "employees": 19,
+      "opening_hours": 13,
+      "cash": 35914.94,
+      "quality": 1.153,
+      "reputation": 0.9902,
+      "awareness": {
+        "North": 0.85,
+        "East": 0.85,
+        "South": 0.9,
+        "West": 0.92,
+        "Central": 0.85
+      },
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 169998.31,
+      "last_units": 9189.1,
+      "last_profit": 133.1,
+      "cumulative_profit": -136085.06,
+      "history": [
+        {
+          "month": 1,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time offer to boost sales and improve reputation",
+            "parameters": {
+              "price": 22,
+              "spend": 20000,
+              "promotion": 20000,
+              "open_from": 10,
+              "open_to": 23
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Domino's lowers its average check, funds a temporary offer and closes at 11 p.m.",
+            "effects": {
+              "price": 22.0,
+              "one_off_spend": 20000.0,
+              "employees_delta": 0,
+              "hours_delta": -1,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null,
+              "open_from": 10,
+              "open_to": 23
+            }
+          },
+          "action_text": "Domino's lowers its average check, funds a temporary offer and closes at 11 p.m. [price -> 22.0, spend 20000, hours -1, open 10-23, attractiveness +0.08]",
+          "price": 22.0,
+          "employees": 9,
+          "opening_hours": 13,
+          "quality": 0.95,
+          "revenue": 123527.88,
+          "units_sold": 5614.9,
+          "net_profit": 1092.96,
+          "cash": 173092.96,
+          "reputation": 0.9722,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 2,
+          "proposed": {
+            "action_type": "open",
+            "action": "Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 19,
+              "spend": 30000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Domino's lowers its average check, hires two employees and funds training and a temporary value promotion, retaining existing hours.",
+            "effects": {
+              "price": 19.0,
+              "one_off_spend": 50000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0406,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Domino's lowers its average check, hires two employees and funds training and a temporary value promotion, retaining existing hours. [price -> 19.0, spend 50000, staff +2, quality +0.0406, attractiven",
+          "price": 19.0,
+          "employees": 11,
+          "opening_hours": 13,
+          "quality": 0.9906,
+          "revenue": 140223.68,
+          "units_sold": 7380.19,
+          "net_profit": -28814.89,
+          "cash": 144278.07,
+          "reputation": 0.9355,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 3,
+          "proposed": {
+            "action_type": "open",
+            "action": "Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 19,
+              "spend": 50000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Domino's hires two employees and funds training and a temporary value promotion while retaining its price and opening window.",
+            "effects": {
+              "price": 19.0,
+              "one_off_spend": 50000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0406,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Domino's hires two employees and funds training and a temporary value promotion while retaining its price and opening window. [price -> 19.0, spend 50000, staff +2, quality +0.0406, attractiveness +0.",
+          "price": 19.0,
+          "employees": 13,
+          "opening_hours": 13,
+          "quality": 1.0312,
+          "revenue": 154000.99,
+          "units_sold": 8105.32,
+          "net_profit": -30445.9,
+          "cash": 113832.17,
+          "reputation": 0.9237,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 4,
+          "proposed": {
+            "action_type": "open",
+            "action": "Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 19,
+              "spend": 50000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Domino's hires two employees and funds training and a value promotion, retaining its existing price and hours.",
+            "effects": {
+              "price": 19.0,
+              "one_off_spend": 50000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0406,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Domino's hires two employees and funds training and a value promotion, retaining its existing price and hours. [price -> 19.0, spend 50000, staff +2, quality +0.0406, attractiveness +0.08]",
+          "price": 19.0,
+          "employees": 15,
+          "opening_hours": 13,
+          "quality": 1.0718,
+          "revenue": 166729.79,
+          "units_sold": 8775.25,
+          "net_profit": -32255.3,
+          "cash": 81576.87,
+          "reputation": 0.9261,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 5,
+          "proposed": {
+            "action_type": "open",
+            "action": "Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 19,
+              "spend": 50000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Domino's hires two employees and funds training and a value promotion while keeping its current price and hours.",
+            "effects": {
+              "price": 19.0,
+              "one_off_spend": 50000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0406,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Domino's hires two employees and funds training and a value promotion while keeping its current price and hours. [price -> 19.0, spend 50000, staff +2, quality +0.0406, attractiveness +0.08]",
+          "price": 19.0,
+          "employees": 17,
+          "opening_hours": 13,
+          "quality": 1.1124,
+          "revenue": 177966.94,
+          "units_sold": 9366.68,
+          "net_profit": -34338.61,
+          "cash": 47238.26,
+          "reputation": 0.938,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 6,
+          "proposed": {
+            "action_type": "open",
+            "action": "Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 19,
+              "spend": 50000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+          "price": 19.0,
+          "employees": 17,
+          "opening_hours": 13,
+          "quality": 1.1124,
+          "revenue": 172077.35,
+          "units_sold": 9056.7,
+          "net_profit": 12083.49,
+          "cash": 59321.75,
+          "reputation": 0.9513,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 7,
+          "proposed": {
+            "action_type": "open",
+            "action": "Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 18.5,
+              "spend": 50000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "executed",
+          "executed_action": {
+            "action_type": "open",
+            "description": "Domino's lowers its average check, hires two employees and funds training and a value promotion, retaining existing hours.",
+            "effects": {
+              "price": 18.5,
+              "one_off_spend": 50000.0,
+              "employees_delta": 2,
+              "hours_delta": 0,
+              "quality_delta": 0.0406,
+              "attractiveness_adjustment": 0.08,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "Domino's lowers its average check, hires two employees and funds training and a value promotion, retaining existing hours. [price -> 18.5, spend 50000, staff +2, quality +0.0406, attractiveness +0.08]",
+          "price": 18.5,
+          "employees": 19,
+          "opening_hours": 13,
+          "quality": 1.153,
+          "revenue": 190498.53,
+          "units_sold": 10297.22,
+          "net_profit": -38307.39,
+          "cash": 21014.36,
+          "reputation": 0.9591,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 8,
+          "proposed": {
+            "action_type": "open",
+            "action": "Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 18.5,
+              "spend": 50000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+          "price": 18.5,
+          "employees": 19,
+          "opening_hours": 13,
+          "quality": 1.153,
+          "revenue": 181179.21,
+          "units_sold": 9793.47,
+          "net_profit": 5772.76,
+          "cash": 26787.12,
+          "reputation": 0.9693,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 9,
+          "proposed": {
+            "action_type": "open",
+            "action": "Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 18.5,
+              "spend": 50000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+          "price": 18.5,
+          "employees": 19,
+          "opening_hours": 13,
+          "quality": 1.153,
+          "revenue": 183939.95,
+          "units_sold": 9942.7,
+          "net_profit": 7165.27,
+          "cash": 33952.39,
+          "reputation": 0.9769,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 10,
+          "proposed": {
+            "action_type": "open",
+            "action": "Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 18.5,
+              "spend": 50000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+          "price": 18.5,
+          "employees": 19,
+          "opening_hours": 13,
+          "quality": 1.153,
+          "revenue": 167496.41,
+          "units_sold": 9053.86,
+          "net_profit": -1128.84,
+          "cash": 32823.55,
+          "reputation": 0.9827,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 11,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time value meal promotion, extend opening hours, and invest in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 18,
+              "spend": 50000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: Introduce a limited-time value meal promotion, extend opening hours, and invest in staff training to improve service and reputation.",
+          "price": 18.5,
+          "employees": 19,
+          "opening_hours": 13,
+          "quality": 1.153,
+          "revenue": 175599.38,
+          "units_sold": 9491.86,
+          "net_profit": 2958.29,
+          "cash": 35781.84,
+          "reputation": 0.987,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        },
+        {
+          "month": 12,
+          "proposed": {
+            "action_type": "open",
+            "action": "Introduce a limited-time value meal promotion, extend opening hours, and invest in staff training to improve service and reputation.",
+            "parameters": {
+              "price": 18,
+              "spend": 50000,
+              "hire": 2,
+              "open_from": 10,
+              "open_to": 23,
+              "quality_investment": 30000,
+              "promotion": 20000
+            }
+          },
+          "status": "rejected_by_environment",
+          "executed_action": {
+            "action_type": "hold",
+            "description": "no change",
+            "effects": {
+              "price": null,
+              "one_off_spend": 0.0,
+              "employees_delta": 0,
+              "hours_delta": 0,
+              "quality_delta": 0.0,
+              "attractiveness_adjustment": 0.0,
+              "advertising": null,
+              "solicitation": null,
+              "contract_bid": null,
+              "acquisition": null
+            }
+          },
+          "action_text": "rejected_by_environment: Introduce a limited-time value meal promotion, extend opening hours, and invest in staff training to improve service and reputation.",
+          "price": 18.5,
+          "employees": 19,
+          "opening_hours": 13,
+          "quality": 1.153,
+          "revenue": 169998.31,
+          "units_sold": 9189.1,
+          "net_profit": 133.1,
+          "cash": 35914.94,
+          "reputation": 0.9902,
+          "awareness": {
+            "North": 0.85,
+            "East": 0.85,
+            "South": 0.9,
+            "West": 0.92,
+            "Central": 0.85
+          },
+          "open_from": 10,
+          "utilities": 2129.4
+        }
+      ],
+      "open_from": 10,
+      "awareness_baseline": {
+        "North": 0.85,
+        "East": 0.85,
+        "South": 0.9,
+        "West": 0.92,
+        "Central": 0.85
+      },
+      "economics": {
+        "food_cost_rate": 0.28,
+        "packaging_cost_rate": 0.04,
+        "other_operating_cost_rate": 0.15,
+        "occupancy_cost_per_month": 6881.0,
+        "meals_per_employee_per_day": 17.288,
+        "utility_cost_per_open_hour": 5.46,
+        "reference_price": 27.0,
+        "brand_appeal": 0.5698
+      },
+      "profile_id": "dominos_2029_k_st",
+      "facts": {
+        "address": "2029 K Street NW, Suite 2, Washington, DC 20006 (K Street between 20th and 21st, at the edge of the West End and the Golden Triangle)",
+        "format": "Domino's franchised delivery and carry-out store with a few seats; orders mostly online and by phone, delivered by drivers and bicycle couriers",
+        "opened": "before 2016 (exact year not published)",
+        "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 1:00 Friday and Saturday",
+        "ratings_early_2025": "about 1.8-2 of 5 on Yelp and local review sites from about 150 reviews, 4.0 on delivery apps; reviewers praise delivery speed and complain about cold pizza, service and prices"
+      },
+      "brand_public": {
+        "name": "Domino's Pizza (2029 K St NW)",
+        "archetype": "Delivery-first pizza chain, franchised unit",
+        "positioning": "Pizza, wings, sandwiches and desserts ordered online and delivered or carried out in minutes, with everyday deals (Mix and Match at 6.99 an item, 7.99 large carry-out pizzas) and a rewards programme.",
+        "public_description": "The Domino's on K Street serves the apartment towers and hotels of the West End, the campus to the south and the offices around it: evening and late-night delivery of pizza to homes, dorms and hotel rooms, lunch deliveries to offices, and carry-out customers who walk in from K Street."
+      },
+      "brand": {
+        "name": "Domino's Pizza (2029 K St NW)",
+        "archetype": "Delivery-first pizza chain, franchised unit",
+        "positioning": "Pizza, wings, sandwiches and desserts ordered online and delivered or carried out in minutes, with everyday deals (Mix and Match at 6.99 an item, 7.99 large carry-out pizzas) and a rewards programme.",
+        "public_description": "The Domino's on K Street serves the apartment towers and hotels of the West End, the campus to the south and the offices around it: evening and late-night delivery of pizza to homes, dorms and hotel rooms, lunch deliveries to offices, and carry-out customers who walk in from K Street.",
+        "history": "Domino's has run its downtown Washington stores through a local franchisee since the 1980s; 2029 K Street is one of nine Domino's in the District. More than 85% of Domino's US sales come through its app and website. In 2024 the average franchised Domino's in the United States sold 26,500 dollars a week (about 1.38 million a year), US same-store sales rose 3.2% with carry-out up 6.2% and delivery up 1.1%, and a franchised store in this sales band earned about 12% of sales before the owner's own costs.",
+        "business_philosophy": "Be the cheapest and fastest way to feed a group: national deals, a rewards programme, a 'fortressing' strategy of many small stores close together so that delivery is fast and cheap, and careful cost control in the store. Price increases are taken in small steps and deals are used to drive order counts.",
+        "product_positioning": "Pizzas, stuffed-crust and specialty pizzas, boneless chicken and wings, sandwiches, pasta, salads, bread sides and desserts; the highest average order among the five because one order feeds two or three people, but the lowest price per person.",
+        "target_customers": "Residents of the apartment towers, students in the dorms, hotel guests, office lunches ordered for groups, late-night customers; families and groups rather than individual diners.",
+        "competitive_advantages": [
+          "Delivery is the business: drivers and cyclists reach the whole area in minutes, which none of the other four offers themselves",
+          "The lowest price per person and the strongest deals, with a rewards programme that brings customers back",
+          "The lowest fixed costs of the five: a small store, a small crew and no dining room to fill"
+        ],
+        "competitive_weaknesses": [
+          "A poor local reputation: the lowest ratings of the five, with complaints about cold pizza and service",
+          "Almost no walk-in or lunch trade compared with the others; sales depend on the evening and on delivery apps",
+          "Thin margins after food, drivers, royalty and the advertising fund"
+        ],
+        "operating_challenges": [
+          "Keeping delivery times short with a small crew at the evening peak",
+          "Turning carry-out deals into profitable orders while cheese and dough costs move"
+        ],
+        "operating_risks": [
+          "Students leaving for the summer and hotel occupancy falling cut evening orders",
+          "Cheese prices and delivery labour rising faster than the deals allow"
+        ],
+        "operating_history": "2024 was a solid year for Domino's in the United States (same-store sales +3.2%, carry-out +6.2%, delivery +1.1%, driven by the rewards programme, national promotions and a new delivery partnership); this store entered 2025 at the brand's average volume with a crew of about 9 full-time equivalents, mostly drivers."
+      },
+      "last_sales_by_origin": {
+        "North": 10999.44,
+        "East": 32421.14,
+        "South": 36511.02,
+        "West": 59351.13,
+        "Central": 30715.58
+      },
+      "last_units_demanded": 9226.21,
+      "last_turned_away": 37.11,
+      "last_hourly_units": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        419.44,
+        751.29,
+        1298.52,
+        1085.19,
+        459.12,
+        333.9,
+        375.64,
+        667.81,
+        1252.15,
+        1168.67,
+        709.55,
+        417.38,
+        250.43,
+        0.0
+      ],
+      "last_hourly_turned_away": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        37.11,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "last_ledger": {
+        "month": 12,
+        "store_id": "MCD-5",
+        "district": "West",
+        "status": "open",
+        "price": 18.5,
+        "units_sold": 9189.1,
+        "revenue": 169998.31,
+        "variable_cost": 84251.17,
+        "food_cost": 51407.49,
+        "packaging_cost": 7343.93,
+        "other_operating_cost": 25499.75,
+        "occupancy_cost": 6881.0,
+        "wages": 76603.64,
+        "rent": 6881.0,
+        "investment": 0.0,
+        "operating_profit": 133.1,
+        "net_profit": 133.1,
+        "opening_cash": 35781.84,
+        "ending_cash": 35914.94,
+        "employees": 19,
+        "opening_hours": 13,
+        "quality": 1.153,
+        "reputation": 0.9902,
+        "service_load": 0.9042,
+        "in_overdraft": false,
+        "units_demanded": 9226.21,
+        "units_turned_away": 37.11,
+        "revenue_turned_away": 686.49,
+        "advertising_spend": 0.0,
+        "solicitation_spend": 0.0,
+        "solicitation_gain": 0.0,
+        "solicitation_loss": 0.0,
+        "contract_revenue": 0.0,
+        "contract_meals": 0,
+        "acquisition_paid": 0.0,
+        "sale_proceeds": 0.0,
+        "owner": "MCD-5",
+        "action_status": "rejected_by_environment",
+        "food_cost_index": 1.08,
+        "wage_index": 1.026,
+        "utilities": 2129.4,
+        "open_from": 10,
+        "open_to": 23,
+        "staffed_hours_per_day": 186.63
+      }
+    }
+  ],
+  "contracts": {},
+  "owner_exits": [],
+  "announcements": [
+    {
+      "month": 1,
+      "economic_index": 0.96,
+      "total_population": 79100,
+      "public_explanation": "January's severe cold, snow disruption and smaller inauguration crowds reduce area-wide demand by 4%. Office districts face additional transit disruption; the campus gains some activity as classes resume January 13. The federal return-to-office order is not treated as an immediate attendance surge. No population changes are imposed for temporary visitors or weather. Food and wage indices remain at January starting levels; annual inflation is not added again. Promotions receive temporary appeal effects, not guaranteed reputation gains. Duplicate spend and promotion fields describing the same offer are counted once. Chipotle's plan is rejected because its quality investment falls below the minimum."
+    },
+    {
+      "month": 2,
+      "economic_index": 0.9504,
+      "total_population": 79100,
+      "public_explanation": "February's weaker consumer confidence, employment losses and another snowstorm reduce area-wide demand by 1% relative to January. Office neighbourhoods receive modest gains as January transit disruption eases and return-to-office attendance rises late in February; vacancies and layoffs limit that recovery. Foggy Bottom remains steady overall, with classes continuing but a university holiday and rail works interrupting activity. No population changes are imposed for temporary attendance shifts. Food and packaging costs rise to 1.02 of January's level; wages remain at 1.00 without a new wage increase. Existing opening windows are not treated as additional extensions. Generic spending that duplicates an identified investment or promotion is counted once. Chipotle's below-minimum quality investment again prevents approval. Promotions provide temporary appeal, not guaranteed reputation gains."
+    },
+    {
+      "month": 3,
+      "economic_index": 0.9789,
+      "total_population": 79100,
+      "public_explanation": "March's unusually warm weather, improved transit access and late-month blossom visitors support a 3% area-wide demand recovery, tempered by weaker consumer confidence. Office districts gain from additional federal staff returning in person. Foggy Bottom's gains are offset by spring break and a new competitor; Dupont Circle and West End benefit modestly from visitors and outdoor activity. Temporary attendance changes do not warrant population changes. Food and packaging costs rise to 1.04 of January's level; wages remain at 1.00 without a new local wage increase. McDonald's plan exceeds the spending limit and is rejected. Chipotle's quality investment now meets the minimum. Generic spending totals are not counted again alongside their component investments and promotions. Explicit opening windows take precedence over claimed extensions when those hours already apply. Promotions provide temporary appeal, not guaranteed reputation improvements."
+    },
+    {
+      "month": 4,
+      "economic_index": 0.9789,
+      "total_population": 79100,
+      "public_explanation": "April's festival and rally crowds, dry weather and strong Metro use offset weaker consumer confidence and federal employment losses, leaving area-wide demand broadly unchanged from March. Neighbourhood adjustments are modest: campus activity recovers after spring break, while visitor activity supports Dupont Circle and West End. Temporary crowds do not change population. Food and packaging costs rise to 1.05 of January's level amid tariff and commodity pressures; wages remain at 1.00. McDonald's plan again exceeds the spending limit and is rejected. Stated opening windows govern: retaining existing hours is not an extension. Generic budgets are counted once, including their component measures. Promotions receive temporary appeal only where their costs are identifiable; Shake Shack's unbudgeted promotional adjustment is not applied. Quality investments do not guarantee reputation gains."
+    },
+    {
+      "month": 5,
+      "economic_index": 0.9691,
+      "total_population": 79100,
+      "public_explanation": "May demand softens modestly as heavy rain, weak confidence and employment losses outweigh some visitor and transit support. WorldPride supports Dupont Circle and hotel activity; commencement visitors partly offset the subsequent campus slowdown. April's festival boost is not repeated. These temporary attendance changes do not alter population. Food and packaging costs remain at 1.05 of January's level, and wages remain at 1.00; no new local wage increase is reported. McDonald's plan exceeds the spending limit and is rejected. Other plans are approved within their stated budgets. Explicit opening windows retain existing hours rather than extend them. Generic spending totals include their component measures, not additional spending. Shake Shack receives no unfunded promotional boost. Training and equipment investments support quality, not guaranteed reputation gains."
+    },
+    {
+      "month": 6,
+      "economic_index": 0.9788,
+      "total_population": 79100,
+      "public_explanation": "June demand improves slightly as recovering confidence and visitor activity offset wet weather, extreme heat and employment weakness. WorldPride adds modest support beyond May's visitor boost, especially around Dupont Circle, but attendance fell short of expectations. Summer session reduces campus trade further; late-month construction slightly offsets Dupont's event gains. Temporary visitors do not change population. Food and packaging costs rise to 1.06 of January's level; wages remain at 1.00. McDonald's exceeds the spending limit. Domino's exceeds available cash and cannot hire below the hiring cash threshold. Both plans are rejected. Other plans retain their explicitly stated opening windows, not additional hours. Chipotle's total budget covers quality work, advertising and its promotion. Shake Shack's quality investment is approved without an unfunded promotional boost. Industry price announcements do not override restaurants' submitted prices."
+    },
+    {
+      "month": 7,
+      "economic_index": 0.969,
+      "total_population": 78850,
+      "public_explanation": "July demand softens slightly as heat, flooding and employment weakness offset holiday visitors and transit support. June's WorldPride boost ends, particularly around Dupont Circle. Foggy Bottom faces State Department job losses and new Pennsylvania Avenue construction; summer-session conditions persist without another campus reduction. A modest reduction in Foggy Bottom's eating population reflects lost workplace attendance, not all announced layoffs. Food costs remain at 1.06 of January levels; wages rise to 1.026 following the minimum-wage increase. McDonald's plan exceeds the spending limit and is rejected. The other plans are approved within their stated budgets. Explicit opening windows retain existing hours. Chipotle's budget funds quality work and its lunch promotion, with no advertising specified. Shake Shack receives no separately unfunded promotional boost. Domino's now meets the hiring cash threshold and can fund its proposed measures. Industry offers do not automatically change submitted prices."
+    },
+    {
+      "month": 8,
+      "economic_index": 0.9496,
+      "total_population": 79150,
+      "public_explanation": "August demand weakens modestly as downtown disruption and employment losses outweigh cooler, drier weather and transit support. Seated-dining declines are not applied directly to fast food. Farragut Square faces additional local disruption; late-August university arrivals lift Foggy Bottom, partly offset by renewed campus competition. Existing construction effects persist without another deduction. Food and packaging costs rise to 1.08 of January levels as commodity and tariff pressures increase; wages remain at 1.026. McDonald's exceeds the spending limit. Domino's exceeds available funds and cannot hire below the hiring threshold. Both plans are rejected. Other plans are approved: explicit opening windows preserve existing schedules, including Shake Shack's overnight window. Quality investments receive no separately unfunded promotional boost. Industry-wide price announcements do not override submitted restaurant prices."
+    },
+    {
+      "month": 9,
+      "economic_index": 0.9496,
+      "total_population": 79350,
+      "public_explanation": "September demand is broadly steady: fall routines, mild weather and transit use offset weak confidence and employment pressures. Existing federal and policing disruption is not deducted again. Foggy Bottom gains from a full month of classes, tempered by university layoffs and a brief Metro interruption. Dupont Circle faces a modest, part-month construction penalty; the late-month coffee-shop closure has little immediate effect. Food and wage cost levels remain unchanged. McDonald's exceeds the spending limit; Domino's exceeds available funds and cannot hire below the cash threshold. Both plans are rejected. Other plans are approved, with stated opening windows preserving existing schedules, including Shake Shack's overnight hours. Quality spending does not receive an additional unfunded promotional boost. National menu announcements do not automatically change restaurant prices."
+    },
+    {
+      "month": 10,
+      "economic_index": 0.8736,
+      "total_population": 78800,
+      "public_explanation": "October's federal shutdown and employment losses weaken demand, particularly around federal offices and Farragut Square. Dry weather, the rally and marathon provide partial offsets, not a replacement for regular weekday trade. Campus fall break modestly reduces Foggy Bottom demand. Existing construction and security disruption are not deducted again. Worker-population reductions reflect permanent job departures, not temporary furloughs. Food and wage cost levels remain unchanged because no new reliable cost evidence warrants revision. McDonald's exceeds the spending limit; Domino's exceeds its available funds and cannot hire below the cash threshold. Other plans are approved. Explicit opening windows preserve existing schedules, including Shake Shack's overnight hours. Quality investment receives no additional, separately unfunded promotional boost. A restaurant lease signing does not count as a new opening."
+    },
+    {
+      "month": 11,
+      "economic_index": 0.9085,
+      "total_population": 78800,
+      "public_explanation": "November brings a partial recovery as federal employees return with back pay after November 12. Weak confidence, cooler weather and Thanksgiving absences limit the rebound. Office districts receive modest additional relief; Foggy Bottom faces a longer campus break. Dupont restaurant closures modestly redirect demand toward remaining eateries. Continuing security measures and construction are not deducted again, and temporary attendance changes do not count as population losses. Food and wage cost levels remain unchanged: tariff relief is recent and does not establish a new overall input-cost level. McDonald's exceeds the spending ceiling; Domino's exceeds available funds and cannot hire below the required cash threshold. Other plans are approved. Chipotle and CAVA retain their stated existing hours; Shake Shack extends overnight closing to 3 a.m. Quality spending alone receives no separate promotional boost."
+    },
+    {
+      "month": 12,
+      "economic_index": 0.8903,
+      "total_population": 78800,
+      "public_explanation": "December's unusually cold weather, weak confidence and holiday absences soften demand, partly offset by a full month of reopened federal workplaces. Campus departures after exams particularly affect Foggy Bottom; office districts also lose holiday lunch traffic. Temporary absences are reflected in demand, not population losses. Existing security disruption and annual employment losses are not deducted again. Food and wage cost levels remain unchanged because the briefing does not establish new aggregate input-cost levels. Four plans are approved; Domino's proposed spending exceeds available funds and its hiring fails the cash threshold. Explicit opening windows govern: none of the approved plans actually extends existing hours. Promotional spending receives temporary appeal effects, while quality investment alone receives no additional promotional boost."
+    }
+  ],
+  "history": [
+    {
+      "month": 1,
+      "total_revenue": 1295877.29,
+      "economic_index": 0.96,
+      "total_population": 79100,
+      "customer_equivalents": 74707.0,
+      "market_budget": 3749451.31,
+      "outside_spending": 2453574.02
+    },
+    {
+      "month": 2,
+      "total_revenue": 1338144.32,
+      "economic_index": 0.9504,
+      "total_population": 79100,
+      "customer_equivalents": 74707.0,
+      "market_budget": 3795666.48,
+      "outside_spending": 2457522.16
+    },
+    {
+      "month": 3,
+      "total_revenue": 1425693.17,
+      "economic_index": 0.9789,
+      "total_population": 79100,
+      "customer_equivalents": 74707.0,
+      "market_budget": 3969445.58,
+      "outside_spending": 2543752.41
+    },
+    {
+      "month": 4,
+      "total_revenue": 1458949.94,
+      "economic_index": 0.9789,
+      "total_population": 79100,
+      "customer_equivalents": 74707.0,
+      "market_budget": 3999537.57,
+      "outside_spending": 2540587.63
+    },
+    {
+      "month": 5,
+      "total_revenue": 1441653.47,
+      "economic_index": 0.9691,
+      "total_population": 79100,
+      "customer_equivalents": 74707.0,
+      "market_budget": 3901537.92,
+      "outside_spending": 2459884.45
+    },
+    {
+      "month": 6,
+      "total_revenue": 1445337.8,
+      "economic_index": 0.9788,
+      "total_population": 79100,
+      "customer_equivalents": 74707.0,
+      "market_budget": 3919767.17,
+      "outside_spending": 2474429.37
+    },
+    {
+      "month": 7,
+      "total_revenue": 1418047.56,
+      "economic_index": 0.969,
+      "total_population": 78850,
+      "customer_equivalents": 74457.0,
+      "market_budget": 3783028.56,
+      "outside_spending": 2364981.0
+    },
+    {
+      "month": 8,
+      "total_revenue": 1406274.52,
+      "economic_index": 0.9496,
+      "total_population": 79150,
+      "customer_equivalents": 74757.0,
+      "market_budget": 3744965.56,
+      "outside_spending": 2338691.04
+    },
+    {
+      "month": 9,
+      "total_revenue": 1429850.27,
+      "economic_index": 0.9496,
+      "total_population": 79350,
+      "customer_equivalents": 74957.0,
+      "market_budget": 3801565.92,
+      "outside_spending": 2371715.65
+    },
+    {
+      "month": 10,
+      "total_revenue": 1271744.39,
+      "economic_index": 0.8736,
+      "total_population": 78800,
+      "customer_equivalents": 74407.0,
+      "market_budget": 3334257.52,
+      "outside_spending": 2062513.13
+    },
+    {
+      "month": 11,
+      "total_revenue": 1317984.26,
+      "economic_index": 0.9085,
+      "total_population": 78800,
+      "customer_equivalents": 74407.0,
+      "market_budget": 3491760.81,
+      "outside_spending": 2173776.55
+    },
+    {
+      "month": 12,
+      "total_revenue": 1264680.33,
+      "economic_index": 0.8903,
+      "total_population": 78800,
+      "customer_equivalents": 74407.0,
+      "market_budget": 3340946.59,
+      "outside_spending": 2076266.26
+    }
+  ],
+  "ledger_totals": {
+    "revenue": 16514237.32,
+    "variable_cost": 7218964.2,
+    "wages": 5616094.87,
+    "rent": 1153284.0,
+    "investment": 1389000.0,
+    "net_profit": 714888.45,
+    "utilities": 422005.8
+  },
+  "population_accounting": {
+    "initial_total": 79100,
+    "exogenous_delta_cumulative": 0,
+    "environment_delta_cumulative": -300,
+    "baseline_demographics_delta_cumulative": 0,
+    "current_total": 78800
+  },
+  "owner_personas": {},
+  "owner_assignment": {
+    "mode": "neutral",
+    "rotation": 0,
+    "assignment": {},
+    "owner_profiles": null
+  },
+  "cost_index": {
+    "food": 1.08,
+    "wages": 1.026
+  }
+}

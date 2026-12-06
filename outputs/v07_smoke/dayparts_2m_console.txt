@@ -1,0 +1,26 @@
+Month 01 | pop 5002 | idx 1.000 | market $132,988 | MCD-1 $+4,999 MCD-2 $+4,983 MCD-3 $+2,040 MCD-4 $+5,583 MCD-5 $+3,820
+    MCD-1: 'hold' -> executed [no change]
+    MCD-2: 'hold' -> executed [no change]
+    MCD-3: 'hold' -> executed [no change]
+    MCD-4: 'hold' -> executed [no change]
+    MCD-5: 'hold' -> executed [no change]
+  settlement:
+    MCD-1: staff 8 | hours 12 | price 13.0 | quality 1.050 | reputation 1.000 | cash 70,000->74,999 | load 0.90 | open from 10h
+    MCD-2: staff 7 | hours 12 | price 11.0 | quality 0.900 | reputation 1.000->0.999 | cash 45,000->49,983 | load 1.01 | open from 10h
+    MCD-3: staff 7 | hours 12 | price 16.0 | quality 1.250 | reputation 1.050->1.038 | cash 55,000->57,040 | load 0.80 | open from 10h
+    MCD-4: staff 6 | hours 12 | price 12.5 | quality 0.980 | reputation 1.000 | cash 50,000->55,583 | load 0.85 | open from 10h
+    MCD-5: staff 6 | hours 12 | price 12.5 | quality 1.050 | reputation 1.000->0.997 | cash 30,000->33,820 | load 1.04 | open from 10h
+    town: population 5000->5002 (births 2, deaths 0, external +0, environment +0) | customer-equivalents 4,124.0->4,123.0 | market budget 245,043 (restaurants 132,988, elsewhere 112,056) | index 1.0->1.0 | conservation ok
+Month 02 | pop 5002 | idx 1.000 | market $132,875 | MCD-1 $+5,029 MCD-2 $+4,996 MCD-3 $+1,911 MCD-4 $+5,620 MCD-5 $+3,812
+    MCD-1: 'hold' -> executed [no change]
+    MCD-2: 'hold' -> executed [no change]
+    MCD-3: 'hold' -> executed [no change]
+    MCD-4: 'hold' -> executed [no change]
+    MCD-5: 'hold' -> executed [no change]
+  settlement:
+    MCD-1: staff 8 | hours 12 | price 13.0 | quality 1.050 | reputation 1.000 | cash 74,999->80,029 | load 0.90 | open from 10h
+    MCD-2: staff 7 | hours 12 | price 11.0 | quality 0.900 | reputation 0.999->0.998 | cash 49,983->54,979 | load 1.02 | open from 10h
+    MCD-3: staff 7 | hours 12 | price 16.0 | quality 1.250 | reputation 1.038->1.028 | cash 57,040->58,951 | load 0.79 | open from 10h
+    MCD-4: staff 6 | hours 12 | price 12.5 | quality 0.980 | reputation 1.000 | cash 55,583->61,203 | load 0.85 | open from 10h
+    MCD-5: staff 6 | hours 12 | price 12.5 | quality 1.050 | reputation 0.997->0.995 | cash 33,820->37,632 | load 1.04 | open from 10h
+    town: population 5002->5002 (births 5, deaths 5, external +0, environment +0) | customer-equivalents 4,123.0->4,123.0 | market budget 245,043 (restaurants 132,875, elsewhere 112,168) | index 1.0->1.0 | conservation ok

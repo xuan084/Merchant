@@ -1,0 +1,82 @@
+{
+ "checked_at_utc": "2026-11-19T01:18:59.403966+00:00",
+ "town_version": "0.7.2",
+ "checks": [
+  {
+   "name": "separate_connections",
+   "role_host": "127.0.0.1",
+   "env_host": "openrouter.ai",
+   "role_local": true,
+   "env_local": false,
+   "role_key_source": "default-local",
+   "env_key_source": "ENV_API_KEY (process)",
+   "ok": true,
+   "note": "restaurants on a local host, environment on a different endpoint"
+  },
+  {
+   "side": "restaurants",
+   "model": "Qwen/Qwen3-8B",
+   "base_url": "http://127.0.0.1:8008/v1",
+   "host": "127.0.0.1",
+   "local": true,
+   "key_source": "default-local",
+   "api": "chat",
+   "ok": true,
+   "served_models": [
+    "Qwen/Qwen3-8B"
+   ],
+   "model_listed": true,
+   "answer": {
+    "ok": true
+   },
+   "usage": {
+    "prompt_tokens": 38,
+    "completion_tokens": 6,
+    "reasoning_tokens": 0
+   },
+   "latency_s": 0.48
+  },
+  {
+   "side": "environment",
+   "model": "openai/gpt-6.1-sol",
+   "base_url": "https://openrouter.ai/api/v1",
+   "host": "openrouter.ai",
+   "local": false,
+   "key_source": "ENV_API_KEY (process)",
+   "api": "chat_reasoning",
+   "ok": true,
+   "answer": {
+    "ok": true,
+    "model_family": "GPT"
+   },
+   "usage": {
+    "prompt_tokens": 70,
+    "completion_tokens": 31,
+    "reasoning_tokens": 11,
+    "cached_tokens": 0
+   },
+   "responded_model": "openai/gpt-6.1-sol",
+   "cost_usd_estimate": 0.00045,
+   "cost_usd_reported": 0.00045,
+   "model_matches": true,
+   "latency_s": 3.08
+  }
+ ],
+ "endpoints": {
+  "role": {
+   "model": "Qwen/Qwen3-8B",
+   "base_url": "http://127.0.0.1:8008/v1",
+   "key_source": "default-local",
+   "api": "chat",
+   "local": true
+  },
+  "env": {
+   "model": "openai/gpt-6.1-sol",
+   "base_url": "https://openrouter.ai/api/v1",
+   "key_source": "ENV_API_KEY (process)",
+   "api": "chat_reasoning",
+   "local": false
+  }
+ },
+ "all_ok": true
+}

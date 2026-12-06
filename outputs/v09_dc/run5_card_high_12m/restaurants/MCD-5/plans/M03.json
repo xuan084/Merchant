@@ -1,0 +1,83 @@
+{
+  "month": 3,
+  "proposal": {
+    "action": "Maintain the $25.50 average check and daily delivery and carry-out hours of 10:00–22:00. Retain all 10 employees and continue using the installed heated dispatch cabinet.",
+    "parameters": {
+      "price": 25.5,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "reasoning": "February earned $11,648 with no turnaways, but lunch reached 119% of hourly capacity despite only 83% overall utilization. Keep the tenth employee and cabinet; do not renew advertising whose payback remains unproven. Hold price and hours while assessing March's office returns and warmer weather against spring break and weaker sentiment.",
+    "expected_effect": "Preserve positive profit and cash without new discretionary spending. Maintain peak staffing and measure whether March demand creates hourly turnaways before changing price or capacity.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "The unchanged $25.50 average check, 10 employees and 10:00–22:00 window are admissible. The 12-hour day is within the 18-hour format, and delivery and carry-out already exist. Continued cabinet use requests no new investment or quality gain.",
+    "reason": "All requested settings remain within catalogue limits; existing equipment use creates no new investment effect.",
+    "public_summary": "Domino's maintains its $25.50 average check, 10 employees and daily 10:00–22:00 delivery and carry-out service.",
+    "effects": {
+      "price": 25.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $25.50, 10:00–22:00, 10 staff and cabinet; no new spend. Meals rose 4.2% to 4,507.46; sales rose $4,667.10 to $114,940.17. Variable costs rose $2,561.35 to $54,389.69; wages held at $37,950, rent $6,881 and utilities $1,965.60. Operating/net profit rose $2,105.75 to $13,753.88; cash reached $195,080.46. Reputation held at 1.0, quality 0.9577; load reached 86.91%, with no turnaways. Keep staffing/cabinet, not automatic ads. The announced demand lift prevents attributing sales growth to our unchanged setup.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "keep",
+        "evidence": "With 10 employees, M2→M3 meals increased 4,324.43→4,507.46 and load 83.38%→86.91%, with no turnaways. M3 wages were $37,950, profit $13,753.88, quality 0.9577 and reputation 1.0. Retain the current service headroom; these results do not establish that nine employees would suffice or isolate the hire's return."
+      },
+      {
+        "id": "D01-2",
+        "verdict": "keep",
+        "evidence": "The $5,000 cabinet investment accompanied M1 quality increasing 0.95→0.9577. Quality remained 0.9577 through M3, with reputation 1.0 and no further investment. Retain the installed cabinet; M3 profit of $13,753.88 supports continued operation, but does not establish the cabinet's incremental sales or payback."
+      },
+      {
+        "id": "D01-3",
+        "verdict": "drop",
+        "evidence": "M1's $4,000 campaign accompanied West End awareness rising 0.92→0.9387, but incremental sales were not identified. M3 advertising spend was $0; West End awareness faded 0.9331→0.9292, while total sales rose $4,667.10 and West End revenue was $38,705.19. I no longer endorse this campaign as a standing purchase without measurable payback; these figures do not prove it was ineffective."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

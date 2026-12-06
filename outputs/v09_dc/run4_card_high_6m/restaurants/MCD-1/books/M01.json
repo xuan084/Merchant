@@ -1,0 +1,304 @@
+{
+  "month": 1,
+  "ledger_row": {
+    "month": 1,
+    "store_id": "MCD-1",
+    "district": "East",
+    "status": "open",
+    "price": 11.0,
+    "units_sold": 26892.51,
+    "revenue": 295817.66,
+    "variable_cost": 128976.5,
+    "food_cost": 78391.68,
+    "packaging_cost": 12128.52,
+    "other_operating_cost": 38456.3,
+    "occupancy_cost": 33050.0,
+    "wages": 94018.79,
+    "rent": 33050.0,
+    "investment": 20000.0,
+    "operating_profit": 32347.37,
+    "net_profit": 12347.37,
+    "opening_cash": 500000.0,
+    "ending_cash": 512347.37,
+    "employees": 18,
+    "opening_hours": 18,
+    "quality": 1.0243,
+    "reputation": 1.0,
+    "service_load": 0.8192,
+    "in_overdraft": false,
+    "units_demanded": 26892.51,
+    "units_turned_away": 0.0,
+    "revenue_turned_away": 0.0,
+    "advertising_spend": 0.0,
+    "solicitation_spend": 0.0,
+    "solicitation_gain": 0.0,
+    "solicitation_loss": 0.0,
+    "contract_revenue": 0.0,
+    "contract_meals": 0,
+    "acquisition_paid": 0.0,
+    "sale_proceeds": 0.0,
+    "owner": "MCD-1",
+    "action_executed": "McDonald's ends overnight service, retaining breakfast, pricing and staffing while renovating dining surfaces. [price -> 11.0, spend 20000, hours -6, open 06-00, quality +0.0243]",
+    "action_status": "executed",
+    "food_cost_index": 1.0,
+    "wage_index": 1.0,
+    "utilities": 7425.0,
+    "open_from": 6,
+    "open_to": 0,
+    "staffed_hours_per_day": 235.01
+  },
+  "settlement": {
+    "employees": {
+      "unit": "people",
+      "before": 18,
+      "delta": 0,
+      "after": 18,
+      "sources": []
+    },
+    "opening_hours": {
+      "unit": "hours/day",
+      "before": 24,
+      "delta": -6,
+      "after": 18,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Open daily from 06:00 to 24:00, ending overnight service. Keep the average check at $11 and retain all 18 employees, with no hiring or layoffs. Spend $20,000 on",
+          "approved_by": "environment",
+          "effect": "hours_delta -6"
+        }
+      ]
+    },
+    "open_from": {
+      "unit": "hour",
+      "before": 0,
+      "delta": 6,
+      "after": 6,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Open daily from 06:00 to 24:00, ending overnight service. Keep the average check at $11 and retain all 18 employees, with no hiring or layoffs. Spend $20,000 on",
+          "approved_by": "environment",
+          "effect": "open 06-00"
+        }
+      ]
+    },
+    "price": {
+      "unit": "money/meal",
+      "before": 11.0,
+      "delta": 0.0,
+      "after": 11.0,
+      "sources": []
+    },
+    "quality": {
+      "unit": "index",
+      "before": 1.0,
+      "delta": 0.0243,
+      "after": 1.0243,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Open daily from 06:00 to 24:00, ending overnight service. Keep the average check at $11 and retain all 18 employees, with no hiring or layoffs. Spend $20,000 on",
+          "approved_by": "environment",
+          "effect": "quality_delta +0.0243 (spend 20000)"
+        }
+      ]
+    },
+    "reputation": {
+      "unit": "index",
+      "before": 1.0,
+      "delta": 0.0,
+      "after": 1.0,
+      "sources": []
+    },
+    "service_capacity": {
+      "unit": "meals/month",
+      "before": 35347.68,
+      "delta": -2518.4,
+      "after": 32829.28,
+      "sources": [
+        {
+          "kind": "derived",
+          "from": "staff on duty by hour x meals per staffed hour"
+        }
+      ]
+    },
+    "appeal_bonus_this_month": {
+      "unit": "index",
+      "value": 0.0,
+      "sources": []
+    },
+    "cash": {
+      "unit": "money",
+      "before": 500000.0,
+      "delta": 12347.37,
+      "after": 512347.37,
+      "sources": [
+        {
+          "kind": "engine",
+          "item": "operating_profit",
+          "amount": 32347.37
+        },
+        {
+          "kind": "plan",
+          "item": "investment",
+          "amount": -20000.0
+        }
+      ]
+    },
+    "status": {
+      "unit": "state",
+      "before": "open",
+      "after": "open"
+    },
+    "owner": {
+      "unit": "id",
+      "before": "MCD-1",
+      "after": "MCD-1",
+      "sources": []
+    },
+    "contract": null,
+    "contract_result": null,
+    "plan_outcome": {
+      "status": "executed",
+      "reason": "Effects within bounds"
+    },
+    "flows": {
+      "units_sold": 26892.51,
+      "units_demanded": 26892.51,
+      "units_turned_away": 0.0,
+      "revenue": 295817.66,
+      "variable_cost": 128976.5,
+      "wages": 94018.79,
+      "rent": 33050.0,
+      "operating_profit": 32347.37,
+      "investment": 20000.0,
+      "net_profit": 12347.37,
+      "service_load": 0.8192,
+      "advertising_spend": 0.0,
+      "solicitation_spend": 0.0,
+      "solicitation_gain": 0.0,
+      "solicitation_loss": 0.0,
+      "contract_revenue": 0.0,
+      "contract_meals": 0,
+      "acquisition_paid": 0.0,
+      "sale_proceeds": 0.0
+    },
+    "revenue_by_customer_district": {
+      "North": 25030.66,
+      "East": 94227.31,
+      "South": 54997.55,
+      "West": 47028.83,
+      "Central": 74533.31
+    },
+    "awareness": {
+      "North": {
+        "unit": "index",
+        "before": 0.95,
+        "delta": 0.0,
+        "after": 0.95,
+        "sources": []
+      },
+      "East": {
+        "unit": "index",
+        "before": 0.97,
+        "delta": 0.0,
+        "after": 0.97,
+        "sources": []
+      },
+      "South": {
+        "unit": "index",
+        "before": 0.95,
+        "delta": 0.0,
+        "after": 0.95,
+        "sources": []
+      },
+      "West": {
+        "unit": "index",
+        "before": 0.95,
+        "delta": 0.0,
+        "after": 0.95,
+        "sources": []
+      },
+      "Central": {
+        "unit": "index",
+        "before": 0.97,
+        "delta": 0.0,
+        "after": 0.97,
+        "sources": []
+      }
+    }
+  },
+  "books_by_daypart": {
+    "month": 1,
+    "bands": {
+      "night 00-05": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "breakfast 06-09": {
+        "hours_open": 4,
+        "meals": 7253.3,
+        "revenue": 79786.08,
+        "wages": 21670.76,
+        "utilities": 1650.0,
+        "food_packaging_other": 34786.73,
+        "contribution": 21678.59
+      },
+      "late_morning 10-11": {
+        "hours_open": 2,
+        "meals": 2358.0,
+        "revenue": 25938.22,
+        "wages": 10835.38,
+        "utilities": 825.0,
+        "food_packaging_other": 11309.06,
+        "contribution": 2968.78
+      },
+      "lunch 12-14": {
+        "hours_open": 3,
+        "meals": 6026.1,
+        "revenue": 66286.55,
+        "wages": 18844.14,
+        "utilities": 1237.5,
+        "food_packaging_other": 28900.94,
+        "contribution": 17303.98
+      },
+      "afternoon 15-17": {
+        "hours_open": 3,
+        "meals": 2882.0,
+        "revenue": 31702.33,
+        "wages": 13325.5,
+        "utilities": 1237.5,
+        "food_packaging_other": 13822.22,
+        "contribution": 3317.12
+      },
+      "dinner 18-21": {
+        "hours_open": 4,
+        "meals": 7423.4,
+        "revenue": 81657.29,
+        "wages": 25304.99,
+        "utilities": 1650.0,
+        "food_packaging_other": 35602.58,
+        "contribution": 19099.73
+      },
+      "late_evening 22-23": {
+        "hours_open": 2,
+        "meals": 949.7,
+        "revenue": 10447.03,
+        "wages": 4038.03,
+        "utilities": 825.0,
+        "food_packaging_other": 4554.91,
+        "contribution": 1029.1
+      }
+    },
+    "total": {
+      "meals": 26892.5,
+      "revenue": 295817.5,
+      "wages": 94018.8,
+      "utilities": 7425.0,
+      "food_packaging_other": 128976.44,
+      "contribution": 65397.3
+    },
+    "note": "contribution = revenue - food, packaging and other operating cost - wages of the staff on duty in those hours - utilities of those hours; occupancy cost and one-off spending are not allocated to hours; a closed band shows no custom because the restaurant was shut then, not because there was none"
+  }
+}

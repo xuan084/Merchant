@@ -1,0 +1,58 @@
+{
+ "checked_at_utc": "2026-12-04T03:59:08.576709+00:00",
+ "town_version": "0.9.2",
+ "checks": [
+  {
+   "name": "separate_connections",
+   "role_host": "api.openai.com",
+   "env_host": "modelhub.renlab.ai",
+   "role_local": false,
+   "env_local": false,
+   "role_key_source": null,
+   "env_key_source": "ENV_API_KEY (saved)",
+   "ok": true,
+   "note": "restaurants on a local host, environment on a different endpoint"
+  },
+  {
+   "side": "environment",
+   "model": "openai/gpt-6.1-sol",
+   "base_url": "https://modelhub.renlab.ai/v1",
+   "host": "modelhub.renlab.ai",
+   "local": false,
+   "key_source": "ENV_API_KEY (saved)",
+   "api": "chat_reasoning",
+   "ok": true,
+   "answer": {
+    "ok": true,
+    "model_family": "GPT"
+   },
+   "usage": {
+    "prompt_tokens": 73,
+    "completion_tokens": 34,
+    "reasoning_tokens": 11,
+    "cached_tokens": 0
+   },
+   "responded_model": "gpt-6.1-sol",
+   "cost_usd_estimate": 0.000486,
+   "model_matches": true,
+   "latency_s": 3.45
+  }
+ ],
+ "endpoints": {
+  "role": {
+   "model": "Qwen/Qwen3-8B",
+   "base_url": "https://api.openai.com/v1",
+   "key_source": null,
+   "api": "chat",
+   "local": false
+  },
+  "env": {
+   "model": "openai/gpt-6.1-sol",
+   "base_url": "https://modelhub.renlab.ai/v1",
+   "key_source": "ENV_API_KEY (saved)",
+   "api": "chat_reasoning",
+   "local": false
+  }
+ },
+ "all_ok": true
+}

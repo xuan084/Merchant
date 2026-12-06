@@ -1,0 +1,298 @@
+{
+  "month": 4,
+  "ledger_row": {
+    "month": 4,
+    "store_id": "MCD-3",
+    "district": "North",
+    "status": "open",
+    "price": 18.0,
+    "units_sold": 19790.65,
+    "revenue": 356231.69,
+    "variable_cost": 146282.98,
+    "food_cost": 89022.3,
+    "packaging_cost": 13444.18,
+    "other_operating_cost": 43816.5,
+    "occupancy_cost": 25359.0,
+    "wages": 103366.08,
+    "rent": 25359.0,
+    "investment": 0.0,
+    "operating_profit": 71815.63,
+    "net_profit": 71815.63,
+    "opening_cash": 638264.23,
+    "ending_cash": 710079.86,
+    "employees": 25,
+    "opening_hours": 16,
+    "quality": 1.2816,
+    "reputation": 1.0,
+    "service_load": 0.868,
+    "in_overdraft": false,
+    "units_demanded": 19790.65,
+    "units_turned_away": 0.0,
+    "revenue_turned_away": 0.0,
+    "advertising_spend": 0.0,
+    "solicitation_spend": 0.0,
+    "solicitation_gain": 0.0,
+    "solicitation_loss": 0.0,
+    "contract_revenue": 0.0,
+    "contract_meals": 0,
+    "acquisition_paid": 0.0,
+    "sale_proceeds": 0.0,
+    "owner": "MCD-3",
+    "action_executed": "Shake Shack lowers its average check to $18, hires two employees and retains daily 10:00–02:00 service. [price -> 18.0, staff +2]",
+    "action_status": "executed",
+    "food_cost_index": 1.02,
+    "wage_index": 1.0,
+    "utilities": 9408.0,
+    "open_from": 10,
+    "open_to": 2,
+    "staffed_hours_per_day": 258.37
+  },
+  "settlement": {
+    "employees": {
+      "unit": "people",
+      "before": 23,
+      "delta": 2,
+      "after": 25,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Lower the average check from $19 to $18 for a value-and-volume test, retaining the existing menu. Hire 2 full-time-equivalent employees, increasing headcount fr",
+          "approved_by": "environment",
+          "effect": "employees_delta +2"
+        }
+      ]
+    },
+    "opening_hours": {
+      "unit": "hours/day",
+      "before": 16,
+      "delta": 0,
+      "after": 16,
+      "sources": []
+    },
+    "open_from": {
+      "unit": "hour",
+      "before": 10,
+      "delta": 0,
+      "after": 10,
+      "sources": []
+    },
+    "price": {
+      "unit": "money/meal",
+      "before": 19.0,
+      "delta": -1.0,
+      "after": 18.0,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Lower the average check from $19 to $18 for a value-and-volume test, retaining the existing menu. Hire 2 full-time-equivalent employees, increasing headcount fr",
+          "approved_by": "environment",
+          "effect": "price -> 18.0"
+        }
+      ]
+    },
+    "quality": {
+      "unit": "index",
+      "before": 1.2816,
+      "delta": 0.0,
+      "after": 1.2816,
+      "sources": []
+    },
+    "reputation": {
+      "unit": "index",
+      "before": 1.0,
+      "delta": 0.0,
+      "after": 1.0,
+      "sources": []
+    },
+    "service_capacity": {
+      "unit": "meals/month",
+      "before": 20998.1,
+      "delta": 1802.9,
+      "after": 22801.0,
+      "sources": [
+        {
+          "kind": "derived",
+          "from": "staff on duty by hour x meals per staffed hour"
+        }
+      ]
+    },
+    "appeal_bonus_this_month": {
+      "unit": "index",
+      "value": 0.0,
+      "sources": []
+    },
+    "cash": {
+      "unit": "money",
+      "before": 638264.23,
+      "delta": 71815.63,
+      "after": 710079.86,
+      "sources": [
+        {
+          "kind": "engine",
+          "item": "operating_profit",
+          "amount": 71815.63
+        }
+      ]
+    },
+    "status": {
+      "unit": "state",
+      "before": "open",
+      "after": "open"
+    },
+    "owner": {
+      "unit": "id",
+      "before": "MCD-3",
+      "after": "MCD-3",
+      "sources": []
+    },
+    "contract": null,
+    "contract_result": null,
+    "plan_outcome": {
+      "status": "executed",
+      "reason": "Effects within bounds"
+    },
+    "flows": {
+      "units_sold": 19790.65,
+      "units_demanded": 19790.65,
+      "units_turned_away": 0.0,
+      "revenue": 356231.69,
+      "variable_cost": 146282.98,
+      "wages": 103366.08,
+      "rent": 25359.0,
+      "operating_profit": 71815.63,
+      "investment": 0.0,
+      "net_profit": 71815.63,
+      "service_load": 0.868,
+      "advertising_spend": 0.0,
+      "solicitation_spend": 0.0,
+      "solicitation_gain": 0.0,
+      "solicitation_loss": 0.0,
+      "contract_revenue": 0.0,
+      "contract_meals": 0,
+      "acquisition_paid": 0.0,
+      "sale_proceeds": 0.0
+    },
+    "revenue_by_customer_district": {
+      "North": 57380.63,
+      "East": 97324.07,
+      "South": 56575.76,
+      "West": 55626.07,
+      "Central": 89325.16
+    },
+    "awareness": {
+      "North": {
+        "unit": "index",
+        "before": 0.9619,
+        "delta": -0.0036,
+        "after": 0.9583,
+        "sources": [
+          {
+            "kind": "engine",
+            "rule": "awareness fades toward its initial level",
+            "effect": -0.0036
+          }
+        ]
+      },
+      "East": {
+        "unit": "index",
+        "before": 0.9,
+        "delta": 0.0,
+        "after": 0.9,
+        "sources": []
+      },
+      "South": {
+        "unit": "index",
+        "before": 0.85,
+        "delta": 0.0,
+        "after": 0.85,
+        "sources": []
+      },
+      "West": {
+        "unit": "index",
+        "before": 0.88,
+        "delta": 0.0,
+        "after": 0.88,
+        "sources": []
+      },
+      "Central": {
+        "unit": "index",
+        "before": 0.88,
+        "delta": 0.0,
+        "after": 0.88,
+        "sources": []
+      }
+    }
+  },
+  "books_by_daypart": {
+    "month": 4,
+    "bands": {
+      "night 00-05": {
+        "hours_open": 2,
+        "meals": 603.2,
+        "revenue": 10857.6,
+        "wages": 2882.7,
+        "utilities": 1176.0,
+        "food_packaging_other": 4458.56,
+        "contribution": 2340.33
+      },
+      "breakfast 06-09": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "late_morning 10-11": {
+        "hours_open": 2,
+        "meals": 2304.2,
+        "revenue": 41476.32,
+        "wages": 15049.14,
+        "utilities": 1176.0,
+        "food_packaging_other": 17031.84,
+        "contribution": 8219.35
+      },
+      "lunch 12-14": {
+        "hours_open": 3,
+        "meals": 5888.6,
+        "revenue": 105994.98,
+        "wages": 26172.41,
+        "utilities": 1764.0,
+        "food_packaging_other": 43525.78,
+        "contribution": 34532.79
+      },
+      "afternoon 15-17": {
+        "hours_open": 3,
+        "meals": 2816.3,
+        "revenue": 50693.4,
+        "wages": 18507.64,
+        "utilities": 1764.0,
+        "food_packaging_other": 20816.74,
+        "contribution": 9605.03
+      },
+      "dinner 18-21": {
+        "hours_open": 4,
+        "meals": 7254.1,
+        "revenue": 130573.8,
+        "wages": 35145.81,
+        "utilities": 2352.0,
+        "food_packaging_other": 53618.83,
+        "contribution": 39457.16
+      },
+      "late_evening 22-23": {
+        "hours_open": 2,
+        "meals": 924.2,
+        "revenue": 16635.96,
+        "wages": 5608.37,
+        "utilities": 1176.0,
+        "food_packaging_other": 6831.39,
+        "contribution": 3020.2
+      }
+    },
+    "total": {
+      "meals": 19790.6,
+      "revenue": 356232.06,
+      "wages": 103366.07,
+      "utilities": 9408.0,
+      "food_packaging_other": 146283.14,
+      "contribution": 97174.86
+    },
+    "note": "contribution = revenue - food, packaging and other operating cost - wages of the staff on duty in those hours - utilities of those hours; occupancy cost and one-off spending are not allocated to hours; a closed band shows no custom because the restaurant was shut then, not because there was none"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "month": 1,
+  "proposal": {
+    "action": "Set the average check to $15.75. Hire 1 full-time-equivalent employee, bringing staffing to 18. Open daily from 10:00 to 23:00, serving the existing menu. Spend $30,000 replacing the assembly line's temperature-controlled ingredient-holding equipment to improve food freshness and consistency. Spend $8,000 on a Golden Triangle advertising campaign highlighting our existing bowls, pitas and order-ah",
+    "parameters": {
+      "price": 15.75,
+      "hire": 1,
+      "open_from": 10,
+      "open_to": 23,
+      "quality_investment": 30000,
+      "advertising": 8000
+    },
+    "reasoning": "The reference month earns $60,447 at 85% aggregate capacity use, but lunch queues warrant a modest staffing buffer. A 1.6% price increase preserves our advantage over Chipotle. Test adjacent supported hours rather than breakfast. Invest early in lasting quality and nearby office awareness while retaining ample cash through January's cold and travel disruptions.",
+    "expected_effect": "Increase nearby office awareness and capture late-morning and evening visits. Improve food consistency and protect peak service with one additional employee. Remain cash-positive after the $38,000 investment; assess added-hour contribution and staffing needs from settled books.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $15.75 average check; hiring one employee raises staffing to 18, with cash above the hiring threshold. The 10:00-23:00 window lasts 13 hours, within the 16-hour format, and serves existing dayparts. Equipment investment and Golden Triangle advertising total $38,000, within cash and spending limits.",
+    "reason": "The modest price increase, eligible hire, supported hours, equipment investment and neighbourhood advertising all comply.",
+    "public_summary": "CAVA raises its average check, adds one employee, extends hours, upgrades ingredient-holding equipment and advertises in Golden Triangle.",
+    "effects": {
+      "price": 15.75,
+      "one_off_spend": 30000.0,
+      "employees_delta": 1,
+      "hours_delta": 0,
+      "quality_delta": 0.0316,
+      "attractiveness_adjustment": 0.0,
+      "advertising": {
+        "spend": 8000.0,
+        "district": "East"
+      },
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Raised check to $15.75, staff to 18 and hours to 10-23; spent $30k on equipment and $8k on ads. Versus estimated M00, meals fell 0.6% to 15,318; sales rose 1.0% to $241,260. Operating costs $190,036 included wages $70,733; operating profit was $51,224, net fell from $60,447 to $13,224. Quality rose to 1.2116; reputation stayed 1.0. Load was 73%, none turned away. Golden Triangle awareness rose .90->.9413. Late evening contributed $1,028 before rent. Capacity is ample; ad payback and the added morning hour remain unproven.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

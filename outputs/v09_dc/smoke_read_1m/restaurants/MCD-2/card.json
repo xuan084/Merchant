@@ -1,0 +1,155 @@
+{
+  "month_being_planned": 2,
+  "sections": {
+    "goals_and_constraints": {
+      "text": "",
+      "version": 0,
+      "ref": "sections/goals_and_constraints"
+    },
+    "market_and_rivals": {
+      "text": "M01 public report + current briefing: MCD-1 $11.50, 20 staff, 06–00; cut six hours, added two staff, quality spend $20k. Shake Shack $19, 23 staff, 10–00; quality $20k + Dupont ads $8k. CAVA $15.50, 19 staff, 10–22; added two staff/one hour, quality $20k + town ads $6k (public report resolves truncated briefing). Domino's $27, nine staff, 10–00; quality $15k + West End ads $3k. All five remain open; all rivals improved quality. We sit above CAVA but below Shake Shack on check; competitors' ad returns are unknown. M01 public report: population flat, economic index down to 0.95; softer conditions caution against assuming sales growth will persist.",
+      "version": 1,
+      "ref": "sections/market_and_rivals"
+    },
+    "tested_facts": {
+      "text": "M01 books/lesson: held $17 and 18 staff; opened 10–23, spent $20,000 on quality (1.08→1.1043). Sold 15,986.97 meals, revenue $271,778 versus estimated M00 15,751/$267,764. Wages $70,733; food/other $111,973; rent $13,388; utilities $7,254. Operating profit $68,431; net after investment $48,431 versus estimated M00 $70,262. No turnaways; load 81.85%; reputation stayed 1.0. The 10–11 band earned $7,616 revenue, not isolated incremental profit from the added hour. Modest sales growth does not identify either hours' or quality's return. M02 official starting state confirms $17, 18 staff, 10–23, quality 1.1043, reputation 1.0 and cash $448,430.93.",
+      "version": 1,
+      "ref": "sections/tested_facts"
+    },
+    "standing_decisions_and_open_questions": {
+      "text": "M02 intent, grounded in M01 books/lesson: retain $17 and 18 staff as a baseline; no capacity-driven hiring with 81.85% load and no turnaways. Keep 10–23 provisionally, not as a proven optimum. Avoid automatic repeat quality spending: M01's $20k lowered net cash earnings while its isolated return remains unknown. Next test should vary one lever, preferably compare 10–11 opening against an otherwise stable schedule, tracking total meals, contribution and labor/utilities, not that band's revenue alone. Open questions: lasting quality benefit, best hours and price response amid rival advertising and M01's weaker economy (public report). These are intentions only; implementation requires the monthly plan.",
+      "version": 1,
+      "ref": "sections/standing_decisions_and_open_questions"
+    },
+    "recent_experiences": {
+      "text": "M1: Kept $17 and 18 staff, opened 10–23 and spent $20,000 on quality (1.08→1.1043). Sold 15,986.97 meals, revenue $271,778, versus estimated M00 15,751/$267,764. Wages were $70,733; food/other $111,973; rent $13,388; utilities $7,254. Operating profit $6",
+      "version": 0,
+      "ref": "sections/recent_experiences"
+    }
+  },
+  "references": {
+    "note": "addresses of your own records kept by the bookkeeper; a reference is not the record: put up to 3 addresses in 'read' to receive those records before you answer",
+    "profile": "profile",
+    "sections": [
+      "sections/market_and_rivals",
+      "sections/tested_facts",
+      "sections/standing_decisions_and_open_questions",
+      "sections/recent_experiences"
+    ],
+    "lessons": [
+      {
+        "ref": "lessons/M01",
+        "overview": "Kept $17 and 18 staff, opened 10–23 and spent $20,000 on quality (1.08→1.1043). Sold 15,986.97 meals, revenue $271,778, "
+      }
+    ],
+    "books": [
+      {
+        "ref": "books/M00",
+        "overview": "meals 15,751, revenue 267,764, net profit 70,262, load 85% (reference month, bookkeeper's estimate)"
+      },
+      {
+        "ref": "books/M01",
+        "overview": "meals 15,987, revenue 271,778, net profit 48,431, load 82%"
+      }
+    ],
+    "plans": [
+      {
+        "ref": "plans/M01",
+        "overview": "Keep the average check at $17 and retain all 18 employees. Open daily from 10:00 to 23:00, adding an -> executed"
+      }
+    ],
+    "ledger": [
+      {
+        "ref": "ledger/D01-1",
+        "overview": "opening_window: opens from 10:00 for 13 hours a day (was from 11:00 for 12 hours) [provisional]"
+      },
+      {
+        "ref": "ledger/D01-2",
+        "overview": "quality_investment: spent 20,000 on quality; quality 1.08 -> 1.1043 [provisional]"
+      }
+    ]
+  },
+  "system_sync": {
+    "note": "written by the area's bookkeeper from the official records; you cannot change it; your own books by daypart are in 'operations'",
+    "official_state": {
+      "month_being_planned": 2,
+      "status": "open",
+      "average_check": 17.0,
+      "employees": 18,
+      "opening_window": "10:00-23:00",
+      "quality": 1.1043,
+      "reputation": 1.0,
+      "cash": 448430.93
+    },
+    "competitors_now": [
+      {
+        "id": "MCD-1",
+        "name": "McDonald's (1916 M St NW)",
+        "neighbourhood": "East",
+        "status": "open",
+        "opening_window": "06:00-00:00 (past midnight)",
+        "average_check": 11.5,
+        "employees": 20,
+        "last_action": "McDonald's shortens overnight operation, raises its average check, adds two employees and invests in dining-room quality. [price -> 11.5, spend 20000, staff +2, hours -6, open 06-00, quality +0.0243]"
+      },
+      {
+        "id": "MCD-3",
+        "name": "Shake Shack (Dupont Circle)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 19.0,
+        "employees": 23,
+        "last_action": "Shake Shack maintains operations while investing in kitchen execution and advertising to Dupont Circle. [price -> 19.0, spend 20000, quality +0.0243, advertising Dupont Circle 8000]"
+      },
+      {
+        "id": "MCD-4",
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-22:00",
+        "average_check": 15.5,
+        "employees": 19,
+        "last_action": "CAVA adds two employees, opens earlier, improves equipment and funds an area-wide advertising campaign. [price -> 15.5, spend 20000, staff +2, hours +1, open 10-22, quality +0.0243, advertising all 60"
+      },
+      {
+        "id": "MCD-5",
+        "name": "Domino's Pizza (2029 K St NW)",
+        "neighbourhood": "West",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 27.0,
+        "employees": 9,
+        "last_action": "Domino's maintains price, staffing and hours while investing in hot-food holding equipment and West End advertising. [price -> 27.0, spend 15000, quality +0.0197, advertising West End 3000]"
+      }
+    ],
+    "decision_ledger": {
+      "note": "every change the area carried out for you is recorded here with the reason and expected effect you gave; an entry comes up for review 2 months after the change, in your month-end review, where you keep it, drop it or ask for more data; dropping an entry changes nothing by itself",
+      "active": [
+        {
+          "id": "D01-1",
+          "month": 1,
+          "kind": "opening_window",
+          "what": "opens from 10:00 for 13 hours a day (was from 11:00 for 12 hours)",
+          "reason": "The reference month suggests profitable operations at 85% capacity, so retain staffing and price until actual winter demand is known. Address documented stockouts, cleanliness and slow service through lasting investment. The extra late-morn",
+          "expected": "Capture additional early lunch orders, improve consistency and customer satisfaction, and establish actual demand and hourly profitability before changing staffing or pricing.",
+          "status": "provisional",
+          "review_month": 3
+        },
+        {
+          "id": "D01-2",
+          "month": 1,
+          "kind": "quality_investment",
+          "what": "spent 20,000 on quality; quality 1.08 -> 1.1043",
+          "reason": "The reference month suggests profitable operations at 85% capacity, so retain staffing and price until actual winter demand is known. Address documented stockouts, cleanliness and slow service through lasting investment. The extra late-morn",
+          "expected": "Capture additional early lunch orders, improve consistency and customer satisfaction, and establish actual demand and hourly profitability before changing staffing or pricing.",
+          "status": "provisional",
+          "review_month": 3
+        }
+      ],
+      "due_for_review_this_month": [],
+      "plan_parts_not_carried_out_last_month": [],
+      "closed_last_month": []
+    }
+  }
+}

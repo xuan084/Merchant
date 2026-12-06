@@ -1,0 +1,304 @@
+{
+  "month": 1,
+  "ledger_row": {
+    "month": 1,
+    "store_id": "MCD-5",
+    "district": "West",
+    "status": "open",
+    "price": 27.0,
+    "units_sold": 3937.73,
+    "revenue": 106318.59,
+    "variable_cost": 49969.74,
+    "food_cost": 29769.21,
+    "packaging_cost": 4252.74,
+    "other_operating_cost": 15947.79,
+    "occupancy_cost": 6881.0,
+    "wages": 40496.2,
+    "rent": 6881.0,
+    "investment": 9000.0,
+    "operating_profit": 6678.45,
+    "net_profit": -2321.55,
+    "opening_cash": 172000.0,
+    "ending_cash": 169678.45,
+    "employees": 10,
+    "opening_hours": 14,
+    "quality": 0.9577,
+    "reputation": 1.0,
+    "service_load": 0.7115,
+    "in_overdraft": false,
+    "units_demanded": 3937.73,
+    "units_turned_away": 0.0,
+    "revenue_turned_away": 0.0,
+    "advertising_spend": 4000.0,
+    "solicitation_spend": 0.0,
+    "solicitation_gain": 0.0,
+    "solicitation_loss": 0.0,
+    "contract_revenue": 0.0,
+    "contract_meals": 0,
+    "acquisition_paid": 0.0,
+    "sale_proceeds": 0.0,
+    "owner": "MCD-5",
+    "action_executed": "Domino's maintains its price and hours, adds one employee, installs heated dispatch holding and advertises in West End. [price -> 27.0, spend 5000, staff +1, quality +0.0077, advertising West End 4000",
+    "action_status": "executed",
+    "food_cost_index": 1.0,
+    "wage_index": 1.0,
+    "utilities": 2293.2,
+    "open_from": 10,
+    "open_to": 0,
+    "staffed_hours_per_day": 101.22
+  },
+  "settlement": {
+    "employees": {
+      "unit": "people",
+      "before": 9,
+      "delta": 1,
+      "after": 10,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Keep the average check at $27 and daily opening hours at 10:00–24:00. Hire 1 full-time-equivalent employee, increasing staffing from 9 to 10, for pizza preparat",
+          "approved_by": "environment",
+          "effect": "employees_delta +1"
+        }
+      ]
+    },
+    "opening_hours": {
+      "unit": "hours/day",
+      "before": 14,
+      "delta": 0,
+      "after": 14,
+      "sources": []
+    },
+    "open_from": {
+      "unit": "hour",
+      "before": 10,
+      "delta": 0,
+      "after": 10,
+      "sources": []
+    },
+    "price": {
+      "unit": "money/meal",
+      "before": 27.0,
+      "delta": 0.0,
+      "after": 27.0,
+      "sources": []
+    },
+    "quality": {
+      "unit": "index",
+      "before": 0.95,
+      "delta": 0.0077,
+      "after": 0.9577,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Keep the average check at $27 and daily opening hours at 10:00–24:00. Hire 1 full-time-equivalent employee, increasing staffing from 9 to 10, for pizza preparat",
+          "approved_by": "environment",
+          "effect": "quality_delta +0.0077 (spend 5000)"
+        }
+      ]
+    },
+    "reputation": {
+      "unit": "index",
+      "before": 1.0,
+      "delta": 0.0,
+      "after": 1.0,
+      "sources": []
+    },
+    "service_capacity": {
+      "unit": "meals/month",
+      "before": 4997.34,
+      "delta": 537.03,
+      "after": 5534.37,
+      "sources": [
+        {
+          "kind": "derived",
+          "from": "staff on duty by hour x meals per staffed hour"
+        }
+      ]
+    },
+    "appeal_bonus_this_month": {
+      "unit": "index",
+      "value": 0.0,
+      "sources": []
+    },
+    "cash": {
+      "unit": "money",
+      "before": 172000.0,
+      "delta": -2321.55,
+      "after": 169678.45,
+      "sources": [
+        {
+          "kind": "engine",
+          "item": "operating_profit",
+          "amount": 6678.45
+        },
+        {
+          "kind": "plan",
+          "item": "investment",
+          "amount": -5000.0
+        },
+        {
+          "kind": "plan",
+          "item": "advertising",
+          "amount": -4000.0
+        }
+      ]
+    },
+    "status": {
+      "unit": "state",
+      "before": "open",
+      "after": "open"
+    },
+    "owner": {
+      "unit": "id",
+      "before": "MCD-5",
+      "after": "MCD-5",
+      "sources": []
+    },
+    "contract": null,
+    "contract_result": null,
+    "plan_outcome": {
+      "status": "executed",
+      "reason": "Effects within bounds"
+    },
+    "flows": {
+      "units_sold": 3937.73,
+      "units_demanded": 3937.73,
+      "units_turned_away": 0.0,
+      "revenue": 106318.59,
+      "variable_cost": 49969.74,
+      "wages": 40496.2,
+      "rent": 6881.0,
+      "operating_profit": 6678.45,
+      "investment": 9000.0,
+      "net_profit": -2321.55,
+      "service_load": 0.7115,
+      "advertising_spend": 4000.0,
+      "solicitation_spend": 0.0,
+      "solicitation_gain": 0.0,
+      "solicitation_loss": 0.0,
+      "contract_revenue": 0.0,
+      "contract_meals": 0,
+      "acquisition_paid": 0.0,
+      "sale_proceeds": 0.0
+    },
+    "revenue_by_customer_district": {
+      "North": 6388.53,
+      "East": 19839.42,
+      "South": 23404.23,
+      "West": 37223.1,
+      "Central": 19463.31
+    },
+    "awareness": {
+      "North": {
+        "unit": "index",
+        "before": 0.85,
+        "delta": 0.0,
+        "after": 0.85,
+        "sources": []
+      },
+      "East": {
+        "unit": "index",
+        "before": 0.85,
+        "delta": 0.0,
+        "after": 0.85,
+        "sources": []
+      },
+      "South": {
+        "unit": "index",
+        "before": 0.9,
+        "delta": 0.0,
+        "after": 0.9,
+        "sources": []
+      },
+      "West": {
+        "unit": "index",
+        "before": 0.92,
+        "delta": 0.0187,
+        "after": 0.9387,
+        "sources": [
+          {
+            "kind": "plan",
+            "text": "Keep the average check at $27 and daily opening hours at 10:00–24:00. Hire 1 full-time-equivalent employee, increasing staffing from 9 to 10, for pizza preparat",
+            "approved_by": "environment",
+            "effect": "advertising West spend 4000: +0.0187"
+          }
+        ]
+      },
+      "Central": {
+        "unit": "index",
+        "before": 0.85,
+        "delta": 0.0,
+        "after": 0.85,
+        "sources": []
+      }
+    }
+  },
+  "books_by_daypart": {
+    "month": 1,
+    "bands": {
+      "night 00-05": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "breakfast 06-09": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "late_morning 10-11": {
+        "hours_open": 2,
+        "meals": 472.7,
+        "revenue": 12763.98,
+        "wages": 6019.66,
+        "utilities": 327.6,
+        "food_packaging_other": 5999.07,
+        "contribution": 417.65
+      },
+      "lunch 12-14": {
+        "hours_open": 3,
+        "meals": 1208.1,
+        "revenue": 32618.97,
+        "wages": 10468.97,
+        "utilities": 491.4,
+        "food_packaging_other": 15330.92,
+        "contribution": 6327.69
+      },
+      "afternoon 15-17": {
+        "hours_open": 3,
+        "meals": 577.8,
+        "revenue": 15600.33,
+        "wages": 7403.05,
+        "utilities": 491.4,
+        "food_packaging_other": 7332.16,
+        "contribution": 373.72
+      },
+      "dinner 18-21": {
+        "hours_open": 4,
+        "meals": 1488.3,
+        "revenue": 40183.02,
+        "wages": 14058.33,
+        "utilities": 655.2,
+        "food_packaging_other": 18886.02,
+        "contribution": 6583.48
+      },
+      "late_evening 22-23": {
+        "hours_open": 2,
+        "meals": 190.8,
+        "revenue": 5152.14,
+        "wages": 2546.2,
+        "utilities": 327.6,
+        "food_packaging_other": 2421.51,
+        "contribution": -143.17
+      }
+    },
+    "total": {
+      "meals": 3937.7,
+      "revenue": 106318.44,
+      "wages": 40496.21,
+      "utilities": 2293.2,
+      "food_packaging_other": 49969.68,
+      "contribution": 13559.37
+    },
+    "note": "contribution = revenue - food, packaging and other operating cost - wages of the staff on duty in those hours - utilities of those hours; occupancy cost and one-off spending are not allocated to hours; a closed band shows no custom because the restaurant was shut then, not because there was none"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "month": 1,
+  "proposal": {
+    "action": "Open daily from 06:00 to 24:00, closing the thin overnight period while retaining breakfast through late evening. Set the average check at $11.50, keeping our value positioning below the other four restaurants. Hire 2 full-time-equivalent crew members to reinforce busy breakfast, lunch and dinner hours. Spend $20,000 on a lasting quality improvement: refurbishing worn dining-room surfaces with eas",
+    "parameters": {
+      "price": 11.5,
+      "hire": 2,
+      "open_from": 6,
+      "open_to": 24,
+      "quality_investment": 20000
+    },
+    "reasoning": "The reference month shows overnight contribution of -$99 versus strong breakfast and dinner contributions. Closing overnight limits exposure to cold-weather weakness. A modest check increase protects margins while remaining clearly cheapest. Two additional crew provide peak-hour capacity protection; investment addresses documented cleanliness and consistency weaknesses without exhausting cash.",
+    "expected_effect": "Improve operating profit before investment, protect peak-hour service and begin building quality and reputation. Overnight sales disappear, but payroll and utility savings should offset most lost contribution. Retain a substantial cash reserve.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: $11.50 check; two hires yield 20 employees with sufficient cash; explicit 06:00–24:00 window fits the 24-hour format; $20,000 refurbishment qualifies. Explicit windows are not subject to the hours_delta limit.",
+    "reason": "The explicit operating window, modest hiring, price change and funded refurbishment satisfy catalogue limits.",
+    "public_summary": "McDonald's shortens overnight operation, raises its average check, adds two employees and invests in dining-room quality.",
+    "effects": {
+      "price": 11.5,
+      "one_off_spend": 20000.0,
+      "employees_delta": 2,
+      "hours_delta": 0,
+      "quality_delta": 0.01,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": [
+      "quality_delta set to 0.0243 by the town's rule for a spend of 20000"
+    ]
+  },
+  "review": {
+    "lesson": "Raised check $11→$11.50, cut hours to 06–24, added 2 staff and invested $20,000. Meals fell from estimated 30,044 to 24,571; sales $330,488→$282,565. Food/other costs $123,198, wages $104,465, rent $33,050; operating profit $14,426, net -$5,574. Quality rose to 1.0243; reputation stayed 1.000. Load was 67.36%, with no turnaways. Breakfast contributed $17,275; late evening $610. Changes and weak January demand cannot be separated; spare capacity warrants staffing review, and closed-night books do not establish absent demand.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

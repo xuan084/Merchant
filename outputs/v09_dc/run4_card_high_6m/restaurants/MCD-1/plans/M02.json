@@ -1,0 +1,68 @@
+{
+  "month": 2,
+  "proposal": {
+    "action": "Hold: keep the average check at $11, retain all 18 employees with zero hires, and continue opening daily from 06:00 to 24:00.",
+    "parameters": {
+      "price": 11,
+      "hire": 0,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "reasoning": "January earned $32,347 before investment; every open daypart contributed positively. Capacity use was 82% with no turnaways, so additional staffing is unnecessary. Preserve value pricing amid weak sentiment and establish another post-renovation observation before committing more capital. Both January decisions remain provisional pending March review.",
+    "expected_effect": "Avoid repeat investment costs, preserve our customer-volume lead and breakfast advantage, and build cash through positive operating profit while observing February's campus and office demand.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: $11 average check, zero hires with 18 retained, and 06:00–24:00 daily. The 18-hour window fits its format and served dayparts.",
+    "reason": "The plan preserves admissible pricing, staffing and hours without new spending.",
+    "public_summary": "McDonald's retains its $11 average check, 18 employees and daily 06:00–24:00 service.",
+    "effects": {
+      "price": 11.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $11, 18 staff and 06:00–24:00 with no new spending. Meals rose 2.4% to 27,551; sales increased $295,818→$303,056. Costs were $266,626, including $94,019 wages; operating/net profit was $36,430 versus M01 operating profit of $32,347. Reputation stayed 1.0; load was 83.9%, with no turnaways. Breakfast contributed $22,822 and 22:00–24:00 $1,169 before rent. Keep staffing/hours provisionally: open bands contributed positively, but closed-night demand and renovation payback remain unproven. Growth cannot be attributed to our unchanged policy.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

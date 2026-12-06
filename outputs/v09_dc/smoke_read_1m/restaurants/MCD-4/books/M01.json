@@ -1,0 +1,341 @@
+{
+  "month": 1,
+  "ledger_row": {
+    "month": 1,
+    "store_id": "MCD-4",
+    "district": "North",
+    "status": "open",
+    "price": 15.5,
+    "units_sold": 15480.95,
+    "revenue": 239954.8,
+    "variable_cost": 94302.23,
+    "food_cost": 61188.47,
+    "packaging_cost": 9118.28,
+    "other_operating_cost": 23995.48,
+    "occupancy_cost": 17429.0,
+    "wages": 72105.0,
+    "rent": 17429.0,
+    "investment": 26000.0,
+    "operating_profit": 49602.57,
+    "net_profit": 23602.57,
+    "opening_cash": 360000.0,
+    "ending_cash": 383602.57,
+    "employees": 19,
+    "opening_hours": 12,
+    "quality": 1.2043,
+    "reputation": 1.0,
+    "service_load": 0.7237,
+    "in_overdraft": false,
+    "units_demanded": 15480.95,
+    "units_turned_away": 0.0,
+    "revenue_turned_away": 0.0,
+    "advertising_spend": 6000.0,
+    "solicitation_spend": 0.0,
+    "solicitation_gain": 0.0,
+    "solicitation_loss": 0.0,
+    "contract_revenue": 0.0,
+    "contract_meals": 0,
+    "acquisition_paid": 0.0,
+    "sale_proceeds": 0.0,
+    "owner": "MCD-4",
+    "action_executed": "CAVA adds two employees, opens earlier, improves equipment and funds an area-wide advertising campaign. [price -> 15.5, spend 20000, staff +2, hours +1, open 10-22, quality +0.0243, advertising all 60",
+    "action_status": "executed",
+    "food_cost_index": 1.0,
+    "wage_index": 1.0,
+    "utilities": 6516.0,
+    "open_from": 10,
+    "open_to": 22,
+    "staffed_hours_per_day": 180.23
+  },
+  "settlement": {
+    "employees": {
+      "unit": "people",
+      "before": 17,
+      "delta": 2,
+      "after": 19,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to strengthen lunch service and digital pickup. Open daily fro",
+          "approved_by": "environment",
+          "effect": "employees_delta +2"
+        }
+      ]
+    },
+    "opening_hours": {
+      "unit": "hours/day",
+      "before": 11,
+      "delta": 1,
+      "after": 12,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to strengthen lunch service and digital pickup. Open daily fro",
+          "approved_by": "environment",
+          "effect": "hours_delta +1"
+        }
+      ]
+    },
+    "open_from": {
+      "unit": "hour",
+      "before": 11,
+      "delta": -1,
+      "after": 10,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to strengthen lunch service and digital pickup. Open daily fro",
+          "approved_by": "environment",
+          "effect": "open 10-22"
+        }
+      ]
+    },
+    "price": {
+      "unit": "money/meal",
+      "before": 15.5,
+      "delta": 0.0,
+      "after": 15.5,
+      "sources": []
+    },
+    "quality": {
+      "unit": "index",
+      "before": 1.18,
+      "delta": 0.0243,
+      "after": 1.2043,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to strengthen lunch service and digital pickup. Open daily fro",
+          "approved_by": "environment",
+          "effect": "quality_delta +0.0243 (spend 20000)"
+        }
+      ]
+    },
+    "reputation": {
+      "unit": "index",
+      "before": 1.0,
+      "delta": 0.0,
+      "after": 1.0,
+      "sources": []
+    },
+    "service_capacity": {
+      "unit": "meals/month",
+      "before": 18121.52,
+      "delta": 3270.01,
+      "after": 21391.53,
+      "sources": [
+        {
+          "kind": "derived",
+          "from": "staff on duty by hour x meals per staffed hour"
+        }
+      ]
+    },
+    "appeal_bonus_this_month": {
+      "unit": "index",
+      "value": 0.0,
+      "sources": []
+    },
+    "cash": {
+      "unit": "money",
+      "before": 360000.0,
+      "delta": 23602.57,
+      "after": 383602.57,
+      "sources": [
+        {
+          "kind": "engine",
+          "item": "operating_profit",
+          "amount": 49602.57
+        },
+        {
+          "kind": "plan",
+          "item": "investment",
+          "amount": -20000.0
+        },
+        {
+          "kind": "plan",
+          "item": "advertising",
+          "amount": -6000.0
+        }
+      ]
+    },
+    "status": {
+      "unit": "state",
+      "before": "open",
+      "after": "open"
+    },
+    "owner": {
+      "unit": "id",
+      "before": "MCD-4",
+      "after": "MCD-4",
+      "sources": []
+    },
+    "contract": null,
+    "contract_result": null,
+    "plan_outcome": {
+      "status": "executed",
+      "reason": "Effects within bounds"
+    },
+    "flows": {
+      "units_sold": 15480.95,
+      "units_demanded": 15480.95,
+      "units_turned_away": 0.0,
+      "revenue": 239954.8,
+      "variable_cost": 94302.23,
+      "wages": 72105.0,
+      "rent": 17429.0,
+      "operating_profit": 49602.57,
+      "investment": 26000.0,
+      "net_profit": 23602.57,
+      "service_load": 0.7237,
+      "advertising_spend": 6000.0,
+      "solicitation_spend": 0.0,
+      "solicitation_gain": 0.0,
+      "solicitation_loss": 0.0,
+      "contract_revenue": 0.0,
+      "contract_meals": 0,
+      "acquisition_paid": 0.0,
+      "sale_proceeds": 0.0
+    },
+    "revenue_by_customer_district": {
+      "North": 39756.36,
+      "East": 63197.39,
+      "South": 41167.27,
+      "West": 38261.92,
+      "Central": 57571.86
+    },
+    "awareness": {
+      "North": {
+        "unit": "index",
+        "before": 0.95,
+        "delta": 0.0038,
+        "after": 0.9538,
+        "sources": [
+          {
+            "kind": "plan",
+            "text": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to strengthen lunch service and digital pickup. Open daily fro",
+            "approved_by": "environment",
+            "effect": "advertising all spend 6000: +0.0038"
+          }
+        ]
+      },
+      "East": {
+        "unit": "index",
+        "before": 0.9,
+        "delta": 0.0077,
+        "after": 0.9077,
+        "sources": [
+          {
+            "kind": "plan",
+            "text": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to strengthen lunch service and digital pickup. Open daily fro",
+            "approved_by": "environment",
+            "effect": "advertising all spend 6000: +0.0077"
+          }
+        ]
+      },
+      "South": {
+        "unit": "index",
+        "before": 0.85,
+        "delta": 0.0115,
+        "after": 0.8615,
+        "sources": [
+          {
+            "kind": "plan",
+            "text": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to strengthen lunch service and digital pickup. Open daily fro",
+            "approved_by": "environment",
+            "effect": "advertising all spend 6000: +0.0115"
+          }
+        ]
+      },
+      "West": {
+        "unit": "index",
+        "before": 0.88,
+        "delta": 0.0092,
+        "after": 0.8892,
+        "sources": [
+          {
+            "kind": "plan",
+            "text": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to strengthen lunch service and digital pickup. Open daily fro",
+            "approved_by": "environment",
+            "effect": "advertising all spend 6000: +0.0092"
+          }
+        ]
+      },
+      "Central": {
+        "unit": "index",
+        "before": 0.9,
+        "delta": 0.0077,
+        "after": 0.9077,
+        "sources": [
+          {
+            "kind": "plan",
+            "text": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to strengthen lunch service and digital pickup. Open daily fro",
+            "approved_by": "environment",
+            "effect": "advertising all spend 6000: +0.0077"
+          }
+        ]
+      }
+    }
+  },
+  "books_by_daypart": {
+    "month": 1,
+    "bands": {
+      "night 00-05": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "breakfast 06-09": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "late_morning 10-11": {
+        "hours_open": 2,
+        "meals": 1953.2,
+        "revenue": 30274.76,
+        "wages": 11437.34,
+        "utilities": 1086.0,
+        "food_packaging_other": 11897.98,
+        "contribution": 5853.43
+      },
+      "lunch 12-14": {
+        "hours_open": 3,
+        "meals": 4991.5,
+        "revenue": 77368.56,
+        "wages": 19891.03,
+        "utilities": 1629.0,
+        "food_packaging_other": 30405.84,
+        "contribution": 25442.68
+      },
+      "afternoon 15-17": {
+        "hours_open": 3,
+        "meals": 2387.2,
+        "revenue": 37002.38,
+        "wages": 14065.8,
+        "utilities": 1629.0,
+        "food_packaging_other": 14541.93,
+        "contribution": 6765.64
+      },
+      "dinner 18-21": {
+        "hours_open": 4,
+        "meals": 6149.0,
+        "revenue": 95309.35,
+        "wages": 26710.82,
+        "utilities": 2172.0,
+        "food_packaging_other": 37456.57,
+        "contribution": 28969.95
+      },
+      "late_evening 22-23": {
+        "hours_open": 0,
+        "closed": true
+      }
+    },
+    "total": {
+      "meals": 15480.9,
+      "revenue": 239955.05,
+      "wages": 72104.99,
+      "utilities": 6516.0,
+      "food_packaging_other": 94302.32,
+      "contribution": 67031.7
+    },
+    "note": "contribution = revenue - food, packaging and other operating cost - wages of the staff on duty in those hours - utilities of those hours; occupancy cost and one-off spending are not allocated to hours; a closed band shows no custom because the restaurant was shut then, not because there was none"
+  }
+}

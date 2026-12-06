@@ -1,0 +1,67 @@
+{
+  "month": 2,
+  "proposal": {
+    "action": "Reduce the average check from $27 to $25.50 through pricing of the existing menu. Change daily delivery and carry-out hours to 10:00–22:00, closing two hours earlier. Retain the current 10 employees and continue using the installed heated dispatch cabinet.",
+    "parameters": {
+      "price": 25.5,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "reasoning": "January earned $6,678 before one-off spending. The 22:00–24:00 window contributed -$143, supporting an earlier close. Test a modest value improvement while retaining staff: overall load was 71%, but lunch was already near hourly capacity. Existing ledger decisions are due for review in month 3.",
+    "expected_effect": "Target positive monthly profit without repeating January's one-off spending. Reduce late-hour costs and test whether the lower check attracts enough additional orders to offset the smaller contribution per order, while preserving peak staffing.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $25.50 is within price limits; 10:00–22:00 is 12 hours against an 18-hour maximum; retaining 10 employees is permitted. Existing-menu repricing does not change format; cabinet use entails no new investment.",
+    "reason": "Existing-menu repricing and earlier closing are admissible; retaining installed equipment creates no additional quality investment or promotional effect.",
+    "public_summary": "Domino's lowers its average check to $25.50, closes at 22:00 and retains all 10 employees.",
+    "effects": {
+      "price": 25.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut check $27→$25.50 and hours to 10:00–22:00; retained 10 staff and cabinet, with no new spending. Meals rose 9.8% to 4,324.43; revenue rose 3.7% to $110,273.07. Variable costs rose $1,858.60 to $51,828.34; wages fell $2,546.20 to $37,950; rent stayed $6,881. Operating/net profit was $11,648.13 versus prior operating $6,678.45 and net -$2,321.55. Reputation held 1.0, quality 0.9577; no turnaways at 83.38% load. Retain provisionally: results improved, but price, hours and market effects cannot be separated; closed hours do not prove absent demand.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

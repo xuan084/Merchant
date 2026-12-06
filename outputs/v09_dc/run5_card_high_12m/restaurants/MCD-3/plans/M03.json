@@ -1,0 +1,96 @@
+{
+  "month": 3,
+  "proposal": {
+    "action": "Keep the average check at $19 and retain all 23 full-time-equivalent employees. Extend daily opening from 10:00–midnight to 10:00–02:00 the following morning, a 16-hour window. Serve the existing menu through the existing dine-in, pickup and delivery channels during the added hours, with demand-based coverage from the current crew.",
+    "parameters": {
+      "price": 19,
+      "open_from": 10,
+      "open_to": 2
+    },
+    "reasoning": "February earned $61,311 with no turnaways, but noon exceeded normal hourly capacity, so retain 23 staff. Late evening contributed $3,105 before rent. Test two post-midnight hours while all four rivals currently close, holding price constant. Existing equipment remains in use; its incremental sales payback is still unproven.",
+    "expected_effect": "Increase customers through exclusive post-midnight availability. Seek positive additional contribution after night wages and utilities; evaluate midnight and 01:00 separately, alongside daytime service loads, before retaining the extension.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "The unchanged $19 average check and 23 employees are admissible. Opening 10:00–02:00 the following morning is a 16-hour window, within the 20-hour format; its existing menu serves the added night hours. Existing service channels remain unchanged. Hourly staffing and operating costs apply automatically.",
+    "reason": "The overnight extension fits the restaurant's format and supported night service without changing its menu or delivery capability.",
+    "public_summary": "Shake Shack retains its $19 average check and 23 employees, extending daily service until 02:00 the following morning.",
+    "effects": {
+      "price": 19.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 2
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Kept $19/23 staff; extended service to 10:00–02:00. Meals rose 7.9% to 17,888; sales $339,876 (+$25,007). Wages $95,193 (+$2,748), variable costs $138,608 (+$11,086), utilities $9,408 (+$1,176); rent $25,359. Operating/net profit $71,308 (+$9,997); cash $638,264. Reputation stayed 1.0; load 85.19%, zero turnaways. Midnight–02:00 served 542 meals and contributed $2,169 before rent. Provisionally retain late hours and 23 staff; the public report's stronger demand and rival changes prevent attributing all growth to longer hours.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "drop",
+        "evidence": "The extra two staff are not justified by observed demand. M1's 25 staff cost $100,483.37 at 73.72% load. After returning to 23 in M2, wages fell to $92,444.70 with zero turnaways. M3's 23 staff served 17,888.23 meals over longer hours at 85.19% load, with zero turnaways and reputation unchanged at 1.0. The reversal was already executed in M2."
+      },
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 equipment investment raised quality from 1.25 to 1.2816 in M1; quality remained 1.2816 through M3 without additional investment. That establishes a durable quality gain, not financial payback. M1 net profit was $10,644.72 after $40,000 combined equipment/advertising spending; M3 net profit of $71,308.19 does not isolate the equipment's incremental contribution. Defer the return verdict; do not infer that another purchase is warranted."
+      },
+      {
+        "id": "D01-3",
+        "verdict": "drop",
+        "evidence": "Do not make $10,000 Dupont campaigns standing practice. M1 advertising raised awareness from 0.9500 to 0.9743, but without repeat spending it faded to 0.9670 in M2 and 0.9619 in M3. M3 Dupont revenue was $55,201.74, not campaign-attributed profit. The awareness benefit is documented, but incremental contribution covering the $10,000 is not; profitable repetition remains unsupported."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ],
+        "returned": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

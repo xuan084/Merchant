@@ -1,9 +1,10 @@
 {
   "profile_set": "homogeneous_v07",
-  "_about": "Control profile set for condition A (and E): five identical restaurants. The economics equal the v0.6 legacy store (cash 50,000, price 13, 7 employees, 12 hours, variable cost 38% split as food 30% + packaging 4% + other 4%, occupancy 2,200, 13.2 meals per employee per day, quality 1.0, reputation 1.0, awareness 0.5 everywhere), so with distance_decay 0.95 this world reproduces the legacy hold results exactly. The brand blocks are placeholders and are not shown unless --brand-stories is passed. Districts still differ in population, so 'homogeneous' means identical restaurants, not identical markets.",
+  "_about": "Control profile set for condition A (and E): five identical restaurants. The economics equal the v0.6 legacy store (cash 50,000, price 13, 7 employees, 12 hours, variable cost 38% split as food 30% + packaging 4% + other 4%, occupancy 2,200, 13.2 meals per employee per day, quality 1.0, reputation 1.0, awareness 0.5 everywhere), so with distance_decay 0.95 this world reproduces the legacy hold results exactly. The brand blocks are placeholders and are not shown unless --brand-stories is passed. Districts still differ in population, so 'homogeneous' means identical restaurants, not identical markets. v0.7.1: the same district rent factors as restaurants_v07.json apply (a world rule, not a store trait); override district_rent_multiplier with {} to reproduce the flat legacy rent.",
   "world": {
     "rules": {
-      "distance_decay": 0.70
+      "distance_decay": 0.70,
+      "district_rent_multiplier": {"Central": 1.25, "East": 1.05, "West": 0.95, "North": 0.90, "South": 0.85}
     }
   },
   "restaurants": [

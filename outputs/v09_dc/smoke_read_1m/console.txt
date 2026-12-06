@@ -1,0 +1,14 @@
+Month 01 | pop 79100 | idx 0.950 | market $1,217,077 | MCD-1 $-5,574 MCD-2 $+48,431 MCD-3 $+32,240 MCD-4 $+23,603 MCD-5 $-5,594
+    MCD-1: 'Open daily from 06:00 to 24:00, closing the thin overnight period whil' -> executed [price -> 11.5, spend 20000, staff +2, hours -6, open 06-00, quality +0.0243]
+    MCD-2: 'Keep the average check at $17 and retain all 18 employees. Open daily ' -> executed [price -> 17.0, spend 20000, hours +1, open 10-23, quality +0.0243]
+    MCD-3: 'Keep the average check at $19, retain all 23 employees, and continue o' -> executed [price -> 19.0, spend 20000, quality +0.0243, advertising Dupont Circle 8000]
+    MCD-4: 'Keep the average check at $15.50. Hire 2 full-time-equivalent employee' -> executed [price -> 15.5, spend 20000, staff +2, hours +1, open 10-22, quality +0.0243, advertising all 6000]
+    MCD-5: 'Keep the average check at $27, retain all 9 employees with no hiring o' -> executed [price -> 27.0, spend 15000, quality +0.0197, advertising West End 3000]
+  settlement:
+    MCD-1: staff 18->20 | hours 24->18 | price 11.0->11.5 | quality 1.000->1.024 | reputation 1.000 | cash 500,000->494,426 | load 0.67 | open from 0->6h
+    MCD-2: staff 18 | hours 12->13 | price 17.0 | quality 1.080->1.104 | reputation 1.000 | cash 400,000->448,431 | load 0.82 | open from 11->10h
+    MCD-3: staff 23 | hours 14 | price 19.0 | quality 1.250->1.274 | reputation 1.000 | cash 495,000->527,240 | load 0.81 | ads 8,000 | open from 10h
+    MCD-4: staff 17->19 | hours 11->12 | price 15.5 | quality 1.180->1.204 | reputation 1.000 | cash 360,000->383,603 | load 0.72 | ads 6,000 | open from 11->10h
+    MCD-5: staff 9 | hours 14 | price 27.0 | quality 0.950->0.970 | reputation 1.000 | cash 172,000->166,406 | load 0.81 | ads 3,000 | open from 10h
+    town: population 79100->79100 (births 0, deaths 0, external +0, environment +0) | customer-equivalents 74,707.0->74,707.0 | market budget 3,719,412 (restaurants 1,217,077, elsewhere 2,502,335) | index 1.0->0.95 | conservation ok
+exit 0

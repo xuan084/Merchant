@@ -1,0 +1,78 @@
+{
+  "month": 12,
+  "proposal": {
+    "action": "For December, shorten daily delivery and carry-out service to 10:00–22:00, closing one hour earlier as a reversible seasonal test. Maintain the $23.50 average check and retain all eight full-time-equivalent employees. Continue using the existing heated dispatch cabinet. Make no new discretionary spending.",
+    "parameters": {
+      "price": 23.5,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "reasoning": "November's final hour contributed only $98.43 after avoidable wages and utilities; a 6.6% sales decline would erase that margin. Campus departures and unusually cold weather justify testing an earlier close. Retain eight staff provisionally: 203 turnaways and 104.47% service load argue against another staffing cut. Keep $23.50 provisional because previous price comparisons remain confounded.",
+    "expected_effect": "Save approximately $1,395 in monthly wages and utilities while sacrificing late-hour sales. Improve profit versus retaining 23:00 if that hour's demand falls more than 6.6%; otherwise the closure has a small opportunity cost. Monitor remaining-hour turnaways and reputation.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $23.50 and eight employees remain within limits; 10:00–22:00 is 12 hours, below the 18-hour format maximum, serving supported dayparts. The explicit window records the one-hour shortening without a duplicate hours_delta. Retaining the cabinet creates no new investment effect.",
+    "reason": "The earlier closing is within opening-window limits; retaining staff and existing equipment adds no hiring or investment effects.",
+    "public_summary": "Domino’s shortens daily service to 10:00–22:00 while retaining its $23.50 average check, eight employees and existing dispatch cabinet.",
+    "effects": {
+      "price": 23.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 22
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Closed 23:00→22:00; held $23.50, eight staff and cabinet; no new spend. Meals fell 6.4% to 4,028.27; sales fell $6,453.50 to $94,664.23. Variable costs fell $3,115.76, wages $1,231.39 and utilities $163.80; rent held $6,881. Operating/net profit fell $1,942.55 to $8,964.39. Reputation rose 0.9958→0.9969; load eased 104.47%→99.58%, turnaways 203.14→103.59. Quality held 0.9577. Reported seasonal demand weakness confounds the hours test: lower costs do not establish that closing earlier improved profit.",
+    "ledger_review": [
+      {
+        "id": "D04-1",
+        "verdict": "need_more_data",
+        "evidence": "The original cut coincided with M3→M4 profit rising $13,753.88→$14,690.03, followed by $12,329.52 in M5. December retained the newer $23.50 check and shortened hours: sales were $94,664.23 and operating profit $8,964.39. There is no fresh $24.50 versus $25.50 comparison establishing either the original cut's lasting benefit or a benefit from reversing it."
+      },
+      {
+        "id": "D08-1",
+        "verdict": "need_more_data",
+        "evidence": "At unchanged $23.50, M11→M12 meals fell 4,302.88→4,028.27; revenue less variable costs fell $52,298.09→$48,960.35; operating profit fell $10,906.94→$8,964.39. Hours also shortened, while load eased 104.47%→99.58% and reputation recovered 0.9958→0.9969. Separately, the area announcement reports weaker seasonal demand. These observations do not isolate the price cut's effect or establish the better check."
+      },
+      {
+        "id": "D10-1",
+        "verdict": "need_more_data",
+        "evidence": "With eight staff retained, M11→M12 load eased 104.47%→99.58%, turnaways fell 203.14→103.59 and reputation rose 0.9958→0.9969. However, meals fell 6.4% and service shortened by one hour. Payroll fell $32,380.75→$31,149.36 without another staff cut; operating profit fell $10,906.94→$8,964.39. December shows improved service under these conditions, but does not resolve November's strain or establish eight staff as the standing level after seasonal demand changes."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

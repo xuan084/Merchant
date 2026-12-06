@@ -1,0 +1,70 @@
+{
+  "month": 2,
+  "proposal": {
+    "action": "Reduce the average check from $27 to $26 for a one-month price test using the existing menu. Retain 10 FTE, with 0 hires, and keep operating daily from 10:00 to 24:00.",
+    "parameters": {
+      "price": 26,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "January's 71.3% overall load and zero turnaways support a modest price test, but lunch peaks argue against layoffs. At $26, orders must increase 3.85% to preserve revenue at unchanged cost rates. Keep staffing and hours fixed. February's campus and office recovery will complicate attribution, so judge profit and hourly service loads, not volume alone.",
+    "expected_effect": "Target 4–8% more orders without adding capacity. At January cost rates, that would roughly preserve or improve the $6,793 operating profit. With no new one-off spending, expect positive net profit and cash growth.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: reduce average check to $26, retain 10 employees with zero hires, and keep 10:00–24:00 daily. The 14-hour window fits its 18-hour format. A price test alone receives no additional promotional adjustment.",
+    "reason": "The modest price reduction is within limits; unchanged staffing and hours remain admissible.",
+    "public_summary": "Domino's tests a $26 average check while retaining 10 employees and daily 10:00–24:00 service.",
+    "effects": {
+      "price": 26.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Tested $26 vs $27; kept 10 FTE and 10:00–24:00. Meals rose 11.1% to 4,383.02; sales rose 7.0% to $113,958.53. Wages held $40,496.20; variable costs were $53,560.51, rent $6,881 and utilities $2,293.20. Operating profit rose $6,792.96→$10,727.62; net matched with no new spending. Reputation held 1.0; all demand was served at 79.2% load. Late-evening contribution was just $51. The price test is promising, but publicly reported local recovery prevents attributing gains solely to price. Keep capacity flat; pricing and late hours need review.",
+    "ledger_review": [],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "month": 5,
+  "proposal": {
+    "action": "Keep the average check at $18, retain all 25 full-time-equivalent employees, and continue daily service from 10:00 until 02:00 the following morning, a 16-hour window. Make no other changes this month.",
+    "parameters": {
+      "price": 18,
+      "open_from": 10,
+      "open_to": 2
+    },
+    "reasoning": "April earned $71,816 with zero turnaways, but noon demand reached about 124% of normal hourly capacity. Hold staffing and price to evaluate the paired changes through graduation, WorldPride, campus departures and wet weather. Retain late hours: midnight–02:00 contributed $2,340 after variable costs, wages and utilities. Existing equipment's financial payback remains unproven.",
+    "expected_effect": "Preserve service capacity and cash generation without additional one-off spending. Test whether current settings sustain approximately 20,000 monthly customers and $70,000 profit under May's mixed demand conditions.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $18 average check and 25 employees remain within limits; 10:00–02:00 the following morning is a supported 16-hour window, below the 20-hour maximum. No spending proposed.",
+    "reason": "Maintaining the existing price, headcount and overnight window is admissible; no new investment or promotion is requested.",
+    "public_summary": "Shake Shack maintains its $18 average check, 25 employees and daily 10:00–02:00 service.",
+    "effects": {
+      "price": 18.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 2
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $18, 25 staff and 10:00–02:00. Meals fell 3.8% to 19,039; sales $342,697 (-$13,535). Variable costs fell ~$5,558 to $140,725; wages $103,366, utilities $9,408 and rent $25,359 were unchanged. Net profit $63,839 (-$7,977); cash $773,919. Reputation held 1.0; load 83.5%, zero turnaways. Midnight–02:00 contributed $2,185 before rent: retain it. Public reports show weaker area demand and three rival price cuts; our decline does not isolate price or staffing effects. Equipment payback remains unproven.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 M1 investment raised quality from 1.25 to 1.2816; M5 quality remained 1.2816 with $0 additional investment. This confirms persistence, not financial payback. M5 net profit of $63,838.83, versus $71,815.63 in M4, does not identify the equipment's incremental earnings."
+      },
+      {
+        "id": "D02-1",
+        "verdict": "need_more_data",
+        "evidence": "M2's reduction to 23 staff saved $8,038 without turnaways; M3 retained 23 at 85.19% load. M5 instead retained 25 at $18: wages $103,366.08, meals 19,038.72, capacity 22,801, load 83.5%, zero turnaways and reputation 1.0. There is still no observation of 23 staff serving demand at $18, so these books establish neither the necessity of 25 nor the sufficiency of 23."
+      },
+      {
+        "id": "D03-1",
+        "verdict": "keep",
+        "evidence": "M5 midnight–02:00 served 588.5 meals for $10,593.54 revenue and $2,184.70 contribution after food/other costs, night wages and utilities, before rent. Comparable contributions were $2,169 in M3 and $2,340 in M4. Retain the combined extension; the books aggregate both hours and do not validate midnight and 01:00 separately or establish that all late sales were incremental."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

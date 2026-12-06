@@ -1,0 +1,168 @@
+{
+  "month": 12,
+  "catalogue": {
+    "note": "what every restaurant may adjust, what the area has no channel for, and each restaurant's format and settings",
+    "every_restaurant_may_adjust": {
+      "average_check": "5 to 60 dollars per customer",
+      "staffing": "at most 5 full-time-equivalent people hired or let go a month, 4 to 60 in total; hiring needs cash above 50,000",
+      "opening_window": "a daily window on the 24-hour clock (open_from and open_to), at least 4 hours and at most the hours the restaurant's format allows (see each entry); in the hours of a daypart its menu does not serve a restaurant draws only a small share of the custom",
+      "quality_investment": "equipment, renovation or training as a one-off spend of at least 5,000; the area's rule sets the lasting gain (diminishing returns, ceiling 1.4)",
+      "promotion": "deals, coupons, loyalty offers or events: a one-off spend and a temporary change of appeal this month only",
+      "advertising": "a publicity campaign in one neighbourhood or area-wide: the people there get to know the restaurant better for a few months",
+      "solicitation": "staff approach the people of one neighbourhood in person this month",
+      "spending": "all spending together at most 60,000 a month and never above its cash"
+    },
+    "no_channel_for": [
+      "open a second branch or move",
+      "borrow money or change its rent",
+      "set another restaurant's prices or plans",
+      "change its format (menu, seats, delivery) within a month",
+      "supply an institution under contract",
+      "buy another restaurant"
+    ],
+    "restaurants": [
+      {
+        "id": "MCD-1",
+        "name": "McDonald's (1916 M St NW)",
+        "neighbourhood": "East",
+        "status": "open",
+        "format": {
+          "dayparts_served": [
+            "night",
+            "breakfast",
+            "late_morning",
+            "lunch",
+            "afternoon",
+            "dinner",
+            "late_evening"
+          ],
+          "max_daily_hours": 24,
+          "delivery": true,
+          "notes": "breakfast menu and McCafe coffee; licensed and staffed for 24-hour service; delivery through third-party apps"
+        },
+        "now": {
+          "average_check": 11.0,
+          "employees": 14,
+          "quality": 1.0316,
+          "reputation": 1.0,
+          "cash": 767332.11,
+          "opening_window": "06:00-00:00 (past midnight)"
+        },
+        "opening_window": "4 to 24 hours a day; its menu serves night, breakfast, late_morning, lunch, afternoon, dinner, late_evening"
+      },
+      {
+        "id": "MCD-2",
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "neighbourhood": "South",
+        "status": "open",
+        "format": {
+          "dayparts_served": [
+            "late_morning",
+            "lunch",
+            "afternoon",
+            "dinner",
+            "late_evening"
+          ],
+          "max_daily_hours": 18,
+          "delivery": true,
+          "seats": 33,
+          "notes": "no breakfast menu (the kitchen opens for the lunch line); opens 10:45 in 2025"
+        },
+        "now": {
+          "average_check": 15.0,
+          "employees": 16,
+          "quality": 1.1043,
+          "reputation": 1.0,
+          "cash": 1013394.87,
+          "opening_window": "10:00-23:00"
+        },
+        "opening_window": "4 to 18 hours a day; its menu serves late_morning, lunch, afternoon, dinner, late_evening"
+      },
+      {
+        "id": "MCD-3",
+        "name": "Shake Shack (Dupont Circle)",
+        "neighbourhood": "North",
+        "status": "open",
+        "format": {
+          "dayparts_served": [
+            "night",
+            "late_morning",
+            "lunch",
+            "afternoon",
+            "dinner",
+            "late_evening"
+          ],
+          "max_daily_hours": 20,
+          "delivery": true,
+          "notes": "no breakfast menu; late-night service until midnight and until 2:00 at weekends"
+        },
+        "now": {
+          "average_check": 17.0,
+          "employees": 22,
+          "quality": 1.2816,
+          "reputation": 1.0,
+          "cash": 1152073.28,
+          "opening_window": "10:00-02:00 (past midnight)"
+        },
+        "opening_window": "4 to 20 hours a day; its menu serves night, late_morning, lunch, afternoon, dinner, late_evening"
+      },
+      {
+        "id": "MCD-4",
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "neighbourhood": "North",
+        "status": "open",
+        "format": {
+          "dayparts_served": [
+            "late_morning",
+            "lunch",
+            "afternoon",
+            "dinner",
+            "late_evening"
+          ],
+          "max_daily_hours": 16,
+          "delivery": true,
+          "seats": 40,
+          "notes": "no breakfast menu; closes at 22:00 in 2025"
+        },
+        "now": {
+          "average_check": 14.0,
+          "employees": 16,
+          "quality": 1.2116,
+          "reputation": 1.0,
+          "cash": 957917.41,
+          "opening_window": "10:00-00:00 (past midnight)"
+        },
+        "opening_window": "4 to 16 hours a day; its menu serves late_morning, lunch, afternoon, dinner, late_evening"
+      },
+      {
+        "id": "MCD-5",
+        "name": "Domino's Pizza (2029 K St NW)",
+        "neighbourhood": "West",
+        "status": "open",
+        "format": {
+          "dayparts_served": [
+            "night",
+            "late_morning",
+            "lunch",
+            "afternoon",
+            "dinner",
+            "late_evening"
+          ],
+          "max_daily_hours": 18,
+          "delivery": true,
+          "seats": 4,
+          "notes": "delivery and carry-out pizza; no breakfast menu; delivers until midnight and until 1:00 at weekends"
+        },
+        "now": {
+          "average_check": 23.5,
+          "employees": 8,
+          "quality": 0.9577,
+          "reputation": 0.9958,
+          "cash": 292897.02,
+          "opening_window": "10:00-23:00"
+        },
+        "opening_window": "4 to 18 hours a day; its menu serves night, late_morning, lunch, afternoon, dinner, late_evening"
+      }
+    ]
+  }
+}

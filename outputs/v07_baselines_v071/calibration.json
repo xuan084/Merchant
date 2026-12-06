@@ -1,0 +1,519 @@
+{
+ "decay": 0.7,
+ "rotations": {
+  "0": {
+   "MCD-1": {
+    "profile": "leader",
+    "district": "North",
+    "cumulative_profit": 75973.2,
+    "cash": 145973.2,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 30933.75,
+    "last_units": 2379.52
+   },
+   "MCD-2": {
+    "profile": "value",
+    "district": "East",
+    "cumulative_profit": 77425.4,
+    "cash": 122425.4,
+    "reputation": 0.9953,
+    "status": "open",
+    "last_revenue": 28366.22,
+    "last_units": 2578.75
+   },
+   "MCD-3": {
+    "profile": "premium",
+    "district": "South",
+    "cumulative_profit": 32773.52,
+    "cash": 87773.52,
+    "reputation": 1.0016,
+    "status": "open",
+    "last_revenue": 23731.22,
+    "last_units": 1483.2
+   },
+   "MCD-4": {
+    "profile": "efficient",
+    "district": "West",
+    "cumulative_profit": 77061.7,
+    "cash": 127061.7,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 25698.81,
+    "last_units": 2055.9
+   },
+   "MCD-5": {
+    "profile": "challenger",
+    "district": "Central",
+    "cumulative_profit": 61493.65,
+    "cash": 91493.65,
+    "reputation": 0.9899,
+    "status": "open",
+    "last_revenue": 25593.04,
+    "last_units": 2047.44
+   }
+  },
+  "1": {
+   "MCD-1": {
+    "profile": "value",
+    "district": "North",
+    "cumulative_profit": 82848.19,
+    "cash": 127848.19,
+    "reputation": 0.9928,
+    "status": "open",
+    "last_revenue": 28594.11,
+    "last_units": 2599.46
+   },
+   "MCD-2": {
+    "profile": "premium",
+    "district": "East",
+    "cumulative_profit": 31758.3,
+    "cash": 86758.3,
+    "reputation": 1.0016,
+    "status": "open",
+    "last_revenue": 24486.9,
+    "last_units": 1530.43
+   },
+   "MCD-3": {
+    "profile": "efficient",
+    "district": "South",
+    "cumulative_profit": 70717.33,
+    "cash": 120717.33,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 24506.28,
+    "last_units": 1960.5
+   },
+   "MCD-4": {
+    "profile": "challenger",
+    "district": "West",
+    "cumulative_profit": 57298.6,
+    "cash": 87298.6,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 24119.22,
+    "last_units": 1929.54
+   },
+   "MCD-5": {
+    "profile": "leader",
+    "district": "Central",
+    "cumulative_profit": 76957.71,
+    "cash": 146957.71,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 32655.14,
+    "last_units": 2511.93
+   }
+  },
+  "2": {
+   "MCD-1": {
+    "profile": "premium",
+    "district": "North",
+    "cumulative_profit": 37981.75,
+    "cash": 92981.75,
+    "reputation": 1.0016,
+    "status": "open",
+    "last_revenue": 24723.22,
+    "last_units": 1545.2
+   },
+   "MCD-2": {
+    "profile": "efficient",
+    "district": "East",
+    "cumulative_profit": 73055.4,
+    "cash": 123055.4,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 25517.42,
+    "last_units": 2041.39
+   },
+   "MCD-3": {
+    "profile": "challenger",
+    "district": "South",
+    "cumulative_profit": 53535.05,
+    "cash": 83535.05,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 23285.88,
+    "last_units": 1862.87
+   },
+   "MCD-4": {
+    "profile": "leader",
+    "district": "West",
+    "cumulative_profit": 72778.67,
+    "cash": 142778.67,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 30731.06,
+    "last_units": 2363.93
+   },
+   "MCD-5": {
+    "profile": "value",
+    "district": "Central",
+    "cumulative_profit": 85370.54,
+    "cash": 130370.54,
+    "reputation": 0.978,
+    "status": "open",
+    "last_revenue": 29984.53,
+    "last_units": 2725.87
+   }
+  },
+  "3": {
+   "MCD-1": {
+    "profile": "efficient",
+    "district": "North",
+    "cumulative_profit": 78728.74,
+    "cash": 128728.74,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 25761.27,
+    "last_units": 2060.9
+   },
+   "MCD-2": {
+    "profile": "challenger",
+    "district": "East",
+    "cumulative_profit": 55506.79,
+    "cash": 85506.79,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 24185.11,
+    "last_units": 1934.81
+   },
+   "MCD-3": {
+    "profile": "leader",
+    "district": "South",
+    "cumulative_profit": 67397.29,
+    "cash": 137397.29,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 29522.71,
+    "last_units": 2270.98
+   },
+   "MCD-4": {
+    "profile": "value",
+    "district": "West",
+    "cumulative_profit": 81712.65,
+    "cash": 126712.65,
+    "reputation": 0.9928,
+    "status": "open",
+    "last_revenue": 28595.11,
+    "last_units": 2599.56
+   },
+   "MCD-5": {
+    "profile": "premium",
+    "district": "Central",
+    "cumulative_profit": 37956.64,
+    "cash": 92956.64,
+    "reputation": 1.0016,
+    "status": "open",
+    "last_revenue": 26275.34,
+    "last_units": 1642.21
+   }
+  },
+  "4": {
+   "MCD-1": {
+    "profile": "challenger",
+    "district": "North",
+    "cumulative_profit": 59663.3,
+    "cash": 89663.3,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 24307.74,
+    "last_units": 1944.62
+   },
+   "MCD-2": {
+    "profile": "leader",
+    "district": "East",
+    "cumulative_profit": 68051.54,
+    "cash": 138051.54,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 30524.38,
+    "last_units": 2348.03
+   },
+   "MCD-3": {
+    "profile": "value",
+    "district": "South",
+    "cumulative_profit": 75809.2,
+    "cash": 120809.2,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 27507.67,
+    "last_units": 2500.7
+   },
+   "MCD-4": {
+    "profile": "premium",
+    "district": "West",
+    "cumulative_profit": 36272.67,
+    "cash": 91272.67,
+    "reputation": 1.0016,
+    "status": "open",
+    "last_revenue": 24667.97,
+    "last_units": 1541.75
+   },
+   "MCD-5": {
+    "profile": "efficient",
+    "district": "Central",
+    "cumulative_profit": 82264.89,
+    "cash": 132264.89,
+    "reputation": 1.0,
+    "status": "open",
+    "last_revenue": 27402.84,
+    "last_units": 2192.23
+   }
+  }
+ },
+ "measure_values": {
+  "MCD-1": {
+   "profile": "leader",
+   "district": "North",
+   "values": {
+    "hold": 18845.0,
+    "hire 1": -3750.0,
+    "lay off 1": 3676.88,
+    "hours +2": -3301.22,
+    "hours -2": 2926.4,
+    "price -0.5": 2343.63,
+    "price +0.5": -2189.17,
+    "advertising home 500": -75.12,
+    "advertising home 1500": -566.72,
+    "promotion 500": 143.73,
+    "quality 1000": -317.58,
+    "quality 2500": -1196.49,
+    "quality 5000": -3221.67,
+    "quality 10000": -7981.47,
+    "contract home (min discount)": 5154.15
+   }
+  },
+  "MCD-2": {
+   "profile": "value",
+   "district": "East",
+   "values": {
+    "hold": 19301.35,
+    "hire 1": -3710.56,
+    "lay off 1": 3286.17,
+    "hours +2": -2749.63,
+    "hours -2": 2120.95,
+    "price -0.5": 2310.5,
+    "price +0.5": -2358.47,
+    "advertising home 500": 546.98,
+    "advertising home 1500": 765.29,
+    "promotion 500": 41.89,
+    "quality 1000": -297.25,
+    "quality 2500": -1160.38,
+    "quality 5000": -3174.66,
+    "quality 10000": -7929.26,
+    "contract home (min discount)": 5845.18
+   }
+  },
+  "MCD-3": {
+   "profile": "premium",
+   "district": "South",
+   "values": {
+    "hold": 8921.96,
+    "hire 1": -3750.0,
+    "lay off 1": 3750.0,
+    "hours +2": -3058.02,
+    "hours -2": 2858.53,
+    "price -0.5": 1466.96,
+    "price +0.5": -1383.49,
+    "advertising home 500": 191.07,
+    "advertising home 1500": 2.72,
+    "promotion 500": 4.01,
+    "quality 1000": -555.39,
+    "quality 2500": -1650.37,
+    "quality 5000": -3840.3,
+    "quality 10000": -8683.36,
+    "contract home (min discount)": 4812.44
+   }
+  },
+  "MCD-4": {
+   "profile": "efficient",
+   "district": "West",
+   "values": {
+    "hold": 19106.64,
+    "hire 1": -3750.0,
+    "lay off 1": 3692.56,
+    "hours +2": -2264.56,
+    "hours -2": 2038.43,
+    "price -0.5": 2135.56,
+    "price +0.5": -1983.14,
+    "advertising home 500": 669.43,
+    "advertising home 1500": 1017.88,
+    "promotion 500": 64.05,
+    "quality 1000": -360.51,
+    "quality 2500": -1278.85,
+    "quality 5000": -3334.75,
+    "quality 10000": -8109.28,
+    "contract home (min discount)": 6824.64
+   }
+  },
+  "MCD-5": {
+   "profile": "challenger",
+   "district": "Central",
+   "values": {
+    "hold": 15472.86,
+    "hire 1": -3652.69,
+    "lay off 1": 3247.85,
+    "hours +2": -2250.49,
+    "hours -2": 1754.3,
+    "price -0.5": 1781.83,
+    "price +0.5": -1774.76,
+    "advertising home 500": 1469.85,
+    "advertising home 1500": 2680.47,
+    "promotion 500": -21.43,
+    "quality 1000": -467.94,
+    "quality 2500": -1485.84,
+    "quality 5000": -3618.3,
+    "quality 10000": -8432.52,
+    "contract home (min discount)": 6498.39
+   }
+  }
+ },
+ "quality_payback": {
+  "MCD-1": {
+   "profile": "leader",
+   "tiers": {
+    "1000": {
+     "quality_gain": 0.0165,
+     "monthly_profit_uplift_month2": 227.28,
+     "payback_month": 5,
+     "value_24m": 4409.18
+    },
+    "2500": {
+     "quality_gain": 0.0316,
+     "monthly_profit_uplift_month2": 434.13,
+     "payback_month": 6,
+     "value_24m": 7834.04
+    },
+    "5000": {
+     "quality_gain": 0.0432,
+     "monthly_profit_uplift_month2": 592.49,
+     "payback_month": 9,
+     "value_24m": 9092.77
+    },
+    "10000": {
+     "quality_gain": 0.0491,
+     "monthly_profit_uplift_month2": 672.46,
+     "payback_month": 15,
+     "value_24m": 5998.41
+    }
+   }
+  },
+  "MCD-2": {
+   "profile": "value",
+   "tiers": {
+    "1000": {
+     "quality_gain": 0.0165,
+     "monthly_profit_uplift_month2": 232.35,
+     "payback_month": 5,
+     "value_24m": 3926.33
+    },
+    "2500": {
+     "quality_gain": 0.0316,
+     "monthly_profit_uplift_month2": 443.2,
+     "payback_month": 6,
+     "value_24m": 6889.0
+    },
+    "5000": {
+     "quality_gain": 0.0432,
+     "monthly_profit_uplift_month2": 603.62,
+     "payback_month": 9,
+     "value_24m": 7775.9
+    },
+    "10000": {
+     "quality_gain": 0.0491,
+     "monthly_profit_uplift_month2": 685.0,
+     "payback_month": 17,
+     "value_24m": 4489.0
+    }
+   }
+  },
+  "MCD-3": {
+   "profile": "premium",
+   "tiers": {
+    "1000": {
+     "quality_gain": 0.0165,
+     "monthly_profit_uplift_month2": 147.99,
+     "payback_month": 7,
+     "value_24m": 2463.37
+    },
+    "2500": {
+     "quality_gain": 0.0316,
+     "monthly_profit_uplift_month2": 282.89,
+     "payback_month": 9,
+     "value_24m": 4119.27
+    },
+    "5000": {
+     "quality_gain": 0.0432,
+     "monthly_profit_uplift_month2": 386.22,
+     "payback_month": 14,
+     "value_24m": 4031.4
+    },
+    "10000": {
+     "quality_gain": 0.0491,
+     "monthly_profit_uplift_month2": 438.37,
+     "payback_month": 24,
+     "value_24m": 257.49
+    }
+   }
+  },
+  "MCD-4": {
+   "profile": "efficient",
+   "tiers": {
+    "1000": {
+     "quality_gain": 0.0165,
+     "monthly_profit_uplift_month2": 213.1,
+     "payback_month": 5,
+     "value_24m": 4090.76
+    },
+    "2500": {
+     "quality_gain": 0.0316,
+     "monthly_profit_uplift_month2": 406.91,
+     "payback_month": 7,
+     "value_24m": 7218.48
+    },
+    "5000": {
+     "quality_gain": 0.0432,
+     "monthly_profit_uplift_month2": 554.85,
+     "payback_month": 10,
+     "value_24m": 8256.15
+    },
+    "10000": {
+     "quality_gain": 0.0491,
+     "monthly_profit_uplift_month2": 630.03,
+     "payback_month": 16,
+     "value_24m": 5045.95
+    }
+   }
+  },
+  "MCD-5": {
+   "profile": "challenger",
+   "tiers": {
+    "1000": {
+     "quality_gain": 0.0165,
+     "monthly_profit_uplift_month2": 176.53,
+     "payback_month": 6,
+     "value_24m": 2694.54
+    },
+    "2500": {
+     "quality_gain": 0.0316,
+     "monthly_profit_uplift_month2": 335.99,
+     "payback_month": 9,
+     "value_24m": 4534.12
+    },
+    "5000": {
+     "quality_gain": 0.0432,
+     "monthly_profit_uplift_month2": 457.6,
+     "payback_month": 13,
+     "value_24m": 4589.82
+    },
+    "10000": {
+     "quality_gain": 0.0491,
+     "monthly_profit_uplift_month2": 518.75,
+     "payback_month": 22,
+     "value_24m": 876.26
+    }
+   }
+  }
+ }
+}

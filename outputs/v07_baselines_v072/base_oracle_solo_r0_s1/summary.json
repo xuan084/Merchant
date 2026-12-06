@@ -1,0 +1,183 @@
+{
+  "version": "0.7.2",
+  "mode": "mock",
+  "env_kind": "rule_env",
+  "scenario": "baseline",
+  "status": "complete",
+  "seed": 1,
+  "months": 12,
+  "segments": [
+    12
+  ],
+  "economic_index": 1.0,
+  "final_total_population": 5017,
+  "population_by_district": {
+    "North": 903,
+    "East": 1054,
+    "South": 853,
+    "West": 953,
+    "Central": 1254
+  },
+  "population_by_age": {
+    "age_0_4": 262,
+    "age_5_14": 500,
+    "age_15_64": 3475,
+    "age_65_plus": 780
+  },
+  "customer_equivalents": 4115.0,
+  "population_accounting": {
+    "initial_total": 5000,
+    "exogenous_delta_cumulative": 0,
+    "environment_delta_cumulative": 0,
+    "baseline_demographics_delta_cumulative": 17,
+    "current_total": 5017
+  },
+  "total_market_revenue_last_month": 152930.17,
+  "ledger_totals": {
+    "revenue": 1840588.54,
+    "variable_cost": 734768.54,
+    "wages": 574463.04,
+    "rent": 132900.0,
+    "investment": 1000.0,
+    "net_profit": 327256.96,
+    "utilities": 70200.0
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "status": "open",
+      "cash": 220383.84,
+      "price": 13.5,
+      "employees": 8,
+      "opening_hours": 24,
+      "quality": 1.05,
+      "reputation": 0.9703,
+      "cumulative_profit": 150383.84
+    },
+    {
+      "id": "MCD-2",
+      "status": "open",
+      "cash": 104157.84,
+      "price": 11.0,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 0.9,
+      "reputation": 0.9969,
+      "cumulative_profit": 59157.84
+    },
+    {
+      "id": "MCD-3",
+      "status": "open",
+      "cash": 72664.92,
+      "price": 16.0,
+      "employees": 7,
+      "opening_hours": 12,
+      "quality": 1.25,
+      "reputation": 1.0016,
+      "cumulative_profit": 17664.92
+    },
+    {
+      "id": "MCD-4",
+      "status": "open",
+      "cash": 110773.18,
+      "price": 12.5,
+      "employees": 6,
+      "opening_hours": 12,
+      "quality": 0.98,
+      "reputation": 1.0,
+      "cumulative_profit": 60773.18
+    },
+    {
+      "id": "MCD-5",
+      "status": "open",
+      "cash": 69277.18,
+      "price": 12.5,
+      "employees": 6,
+      "opening_hours": 12,
+      "quality": 1.05,
+      "reputation": 0.9972,
+      "cumulative_profit": 39277.18
+    }
+  ],
+  "owners": {
+    "MCD-1": {
+      "stores": [
+        "MCD-1"
+      ],
+      "cash": 220383.84,
+      "cumulative_profit": 150383.84
+    },
+    "MCD-2": {
+      "stores": [
+        "MCD-2"
+      ],
+      "cash": 104157.84,
+      "cumulative_profit": 59157.84
+    },
+    "MCD-3": {
+      "stores": [
+        "MCD-3"
+      ],
+      "cash": 72664.92,
+      "cumulative_profit": 17664.92
+    },
+    "MCD-4": {
+      "stores": [
+        "MCD-4"
+      ],
+      "cash": 110773.18,
+      "cumulative_profit": 60773.18
+    },
+    "MCD-5": {
+      "stores": [
+        "MCD-5"
+      ],
+      "cash": 69277.18,
+      "cumulative_profit": 39277.18
+    }
+  },
+  "contracts": {
+    "central_university": {
+      "institution": "central_university",
+      "store_id": "MCD-1",
+      "discount": 0.15,
+      "start_month": 8,
+      "end_month": 13,
+      "meals_per_month": 800
+    },
+    "west_office_park": {
+      "institution": "west_office_park",
+      "store_id": "MCD-1",
+      "discount": 0.1,
+      "start_month": 12,
+      "end_month": 17,
+      "meals_per_month": 500
+    }
+  },
+  "owner_exits": [],
+  "counts": {
+    "proposals": 60,
+    "manual_proposals": 0,
+    "executed": 60,
+    "no_effect": 0,
+    "rejected_by_environment": 0,
+    "rejected_by_engine": 0,
+    "fallback_holds": 0,
+    "environment_fallbacks": 0,
+    "bankruptcies": 0,
+    "entries": 0,
+    "reflections": 0,
+    "reflection_failures": 0,
+    "acquisition_offers": 0,
+    "acquisitions": 0,
+    "plans_returned_for_detail": 0,
+    "vague_plans_submitted": 0,
+    "contracts_awarded": 4
+  },
+  "llm_stats": {
+    "role_model": null,
+    "environment_model": null
+  },
+  "final_world_hash": "7c77727c923758b996e48d59e2e328d6464bac0de3832bd83e9e896087fa5dc4",
+  "disclaimer": "Synthetic toy simulation. Mock-mode results only verify the pipeline; they are not model-performance findings. No real McDonald's data is used."
+}

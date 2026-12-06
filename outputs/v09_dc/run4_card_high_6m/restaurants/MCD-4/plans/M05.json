@@ -1,0 +1,84 @@
+{
+  "month": 5,
+  "proposal": {
+    "action": "Test a $14.75 average check on the existing menu. Retain 18 employees, hiring 0, and daily opening hours of 10:00–24:00. Continue existing counter, pickup and delivery service. Make no new discretionary expenditures this month.",
+    "parameters": {
+      "price": 14.75,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "April's price cut coincided with 6.1% more meals and $3,531 additional profit despite weaker area demand, supporting another measured value test. Peak-hour loads caution against a larger cut or layoffs. Retain midnight service: late evening contributed $2,234 before rent. Avoid advertising and equipment spending while their incremental returns remain unproven.",
+    "expected_effect": "Target 5–8% more meals before market and rival changes, potentially adding $2,000–$6,000 operating profit at unchanged input costs. Preserve cash generation; assess peak-hour turnaways and reputation before further price cuts.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: $14.75 average check is within $5–$60; unchanged staffing of 18 is within limits; 10:00–24:00 is 14 hours, within the 16-hour format maximum and supported dayparts. Existing menu, counter, pickup and delivery remain unchanged. No discretionary spending.",
+    "reason": "The lower average check is permitted, with no changes to staffing, hours or format.",
+    "public_summary": "CAVA lowers its average check to $14.75 while retaining 18 employees and daily 10:00–24:00 service.",
+    "effects": {
+      "price": 14.75,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut check $15.25->$14.75; kept 18 staff, 10-24 and no new discretionary spend. Meals rose 4.2% to 18,455; sales 0.8% to $272,208; costs 0.4% to $205,952; operating/net profit 2.0% to $66,256. Cash reached $619,780. Reputation stayed 1.0; load reached 85.98%, with no turnaways. Provisionally retain price without capacity expansion; publicly reported demand/rival changes confound price's effect. Two-hour bands still do not isolate added-hour returns.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "At unchanged 18 staff and 10-24 hours, meals rose from 17,709.36 to 18,454.75 while wages held at $72,348.03. Load rose from 82.51% to 85.98%, against capacity of 21,463.63 meals, with zero turnaways. Staffing accommodated growth, but these totals do not isolate the eighteenth employee's contributio"
+      },
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "M05 contribution after food, labor and utilities but before rent was $7,788.66 for 10-12 and $2,290.84 for 22-24, up from $7,633.48 and $2,233.99 in M04. M02's original 22-23 hour contributed $1,100.92. Evening evidence remains favorable, but current bands do not isolate 10-11 or the original evenin"
+      },
+      {
+        "id": "D01-4",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 M01 investment raised quality from 1.18 to 1.2116; M05 quality remained 1.2116 and reputation 1.0, with no new investment. Operating profit rose from $64,969.46 to $66,255.79 while price fell and meals increased 4.2%. The quality improvement persists, but its incremental profit and payba"
+      },
+      {
+        "id": "D03-1",
+        "verdict": "need_more_data",
+        "evidence": "The combined 22-24 band served 836.2 meals and contributed $2,290.84 before rent, versus $2,233.99 in M04. Neither the added 23-24 hour nor displaced sales are separately measured, so this does not establish the expected 250-350 incremental meals and $400-$1,000 monthly contribution."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

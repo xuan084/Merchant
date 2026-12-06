@@ -1,0 +1,1 @@
+every store holds for 12 months under the SAME monthly conditions the environment set in this run (macro and neighbourhood multipliers, migration, cost indices); compare with hold_12m.json (no shocks)

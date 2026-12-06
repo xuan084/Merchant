@@ -1,0 +1,73 @@
+{
+  "month": 1,
+  "proposal": {
+    "action": "Open daily from 06:00 to 24:00, ending overnight service. Keep the average check at $11 and retain all 18 employees, with no hiring or layoffs. Spend $20,000 once on a dining-room surface renovation, replacing worn counter and table surfaces with durable, easy-clean finishes. Complete installation outside service hours.",
+    "parameters": {
+      "price": 11,
+      "hire": 0,
+      "open_from": 6,
+      "open_to": 24,
+      "quality_investment": 20000
+    },
+    "reasoning": "Reference overnight contribution is negative $99, while breakfast contributes $23,778. January's severe cold makes thin overnight demand particularly unattractive. Preserve value pricing and existing daytime staffing until settled demand is available. Address the documented cleanliness weakness through a lasting renovation rather than spending on awareness for an already familiar brand.",
+    "expected_effect": "Remove marginal overnight operations while preserving breakfast through late evening. Improve lasting quality by approximately 0.024 and support cleanliness perceptions, while retaining a substantial cash reserve.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $11 average check, unchanged 18 employees, and an explicit 06:00-24:00 window within the 24-hour format. Explicit windows are not restricted by the four-hour hours_delta limit. The $20,000 surface renovation meets investment and spending requirements, is affordable, and can occur outside service hours.",
+    "reason": "The explicit window permits the six-hour reduction; the affordable surface renovation qualifies as a lasting quality investment.",
+    "public_summary": "McDonald's ends overnight service, retaining breakfast, pricing and staffing while renovating dining surfaces.",
+    "effects": {
+      "price": 11.0,
+      "one_off_spend": 20000.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0243,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Kept $11/18 staff, cut hours to 06:00–24:00 and spent $20,000 on surfaces. Versus the M00 estimate, meals fell 10.5% to 26,893 and sales $330,488→$295,818; wages fell $7,212 and utilities $2,475. Operating profit was $32,347 vs $42,214; net $12,347. Quality rose to 1.0243; reputation stayed 1.0; no customers were turned away (82% load). Estimated M00 overnight contribution was -$99, supporting closure provisionally. Neither the sales decline nor renovation payback can be isolated amid the reported demand shock.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M00"
+        ],
+        "returned": [
+          "books/M00"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

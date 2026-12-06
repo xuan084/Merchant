@@ -1,0 +1,85 @@
+{
+  "month": 5,
+  "proposal": {
+    "action": "Test a lower average check of $11.00 this month. Retain all 18 employees, with 0 hires and 0 layoffs. Continue opening daily from 06:00 to 24:00. Make no other changes this month.",
+    "parameters": {
+      "price": 11,
+      "hire": 0,
+      "layoff": 0,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "reasoning": "April earned $29,242 at $11.50 versus March's $24,400 at $12, provisionally favouring value pricing despite market changes. Test $11 to investigate the unresolved original price comparison. Preserve staffing because breakfast and lunch approach hourly capacity. Existing renovation quality persists, but its incremental payback remains unproved.",
+    "expected_effect": "Increase price-sensitive visits; revenue improves if volume rises more than 4.55%, assuming unchanged cost rates. Monitor profit and hourly loads, allowing for May's campus departures, rain and WorldPride visitors.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $11 average check is within $5–$60; retaining 18 employees is valid; 06:00–24:00 serves supported dayparts and meets the 24-hour maximum. No spending proposed.",
+    "reason": "The price test and unchanged staffing and hours comply with the catalogue; no separate promotion is proposed.",
+    "public_summary": "McDonald's lowers its average check to $11 while retaining 18 employees and daily 06:00–24:00 service.",
+    "effects": {
+      "price": 11.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut $11.50→$11; kept 18 staff/06–24, no ads/investment. Meals rose 6.4% to 27,160; revenue $298,760 (+$5,265). Costs $266,582 (+$2,328): food/other $132,088, wages $94,019, rent $33,050, utilities $7,425. Operating/net profit $32,179 (+$2,937); cash $601,328. Reputation stayed 1.0; load 82.73%, no turnaways. Breakfast contributed $22,581 before rent. Prefer $11 provisionally; publicly reported demand shifts and rival cuts confound price attribution.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "drop",
+        "evidence": "M5 at $11 sold 27,160.02 meals, earned $298,760.26 revenue and $32,178.59 profit, versus M4 at $11.50: 25,521.35 meals, $293,495.53 revenue and $29,241.50 profit. Staffing, hours and quality were unchanged. I no longer favor the original increase to $11.50, although this monthly comparison does not isolate price's causal effect."
+      },
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 M1 investment's quality increase persists: M5 quality remained 1.0316 with $0 new investment. Reputation stayed 1.0. Profit increased from $29,241.50 to $32,178.59 alongside this month's price cut. Sustained quality is observed, but incremental sales and renovation payback remain unmeasured."
+      },
+      {
+        "id": "D03-1",
+        "verdict": "drop",
+        "evidence": "At $12, M3 sold 23,605.26 meals and earned $24,399.82 profit, below M2 at $11.50: 24,847.57 meals and $26,667.58 profit. M4 at $11.50 earned $29,241.50; M5 at $11 earned $32,178.59. These results do not support retaining $12, though changing market conditions prevent attributing the differences solely to price."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

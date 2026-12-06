@@ -1,0 +1,70 @@
+{
+  "month": 1,
+  "proposal": {
+    "action": "Set the average check to $11.50. Open daily from 06:00 to 24:00, suspending overnight service during January's severe cold while preserving breakfast through late evening. Keep the existing 18 employees, with no hiring or layoffs. Spend $30,000 on renovating worn dining-room surfaces and seating with durable, easy-clean finishes to improve cleanliness and customer comfort. Spend $5,000 on advertising targeted to Golden Triangle office workers and commuters, highlighting breakfast, coffee and mobile pickup.",
+    "parameters": {
+      "price": 11.5,
+      "open_from": 6,
+      "open_to": 24,
+      "hire": 0,
+      "quality_investment": 30000,
+      "advertising": 5000
+    },
+    "reasoning": "Reference overnight contribution is already negative $99 before January's cold and travel disruption; suspend those hours as a trial. Preserve profitable breakfast and dinner. A modest check increase retains our clear price advantage. Invest early in the documented cleanliness weakness, and test targeted advertising without adding payroll before actual demand is known.",
+    "expected_effect": "Improve contribution per customer and store quality, limit overnight losses, and support office breakfast and lunch visits. Expect fewer overnight customers and lower first-month profit after investment; assess actual daypart demand and service load before hiring.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $11.50 price; unchanged 18 employees; explicit 06:00–24:00 window, 18 hours within the 24-hour format; $30,000 refurbishment; $5,000 Golden Triangle advertising. Explicit windows are not subject to the four-hour hours_delta limit. Refurbishment does not add seats. Combined spending of $35,000 meets the monthly and available-funds limits.",
+    "reason": "All measures fit the catalogue; refurbishment addresses cleanliness without changing seating capacity or format.",
+    "public_summary": "McDonald's raises its average check, suspends overnight opening, renovates its dining room and advertises in Golden Triangle.",
+    "effects": {
+      "price": 11.5,
+      "one_off_spend": 30000.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.01,
+      "attractiveness_adjustment": 0.0,
+      "advertising": {
+        "spend": 5000.0,
+        "district": "East"
+      },
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": [
+      "quality_delta set to 0.0316 by the town's rule for a spend of 30000"
+    ]
+  },
+  "review": {
+    "lesson": "Raised check $11→$11.50, cut hours to 06–24, kept 18 staff; spent $30k renovating and $5k advertising. Sold 24,412 meals/$280,735 versus estimated baseline 30,044/$330,488. Food/other costs $122,400, wages $94,019, rent $33,050 and utilities $7,425 left $23,841 operating profit; net -$11,159 after spending, cash $488,841. Quality reached 1.0316; reputation stayed 1.0. Load was 74.36%, with no turnaways. Breakfast contributed $19,497: preserve it. Price, closure, renovation and advertising effects remain unisolated.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

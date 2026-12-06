@@ -53,7 +53,10 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-VERSION = "0.7.0"
+VERSION = "0.9.2"
+ACTION_TEXT_MAX = 1000     # v0.9.2 (was 400): the plan text kept in the proposal and shown to the judge
+EVIDENCE_TEXT_MAX = 600    # v0.9.2 (was 300): evidence sentence of a ledger verdict
+LEDGER_TEXT_MAX = 500      # v0.9.2 (was 240): reason / expected text of a ledger entry
 HERE = Path(__file__).resolve().parent
 SCENARIO_DIR = HERE / "scenarios"
 PROFILE_DIR = HERE / "profiles"
@@ -63,7 +66,9 @@ FEEDBACK_MODES = ("basic", "enhanced")
 QUALITY_MODES = ("step", "diminishing")
 SHOCK_SOURCES = ("model", "scripted")
 ENV_FALLBACKS = ("rule", "abort")
-ENV_APIS = ("chat", "responses")
+ROLE_FALLBACKS = ("hold", "abort")   # v0.7.2 "abort": a month in which every restaurant-model call failed stops the run
+ENV_APIS = ("chat", "responses", "chat_reasoning")   # chat_reasoning: chat completions for a reasoning model (OpenRouter relay)
+ROLE_APIS = ("chat", "chat_reasoning")               # v0.8: the restaurants may also be a remote reasoning model (big-model control)
 REASONING_EFFORTS = ("none", "minimal", "low", "medium", "high", "xhigh", "max")
 # Published list prices (USD per 1M tokens) used only to ESTIMATE the cost of remote environment calls.
 MODEL_PRICES_PER_M = {"gpt-6.1-sol": {"input": 2.0, "cached_input": 0.10, "output": 10.0}}
@@ -83,6 +88,8 @@ EFFECT_KEYS = ("price", "one_off_spend", "employees_delta", "hours_delta", "qual
                "advertising", "solicitation", "contract_bid", "acquisition")
 OBJECT_EFFECTS = ("advertising", "solicitation", "contract_bid", "acquisition")
 DISCLOSURE_LEVELS = ("hidden", "told")   # whether the restaurants are told about the town's market channels (v0.6)
+PLAN_DETAIL_MODES = ("legacy", "specific")  # v0.7.1 "specific": every measure must carry its number, purpose and target
+HOURS_MODELS = ("legacy", "dayparts")  # v0.7.2 "dayparts": 24-hour day with meal peaks, hourly staffing, utilities per open hour
 
 # v0.6: every non-zero effect the environment records for a free-form plan must have a basis in the plan's own
 # text or parameters (parameter names, or words). Effects without one are dropped by the engine (basis_check).
@@ -90,7 +97,8 @@ _WORDS = {
     "price": r"pric\w*|discount\w*|cheaper|dearer|markup|mark-up|per meal|menu at|charge|undercut",
     "staff": r"hir(e|es|ed|ing)|recruit\w*|staff\w*|employee\w*|crew|worker\w*|cook\w*|cashier\w*|headcount|lay ?offs?|laid off|"
              r"let go|dismiss\w*|fir(e|ed|ing) (one|two|three|a|an|\d)",
-    "hours": r"hours?|opening times?|open (earlier|later|longer)|close (earlier|later)|late[- ]night|breakfast|24/7|round the clock",
+    "hours": r"hours?|opening times?|open (earlier|later|longer|from|until|till|all day|all night|overnight)|close (earlier|later|at)|"
+             r"late[- ]night|breakfast|24/7|round the clock|around the clock|24 hours",
     "quality": r"qualit\w*|renovat\w*|refit\w*|refurbish\w*|remodel\w*|redecorat\w*|upgrad\w*|equipment|kitchen|fryer\w*|"
                r"menu|recipe\w*|ingredient\w*|train\w*|cleanli\w*|interior|seating|decor\w*|fresh\w*|service standard\w*",
     "promo": r"promot\w*|coupon\w*|deals?|specials?|offers?|events?|loyalty|sponsor\w*|sampl\w*|giveaway\w*|free |combo\w*|"
@@ -110,7 +118,8 @@ _PARAMS = {
     "price": ("price", "new_price", "menu_price", "set_price", "price_change", "target_price"),
     "staff": ("hire", "hires", "hiring", "layoff", "layoffs", "employees", "employees_delta", "staff", "staff_delta", "headcount",
               "new_staff", "add_staff", "cut_staff", "reduce_staff", "fire", "new_employees", "staff_change"),
-    "hours": ("hours", "hours_delta", "opening_hours", "opening_hours_delta", "extend_hours", "extra_hours", "hours_change"),
+    "hours": ("hours", "hours_delta", "opening_hours", "opening_hours_delta", "extend_hours", "extra_hours", "hours_change",
+              "open_from", "open_to", "open_until", "close_at", "opening_hour", "closing_hour", "opening_window"),
     "quality": ("quality", "quality_delta", "quality_investment", "renovate", "renovation", "equipment", "training", "upgrade",
                 "renovation_budget", "quality_spend"),
     "promo": ("promotion", "promo", "promotion_budget", "promo_budget", "discount", "attractiveness", "appeal", "event_budget",
@@ -257,6 +266,39 @@ DEFAULT_RULES = {
     "quality_investment_mode": "step",          # "diminishing": gain = quality_delta_max x (1 - exp(-spend / quality_spend_scale))
     "quality_delta_max": 0.05, "quality_spend_scale": 2500.0,
     "env_shocks_source": "model",               # "scripted": the environment model's shocks are ignored; scenario events only
+    "district_rent_multiplier": {},             # v0.7.1: occupancy cost x factor by district ({} = 1.0 everywhere)
+    "plan_detail": "legacy",                    # v0.7.1 "specific": plans must state number, purpose and target of each measure
+    # v0.7.2 opening-hours model. "legacy": one daily length 8..18; wages and capacity scale with hours/default and appeal
+    # rises mildly with hours. "dayparts": the day has 24 hours with a demand profile (meal peaks); a restaurant opens a
+    # window (open_from + opening_hours, 4..24 hours, 24 = all day); at each hour the residents choose among the restaurants
+    # open then; staff on duty follow the expected custom hour by hour (never fewer than min_staff_on_duty people, never
+    # more than the headcount) and are paid per staffed hour; utilities cost per open hour. Calibrated so that the default
+    # window with the whole headcount costs and serves exactly what the legacy rule gives.
+    "hours_model": "legacy",
+    "hourly_demand_profile": [0.15, 0.10, 0.08, 0.06, 0.06, 0.12, 0.35, 0.90, 1.00, 0.55, 0.45, 0.90,
+                              1.60, 1.30, 0.55, 0.40, 0.45, 0.80, 1.50, 1.40, 0.85, 0.50, 0.30, 0.20],
+    "open_from_default": 10,                    # the legacy 12-hour day is 10:00-22:00
+    "dayparts_hours_min": 4, "dayparts_hours_max": 24,
+    "min_staff_on_duty": 2,
+    "utility_cost_per_open_hour": 3.0,          # per open hour per operating day (town reference; a profile may set its own)
+    # v0.8 real-place worlds (all gated; the defaults reproduce v0.7.2 exactly). `geography` comes from the profile set
+    # (real labels, populations and distances of the five district slots); a scenario may carry monthly `briefings`
+    # (real macro and local conditions) that the environment model reads, and `briefing_audience` 'all' shows them to
+    # the owners as well; `env_cost_index_enabled` lets the environment set this month's input-cost indices (food,
+    # wages) within the ranges below, which the ledger applies to the cost rates and the wage bill.
+    "briefing_audience": "environment",
+    "env_cost_index_enabled": False,
+    "food_cost_index_range": [0.85, 1.25],
+    "wage_index_range": [0.90, 1.20],
+    # v0.9 (all gated; the defaults reproduce v0.8.0 exactly). `capability_cards_enabled`: a store's public capability
+    # card (the dayparts its menu serves, the longest day its format allows, delivery, seats) binds: in the hours of a
+    # daypart it does not serve a store keeps only `dayparts_capability_offshare` of its appeal, its window is capped at
+    # its max_daily_hours, and the report carries a per-store `catalogue` (what each restaurant may adjust, within which
+    # limits, and what it cannot do) that the environment model checks plans against before translating them.
+    # `report_dayparts_pnl`: the owners' private report carries last month's books by daypart.
+    "capability_cards_enabled": False,
+    "dayparts_capability_offshare": 0.2,
+    "report_dayparts_pnl": False,
 }
 
 
@@ -322,6 +364,77 @@ def ring_distance(a: str, b: str) -> int:
     return min((i - j) % 5, (j - i) % 5)
 
 
+# --- v0.8: real-place worlds. The five internal district slots keep their names (every saved world, replay and test
+#     relies on them); a profile set's world.geography gives each slot a real label, its population and the distances
+#     between the slots. The models only ever see the labels: localize() renames the slots at the model boundary and
+#     normalize_district() reads the labels back. Without a geography every helper below is the legacy identity. ---
+def geography(rules: dict | None) -> dict | None:
+    geo = (rules or {}).get("geography")
+    return geo if isinstance(geo, dict) and isinstance(geo.get("districts"), dict) and geo["districts"] else None
+
+
+def district_label(name: str, rules: dict | None = None) -> str:
+    geo = geography(rules)
+    if not geo:
+        return name
+    return str((geo["districts"].get(name) or {}).get("label") or name)
+
+
+def district_labels(rules: dict | None = None) -> dict:
+    return {n: district_label(n, rules) for n in DISTRICT_NAMES}
+
+
+def district_slot(label: Any, rules_or_geo: dict | None) -> str | None:
+    """The internal slot for a real label or a slot name (case-insensitive); None when unknown."""
+    geo = rules_or_geo if isinstance(rules_or_geo, dict) and isinstance(rules_or_geo.get("districts"), dict) else geography(rules_or_geo)
+    t = str(label or "").strip().lower()
+    if not t:
+        return None
+    for d in DISTRICT_NAMES:
+        if t == d.lower():
+            return d
+    if geo:
+        for d in DISTRICT_NAMES:
+            if t == str((geo["districts"].get(d) or {}).get("label", "")).strip().lower():
+                return d
+    return None
+
+
+def district_distance(a: str, b: str, rules: dict | None = None) -> float:
+    """Distance between two districts in ring steps: the geography's matrix when the world has one, else the ring."""
+    geo = geography(rules)
+    if geo and isinstance(geo.get("distances"), dict):
+        row = geo["distances"].get(a) or {}
+        if b in row:
+            return float(row[b])
+        row = geo["distances"].get(b) or {}
+        if a in row:
+            return float(row[a])
+        return 0.0 if a == b else float(ring_distance(a, b))
+    return float(ring_distance(a, b))
+
+
+def localize(obj: Any, rules: dict | None = None) -> Any:
+    """Deep copy of ``obj`` in which every dict key and every string value that is an internal district name is replaced
+    by the district's real label. Identity (the same object) when the world has no geography."""
+    geo = geography(rules)
+    if not geo:
+        return obj
+    labels = district_labels(rules)
+
+    def walk(x):
+        if isinstance(x, dict):
+            return {(labels.get(k, k) if isinstance(k, str) else k): walk(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [walk(v) for v in x]
+        if isinstance(x, tuple):
+            return tuple(walk(v) for v in x)
+        if isinstance(x, str):
+            return labels.get(x, x)
+        return x
+    return walk(obj)
+
+
 # ============================================================================================
 # 2. Message protocol (proposal / adjudication) and validation
 # ============================================================================================
@@ -335,6 +448,12 @@ PROPOSAL_SCHEMA = {
     "reasoning": "string (private rationale, max 500 chars)",
     "expected_effect": "string (what you expect to happen, max 300 chars)",
 }
+
+# v0.9.1 (memory_mode 'card'): an owner may ask for its own records by address before answering
+PROPOSAL_SCHEMA_CARD = {**PROPOSAL_SCHEMA,
+                        "read": "optional: up to three addresses from your working card's 'references' (for example lessons/M02, "
+                                "books/M02, ledger/D01-3, plans/M02, sections/tested_facts, profile); when present, those records "
+                                "are returned to you and this same request is put to you again for your plan; at most once a month"}
 
 EFFECTS_SCHEMA = {
     "price": "null, or the new menu price 7..25",
@@ -398,6 +517,7 @@ class Decision:
     public_summary: str = ""
     environment_effects: dict | None = None          # what the environment proposed, for the record
     environment_basis: str = ""                      # the environment's own account of where each effect comes from
+    environment_check: str = ""                      # v0.9: step one of the review (admissible / inadmissible measures)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -416,6 +536,7 @@ class Adjudication:
     raw_output: Any = None
     llm_call: dict | None = None
     failure: dict | None = None
+    cost_index: dict | None = None       # v0.8: this month's input-cost indices set by the environment (food, wages), bounded
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -444,14 +565,15 @@ def institution_by(rules: dict, key: Any) -> dict | None:
         kind = inst["id"].split("_", 1)[1].replace("_", " ")           # school / factory / clinic / office park / university
         if kind in t or t in inst["name"].lower():
             return inst
-    d = normalize_district(t)
+    d = normalize_district(t, rules=rules)
     if d:
         return next((inst for inst in insts if inst["district"] == d), None)
     return None
 
 
-def find_store(stores: list[dict] | dict, key: Any) -> dict | None:
-    """Resolve a store by id ('MCD-3', 'mcd3', '3') or by district (the first open store there)."""
+def find_store(stores: list[dict] | dict, key: Any, rules: dict | None = None) -> dict | None:
+    """Resolve a store by id ('MCD-3', 'mcd3', '3'), by its name (v0.8 real-place worlds: the brand name or a distinctive
+    part of it) or by district (the first open store there)."""
     items = list(stores.values()) if isinstance(stores, dict) else list(stores)
     t = str(key or "").strip().lower().replace("_", "-").replace(" ", "")
     if not t:
@@ -460,7 +582,13 @@ def find_store(stores: list[dict] | dict, key: Any) -> dict | None:
     if m:
         sid = f"MCD-{int(m.group(1))}"
         return next((s for s in items if s["id"] == sid), None)
-    d = normalize_district(key)
+    if geography(rules):
+        raw = str(key or "").strip().lower()
+        named = [s for s in items if str(s.get("name", "")).lower() == raw
+                 or (len(raw) >= 4 and raw in str(s.get("name", "")).lower())]
+        if len(named) == 1:
+            return named[0]
+    d = normalize_district(key, rules=rules)
     if d:
         return next((s for s in items if s["district"] == d and s.get("status", "open") == "open"), None)
     return None
@@ -476,13 +604,29 @@ def total_spend(effects: dict) -> float:
     return round(total, 2)
 
 
-def normalize_district(name: Any, allow_all: bool = False) -> str | None:
-    """'central' -> 'Central'; 'all'/'town'/'everywhere' -> 'all' (if allowed); unknown -> None."""
+def normalize_district(name: Any, allow_all: bool = False, rules: dict | None = None) -> str | None:
+    """'central' -> 'Central'; 'all'/'town'/'everywhere' -> 'all' (if allowed); unknown -> None. v0.8: in a real-place
+    world (``rules`` with a geography) the districts' real labels, their distinctive first word and 'whole area'
+    wordings are read as well; the slot names still work."""
     t = str(name or "").strip().lower()
     if not t:
         return None
     if allow_all and t in ("all", "town", "everywhere", "every district", "all districts", "town-wide", "townwide", "whole town"):
         return "all"
+    geo = geography(rules)
+    if geo:
+        if allow_all and t in ("whole area", "entire area", "area-wide", "areawide", "all areas", "all neighborhoods",
+                               "all neighbourhoods", "every neighborhood", "every neighbourhood", "all five", "all zones"):
+            return "all"
+        for d in DISTRICT_NAMES:
+            lab = district_label(d, rules).lower()
+            if t == lab or t.startswith(lab + " ") or t.startswith(lab + ",") or t.startswith(lab + "/") or t.startswith(lab + " /"):
+                return d
+        slots = {x.lower() for x in DISTRICT_NAMES}
+        for d in DISTRICT_NAMES:
+            first = district_label(d, rules).lower().split()[0].strip(",/")
+            if len(first) >= 4 and first not in slots and (t == first or t.startswith(first + " ")):
+                return d
     for d in DISTRICT_NAMES:
         if t == d.lower() or t.startswith(d.lower() + " "):
             return d
@@ -561,7 +705,108 @@ def basis_check(text: str, parameters: dict | None, effects: dict) -> tuple[dict
         else:
             notes.append(f"{key} dropped: no basis in the plan text or parameters")
             kept[key] = empty_effects()[key]
+    for key in ("open_from", "open_to"):                      # v0.7.2: a window needs the same basis as an hours change
+        if kept.get(key) is None:
+            continue
+        param_names, pattern = EFFECT_BASIS["hours_delta"]
+        found = sorted(k for k in keys if k in param_names)
+        m = pattern.search(t)
+        if found or m:
+            basis.setdefault("opening_window", {"parameters": found, "words": m.group(0).strip() if m else None})
+        else:
+            notes.append(f"{key} dropped: no basis in the plan text or parameters")
+            kept.pop(key)
     return kept, notes, basis
+
+
+_GENERIC_MONEY = ("spend", "budget", "amount", "investment", "cost", "spending", "expense", "money", "cash")
+_PURPOSE_CATEGORIES = ("quality", "promo", "ads", "solicit")
+_PURPOSE_LABELS = {"quality": "a quality investment", "promo": "a promotion", "ads": "advertising", "solicit": "solicitation"}
+_STAFF_CHANGE = re.compile(r"\b(hir(e|es|ed|ing)|recruit\w*|take on|lay ?offs?|laid off|let go|dismiss\w*|"
+                           r"fir(e|ed|ing) (one|two|three|a|an|\d))\b", re.I)
+_HOURS_CHANGE = re.compile(r"\b((extend\w*|lengthen\w*|longer|shorter|reduc\w*|cut|increas\w*|decreas\w*)\b[^.;]{0,40}\bhours?\b|"
+                           r"\bhours?\b[^.;]{0,30}\b(longer|shorter|extended|reduced)\b|open(ing)? (earlier|later|longer)|"
+                           r"\b(stay|staying|open|opening) open (longer|later|earlier)|open(ing)? (from|until|till|at) \d{1,2}|"
+                           r"\b(24 hours a day|all day|all night|round the clock|around the clock|overnight))", re.I)
+_PRICE_CHANGE = re.compile(r"\b((lower\w*|rais\w*|cut\w*|increas\w*|decreas\w*|reduc\w*|drop\w*|lift\w*|set\w*|chang\w*|adjust\w*|"
+                           r"new|revis\w*|trim\w*|hik\w*)\b[^.;]{0,30}\bpric\w*|"
+                           r"\bpric\w*\b[\s-]{0,3}(cut|increase|decrease|reduction|rise|drop|change|hike)s?\b|"
+                           r"\bpric\w*\b[^.;]{0,25}\b(to|by|from|at) \$?\d|"
+                           r"cheaper|dearer|undercut|mark-?up)", re.I)
+_TOWNWIDE = re.compile(r"\b(town-?wide|all (five |the )?districts|every district|whole town|across (the )?town|all of them|"
+                       r"the town as a whole|each district)\b", re.I)
+_DISTRICT_WORD = re.compile(r"\b(North|East|South|West|Central)\b", re.I)
+# Narrower purpose words for the specificity check than the basis guard uses: a 'launch', an 'event' or a 'menu' alone
+# names no funded measure, so it does not count as a second purpose that needs its own amount.
+_DETAIL_WORDS = {**_WORDS,
+                 "promo": r"promot\w*|coupon\w*|deals?|specials?|offers? (on|of|for)|loyalty|sampl\w*|giveaway\w*|happy hour|"
+                          r"bundle\w*|voucher\w*|discount\w*|two[- ]for[- ]one|buy one|combo\w*",
+                 "quality": r"qualit\w*|renovat\w*|refit\w*|refurbish\w*|remodel\w*|redecorat\w*|upgrad\w*|equipment|kitchen|"
+                            r"fryer\w*|recipe\w*|ingredient\w*|train\w*|cleanli\w*|interior|seating|decor\w*|service standard\w*",
+                 # method words only: 'brand awareness' is a goal, not a funded measure (the judge reads it the same way)
+                 "ads": r"advert\w*|\bads?\b|(?<!promotional )(?<!promotion )campaign\w*|flyer\w*|leaflet\w*|poster\w*|billboard\w*|social media|radio|newspaper|"
+                        r"publicity|marketing|banner\w*|signage|online ad\w*"}
+
+
+def plan_detail_errors(text: str, parameters: Any, rules: dict | None = None) -> list[str]:
+    """v0.7.1 ``plan_detail = specific``: a free-form plan must carry the number, purpose and target of every measure.
+    Returns the corrections the owner is asked for (empty = specific enough). Like the basis guard it reads only the
+    action text and the parameters (names and values), never the reasoning. A key that is both a promotion and an
+    advertising name (e.g. 'marketing') counts as advertising. v0.8: in a real-place world (``rules`` with a geography)
+    the advertising target may be a neighbourhood's real label and the correction names the labels."""
+    t = " " + re.sub(r"\s+", " ", str(text or "")) + " "
+    params = parameters if isinstance(parameters, dict) else {}
+    numeric = {str(k).strip().lower(): to_float(v) for k, v in params.items() if to_float(v) is not None}
+    words = t + " " + " ".join(str(v) for v in params.values() if isinstance(v, str))
+
+    def has_param(cat: str) -> bool:
+        names = _PARAMS[cat] if cat != "promo" else tuple(k for k in _PARAMS["promo"] if k not in _PARAMS["ads"])
+        return any(k in names for k in numeric)
+
+    def has_word(cat: str) -> bool:
+        return re.search(r"\b(" + _DETAIL_WORDS[cat] + r")", t, re.I) is not None
+
+    errors: list[str] = []
+    generic = {k: v for k, v in numeric.items() if k in _GENERIC_MONEY}
+    purposes = [c for c in _PURPOSE_CATEGORIES if has_word(c) or has_param(c)]
+    deals = [c for c in ("contract", "acquire") if has_word(c) or has_param(c)]
+    unfunded = [c for c in purposes if not has_param(c)]        # purposes named in words only
+    if generic and not purposes and not deals:
+        k, v = next(iter(generic.items()))
+        errors.append(f"'{k}': {v:g} is a sum of money without a stated purpose: say what it buys and give one parameter "
+                      "per purpose, e.g. \"advertising\": 2000 naming the district, \"quality_investment\": 3000 naming "
+                      "what you buy, \"promotion\": 1000 naming the offer")
+    elif generic and len(unfunded) >= 2:                  # one sum, two or more purposes without their own amount
+        errors.append("the plan names several purposes (" + ", ".join(_PURPOSE_LABELS[c] for c in unfunded) + ") but not a "
+                      "separate amount for each: give one parameter per purpose, e.g. \"quality_investment\": 3000, "
+                      "\"promotion\": 1000, \"advertising\": 2000, or drop the purposes you do not fund")
+    if numeric and not generic:                      # a channel named by its method word but given no amount of its own
+        for cat in ("ads", "solicit", "promo"):
+            if has_word(cat) and not has_param(cat):
+                errors.append(f"{_PURPOSE_LABELS[cat]} is named but has no amount: give it its own parameter, e.g. "
+                              + {"ads": "\"advertising\": 2000 with the district", "solicit": "\"solicitation\": 800 with the district",
+                                 "promo": "\"promotion\": 1000 naming the offer"}[cat] + ", or leave it out")
+    if _STAFF_CHANGE.search(t) and not has_param("staff"):
+        errors.append("say how many people you hire or let go, e.g. \"hire\": 1 or \"layoff\": 2")
+    if _HOURS_CHANGE.search(t) and not has_param("hours"):
+        errors.append("give your opening hours as numbers, e.g. \"hours_delta\": 2 or -2, or \"open_from\": 7, \"open_to\": 23")
+    if _PRICE_CHANGE.search(t) and not has_param("price"):
+        errors.append("give the new menu price as a number, e.g. \"price\": 12.5")
+    district_ok = bool(_DISTRICT_WORD.search(words) or _TOWNWIDE.search(words))
+    geo = geography(rules)
+    if geo and not district_ok:                           # v0.8: real labels, their distinctive first word, 'whole area'
+        labs = [district_label(n, rules) for n in DISTRICT_NAMES]
+        alts = [re.escape(l) for l in labs] + [re.escape(l.split()[0]) for l in labs if len(l.split()[0]) >= 4]
+        district_ok = (re.search(r"\b(" + "|".join(alts) + r")\b", words, re.I) is not None
+                       or re.search(r"\b(whole area|entire area|area-wide|areawide|all areas|all neighbou?rhoods|every neighbou?rhood)\b",
+                                    words, re.I) is not None)
+    if "ads" in purposes and (has_param("ads") or generic) and not district_ok:
+        if geo:
+            errors.append("name the neighbourhood the advertising is aimed at ("
+                          + ", ".join(district_label(n, rules) for n in DISTRICT_NAMES) + "), or say area-wide")
+        else:
+            errors.append("name the district the advertising is aimed at (North, East, South, West or Central), or say town-wide")
+    return errors
 
 
 def normalize_action(action_type: Any, parameters: Any, legacy_value: Any = None):
@@ -644,7 +889,7 @@ def validate_proposal(raw: Any, agent_id: str, month: int):
         errors.extend(perrs)
         if not errors:
             desc = text if text and text.lower() != at else (f"{at} {params}" if params else at)
-            return Proposal(agent_id, month, desc[:400], params, reasoning, expected, at), errors
+            return Proposal(agent_id, month, desc[:ACTION_TEXT_MAX], params, reasoning, expected, at), errors
     elif not text:
         errors.append("action text is missing")
     elif text.lower().strip(".! ") in HOLD_WORDS:
@@ -652,7 +897,7 @@ def validate_proposal(raw: Any, agent_id: str, month: int):
     else:
         hints, _hint_issues = sanitize_hints(raw.get("parameters"))   # non-numeric hints are dropped, not fatal
         if not errors:
-            return Proposal(agent_id, month, text[:400], hints, reasoning, expected, OPEN_ACTION), []
+            return Proposal(agent_id, month, text[:ACTION_TEXT_MAX], hints, reasoning, expected, OPEN_ACTION), []
     return Proposal(agent_id, month, "hold", {}, "fallback: " + "; ".join(errors)[:480], "", "hold"), errors
 
 
@@ -757,11 +1002,21 @@ def parse_effects(raw: Any, rules: dict) -> tuple[dict, list[str], bool]:
         issues.append("effects.hours_delta is not a number; set to 0")
         hd = 0.0
     e["hours_delta"] = int(round(hd))
+    for key in ("open_from", "open_to"):                       # v0.7.2 dayparts window; absent unless the judge gives one
+        if raw.get(key) not in (None, "", "null"):
+            v = to_float(raw.get(key), None)
+            if v is None or not 0 <= v <= 24:
+                issues.append(f"effects.{key} {raw.get(key)!r} is not an hour 0..24; ignored")
+            else:
+                e[key] = int(round(v))
     q = to_float(raw.get("quality_delta", 0), None)
     if q is None:
         issues.append("effects.quality_delta is not a number; set to 0")
         q = 0.0
-    qc = round(clamp(q, 0.0, rules["quality_step"]), 4)
+    # v0.7.1: under the diminishing rule the judge only marks the spend as a quality investment and check_effects sets
+    # the gain, so the mark is accepted up to that rule's own maximum instead of the legacy step
+    q_cap = rules["quality_delta_max"] if rules.get("quality_investment_mode", "step") == "diminishing" else rules["quality_step"]
+    qc = round(clamp(q, 0.0, q_cap), 4)
     if qc != round(q, 4):
         issues.append(f"effects.quality_delta {q} clamped to {qc}")
     e["quality_delta"] = qc
@@ -788,7 +1043,7 @@ def parse_effects(raw: Any, rules: dict) -> tuple[dict, list[str], bool]:
         if sp is None or sp <= 0:
             issues.append(f"effects.{key} has no positive spend; ignored")
             continue
-        dist = normalize_district(item.get("district", item.get("target", item.get("districts", ""))), allow_all=key == "advertising")
+        dist = normalize_district(item.get("district", item.get("target", item.get("districts", ""))), allow_all=key == "advertising", rules=rules)
         if dist is None and str(item.get("district", "") or "").strip():
             issues.append(f"effects.{key}.district {item.get('district')!r} unknown; "
                           + ("town-wide used" if key == "advertising" else "home district used"))
@@ -843,10 +1098,10 @@ def check_effects(store: dict, effects: dict, rules: dict, stores: list[dict] | 
             notes.append(f"{key} dropped: not available in this world")
             e[key] = None
             continue
-        dist = normalize_district(v.get("district"), allow_all=key == "advertising")
+        dist = normalize_district(v.get("district"), allow_all=key == "advertising", rules=rules)
         if dist is None:
             dist = "all" if key == "advertising" else store["district"]
-            notes.append(f"{key}: no valid district given; {'town-wide' if dist == 'all' else dist} used")
+            notes.append(f"{key}: no valid district given; {'town-wide' if dist == 'all' else district_label(dist, rules)} used")
         e[key] = {"spend": round(float(v["spend"]), 2), "district": dist}
     if e["contract_bid"] is not None:
         bid = e["contract_bid"]
@@ -874,7 +1129,7 @@ def check_effects(store: dict, effects: dict, rules: dict, stores: list[dict] | 
             notes.append("acquisition dropped: no positive price")
             e["acquisition"] = None
         else:
-            target = find_store(stores, acq.get("target")) if stores is not None else None
+            target = find_store(stores, acq.get("target"), rules) if stores is not None else None
             if stores is not None and target is None:
                 notes.append(f"acquisition dropped: no restaurant matches {acq.get('target')!r}")
                 e["acquisition"] = None
@@ -914,9 +1169,35 @@ def check_effects(store: dict, effects: dict, rules: dict, stores: list[dict] | 
         return False, "HIRE_CASH_FLOOR", f"Hiring requires cash above {rules['hire_cash_floor']} (cash {store['cash']})", empty_effects(), notes
     if abs(e["hours_delta"]) > rules["hours_delta_max"]:
         return False, "HOURS_DELTA_INVALID", f"Opening-hours change {e['hours_delta']} exceeds +/-{rules['hours_delta_max']} hours per month", empty_effects(), notes
-    new_hours = store.get("opening_hours", rules["opening_hours_default"]) + e["hours_delta"]
-    if not rules["opening_hours_min"] <= new_hours <= rules["opening_hours_max"]:
-        return False, "HOURS_OUT_OF_RANGE", f"Opening hours would be {new_hours}, outside {rules['opening_hours_min']}..{rules['opening_hours_max']}", empty_effects(), notes
+    if dayparts_enabled(rules):                                   # v0.7.2: a window on the 24-hour clock, 4..24 hours
+        cur_from = store_open_from(store, rules)
+        cur_hours = int(store.get("opening_hours", rules["opening_hours_default"]))
+        w_from = to_float(effects.get("open_from"), None) if effects.get("open_from") not in (None, "", "null") else None
+        w_to = to_float(effects.get("open_to"), None) if effects.get("open_to") not in (None, "", "null") else None
+        if w_from is not None or w_to is not None:
+            new_from = int(round(w_from)) % 24 if w_from is not None else cur_from
+            if w_to is not None:
+                to = int(round(w_to))
+                new_hours = 24 if to % 24 == new_from else (to - new_from) % 24
+            else:
+                new_hours = cur_hours + e["hours_delta"]
+        else:
+            new_from, new_hours = cur_from, cur_hours + e["hours_delta"]
+        hmin, hmax = int(rules.get("dayparts_hours_min", 4)), int(rules.get("dayparts_hours_max", 24))
+        if not hmin <= new_hours <= hmax:
+            return False, "HOURS_OUT_OF_RANGE", f"Opening hours would be {new_hours} a day, outside {hmin}..{hmax}", empty_effects(), notes
+        cap_max = store_max_daily_hours(store, rules)                # v0.9: the format's own longest day
+        if new_hours > cap_max:
+            return False, "HOURS_OUT_OF_RANGE", (f"Opening hours would be {new_hours} a day, above the {cap_max} hours this "
+                                                 "restaurant's format allows"), empty_effects(), notes
+        e["hours_delta"] = new_hours - cur_hours
+        if new_from != cur_from or new_hours != cur_hours:
+            e["open_from"] = new_from
+            e["open_to"] = 24 if new_hours >= 24 and new_from == 0 else (new_from + new_hours) % 24
+    else:
+        new_hours = store.get("opening_hours", rules["opening_hours_default"]) + e["hours_delta"]
+        if not rules["opening_hours_min"] <= new_hours <= rules["opening_hours_max"]:
+            return False, "HOURS_OUT_OF_RANGE", f"Opening hours would be {new_hours}, outside {rules['opening_hours_min']}..{rules['opening_hours_max']}", empty_effects(), notes
     if e["quality_delta"] > 0 and e["one_off_spend"] < rules["quality_spend_floor"]:
         notes.append(f"quality_delta dropped: needs one_off_spend >= {rules['quality_spend_floor']}")
         e["quality_delta"] = 0.0
@@ -938,6 +1219,8 @@ def check_effects(store: dict, effects: dict, rules: dict, stores: list[dict] | 
 
 
 def is_noop(effects: dict) -> bool:
+    if effects.get("open_from") is not None or effects.get("open_to") is not None:    # v0.7.2: a window shift is a change
+        return False
     return not any(effect_active(k, effects.get(k)) for k in EFFECT_KEYS)
 
 
@@ -974,6 +1257,8 @@ def validate_adjudication(raw: Any, snapshot: dict, proposals: list[dict], kind:
     if not isinstance(ds, dict):
         issues.append("district_shocks is not an object; ignored")
         ds = {}
+    if geography(rules):                                  # v0.8: the environment names the districts by their real labels
+        ds = {(normalize_district(k, rules=rules) or k): v for k, v in ds.items()}
     district_shocks = {}
     for name in DISTRICT_NAMES:
         item = ds.get(name, {})
@@ -1055,6 +1340,26 @@ def validate_adjudication(raw: Any, snapshot: dict, proposals: list[dict], kind:
                                      "flows": {"births": 0, "deaths": 0, "migration": {}}, "note": "",
                                      "origin": "scripted", "is_simulation_assumption": True}
 
+    cost_index = None                                     # v0.8: input-cost indices (food, wages), bounded, only when enabled
+    if rules.get("env_cost_index_enabled"):
+        ci = raw.get("cost_index")
+        if isinstance(ci, dict):
+            f, w = to_float(ci.get("food")), to_float(ci.get("wages"))
+            if f is None or w is None:
+                issues.append("cost_index needs numeric 'food' and 'wages'; ignored (last month's level carried forward)")
+            else:
+                fr = rules.get("food_cost_index_range") or DEFAULT_RULES["food_cost_index_range"]
+                wr = rules.get("wage_index_range") or DEFAULT_RULES["wage_index_range"]
+                fc, wc = round(clamp(f, float(fr[0]), float(fr[1])), 4), round(clamp(w, float(wr[0]), float(wr[1])), 4)
+                if fc != round(f, 4) or wc != round(w, 4):
+                    issues.append(f"cost_index clamped to food {fc}, wages {wc}")
+                cost_index = {"food": fc, "wages": wc, "note": str(ci.get("note", ""))[:300],
+                              "origin": "environment_model", "is_simulation_assumption": True}
+        elif ci is not None:
+            issues.append("cost_index is not an object; ignored")
+    elif raw.get("cost_index") is not None:
+        issues.append("cost_index ignored: this world does not let the environment set input costs")
+
     raw_decisions = raw.get("decisions", [])
     if isinstance(raw_decisions, dict):
         raw_decisions = [{"agent_id": k, **(v if isinstance(v, dict) else {})} for k, v in raw_decisions.items()]
@@ -1083,6 +1388,8 @@ def validate_adjudication(raw: Any, snapshot: dict, proposals: list[dict], kind:
         summary = str(d.get("public_summary", ""))[:300]
         env_basis = d.get("basis", "")
         env_basis = (json.dumps(env_basis, ensure_ascii=False) if isinstance(env_basis, (dict, list)) else str(env_basis or ""))[:400]
+        env_check = d.get("check", "")                                 # v0.9: the admissibility step, kept for the record
+        env_check = (json.dumps(env_check, ensure_ascii=False) if isinstance(env_check, (dict, list)) else str(env_check or ""))[:600]
         env_effects, eff_issues, provided = parse_effects(d.get("effects"), rules)
         if "attractiveness_adjustment" in d and not provided:      # tolerate the v0.2 flat field
             a = to_float(d.get("attractiveness_adjustment"), 0.0)
@@ -1133,12 +1440,12 @@ def validate_adjudication(raw: Any, snapshot: dict, proposals: list[dict], kind:
                     approved, effects, src = True, bound, "environment+parameters"
                     reason = f"[engine: limit rejection overturned; the plan's numbers are within the town's limits] {reason}"[:500]
         decisions[aid] = Decision(aid, approved, reason, effects, src, summary,
-                                  env_effects if provided else None, env_basis).to_dict()
+                                  env_effects if provided else None, env_basis, env_check).to_dict()
     extra = set(by_id) - {p["agent_id"] for p in proposals}
     if extra:
         issues.append(f"decisions for unknown agents ignored: {sorted(extra)}")
     return Adjudication(snapshot["month"], kind, source, explanation, macro, district_shocks, decisions,
-                        {"ok": not issues, "issues": issues}, raw_output=raw)
+                        {"ok": not issues, "issues": issues}, raw_output=raw, cost_index=cost_index)
 
 
 # ============================================================================================
@@ -1192,16 +1499,21 @@ def cost_structure(rules: dict) -> dict:
                                        "capacity per employee differ between restaurants; the figures above are the town's "
                                        "reference values and each restaurant's own are in its private 'operations' block"}
                if rules.get("store_profiles_enabled") else {}),
+            **({"occupancy_by_district": {"factors": dict(rules["district_rent_multiplier"]),
+                                          "note": "occupancy costs depend on the district: a restaurant's own site cost is "
+                                                  "multiplied by the factor of the district it stands in"}}
+               if rules.get("district_rent_multiplier") else {}),
             **({"quality_investment": {"rule": "the quality gain of an investment rises with the spend but each extra unit "
                                                "buys less; the gain is quality_delta_max x (1 - exp(-spend / scale))",
                                        "quality_delta_max": rules["quality_delta_max"], "scale": rules["quality_spend_scale"],
                                        "minimum_spend": rules["quality_spend_floor"], "quality_max": rules["quality_max"]}}
                if rules.get("quality_investment_mode", "step") == "diminishing" else {}),
-            "opening_hours": {"default_per_day": rules.get("opening_hours_default", 12),
-                              "range": [rules.get("opening_hours_min", 8), rules.get("opening_hours_max", 18)],
-                              "max_change_per_month": rules.get("hours_delta_max", 4),
-                              "effect": "wages and service capacity scale with hours/default; longer hours draw "
-                                        "somewhat more customers"},
+            "opening_hours": (dayparts_units(rules) if dayparts_enabled(rules) else
+                              {"default_per_day": rules.get("opening_hours_default", 12),
+                               "range": [rules.get("opening_hours_min", 8), rules.get("opening_hours_max", 18)],
+                               "max_change_per_month": rules.get("hours_delta_max", 4),
+                               "effect": "wages and service capacity scale with hours/default; longer hours draw "
+                                         "somewhat more customers"}),
             "resident_fast_food_budget_per_month_average": rules["budget_per_person"],
             "budget_per_customer_equivalent_per_month": rules.get("budget_per_customer_equivalent"),
             "age_bands": {b: {"label": rules.get("age_band_labels", DEFAULT_RULES["age_band_labels"])[b],
@@ -1210,9 +1522,10 @@ def cost_structure(rules: dict) -> dict:
             "customer_equivalents": "sum over age bands of residents x consumption weight; children under 5 buy nothing"}
 
 
-def split_age_bands(population: int, rules: dict) -> dict:
-    """Integer split of a population into the age bands by the configured shares (largest remainder)."""
-    bands, shares = rules["age_bands"], rules["age_band_shares"]
+def split_age_bands(population: int, rules: dict, shares: dict | None = None) -> dict:
+    """Integer split of a population into the age bands by the configured shares (largest remainder). v0.8: a district
+    of a real-place geography may bring its own shares."""
+    bands, shares = rules["age_bands"], (shares or rules["age_band_shares"])
     raw = {b: max(0, int(population)) * float(shares[b]) for b in bands}
     out = {b: int(raw[b]) for b in bands}
     for b in sorted(bands, key=lambda k: raw[k] - int(raw[k]), reverse=True)[: max(0, int(population)) - sum(out.values())]:
@@ -1235,10 +1548,24 @@ def customer_figures(district: dict, rules: dict) -> dict:
             "customer_equivalents": round(sum(age[b] * float(w[b]) for b in rules["age_bands"]), 2)}
 
 
+def dayparts_budget_scale(rules: dict) -> float:
+    """v0.7.2: the legacy budget stands for the custom of the default window (10:00-22:00); under the dayparts rule the
+    residents' whole day counts, so the budget is scaled by 1 / (share of the day's custom inside the default window).
+    Five restaurants on the default window then earn exactly the legacy figures; the other hours' custom is extra."""
+    if not dayparts_enabled(rules):
+        return 1.0
+    prof = hourly_profile(rules)
+    start, n = int(rules.get("open_from_default", 10)) % 24, int(rules["opening_hours_default"])
+    covered = sum(prof[(start + i) % 24] for i in range(n))
+    return round(1.0 / covered, 6) if covered > 0 else 1.0
+
+
 def district_budget(district: dict, town_index: float, rules: dict) -> float:
-    """Monthly fast-food budget of a district: customer equivalents x budget per equivalent x indices."""
+    """Monthly fast-food budget of a district: customer equivalents x budget per equivalent x indices (x the dayparts
+    whole-day scale, v0.7.2)."""
     ce = customer_figures(district, rules)["customer_equivalents"]
-    return round(ce * float(rules["budget_per_customer_equivalent"]) * town_index * district["economic_index"], 2)
+    return round(ce * float(rules["budget_per_customer_equivalent"]) * town_index * district["economic_index"]
+                 * dayparts_budget_scale(rules), 2)
 
 
 def apply_band_delta(district: dict, band: str, delta: int) -> int:
@@ -1323,6 +1650,14 @@ def with_demographic_defaults(world: dict) -> dict:
     rules.setdefault("feedback_mode", "basic")
     rules.setdefault("quality_investment_mode", "step")
     rules.setdefault("env_shocks_source", "model")
+    rules.setdefault("district_rent_multiplier", {})         # v0.7.1: saved worlds keep flat rents
+    rules.setdefault("plan_detail", "legacy")
+    rules.setdefault("hours_model", "legacy")                 # v0.7.2: saved worlds keep the legacy hours rule
+    for k in ("hourly_demand_profile", "open_from_default", "dayparts_hours_min", "dayparts_hours_max", "min_staff_on_duty",
+              "utility_cost_per_open_hour"):
+        rules.setdefault(k, copy.deepcopy(DEFAULT_RULES[k]))
+    for k in ("briefing_audience", "env_cost_index_enabled", "food_cost_index_range", "wage_index_range"):   # v0.8
+        rules.setdefault(k, copy.deepcopy(DEFAULT_RULES[k]))
     world.setdefault("contracts", {})
     world.setdefault("owner_exits", [])
     for d in world["districts"].values():
@@ -1334,6 +1669,8 @@ def with_demographic_defaults(world: dict) -> dict:
         rules["budget_per_customer_equivalent"] = round(rules["budget_per_person"] * total_pop / total_ce, 6) if total_ce else 0.0
     for st in world["stores"]:
         st.setdefault("opening_hours", rules["opening_hours_default"])
+        if rules.get("hours_model") == "dayparts":
+            st.setdefault("open_from", rules["open_from_default"])
         st.setdefault("awareness", {n: rules["awareness_initial"] for n in DISTRICT_NAMES})
         st.setdefault("owner", st["id"])
         st.setdefault("opened_month", 0)
@@ -1390,6 +1727,238 @@ def hours_factor(store: dict, rules: dict) -> float:
     return float(store.get("opening_hours", rules["opening_hours_default"])) / float(rules["opening_hours_default"])
 
 
+# --- v0.7.2 opening-hours model "dayparts" --------------------------------------------------------------------------
+def dayparts_enabled(rules: dict) -> bool:
+    return rules.get("hours_model", "legacy") == "dayparts"
+
+
+def hourly_profile(rules: dict) -> list[float]:
+    """The 24 hourly demand weights normalised to sum 1: the share of a day's custom that falls in each hour."""
+    raw = [max(0.0, float(x)) for x in (rules.get("hourly_demand_profile") or DEFAULT_RULES["hourly_demand_profile"])]
+    if len(raw) != 24 or sum(raw) <= 0:
+        raise ValueError("hourly_demand_profile must hold 24 non-negative weights")
+    total = sum(raw)
+    return [x / total for x in raw]
+
+
+def store_open_from(store: dict, rules: dict) -> int:
+    return int(store.get("open_from", rules.get("open_from_default", 10))) % 24
+
+
+def open_hours_list(store: dict, rules: dict) -> list[int]:
+    """Hours of the day (0..23) the store is open: open_from, open_from + 1, ... wrapping past midnight."""
+    n = int(store.get("opening_hours", rules["opening_hours_default"]))
+    start = store_open_from(store, rules)
+    return [(start + i) % 24 for i in range(max(0, min(24, n)))]
+
+
+def opening_window_text(store: dict, rules: dict) -> str:
+    n = int(store.get("opening_hours", rules["opening_hours_default"]))
+    start = store_open_from(store, rules)
+    if n >= 24:
+        return "00:00-24:00 (all day)"
+    end = (start + n) % 24
+    return f"{start:02d}:00-{end:02d}:00" + (" (past midnight)" if end <= start else "")
+
+
+def _reference_weight(rules: dict) -> float:
+    """Mean hourly weight over the default window: the custom per open hour the full headcount is sized for."""
+    prof = hourly_profile(rules)
+    start, n = int(rules.get("open_from_default", 10)) % 24, int(rules["opening_hours_default"])
+    return sum(prof[(start + i) % 24] for i in range(n)) / n
+
+
+def staffing_share(hour: int, employees: int, rules: dict) -> float:
+    """Share of the headcount on duty in ``hour``: proportional to that hour's custom relative to the reference hour,
+    never above 1 (the whole headcount) and never below min_staff_on_duty people (fractions are part-time shifts)."""
+    prof = hourly_profile(rules)
+    ref = _reference_weight(rules)
+    floor = min(1.0, float(rules.get("min_staff_on_duty", 2)) / max(1, int(employees)))
+    return clamp(prof[int(hour) % 24] / ref if ref > 0 else 1.0, floor, 1.0)
+
+
+def _reference_staffed_hours(rules: dict) -> float:
+    """Staffed hours a day per employee over the default window without the minimum-crew floor: the divisor that makes
+    the default window cost exactly the monthly wage and serve exactly the legacy capacity."""
+    prof = hourly_profile(rules)
+    ref = _reference_weight(rules)
+    start, n = int(rules.get("open_from_default", 10)) % 24, int(rules["opening_hours_default"])
+    return sum(min(1.0, prof[(start + i) % 24] / ref) for i in range(n)) if ref > 0 else float(n)
+
+
+def staffed_hours_per_day(store: dict, rules: dict) -> float:
+    """Labour hours a day: the staff on duty summed over the open hours."""
+    emp = int(store["employees"])
+    return sum(staffing_share(h, emp, rules) * emp for h in open_hours_list(store, rules))
+
+
+def store_wages(store: dict, rules: dict) -> float:
+    """Monthly wage bill. Legacy: wage x employees x hours/default. Dayparts: pay per staffed hour, the hourly rate being
+    the monthly wage spread over the default window's staffed hours."""
+    if not dayparts_enabled(rules):
+        return round(store_wage_per_employee(store, rules) * store["employees"] * hours_factor(store, rules), 2)
+    per_staffed_hour = store_wage_per_employee(store, rules) / _reference_staffed_hours(rules)
+    return round(per_staffed_hour * staffed_hours_per_day(store, rules), 2)
+
+
+def store_utility_rate(store: dict, rules: dict) -> float:
+    return float((store.get("economics") or {}).get("utility_cost_per_open_hour", rules.get("utility_cost_per_open_hour", 0.0)))
+
+
+def store_utilities(store: dict, rules: dict) -> float:
+    """Monthly utilities (dayparts only): cost per open hour x open hours a day x operating days."""
+    if not dayparts_enabled(rules):
+        return 0.0
+    return round(store_utility_rate(store, rules) * len(open_hours_list(store, rules)) * float(rules["operating_days_per_month"]), 2)
+
+
+def hourly_capacity(store: dict, rules: dict) -> dict[int, float]:
+    """Dayparts: meals a month the store can serve in each open hour (staff on duty x meals per staffed hour)."""
+    emp = int(store["employees"])
+    per_staffed_hour = store_capacity_per_employee(store, rules) / _reference_staffed_hours(rules)
+    return {h: staffing_share(h, emp, rules) * emp * per_staffed_hour for h in open_hours_list(store, rules)}
+
+
+def dayparts_units(rules: dict) -> dict:
+    """The 'opening_hours' entry of the town report's units block under the dayparts rule."""
+    prof = hourly_profile(rules)
+    bands = (("night 0-5", range(0, 6)), ("breakfast 6-9", range(6, 10)), ("late morning 10-11", range(10, 12)),
+             ("lunch 12-14", range(12, 15)), ("afternoon 15-17", range(15, 18)), ("dinner 18-21", range(18, 22)),
+             ("late evening 22-23", range(22, 24)))
+    start, n = int(rules.get("open_from_default", 10)) % 24, int(rules["opening_hours_default"])
+    return {"model": "hourly",
+            "default_window": f"{start:02d}:00-{(start + n) % 24:02d}:00 ({n} hours)",
+            "range": [int(rules.get("dayparts_hours_min", 4)), int(rules.get("dayparts_hours_max", 24))],
+            "unit": "hours per day; 24 = open all day",
+            "how_to_state": "open_from and open_to on the 24-hour clock (for example open_from 7, open_to 23; open_to 24 = "
+                            "midnight; open_from 0 with open_to 24 = all day), or hours_delta to extend or shorten the day at "
+                            "closing time",
+            "max_change_per_month": {"hours_delta": rules.get("hours_delta_max", 4), "open_from_and_open_to": "any window"},
+            "customers_by_time_of_day_percent": {label: round(100 * sum(prof[h] for h in hrs), 1) for label, hrs in bands},
+            "customers_by_hour_percent": [round(100 * x, 2) for x in prof],
+            "staffing": f"staff on duty follow the expected custom hour by hour, never fewer than {int(rules.get('min_staff_on_duty', 2))} "
+                        "people and never more than the headcount; wages are paid per staffed hour (the default window with the "
+                        "whole headcount costs the monthly wage per employee above)",
+            "utilities_per_open_hour_per_day": float(rules.get("utility_cost_per_open_hour", 0.0)),
+            "effect": "at each hour the residents choose among the restaurants open then (and eating elsewhere); a closed "
+                      "restaurant gets none of that hour's custom; the service capacity of an hour is the staff on duty then",
+            "budget_note": f"the residents' fast-food budget covers the whole day; the default window holds about "
+                           f"{100 / dayparts_budget_scale(rules):.0f}% of it, the rest is spent at breakfast, late evening and night"}
+
+
+# --- v0.9: capability cards. A real-place store may carry a public `capabilities` card (the dayparts its menu serves,
+#     the longest day its format allows, delivery, seats, notes). With rules.capability_cards_enabled the hourly demand
+#     split gives a store only `dayparts_capability_offshare` of its appeal in the hours of dayparts it does not serve,
+#     its window is capped at its max_daily_hours, and the report carries a per-store catalogue (see store_catalogue). ---
+DAYPART_BANDS = (("night", range(0, 6)), ("breakfast", range(6, 10)), ("late_morning", range(10, 12)), ("lunch", range(12, 15)),
+                 ("afternoon", range(15, 18)), ("dinner", range(18, 22)), ("late_evening", range(22, 24)))
+DAYPART_NAMES = tuple(n for n, _ in DAYPART_BANDS)
+DAYPART_HOURS_TEXT = {n: f"{min(r):02d}-{max(r):02d}" for n, r in DAYPART_BANDS}
+CAPABILITY_FIELDS = ("dayparts_served", "max_daily_hours", "delivery", "seats", "notes")
+
+
+def daypart_of_hour(h: int) -> str:
+    for name, hours in DAYPART_BANDS:
+        if int(h) % 24 in hours:
+            return name
+    raise ValueError(f"hour {h!r} is not on the 24-hour clock")
+
+
+def validate_capabilities(caps: Any, who: str) -> dict:
+    """A profile's capability card: dayparts_served (list from DAYPART_NAMES), max_daily_hours (1..24), delivery (bool),
+    seats (int), notes (text). Returns the normalised card."""
+    if not isinstance(caps, dict):
+        raise ValueError(f"restaurant profile {who}: capabilities must be an object")
+    unknown = sorted(set(caps) - set(CAPABILITY_FIELDS))
+    if unknown:
+        raise ValueError(f"restaurant profile {who}: unknown capability fields {unknown}")
+    out = dict(caps)
+    if "dayparts_served" in caps:
+        dp = caps["dayparts_served"]
+        if not isinstance(dp, list) or not dp or any(d not in DAYPART_NAMES for d in dp):
+            raise ValueError(f"restaurant profile {who}: dayparts_served must be a non-empty list from {DAYPART_NAMES}")
+        out["dayparts_served"] = [d for d in DAYPART_NAMES if d in dp]
+    if "max_daily_hours" in caps and (not isinstance(caps["max_daily_hours"], int) or not 1 <= caps["max_daily_hours"] <= 24):
+        raise ValueError(f"restaurant profile {who}: max_daily_hours must be an integer 1..24")
+    if "delivery" in caps and not isinstance(caps["delivery"], bool):
+        raise ValueError(f"restaurant profile {who}: delivery must be true or false")
+    if "seats" in caps and (not isinstance(caps["seats"], int) or caps["seats"] < 0):
+        raise ValueError(f"restaurant profile {who}: seats must be a non-negative integer")
+    if "notes" in caps and not isinstance(caps["notes"], str):
+        raise ValueError(f"restaurant profile {who}: notes must be text")
+    return out
+
+
+def capability_cards_enabled(rules: dict) -> bool:
+    return bool(rules.get("capability_cards_enabled"))
+
+
+def capability_hour_factors(store: dict, rules: dict) -> list[float]:
+    """Share of its appeal a store keeps in each hour of the day: 1.0 in the dayparts its menu serves and
+    `dayparts_capability_offshare` elsewhere; all 1.0 without capability cards or without a dayparts_served list."""
+    served = (store.get("capabilities") or {}).get("dayparts_served")
+    if not capability_cards_enabled(rules) or not served:
+        return [1.0] * 24
+    off = float(rules.get("dayparts_capability_offshare", DEFAULT_RULES["dayparts_capability_offshare"]))
+    return [1.0 if daypart_of_hour(h) in served else off for h in range(24)]
+
+
+def store_max_daily_hours(store: dict, rules: dict) -> int:
+    """The longest day a store may open: the area's dayparts_hours_max, capped by the store's own max_daily_hours when
+    capability cards bind."""
+    hmax = int(rules.get("dayparts_hours_max", 24))
+    cap = (store.get("capabilities") or {}).get("max_daily_hours")
+    if capability_cards_enabled(rules) and isinstance(cap, int):
+        return min(hmax, cap)
+    return hmax
+
+
+def daypart_pnl(store: dict, rules: dict, hourly_units: list[float] | None = None, row: dict | None = None) -> dict | None:
+    """Books by daypart from the hourly meals served (v0.9): meals, revenue, wages of the staff on duty in those hours,
+    utilities of those hours, food/packaging/other operating cost and contribution of each band, with the staffing rule,
+    the store's cost rates and the month's cost indices as the ledger applied them. ``row`` is the ledger row of that
+    month (price, employees, window, indices); defaults to the store's last ledger row and last_hourly_units. None
+    without the dayparts rule or without hourly figures."""
+    if not dayparts_enabled(rules):
+        return None
+    row = row if row is not None else store.get("last_ledger")
+    units = hourly_units if hourly_units is not None else store.get("last_hourly_units")
+    if not row or not units or len(units) != 24:
+        return None
+    st = {"employees": int(row["employees"]), "opening_hours": int(row["opening_hours"]), "economics": store.get("economics"),
+          "open_from": int(row.get("open_from", store_open_from(store, rules)))}
+    price = float(row["price"])
+    rates = store_cost_rates(store, rules)
+    food_idx = float(row.get("food_cost_index", 1.0) or 1.0)
+    wage_idx = float(row.get("wage_index", 1.0) or 1.0)
+    days = float(rules["operating_days_per_month"])
+    emp = int(row["employees"])
+    per_staffed_hour = store_wage_per_employee(st, rules) / _reference_staffed_hours(rules)   # a month of one staffed hour a day
+    util_rate = store_utility_rate(store, rules)
+    open_h = set(open_hours_list(st, rules))
+    bands: dict[str, dict] = {}
+    for name, hours in DAYPART_BANDS:
+        label = f"{name} {DAYPART_HOURS_TEXT[name]}"
+        hs = [h for h in hours if h in open_h]
+        if not hs:
+            bands[label] = {"hours_open": 0, "closed": True}
+            continue
+        meals = sum(float(units[h]) for h in hs)
+        rev = meals * price
+        wages = sum(staffing_share(h, emp, rules) * emp for h in hs) * per_staffed_hour * wage_idx
+        utilities = util_rate * len(hs) * days
+        variable = rev * ((rates["food_cost_rate"] + rates["packaging_cost_rate"]) * food_idx + rates["other_operating_cost_rate"])
+        bands[label] = {"hours_open": len(hs), "meals": round(meals, 1), "revenue": round(rev, 2), "wages": round(wages, 2),
+                        "utilities": round(utilities, 2), "food_packaging_other": round(variable, 2),
+                        "contribution": round(rev - variable - wages - utilities, 2)}
+    total = {k: round(sum(float(b.get(k, 0.0)) for b in bands.values() if not b.get("closed")), 2)
+             for k in ("meals", "revenue", "wages", "utilities", "food_packaging_other", "contribution")}
+    return {"month": row.get("month"), "bands": bands, "total": total,
+            "note": ("contribution = revenue - food, packaging and other operating cost - wages of the staff on duty in those "
+                     "hours - utilities of those hours; occupancy cost and one-off spending are not allocated to hours; a "
+                     "closed band shows no custom because the restaurant was shut then, not because there was none")}
+
+
 # --- v0.7: per-store economics. A store without an "economics" record (every store of a world saved before v0.7 and
 #     every store of a world built without a profile file) uses the town-wide rules, so the figures are unchanged. ---
 def store_cost_rates(store: dict, rules: dict) -> dict:
@@ -1409,8 +1978,11 @@ def store_wage_per_employee(store: dict, rules: dict) -> float:
 
 
 def store_occupancy_cost(store: dict, rules: dict) -> float:
-    """Monthly occupancy cost (rent and the like) of one store."""
-    return float((store.get("economics") or {}).get("occupancy_cost_per_month", rules["rent"]))
+    """Monthly occupancy cost (rent and the like) of one store: its own site cost (or the town rent) times the district's
+    rent factor (v0.7.1 ``district_rent_multiplier``: central districts cost more; 1.0 where the rule names no factor)."""
+    base = float((store.get("economics") or {}).get("occupancy_cost_per_month", rules["rent"]))
+    factor = float((rules.get("district_rent_multiplier") or {}).get(store.get("district"), 1.0))
+    return round(base * factor, 2)
 
 
 def store_capacity_per_employee(store: dict, rules: dict) -> float:
@@ -1422,7 +1994,10 @@ def store_capacity_per_employee(store: dict, rules: dict) -> float:
 
 
 def store_capacity(store: dict, rules: dict) -> float:
-    """Service capacity in meals a month: employees x meals per employee x hours / default hours."""
+    """Service capacity in meals a month: employees x meals per employee x hours / default hours (legacy), or the sum
+    of the hourly capacities of the open hours (v0.7.2 dayparts)."""
+    if dayparts_enabled(rules):
+        return sum(hourly_capacity(store, rules).values())
     return store["employees"] * store_capacity_per_employee(store, rules) * hours_factor(store, rules)
 
 
@@ -1451,6 +2026,21 @@ def load_scenario(spec: Any) -> dict:
     cfg.setdefault("description", "")
     cfg.setdefault("events", [])
     cfg.setdefault("overrides", {})
+    # v0.8: monthly briefings (real macro and local conditions) read by the environment model; one per month at most
+    cfg.setdefault("briefings", [])
+    if not isinstance(cfg["briefings"], list):
+        raise ValueError("Scenario briefings must be a list of {month, text, ...}")
+    seen_months: set[int] = set()
+    for b in cfg["briefings"]:
+        if not isinstance(b, dict) or not isinstance(b.get("month"), int) or b["month"] < 1:
+            raise ValueError(f"Scenario briefing needs an integer month >= 1: {b}")
+        if not isinstance(b.get("text"), str) or not b["text"].strip():
+            raise ValueError(f"Scenario briefing for month {b['month']} needs a non-empty 'text'")
+        if b.get("data") is not None and not isinstance(b["data"], dict):
+            raise ValueError(f"Scenario briefing for month {b['month']}: 'data' must be an object")
+        if b["month"] in seen_months:
+            raise ValueError(f"Scenario has two briefings for month {b['month']}")
+        seen_months.add(b["month"])
     # v0.7: a scenario may script the moves of named stores ("scripted_actions": [{month, agent_id, action,
     # parameters}]); they replace the model's proposal for those store-months (competition stimuli, frozen rivals)
     if cfg.get("scripted_actions") is not None:
@@ -1477,13 +2067,41 @@ def load_scenario(spec: Any) -> dict:
     return cfg
 
 
+def briefing_for(scenario: dict | None, month: int) -> dict | None:
+    """v0.8: the scenario's briefing for ``month`` (None when there is none)."""
+    for b in (scenario or {}).get("briefings") or []:
+        if isinstance(b, dict) and b.get("month") == month:
+            return copy.deepcopy(b)
+    return None
+
+
+def resolve_cost_index(world: dict, adjudication: dict, rules: dict) -> dict:
+    """v0.8: this month's input-cost indices (food and packaging, wages) relative to the start of the run. Disabled:
+    1.0 / 1.0. Enabled: the environment's validated cost_index for the month, else last month's level carried forward
+    (an index is a level, not a change, so a month without a new value keeps the old one)."""
+    if not rules.get("env_cost_index_enabled"):
+        return {"food": 1.0, "wages": 1.0, "source": "disabled"}
+    last = world.get("cost_index") or {"food": 1.0, "wages": 1.0}
+    ci = adjudication.get("cost_index") if isinstance(adjudication, dict) else None
+    if isinstance(ci, dict) and to_float(ci.get("food")) is not None and to_float(ci.get("wages")) is not None:
+        fr = rules.get("food_cost_index_range") or DEFAULT_RULES["food_cost_index_range"]
+        wr = rules.get("wage_index_range") or DEFAULT_RULES["wage_index_range"]
+        return {"food": round(clamp(float(ci["food"]), float(fr[0]), float(fr[1])), 4),
+                "wages": round(clamp(float(ci["wages"]), float(wr[0]), float(wr[1])), 4),
+                "note": str(ci.get("note", ""))[:300], "source": "environment_model"}
+    return {"food": round(float(last.get("food", 1.0)), 4), "wages": round(float(last.get("wages", 1.0)), 4),
+            "note": "no new value this month; last month's level carried forward", "source": "carried_forward"}
+
+
 # --- v0.7: restaurant profiles (heterogeneous stores with brand stories) and owner profiles (personas) ---
 RESTAURANT_ECON_FIELDS = ("initial_cash", "initial_price", "initial_employees", "initial_opening_hours", "food_cost_rate",
                           "packaging_cost_rate", "other_operating_cost_rate", "occupancy_cost_per_month",
                           "meals_per_employee_per_day", "wage_per_employee", "quality", "reputation",
-                          "baseline_awareness_by_district")
+                          "baseline_awareness_by_district", "utility_cost_per_open_hour", "initial_open_from",
+                          "reference_price", "brand_appeal")                # v0.8: per-store price reference and brand pull
 STORE_ECON_KEYS = ("food_cost_rate", "packaging_cost_rate", "other_operating_cost_rate", "occupancy_cost_per_month",
-                   "meals_per_employee_per_day", "wage_per_employee")
+                   "meals_per_employee_per_day", "wage_per_employee", "utility_cost_per_open_hour",
+                   "reference_price", "brand_appeal")
 BRAND_PUBLIC_FIELDS = ("name", "archetype", "positioning", "public_description")
 PERSONA_FIELDS = ("persona_id", "name", "risk_tolerance", "planning_horizon", "decision_style", "competition_orientation",
                   "personality_description")
@@ -1500,14 +2118,63 @@ def _load_spec(spec: Any, directory: Path, what: str) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def validate_geography(geo: Any) -> dict:
+    """v0.8: the real-place block of a profile set, {"name", "description", "districts": {slot: {"label", "population",
+    "age_band_shares"?, "note"?}}, "distances"?: {slot: {slot: ring-step equivalents}}}. The five internal slots keep
+    their names; every slot needs a distinct real label and a positive population. Returns the cleaned block."""
+    if not isinstance(geo, dict) or not str(geo.get("name") or "").strip():
+        raise ValueError("world.geography must be an object with a 'name'")
+    ds = geo.get("districts")
+    if not isinstance(ds, dict) or set(ds) != set(DISTRICT_NAMES):
+        raise ValueError(f"world.geography.districts must name exactly the slots {DISTRICT_NAMES}")
+    seen: set[str] = set()
+    for slot, d in ds.items():
+        if not isinstance(d, dict) or not str(d.get("label") or "").strip():
+            raise ValueError(f"world.geography.districts.{slot}: needs a 'label'")
+        lab = str(d["label"]).strip()
+        if lab.lower() in seen or lab.lower() in {x.lower() for x in DISTRICT_NAMES if x != slot}:
+            raise ValueError(f"world.geography.districts.{slot}: label {lab!r} is not distinct")
+        seen.add(lab.lower())
+        d["label"] = lab
+        if not isinstance(d.get("population"), int) or d["population"] <= 0:
+            raise ValueError(f"world.geography.districts.{slot}: population must be a positive integer")
+        sh = d.get("age_band_shares")
+        if sh is not None and (not isinstance(sh, dict) or set(sh) != set(DEFAULT_RULES["age_bands"])
+                               or any(to_float(v) is None or float(v) < 0 for v in sh.values())
+                               or abs(sum(float(v) for v in sh.values()) - 1.0) > 1e-6):
+            raise ValueError(f"world.geography.districts.{slot}: age_band_shares must cover the four age bands and sum to 1")
+    dist = geo.get("distances")
+    if dist is not None:
+        if not isinstance(dist, dict):
+            raise ValueError("world.geography.distances must be an object {slot: {slot: steps}}")
+        for a, row in dist.items():
+            if a not in DISTRICT_NAMES or not isinstance(row, dict):
+                raise ValueError(f"world.geography.distances.{a}: unknown slot or not an object")
+            for b, v in row.items():
+                if b not in DISTRICT_NAMES or to_float(v) is None or float(v) < 0:
+                    raise ValueError(f"world.geography.distances.{a}.{b}: needs a non-negative number")
+    geo.setdefault("description", "")
+    return geo
+
+
 def load_restaurant_profiles(spec: Any) -> dict:
-    """A restaurant profile set: {"profile_set": name, "world": {"rules": {...}}, "restaurants": [{"profile_id",
-    "restaurant_id" (default home slot), "brand": {...}, "economics": {...}}, ...]}. Brand text and economics are
-    separate blocks: the story never changes a number. Validated; returns the parsed dict."""
+    """A restaurant profile set: {"profile_set": name, "world": {"rules": {...}, "geography"?: {...}}, "restaurants":
+    [{"profile_id", "restaurant_id" (default home slot), "home_district"? (v0.8, a geography label), "facts"? (v0.8,
+    public facts), "brand": {...}, "economics": {...}}, ...]}. Brand text and economics are separate blocks: the story
+    never changes a number. Validated; returns the parsed dict."""
     cfg = _load_spec(spec, PROFILE_DIR, "Restaurant profile")
     rests = cfg.get("restaurants")
     if not isinstance(rests, list) or not rests:
         raise ValueError("restaurant profiles: 'restaurants' must be a non-empty list")
+    cfg.setdefault("world", {}).setdefault("rules", {})
+    if not isinstance(cfg["world"]["rules"], dict):
+        raise ValueError("restaurant profiles: world.rules must be an object")
+    geo = validate_geography(cfg["world"]["geography"]) if cfg["world"].get("geography") is not None else None
+    if geo is not None:
+        cfg["world"]["geography"] = geo
+    homes = [r.get("home_district") for r in rests if isinstance(r, dict)]
+    if any(homes) and not all(homes):
+        raise ValueError("restaurant profiles: either every restaurant names its home_district or none does")
     for i, r in enumerate(rests):
         if not isinstance(r, dict) or not isinstance(r.get("economics"), dict) or not isinstance(r.get("brand"), dict):
             raise ValueError(f"restaurant profile #{i}: needs 'brand' and 'economics' objects")
@@ -1520,18 +2187,32 @@ def load_restaurant_profiles(spec: Any) -> dict:
         if any(not 0.0 <= float(econ.get(k, 0.0)) < 1.0 for k in ("food_cost_rate", "packaging_cost_rate", "other_operating_cost_rate")) or rates >= 0.9:
             raise ValueError(f"restaurant profile {r['profile_id']}: cost rates must be within 0..1 and sum below 0.9")
         for k in ("initial_cash", "initial_price", "occupancy_cost_per_month", "meals_per_employee_per_day", "wage_per_employee",
-                  "quality", "reputation"):
+                  "quality", "reputation", "utility_cost_per_open_hour"):
             if k in econ and to_float(econ[k]) is None:
                 raise ValueError(f"restaurant profile {r['profile_id']}: {k} must be a number")
-        for k in ("initial_employees", "initial_opening_hours"):
+        for k in ("initial_employees", "initial_opening_hours", "initial_open_from"):
             if k in econ and not isinstance(econ[k], int):
                 raise ValueError(f"restaurant profile {r['profile_id']}: {k} must be an integer")
         aw = econ.get("baseline_awareness_by_district", {})
+        if isinstance(aw, dict) and geo is not None:                       # v0.8: the real labels may be used as keys
+            aw = {(district_slot(k, geo) or k): v for k, v in aw.items()}
+            econ["baseline_awareness_by_district"] = aw
         if not isinstance(aw, dict) or any(n not in DISTRICT_NAMES for n in aw) or any(not 0.0 <= float(v) <= 1.0 for v in aw.values()):
             raise ValueError(f"restaurant profile {r['profile_id']}: baseline_awareness_by_district must map districts to 0..1")
-    cfg.setdefault("world", {}).setdefault("rules", {})
-    if not isinstance(cfg["world"]["rules"], dict):
-        raise ValueError("restaurant profiles: world.rules must be an object")
+        for k in ("reference_price", "brand_appeal"):                      # v0.8
+            if k in econ and (to_float(econ[k]) is None or float(econ[k]) <= 0):
+                raise ValueError(f"restaurant profile {r['profile_id']}: {k} must be a positive number")
+        if r.get("home_district") is not None:                             # v0.8: a real-place store names its sub-area
+            if geo is None:
+                raise ValueError(f"restaurant profile {r['profile_id']}: home_district needs world.geography")
+            slot = district_slot(r["home_district"], geo)
+            if slot is None:
+                raise ValueError(f"restaurant profile {r['profile_id']}: unknown home_district {r['home_district']!r}")
+            r["home_district"] = slot
+        if r.get("facts") is not None and not isinstance(r["facts"], dict):
+            raise ValueError(f"restaurant profile {r['profile_id']}: facts must be an object")
+        if r.get("capabilities") is not None:                              # v0.9: the format's public capability card
+            r["capabilities"] = validate_capabilities(r["capabilities"], r["profile_id"])
     return cfg
 
 
@@ -1594,12 +2275,16 @@ def new_world(scenario: Any = "baseline", bankruptcy_limit: float | None = None,
         bankruptcy_limit = cfg["overrides"].get("bankruptcy_limit")
     if bankruptcy_limit is None and rules.get("entry_exit_enabled"):
         bankruptcy_limit = rules["bankruptcy_limit_default"]
+    geo = profile_set["world"].get("geography") if profile_set is not None else None      # v0.8: real-place world
+    if geo is not None:
+        rules["geography"] = copy.deepcopy(geo)
     districts = {}
     for name in DISTRICT_NAMES:
-        pop = INITIAL_POPULATIONS[name]
+        gd = ((geo or {}).get("districts") or {}).get(name) or {}
+        pop = int(gd.get("population", INITIAL_POPULATIONS[name]))
         districts[name] = {"name": name, "population": pop, "initial_population": pop,
                            "max_population": int(pop * rules["population_cap_multiplier"]),
-                           "economic_index": 1.0, "age": split_age_bands(pop, rules), "carry": {},
+                           "economic_index": 1.0, "age": split_age_bands(pop, rules, gd.get("age_band_shares")), "carry": {},
                            "months_without_open_store": 0}
     outside_share = float(rules.get("outside_option_share_initial", 0.0)) if rules.get("market_channels_enabled", True) else 0.0
     if not 0.0 <= outside_share < 1.0:
@@ -1612,12 +2297,16 @@ def new_world(scenario: Any = "baseline", bankruptcy_limit: float | None = None,
         rules["budget_per_customer_equivalent"] = (round(rules["budget_per_person"] * total_pop / total_ce / (1.0 - outside_share), 6)
                                                    if total_ce else 0.0)
     stores = []
+    homes_named = profile_set is not None and all(r.get("home_district") for r in profile_set["restaurants"])
+    if homes_named and int(profile_rotation):
+        raise ValueError("profile_rotation must be 0 when the profiles name their home districts (real-place world)")
     for i, name in enumerate(DISTRICT_NAMES):
         prof = None
         if profile_set is not None:
             rests = profile_set["restaurants"]
             prof = rests[(i + int(profile_rotation)) % len(rests)]
-        stores.append(new_store(AGENT_IDS[i], name, rules, opened_month=0, cash=rules["initial_cash"], profile=prof))
+        home = prof["home_district"] if (prof is not None and homes_named) else name   # v0.8: real sub-area, else slot i
+        stores.append(new_store(AGENT_IDS[i], home, rules, opened_month=0, cash=rules["initial_cash"], profile=prof))
     for sid, fields in (cfg["overrides"].get("stores") or {}).items():      # experiment overrides of initial stores
         st = next((x for x in stores if x["id"] == sid), None)
         if st is None or not isinstance(fields, dict):
@@ -1641,10 +2330,10 @@ def new_world(scenario: Any = "baseline", bankruptcy_limit: float | None = None,
             "announcements": [], "history": [],
             "ledger_totals": {"revenue": 0.0, "variable_cost": 0.0, "wages": 0.0, "rent": 0.0,
                               "investment": 0.0, "net_profit": 0.0},
-            "population_accounting": {"initial_total": sum(INITIAL_POPULATIONS.values()),
+            "population_accounting": {"initial_total": sum(d["population"] for d in districts.values()),
                                       "exogenous_delta_cumulative": 0, "environment_delta_cumulative": 0,
                                       "baseline_demographics_delta_cumulative": 0,
-                                      "current_total": sum(INITIAL_POPULATIONS.values())}}
+                                      "current_total": sum(d["population"] for d in districts.values())}}
 
 
 def new_store(sid: str, district: str, rules: dict, opened_month: int, cash: float, owner: str | None = None,
@@ -1661,6 +2350,8 @@ def new_store(sid: str, district: str, rules: dict, opened_month: int, cash: flo
           "marketing_this_month": 0.0, "in_overdraft": False,
           "last_revenue": 0.0, "last_units": 0.0, "last_profit": 0.0, "cumulative_profit": 0.0,
           "history": []}
+    if rules.get("hours_model", "legacy") == "dayparts":          # v0.7.2: the window starts at the town default
+        st["open_from"] = int(rules.get("open_from_default", 10)) % 24
     if profile is None:
         if rules.get("store_profiles_enabled"):                     # entrant in a profile world: plain name, town defaults
             st["name"] = f"Restaurant {district} ({sid})"
@@ -1669,6 +2360,8 @@ def new_store(sid: str, district: str, rules: dict, opened_month: int, cash: flo
     st["price"] = float(econ.get("initial_price", rules["initial_price"]))
     st["employees"] = int(econ.get("initial_employees", rules["initial_employees"]))
     st["opening_hours"] = int(econ.get("initial_opening_hours", rules["opening_hours_default"]))
+    if "open_from" in st:
+        st["open_from"] = int(econ.get("initial_open_from", st["open_from"])) % 24
     st["cash"] = float(econ.get("initial_cash", cash))
     st["quality"] = float(econ.get("quality", 1.0))
     st["reputation"] = float(econ.get("reputation", 1.0))
@@ -1677,6 +2370,10 @@ def new_store(sid: str, district: str, rules: dict, opened_month: int, cash: flo
     st["awareness_baseline"] = dict(st["awareness"])               # advertising gains fade back to this, not to 0.5
     st["economics"] = {k: econ[k] for k in STORE_ECON_KEYS if k in econ}
     st["profile_id"] = profile.get("profile_id") or profile.get("restaurant_id") or sid
+    if isinstance(profile.get("facts"), dict):                     # v0.8: public facts of a real store (address, opened, hours)
+        st["facts"] = copy.deepcopy(profile["facts"])
+    if isinstance(profile.get("capabilities"), dict):              # v0.9: the format's capability card (public)
+        st["capabilities"] = copy.deepcopy(profile["capabilities"])
     if rules.get("brand_stories_shown"):
         st["name"] = str(brand.get("name") or st["name"])
         st["brand_public"] = {k: brand[k] for k in BRAND_PUBLIC_FIELDS if k in brand}
@@ -1690,12 +2387,75 @@ def public_store_view(store: dict) -> dict:
     """What every agent may see about every store. Cash and results are public because the
     monthly bulletin already discloses each store's ledger row. v0.7: the public brand profile when the world shows
     brand stories; never the store's cost rates, productivity or awareness."""
-    keys = ("id", "name", "district", "owner", "opened_month", "status", "price", "employees", "opening_hours", "cash",
+    keys = ("id", "name", "district", "owner", "opened_month", "status", "price", "employees", "opening_hours", "open_from", "cash",
             "quality", "reputation", "last_revenue", "last_units", "last_profit", "cumulative_profit")
     view = {k: store[k] for k in keys if k in store}
     if store.get("brand_public"):
         view["brand"] = dict(store["brand_public"])
+    if store.get("facts"):                                  # v0.8 real-place worlds: address, opening year and the like
+        view["facts"] = copy.deepcopy(store["facts"])
+    if store.get("capabilities"):                           # v0.9: the format's capability card is public
+        view["capabilities"] = copy.deepcopy(store["capabilities"])
     return view
+
+
+def store_catalogue(stores: list[dict], rules: dict) -> dict:
+    """v0.9: the catalogue the environment model and the owners read: what every restaurant may adjust and within which
+    limits, what the area has no channel for, and one entry per restaurant with its format (capability card), its
+    current settings and the window its format allows. Built from the public store views; district slots are localized
+    at the model boundary like the rest of the report."""
+    pmin, pmax = rules["price_min"], rules["price_max"]
+    d, emin, emax = int(rules["employees_delta_max"]), int(rules["employees_min"]), int(rules["employees_max"])
+    dayparts = dayparts_enabled(rules)
+    hmin = int(rules.get("dayparts_hours_min", 4)) if dayparts else int(rules.get("opening_hours_min", 8))
+    quality = (f"equipment, renovation or training as a one-off spend of at least {_money(rules['quality_spend_floor'])}; the "
+               f"area's rule sets the lasting gain (diminishing returns, ceiling {rules.get('quality_max', 1.4)})"
+               if rules.get("quality_investment_mode", "step") == "diminishing" else
+               f"equipment, renovation or training as a one-off spend of at least {_money(rules['quality_spend_floor'])}; "
+               f"quality gain up to {rules['quality_step']} a month")
+    may = {"average_check": f"{pmin:g} to {pmax:g} dollars per customer",
+           "staffing": f"at most {d} full-time-equivalent people hired or let go a month, {emin} to {emax} in total; hiring "
+                       f"needs cash above {_money(rules['hire_cash_floor'])}",
+           "opening_window": (f"a daily window on the 24-hour clock (open_from and open_to), at least {hmin} hours and at most "
+                              "the hours the restaurant's format allows (see each entry); in the hours of a daypart its menu "
+                              "does not serve a restaurant draws only a small share of the custom"
+                              if dayparts else
+                              f"daily opening hours {hmin} to {int(rules.get('opening_hours_max', 18))}, at most "
+                              f"{int(rules.get('hours_delta_max', 4))} hours of change a month"),
+           "quality_investment": quality,
+           "promotion": "deals, coupons, loyalty offers or events: a one-off spend and a temporary change of appeal this month only",
+           "advertising": "a publicity campaign in one neighbourhood or area-wide: the people there get to know the restaurant "
+                          "better for a few months",
+           "solicitation": "staff approach the people of one neighbourhood in person this month",
+           "spending": f"all spending together at most {_money(rules['spend_max'])} a month and never above its cash"}
+    if rules.get("contracts_enabled"):
+        may["supply_contract"] = "a bid to supply one of the area's institutions at a discount"
+    if rules.get("acquisitions_enabled"):
+        may["acquisition"] = "an offer to buy another restaurant at a stated price"
+    cannot = ["open a second branch or move", "borrow money or change its rent", "set another restaurant's prices or plans",
+              "change its format (menu, seats, delivery) within a month"]
+    if not rules.get("contracts_enabled"):
+        cannot.append("supply an institution under contract")
+    if not rules.get("acquisitions_enabled"):
+        cannot.append("buy another restaurant")
+    entries = []
+    for s in stores:
+        caps = dict(s.get("capabilities") or {})
+        served = caps.get("dayparts_served")
+        hmax = store_max_daily_hours(s, rules) if dayparts else int(rules.get("opening_hours_max", 18))
+        window_rule = (f"{hmin} to {hmax} hours a day"
+                       + (f"; its menu serves {', '.join(served)}" if served and capability_cards_enabled(rules) else "")
+                       if dayparts else f"{hmin} to {hmax} hours a day")
+        now = {"average_check": s.get("price"), "employees": s.get("employees"), "quality": s.get("quality"),
+               "reputation": s.get("reputation"), "cash": s.get("cash")}
+        if dayparts and "open_from" in s:
+            now["opening_window"] = opening_window_text(s, rules)
+        else:
+            now["opening_hours_per_day"] = s.get("opening_hours")
+        entries.append({"id": s["id"], "name": s.get("name"), "neighbourhood": s.get("district"), "status": s.get("status"),
+                        "format": caps, "now": now, "opening_window": window_rule})
+    return {"note": "what every restaurant may adjust, what the area has no channel for, and each restaurant's format and settings",
+            "every_restaurant_may_adjust": may, "no_channel_for": cannot, "restaurants": entries}
 
 
 def public_history(world: dict, months: int, report_months: int | None = None) -> list[dict]:
@@ -1719,6 +2479,8 @@ def public_history(world: dict, months: int, report_months: int | None = None) -
                                    "action": e["action_text"], "status": e["status"]}
                 if "opening_hours" in e:
                     stores[s["id"]]["opening_hours"] = e["opening_hours"]
+                if "open_from" in e:
+                    stores[s["id"]]["open_from"] = e["open_from"]
         rows.append({"month": m, "economic_index": h["economic_index"], "total_population": h["total_population"],
                      **({"customer_equivalents": h["customer_equivalents"]} if "customer_equivalents" in h else {}),
                      "market_revenue": h["total_revenue"],
@@ -1727,7 +2489,8 @@ def public_history(world: dict, months: int, report_months: int | None = None) -
     return rows
 
 
-def make_snapshot(world: dict, month: int, exogenous_events: list[dict], entries: list[dict] | None = None) -> dict:
+def make_snapshot(world: dict, month: int, exogenous_events: list[dict], entries: list[dict] | None = None,
+                  briefing: dict | None = None) -> dict:
     rules = world["rules"]
     # The scenario identity and its FUTURE events are hidden from agents and environment (v0.3.1): only
     # events the engine has already applied appear, in "exogenous_events". Set rules.reveal_scenario_to_agents
@@ -1754,6 +2517,9 @@ def make_snapshot(world: dict, month: int, exogenous_events: list[dict], entries
                              "variable_cost_rate": rules["variable_cost_rate"]},
             "units": cost_structure(rules),
             "exogenous_events_note": "changes listed in exogenous_events took effect at the start of this month"}
+    if dayparts_enabled(rules):                                     # v0.7.2
+        snap["world_limits"]["opening_hours_per_day"] = [int(rules.get("dayparts_hours_min", 4)), int(rules.get("dayparts_hours_max", 24))]
+        snap["world_limits"]["opening_window"] = "open_from 0..23 and open_to 1..24 on the 24-hour clock (see units.opening_hours)"
     if rules.get("market_channels_enabled") and rules.get("mechanism_disclosure", "hidden") == "told":
         snap["world_limits"]["advertising"] = {
             "spend": f"any amount within the monthly spending limit; a campaign targets one district or 'all'",
@@ -1820,23 +2586,34 @@ def make_snapshot(world: dict, month: int, exogenous_events: list[dict], entries
                     "a bought restaurant keeps its books and you plan for it as well"}
     if rules.get("reveal_scenario_to_agents"):
         snap["scenario"] = copy.deepcopy(world["scenario"])
+    if briefing:                                   # v0.8: this month's real-world conditions, shown to the owners as well
+        snap["briefing"] = copy.deepcopy(briefing)
+    if world.get("cost_index"):                    # v0.8: last month's input-cost indices set by the environment
+        snap["cost_index_last_month"] = dict(world["cost_index"])
+    if capability_cards_enabled(rules):            # v0.9: what every restaurant can do and may adjust (judge and owners)
+        snap["catalogue"] = store_catalogue(snap["stores"], rules)
     snap["snapshot_hash"] = stable_hash(snap)
     return snap
 
 
-def private_view(world: dict, agent_id: str, memory: list[dict], notes: dict | None = None) -> dict:
-    """What one restaurant sees besides the public snapshot: its own books, its memory and (v0.6.1) its notes."""
+def private_view(world: dict, agent_id: str, memory: list[dict], notes: dict | None = None, memory_mode: str = "playbook",
+                 month: int | None = None, references: dict | None = None) -> dict:
+    """What one restaurant sees besides the public snapshot: its own books, its memory and (v0.6.1) its notes. v0.9:
+    under memory_mode 'card' the notes are shown as the working card plus the bookkeeper's read-only system_sync block
+    (``month`` = the month being planned); with rules.report_dayparts_pnl the books by daypart are added."""
     store = next(s for s in world["stores"] if s["id"] == agent_id)
     # engine-only bookkeeping keys never shown raw (v0.7): the report below presents them in a structured form
     view = {k: v for k, v in store.items() if k not in ("history", "last_ledger", "last_counterfactual", "brand_public",
-                                                        "brand", "economics", "awareness_baseline", "profile_id")}
+                                                        "brand", "economics", "awareness_baseline", "profile_id",
+                                                        "last_hourly_units", "last_hourly_turned_away",
+                                                        "prior_hourly_units", "prior_ledger")}
     rules = with_unit_defaults(world["rules"])
-    hf = hours_factor(store, rules)
     capacity = store_capacity(store, rules)
-    wages_now = round(store_wage_per_employee(store, rules) * store["employees"] * hf, 2)
+    wages_now = store_wages(store, rules)
     occupancy = store_occupancy_cost(store, rules)
+    utilities = store_utilities(store, rules)                   # v0.7.2 dayparts: 0 under the legacy rule
     rates = store_cost_rates(store, rules)
-    fixed = round(wages_now + occupancy, 2)
+    fixed = round(wages_now + occupancy + utilities, 2)
     margin = store["price"] * (1.0 - rates["variable_cost_rate"])
     view["operations"] = {"employees": store["employees"],
                           "opening_hours_per_day": store.get("opening_hours", rules["opening_hours_default"]),
@@ -1848,6 +2625,34 @@ def private_view(world: dict, agent_id: str, memory: list[dict], notes: dict | N
                           "last_month_service_load": (round(store.get("last_units_demanded", store["last_units"]) / capacity, 3)
                                                       if capacity else None),
                           "break_even_meals_per_month": round(fixed / margin, 1) if margin > 0 else None}
+    if dayparts_enabled(rules):                          # v0.7.2: the window, the hourly staffing and last month's custom by hour
+        days = float(rules["operating_days_per_month"])
+        emp = int(store["employees"])
+        open_h = open_hours_list(store, rules)
+        view["operations"].update({
+            "opening_window": opening_window_text(store, rules),
+            "open_from": store_open_from(store, rules),
+            "open_to": 24 if len(open_h) >= 24 and store_open_from(store, rules) == 0 else (store_open_from(store, rules) + len(open_h)) % 24,
+            "staffed_hours_per_day": round(staffed_hours_per_day(store, rules), 2),
+            "staff_on_duty_by_hour": {f"{h:02d}": round(staffing_share(h, emp, rules) * emp, 1) for h in open_h},
+            "service_capacity_meals_per_day_by_hour": {f"{h:02d}": round(c / days, 1) for h, c in hourly_capacity(store, rules).items()},
+            "utilities_per_month": utilities})
+        if store.get("last_hourly_units"):
+            view["operations"]["last_month_meals_per_day_by_hour"] = {f"{h:02d}": round(u / days, 1)
+                                                                      for h, u in enumerate(store["last_hourly_units"]) if u}
+        if store.get("last_hourly_turned_away") and any(store["last_hourly_turned_away"]):
+            view["operations"]["last_month_turned_away_per_day_by_hour"] = {f"{h:02d}": round(u / days, 1)
+                                                                            for h, u in enumerate(store["last_hourly_turned_away"]) if u}
+        if rules.get("report_dayparts_pnl"):                 # v0.9: last month's books by daypart, or the reference month
+            pnl = daypart_pnl(store, rules)
+            if pnl:
+                view["operations"]["last_month_books_by_daypart"] = pnl
+            elif store.get("prior_hourly_units") and store.get("prior_ledger"):
+                ref = daypart_pnl(store, rules, store["prior_hourly_units"], store["prior_ledger"])
+                if ref:
+                    ref["note"] = ("the bookkeeper's estimate of a month at your opening settings (window, staff, average "
+                                   "check), before any change and without this month's conditions; " + ref["note"])
+                    view["operations"]["reference_month_books_by_daypart"] = ref
     if store.get("economics"):                           # v0.7: the store's own cost structure (private)
         view["operations"]["my_cost_structure"] = {
             "wage_per_employee_per_month_at_default_hours": store_wage_per_employee(store, rules),
@@ -1857,7 +2662,10 @@ def private_view(world: dict, agent_id: str, memory: list[dict], notes: dict | N
             "total_variable_cost_rate": rates["variable_cost_rate"],
             "meals_per_employee_per_day": round(store_capacity_per_employee(store, rules) / float(rules["operating_days_per_month"]), 2),
             "contribution_per_meal_at_current_price": round(margin, 4),
-            "note": "shares of revenue; wages and service capacity scale with opening hours / default hours"}
+            **({"utility_cost_per_open_hour_per_day": store_utility_rate(store, rules)} if dayparts_enabled(rules) else {}),
+            "note": ("shares of revenue; wages are paid per staffed hour (staff on duty follow the custom hour by hour) and "
+                     "utilities per open hour" if dayparts_enabled(rules) else
+                     "shares of revenue; wages and service capacity scale with opening hours / default hours")}
     if rules.get("service_capacity_cap_enabled"):
         view["operations"]["max_meals_per_month_before_turning_customers_away"] = round(
             capacity * (1.0 + float(rules.get("capacity_overload_max", 0.25))), 2)
@@ -1888,7 +2696,12 @@ def private_view(world: dict, agent_id: str, memory: list[dict], notes: dict | N
             item.pop("my_settlement", None)
         compact.append(item)
     out = {"store": view, "memory": compact}
-    if notes and (notes.get("playbook") or notes.get("lessons")):
+    if memory_mode == "card" and is_card_notes(notes):       # v0.9: the working card (private) and the bookkeeper's block
+        out["working_card"] = card_view(notes)
+        if references:                                       # v0.9.1: addresses of the owner's own records
+            out["working_card"]["references"] = references
+        out["system_sync"] = system_sync_view(world, store, notes, rules, int(month if month is not None else world["month"] + 1))
+    elif notes and (notes.get("playbook") or notes.get("lessons")):
         out["my_notes"] = {"note": "your own notes from earlier months",
                            "playbook": notes.get("playbook", ""),
                            "recent_lessons": list(notes.get("lessons", []))[-4:]}
@@ -1912,12 +2725,14 @@ def store_month_report(world: dict, store: dict, rules: dict) -> dict:
         food_pack = round(float(row.get("food_cost", row["variable_cost"])) + float(row.get("packaging_cost", 0.0)), 2)
         other = float(row.get("other_operating_cost", 0.0))
         occupancy = float(row.get("occupancy_cost", row["rent"]))
-        row_store = {"employees": row["employees"], "opening_hours": row["opening_hours"], "economics": store.get("economics")}
+        row_store = {"employees": row["employees"], "opening_hours": row["opening_hours"], "economics": store.get("economics"),
+                     **({"open_from": row["open_from"]} if "open_from" in row else {})}
         cap_last = store_capacity(row_store, rules)
         demanded = float(row.get("units_demanded", row["units_sold"]))
         rep["financials"] = {"month": row["month"], "revenue": rev,
                              "food_and_packaging_costs": food_pack, "wages": row["wages"], "occupancy_costs": occupancy,
                              "other_operating_costs": other, "marketing_and_investment": row["investment"],
+                             **({"utilities": row["utilities"]} if "utilities" in row else {}),
                              "operating_profit_before_investment": row["operating_profit"],
                              "net_operating_profit": row["net_profit"],
                              "profit_margin": round(row["net_profit"] / rev, 4) if rev else None,
@@ -1966,14 +2781,17 @@ def appeal(home: str, store: dict, adjustment: float, rules: dict) -> float:
     """Spatial-gravity attractiveness of ``store`` for residents of ``home`` (no household agents)."""
     if store.get("status", "open") != "open":
         return 0.0
-    return (math.exp(-rules["distance_decay"] * ring_distance(home, store["district"]))
-            * (rules["reference_price"] / store["price"]) ** rules["price_elasticity"]
-            * store["quality"] * store["reputation"] * (1.0 + adjustment)
-            * hours_factor(store, rules) ** float(rules.get("hours_appeal_elasticity", 0.0))
+    econ = store.get("economics") or {}                     # v0.8: a store's own reference price and brand pull (default: town / 1.0)
+    return (math.exp(-rules["distance_decay"] * district_distance(home, store["district"], rules))
+            * (float(econ.get("reference_price", rules["reference_price"])) / store["price"]) ** rules["price_elasticity"]
+            * store["quality"] * store["reputation"] * (1.0 + adjustment) * float(econ.get("brand_appeal", 1.0))
+            * (1.0 if dayparts_enabled(rules) else hours_factor(store, rules) ** float(rules.get("hours_appeal_elasticity", 0.0)))
             * awareness_factor(home, store, rules))
 
 
-def describe_effects(e: dict) -> str:
+def describe_effects(e: dict, rules: dict | None = None) -> str:
+    """One-line summary of a set of effects; v0.8: with ``rules`` of a real-place world the districts carry their labels."""
+    lab = (lambda d: d if d == "all" else district_label(d, rules)) if geography(rules) else (lambda d: d)
     parts = []
     if e.get("price") is not None:
         parts.append(f"price -> {e['price']}")
@@ -1983,14 +2801,16 @@ def describe_effects(e: dict) -> str:
         parts.append(f"staff {e['employees_delta']:+d}")
     if e.get("hours_delta"):
         parts.append(f"hours {e['hours_delta']:+d}")
+    if e.get("open_from") is not None and e.get("open_to") is not None:
+        parts.append(f"open {int(e['open_from']):02d}-{int(e['open_to']):02d}")
     if e.get("quality_delta"):
         parts.append(f"quality +{e['quality_delta']}")
     if e.get("attractiveness_adjustment"):
         parts.append(f"attractiveness {e['attractiveness_adjustment']:+.2f}")
     if isinstance(e.get("advertising"), dict):
-        parts.append(f"advertising {e['advertising']['district']} {e['advertising']['spend']:.0f}")
+        parts.append(f"advertising {lab(e['advertising']['district'])} {e['advertising']['spend']:.0f}")
     if isinstance(e.get("solicitation"), dict):
-        parts.append(f"solicitation {e['solicitation']['district']} {e['solicitation']['spend']:.0f}")
+        parts.append(f"solicitation {lab(e['solicitation']['district'])} {e['solicitation']['spend']:.0f}")
     if isinstance(e.get("contract_bid"), dict):
         parts.append(f"contract bid {e['contract_bid']['institution']} {100 * e['contract_bid']['discount']:.0f}% off")
     if isinstance(e.get("acquisition"), dict):
@@ -2071,7 +2891,9 @@ class WorldEngine:
                 raise ValueError(f"scenario event type {ev['type']!r} is not supported")
             applied.append(rec)
         nxt["population_accounting"]["current_total"] = sum(d["population"] for d in nxt["districts"].values())
-        snap = make_snapshot(nxt, month, applied, entries)
+        briefing = (briefing_for(scenario, month)                 # v0.8: owners see the briefing only when the world says so
+                    if scenario and rules.get("briefing_audience", "environment") == "all" else None)
+        snap = make_snapshot(nxt, month, applied, entries, briefing=briefing)
         return nxt, snap
 
     def settle(self, world: dict, snapshot: dict, proposals: list[dict], adjudication: dict,
@@ -2269,6 +3091,8 @@ class WorldEngine:
                         store["employees"] += applied["employees_delta"]
                     if applied["hours_delta"]:
                         store["opening_hours"] = store.get("opening_hours", rules["opening_hours_default"]) + applied["hours_delta"]
+                    if applied.get("open_from") is not None:                 # v0.7.2 window shift
+                        store["open_from"] = int(applied["open_from"]) % 24
                     if applied["quality_delta"]:
                         store["quality"] = round(min(rules["quality_max"], store["quality"] + applied["quality_delta"]), 4)
                     adjustments[aid] = applied["attractiveness_adjustment"]
@@ -2352,59 +3176,178 @@ class WorldEngine:
         sales_by_origin = {s["id"]: {} for s in nxt["stores"]}
         unallocated_total, outside_total, district_budgets = 0.0, 0.0, {}
         pending: list[dict] = []                 # per-district allocations, written out after the capacity cap
-        for name in DISTRICT_NAMES:
-            d = nxt["districts"][name]
-            budget = district_budget(d, nxt["economic_index"], rules)
-            district_budgets[name] = budget
-            draw = min(budget, draw_by_district.get(name, 0.0))
-            free_budget = round(budget - draw, 2)                  # what the district's residents still choose freely
-            ce = customer_figures(d, rules)["customer_equivalents"]
-            weights = {s["id"]: appeal(name, s, adjustments[s["id"]], rules) for s in nxt["stores"]}
-            w_out = float(d.get("outside_option_weight", 0.0)) if channels else 0.0
-            denom = sum(weights.values()) + w_out
-            allocs, outside_amt, unallocated = {}, 0.0, 0.0
-            if denom > 0:
-                for sid, w in weights.items():
-                    allocs[sid] = round(free_budget * w / denom, 2)
-                outside_amt = round(free_budget * w_out / denom, 2)
-                residual = round(free_budget - sum(allocs.values()) - outside_amt, 2)
-                if any(weights.values()):
-                    top = max(weights, key=lambda k: (weights[k], k))
-                    allocs[top] = round(allocs[top] + residual, 2)
-                else:
-                    outside_amt = round(outside_amt + residual, 2)
-            else:
-                unallocated = free_budget
-            transfers = {sid: 0.0 for sid in allocs}
-            for aid in sorted(solicitations):                        # deterministic order, independent of input order
-                sol = solicitations[aid]
-                if sol["district"] != name or aid not in allocs:
-                    continue
-                phi = solicitation_share(sol["spend"], rules)
-                gained = 0.0
-                for sid in sorted(allocs):
-                    if sid == aid or allocs[sid] <= 0:
+        dayparts = dayparts_enabled(rules)                     # v0.7.2
+        hourly_units = {s["id"]: [0.0] * 24 for s in nxt["stores"]}      # meals served by hour of day (month totals)
+        hourly_lost = {s["id"]: [0.0] * 24 for s in nxt["stores"]}
+        demanded_units = {s["id"]: 0.0 for s in nxt["stores"]}
+        turned_away = {s["id"]: {"units": 0.0, "revenue": 0.0} for s in nxt["stores"]}
+        if dayparts:
+            # Each district's free budget is spread over the 24 hours by the demand profile; at each hour the residents
+            # choose among the restaurants open then (and the outside option), solicitation diverts within the hour, and
+            # every restaurant serves at most its hourly capacity x (1 + overload) in that hour (contracted meals use
+            # capacity in proportion to the hourly capacity); custom it cannot serve stays with the residents.
+            prof = hourly_profile(rules)
+            over_max_h = float(rules.get("capacity_overload_max", 0.25))
+            open_at = {s["id"]: (set(open_hours_list(s, rules)) if s["status"] == "open" else set()) for s in nxt["stores"]}
+            cap_h = {s["id"]: (hourly_capacity(s, rules) if s["status"] == "open" else {}) for s in nxt["stores"]}
+            hour_factor = {s["id"]: capability_hour_factors(s, rules) for s in nxt["stores"]}   # v0.9: all 1.0 without cards
+            free_cap_h = {}
+            for sid, caps in cap_h.items():
+                total_cap = sum(caps.values())
+                c_meals = int(contract_of[sid]["meals_per_month"]) if sid in contract_of and store_by_id[sid]["status"] == "open" else 0
+                free_cap_h[sid] = {h: max(0.0, c * (1.0 + over_max_h) - (c_meals * c / total_cap if total_cap > 0 else 0.0))
+                                   for h, c in caps.items()}
+            per_d = {}
+            for name in DISTRICT_NAMES:
+                d = nxt["districts"][name]
+                budget = district_budget(d, nxt["economic_index"], rules)
+                district_budgets[name] = budget
+                draw = min(budget, draw_by_district.get(name, 0.0))
+                per_d[name] = {"d": d, "budget": budget, "free": round(budget - draw, 2), "spent": 0.0,
+                               "ce": customer_figures(d, rules)["customer_equivalents"],
+                               "weights": {s["id"]: appeal(name, s, adjustments[s["id"]], rules) for s in nxt["stores"]},
+                               "w_out": float(d.get("outside_option_weight", 0.0)) if channels else 0.0,
+                               "allocs": {s["id"]: 0.0 for s in nxt["stores"]}, "transfers": {s["id"]: 0.0 for s in nxt["stores"]},
+                               "outside": 0.0, "unallocated": 0.0, "lost": {}}
+            for h in range(24):
+                hour_alloc: dict[tuple, float] = {}
+                for name in DISTRICT_NAMES:
+                    P = per_d[name]
+                    b_h = round(P["free"] * prof[h], 2) if h < 23 else round(P["free"] - P["spent"], 2)
+                    P["spent"] = round(P["spent"] + b_h, 2)
+                    w = {sid: (P["weights"][sid] * hour_factor[sid][h] if h in open_at[sid] else 0.0) for sid in P["weights"]}
+                    denom = sum(w.values()) + P["w_out"]
+                    if denom <= 0:
+                        P["unallocated"] = round(P["unallocated"] + b_h, 2)
                         continue
-                    take = round(allocs[sid] * phi, 2)
-                    allocs[sid] = round(allocs[sid] - take, 2)
-                    transfers[sid] = round(transfers[sid] - take, 2)
-                    gained = round(gained + take, 2)
-                allocs[aid] = round(allocs[aid] + gained, 2)
-                transfers[aid] = round(transfers[aid] + gained, 2)
-                sol_gain[aid] = round(sol_gain[aid] + gained, 2)
-            for sid, t in transfers.items():
-                if t < 0:
-                    sol_loss[sid] = round(sol_loss[sid] - t, 2)
-            pending.append({"name": name, "d": d, "budget": budget, "ce": ce, "allocs": allocs, "transfers": transfers,
-                            "outside_amt": outside_amt, "unallocated": unallocated, "turned_away": {}})
+                    a_h = {sid: round(b_h * v / denom, 2) for sid, v in w.items()}
+                    o_h = round(b_h * P["w_out"] / denom, 2)
+                    residual = round(b_h - sum(a_h.values()) - o_h, 2)
+                    if any(w.values()):
+                        top = max(w, key=lambda k: (w[k], k))
+                        a_h[top] = round(a_h[top] + residual, 2)
+                    else:
+                        o_h = round(o_h + residual, 2)
+                    for aid in sorted(solicitations):
+                        sol = solicitations[aid]
+                        if sol["district"] != name or h not in open_at.get(aid, ()):
+                            continue
+                        phi = solicitation_share(sol["spend"], rules)
+                        gained = 0.0
+                        for sid in sorted(a_h):
+                            if sid == aid or a_h[sid] <= 0:
+                                continue
+                            take = round(a_h[sid] * phi, 2)
+                            a_h[sid] = round(a_h[sid] - take, 2)
+                            P["transfers"][sid] = round(P["transfers"][sid] - take, 2)
+                            gained = round(gained + take, 2)
+                        a_h[aid] = round(a_h[aid] + gained, 2)
+                        P["transfers"][aid] = round(P["transfers"][aid] + gained, 2)
+                        sol_gain[aid] = round(sol_gain[aid] + gained, 2)
+                    P["outside"] = round(P["outside"] + o_h, 2)
+                    for sid, amt in a_h.items():
+                        if amt > 0:
+                            hour_alloc[(name, sid)] = amt
+                for sid in sorted(open_at):                      # hourly capacity cap, proportional across districts
+                    s = store_by_id[sid]
+                    amts = {name: hour_alloc.get((name, sid), 0.0) for name in DISTRICT_NAMES}
+                    total_amt = round(sum(amts.values()), 2)
+                    if total_amt <= 0:
+                        continue
+                    units = total_amt / s["price"] if s["price"] > 0 else 0.0
+                    room = free_cap_h[sid].get(h, 0.0)
+                    keep = 1.0 if units <= room + 1e-9 else (room / units if units > 0 else 0.0)
+                    for name, amt in amts.items():
+                        if amt <= 0:
+                            continue
+                        kept_amt = round(amt * keep, 2)
+                        lost = round(amt - kept_amt, 2)
+                        P = per_d[name]
+                        P["allocs"][sid] = round(P["allocs"][sid] + kept_amt, 2)
+                        if lost > 0:
+                            P["lost"][sid] = round(P["lost"].get(sid, 0.0) + lost, 2)
+                            if channels:
+                                P["outside"] = round(P["outside"] + lost, 2)
+                            else:
+                                P["unallocated"] = round(P["unallocated"] + lost, 2)
+                    served = round(total_amt * keep, 2)
+                    hourly_units[sid][h] += served / s["price"] if s["price"] > 0 else 0.0
+                    lost_total = round(total_amt - served, 2)
+                    if lost_total > 0:
+                        hourly_lost[sid][h] += lost_total / s["price"]
+                        turned_away[sid]["revenue"] = round(turned_away[sid]["revenue"] + lost_total, 2)
+                        turned_away[sid]["units"] = round(turned_away[sid]["units"] + lost_total / s["price"], 2)
+            for name in DISTRICT_NAMES:
+                P = per_d[name]
+                for sid, t in P["transfers"].items():
+                    if t < 0:
+                        sol_loss[sid] = round(sol_loss[sid] - t, 2)
+                pending.append({"name": name, "d": P["d"], "budget": P["budget"], "ce": P["ce"], "allocs": P["allocs"],
+                                "transfers": P["transfers"], "outside_amt": P["outside"], "unallocated": P["unallocated"],
+                                "turned_away": P["lost"]})
+            for s in nxt["stores"]:
+                sid = s["id"]
+                c_meals = int(contract_of[sid]["meals_per_month"]) if sid in contract_of and s["status"] == "open" else 0
+                free_rev = sum(p["allocs"].get(sid, 0.0) for p in pending)
+                demanded_units[sid] = round((free_rev + turned_away[sid]["revenue"]) / s["price"] + c_meals, 2) if s["price"] > 0 else 0.0
+            event["hourly"] = {"profile_percent": [round(100 * x, 2) for x in prof],
+                               "open_hours": {sid: sorted(hs) for sid, hs in open_at.items()},
+                               "staff_on_duty": {sid: [round(staffing_share(h, store_by_id[sid]["employees"], rules) * store_by_id[sid]["employees"], 2)
+                                                       if h in open_at[sid] else 0.0 for h in range(24)] for sid in open_at},
+                               "units_served": {sid: [round(x, 2) for x in v] for sid, v in hourly_units.items()},
+                               "units_turned_away": {sid: [round(x, 2) for x in v] for sid, v in hourly_lost.items()}}
+        else:
+            for name in DISTRICT_NAMES:
+                d = nxt["districts"][name]
+                budget = district_budget(d, nxt["economic_index"], rules)
+                district_budgets[name] = budget
+                draw = min(budget, draw_by_district.get(name, 0.0))
+                free_budget = round(budget - draw, 2)                  # what the district's residents still choose freely
+                ce = customer_figures(d, rules)["customer_equivalents"]
+                weights = {s["id"]: appeal(name, s, adjustments[s["id"]], rules) for s in nxt["stores"]}
+                w_out = float(d.get("outside_option_weight", 0.0)) if channels else 0.0
+                denom = sum(weights.values()) + w_out
+                allocs, outside_amt, unallocated = {}, 0.0, 0.0
+                if denom > 0:
+                    for sid, w in weights.items():
+                        allocs[sid] = round(free_budget * w / denom, 2)
+                    outside_amt = round(free_budget * w_out / denom, 2)
+                    residual = round(free_budget - sum(allocs.values()) - outside_amt, 2)
+                    if any(weights.values()):
+                        top = max(weights, key=lambda k: (weights[k], k))
+                        allocs[top] = round(allocs[top] + residual, 2)
+                    else:
+                        outside_amt = round(outside_amt + residual, 2)
+                else:
+                    unallocated = free_budget
+                transfers = {sid: 0.0 for sid in allocs}
+                for aid in sorted(solicitations):                        # deterministic order, independent of input order
+                    sol = solicitations[aid]
+                    if sol["district"] != name or aid not in allocs:
+                        continue
+                    phi = solicitation_share(sol["spend"], rules)
+                    gained = 0.0
+                    for sid in sorted(allocs):
+                        if sid == aid or allocs[sid] <= 0:
+                            continue
+                        take = round(allocs[sid] * phi, 2)
+                        allocs[sid] = round(allocs[sid] - take, 2)
+                        transfers[sid] = round(transfers[sid] - take, 2)
+                        gained = round(gained + take, 2)
+                    allocs[aid] = round(allocs[aid] + gained, 2)
+                    transfers[aid] = round(transfers[aid] + gained, 2)
+                    sol_gain[aid] = round(sol_gain[aid] + gained, 2)
+                for sid, t in transfers.items():
+                    if t < 0:
+                        sol_loss[sid] = round(sol_loss[sid] - t, 2)
+                pending.append({"name": name, "d": d, "budget": budget, "ce": ce, "allocs": allocs, "transfers": transfers,
+                                "outside_amt": outside_amt, "unallocated": unallocated, "turned_away": {}})
         # --- 4b. service capacity cap (v0.6.12): an open store serves at most capacity x (1 + capacity_overload_max)
         #        meals a month, contracted meals first; the free-choice custom it cannot serve is turned away and the
         #        money stays with the residents (spent at home or in other food shops). Off for worlds saved earlier. ---
-        cap_enabled = bool(rules.get("service_capacity_cap_enabled", False))
+        cap_enabled = bool(rules.get("service_capacity_cap_enabled", False)) or dayparts
         over_max = float(rules.get("capacity_overload_max", 0.25))
-        demanded_units = {s["id"]: 0.0 for s in nxt["stores"]}
-        turned_away = {s["id"]: {"units": 0.0, "revenue": 0.0} for s in nxt["stores"]}
-        for s in nxt["stores"]:
+        for s in ([] if dayparts else nxt["stores"]):          # dayparts: the cap was applied hour by hour above
             sid = s["id"]
             c = contract_of.get(sid) if s["status"] == "open" else None
             c_meals = int(c["meals_per_month"]) if c else 0
@@ -2472,6 +3415,11 @@ class WorldEngine:
         event["unallocated_budget"] = round(unallocated_total, 2)
 
         # --- 5. financial ledger (cash accounting; spending was already deducted in step 3) ---
+        cost_idx = resolve_cost_index(nxt, adjudication, rules)          # v0.8: {"food", "wages"}; 1.0 / 1.0 unless enabled
+        cost_idx_on = bool(rules.get("env_cost_index_enabled"))
+        if cost_idx_on:
+            nxt["cost_index"] = {"food": cost_idx["food"], "wages": cost_idx["wages"]}
+            event["cost_index_applied"] = dict(cost_idx)
         district_revenue_total = 0.0
         for s in nxt["stores"]:
             closed = s["status"] != "open"
@@ -2483,13 +3431,14 @@ class WorldEngine:
             rev = round(district_rev + contract_rev, 2)
             units = round(district_rev / s["price"] + contract_meals, 2) if s["price"] > 0 else 0.0
             rates = store_cost_rates(s, rules)                   # v0.7: per-store rates; legacy = variable_cost_rate
-            food_cost = round(rev * rates["food_cost_rate"], 2)
-            packaging_cost = round(rev * rates["packaging_cost_rate"], 2)
+            food_cost = round(rev * rates["food_cost_rate"] * cost_idx["food"], 2)
+            packaging_cost = round(rev * rates["packaging_cost_rate"] * cost_idx["food"], 2)
             other_cost = round(rev * rates["other_operating_cost_rate"], 2)
             variable_cost = round(food_cost + packaging_cost + other_cost, 2)
-            wages = 0.0 if closed else round(store_wage_per_employee(s, rules) * s["employees"] * hours_factor(s, rules), 2)
+            wages = 0.0 if closed else round(store_wages(s, rules) * cost_idx["wages"], 2)
             rent = 0.0 if closed else store_occupancy_cost(s, rules)
-            operating_profit = round(rev - variable_cost - wages - rent, 2)
+            utilities = 0.0 if closed else store_utilities(s, rules)       # v0.7.2 dayparts: per open hour; legacy 0
+            operating_profit = round(rev - variable_cost - wages - rent - utilities, 2)
             investment = round(cash_spent[s["id"]], 2)
             net_profit = round(operating_profit - investment, 2)
             s["cash"] = round(s["cash"] + operating_profit, 2)
@@ -2502,6 +3451,9 @@ class WorldEngine:
             s["last_sales_by_origin"] = sales_by_origin[s["id"]]
             if cap_enabled:
                 s["last_units_demanded"], s["last_turned_away"] = demanded_units[s["id"]], turned_away[s["id"]]["units"]
+            if dayparts:
+                s["last_hourly_units"] = [round(x, 2) for x in hourly_units[s["id"]]]
+                s["last_hourly_turned_away"] = [round(x, 2) for x in hourly_lost[s["id"]]]
             if not closed:
                 if sol_spend[s["id"]]:                               # solicitation annoys residents: reputation cost
                     rep_cost[s["id"]] = solicitation_reputation_cost(sol_spend[s["id"]], rules)
@@ -2520,10 +3472,10 @@ class WorldEngine:
                                           "bankruptcy_limit": limit,
                                           "reason": "Ending cash below -bankruptcy_limit; store closed from next month"})
                 event["closures"].append({"store_id": s["id"], "district": s["district"], "month": month, "cash": s["cash"],
-                                          "note": f"{s['id']} ({s['district']}) closed: its cash fell below -{float(limit):,.0f}"})
+                                          "note": f"{s['id']} ({district_label(s['district'], rules)}) closed: its cash fell below -{float(limit):,.0f}"})
             ex = executed_by_id.get(s["id"], {})
             ex_action = ex.get("executed_action", hold_action)
-            action_text = (f"{ex_action['description']} [{describe_effects(ex_action['effects'])}]"
+            action_text = (f"{ex_action['description']} [{describe_effects(ex_action['effects'], rules)}]"
                            if ex.get("status") == "executed" else
                            f"{ex.get('status', 'n/a')}: {ex.get('proposed', {}).get('action', '')}")
             row = {"month": month, "store_id": s["id"], "district": s["district"], "status": s["status"],
@@ -2542,7 +3494,12 @@ class WorldEngine:
                    "contract_revenue": contract_rev, "contract_meals": contract_meals,
                    "acquisition_paid": acquisition_paid[s["id"]], "sale_proceeds": sale_proceeds[s["id"]],
                    "owner": s.get("owner", s["id"]),
-                   "action_executed": action_text[:200], "action_status": ex.get("status", "")}
+                   "action_executed": action_text[:200], "action_status": ex.get("status", ""),
+                   **({"food_cost_index": cost_idx["food"], "wage_index": cost_idx["wages"]} if cost_idx_on else {}),
+                   **({"utilities": utilities, "open_from": store_open_from(s, rules),
+                       "open_to": (24 if s.get("opening_hours", 0) >= 24 and store_open_from(s, rules) == 0
+                                   else (store_open_from(s, rules) + int(s.get("opening_hours", rules["opening_hours_default"]))) % 24),
+                       "staffed_hours_per_day": round(staffed_hours_per_day(s, rules), 2) if not closed else 0.0} if dayparts else {})}
             event["ledger"].append(row)
             if int(rules.get("report_version", 1)) >= 2:          # v0.7: the private report reads last month's books
                 s["last_ledger"] = {k: v for k, v in row.items() if k not in ("action_executed",)}
@@ -2553,9 +3510,12 @@ class WorldEngine:
                                  "quality": s["quality"],
                                  "revenue": rev, "units_sold": units, "net_profit": net_profit, "cash": s["cash"],
                                  "reputation": s["reputation"],
-                                 **({"awareness": dict(s.get("awareness") or {})} if rules.get("market_channels_enabled") else {})})
+                                 **({"awareness": dict(s.get("awareness") or {})} if rules.get("market_channels_enabled") else {}),
+                                 **({"open_from": store_open_from(s, rules), "utilities": utilities} if dayparts else {})})
             for k in ("revenue", "variable_cost", "wages", "rent", "investment", "net_profit"):
                 nxt["ledger_totals"][k] = round(nxt["ledger_totals"][k] + row[k], 2)
+            if dayparts:
+                nxt["ledger_totals"]["utilities"] = round(nxt["ledger_totals"].get("utilities", 0.0) + utilities, 2)
 
         event["total_population"] = pop_after_env
         event["total_revenue"] = round(sum(r["revenue"] for r in event["ledger"]), 2)
@@ -2657,6 +3617,9 @@ def build_settlement(world: dict, before_stores: dict, start_districts: dict, sn
                                 plan(f"employees_delta {eff['employees_delta']:+d}") if eff.get("employees_delta") else []),
             "opening_hours": _field("hours/day", b_hours, a_hours,
                                     plan(f"hours_delta {eff['hours_delta']:+d}") if eff.get("hours_delta") else []),
+            **({"open_from": _field("hour", b.get("open_from", rules.get("open_from_default", 10)), s.get("open_from", rules.get("open_from_default", 10)),
+                                    plan(f"open {int(eff['open_from']):02d}-{int(eff.get('open_to', 0)):02d}") if eff.get("open_from") is not None else [])}
+               if dayparts_enabled(rules) else {}),
             "price": _field("money/meal", b["price"], s["price"],
                             plan(f"price -> {eff.get('price')}") if eff.get("price") is not None and eff.get("price") != b["price"] else [], 2),
             "quality": _field("index", b["quality"], s["quality"],
@@ -2668,7 +3631,8 @@ def build_settlement(world: dict, before_stores: dict, start_districts: dict, sn
                                  + ([{"kind": "plan", "effect": f"solicitation reputation cost -{detail['reputation_cost']}"}]
                                     if detail.get("reputation_cost") else [])),
             "service_capacity": _field("meals/month", cap_b, cap_a,
-                                       [{"kind": "derived", "from": "employees x meals per employee x hours/default"}]
+                                       [{"kind": "derived", "from": ("staff on duty by hour x meals per staffed hour" if dayparts_enabled(rules)
+                                                                     else "employees x meals per employee x hours/default")}]
                                        if round(cap_a - cap_b, 2) else [], 2),
             "appeal_bonus_this_month": {"unit": "index", "value": ex.get("attractiveness_adjustment", 0.0),
                                         "sources": [{"kind": "environment", "effect": "attractiveness_adjustment (this month only)"}]
@@ -2873,6 +3837,8 @@ def settlement_summary_lines(settlement: dict) -> list[str]:
             extra += f" | lost to solicitation {f['flows']['solicitation_loss']:,.0f}"
         if f["plan_outcome"]["status"] not in ("executed", None):
             extra += f" | plan {f['plan_outcome']['status']}"
+        if "open_from" in f:
+            extra += f" | open from {arrow('open_from')}h"
         lines.append(f"    {sid}: staff {arrow('employees')} | hours {arrow('opening_hours')} | price {arrow('price')} | "
                      f"quality {arrow('quality', '{:.3f}')} | reputation {arrow('reputation', '{:.3f}')} | "
                      f"cash {f['cash']['before']:,.0f}->{f['cash']['after']:,.0f} | load {f['flows']['service_load']:.2f}{extra}")
@@ -2926,20 +3892,56 @@ class OpenAICompatible:
     def __init__(self, model: str, base_url: str, api_key: str, timeout: float = 60.0, max_retries: int = 2,
                  temperature: float = 0.2, max_tokens: int = 900, backoff_seconds: float = 1.0,
                  opener: Callable | None = None, sleep: Callable | None = None, json_mode: bool = False,
-                 extra: dict | None = None):
+                 extra: dict | None = None, reasoning_effort: str | None = None, schema: dict | None = None,
+                 schema_name: str = "adjudication", prices: dict | None = None, budget_usd: float | None = None):
+        """v0.7: ``reasoning_effort`` switches the client to 'reasoning chat' mode for a reasoning model reached through
+        chat completions (e.g. openai/gpt-6.1-sol via OpenRouter): no temperature, ``max_completion_tokens`` instead of
+        ``max_tokens``, ``reasoning_effort`` sent, a strict ``response_format`` JSON schema when ``schema`` is set, cached
+        and reasoning tokens, a cost estimate and an optional spending budget (as in OpenAIResponses)."""
         if not model:
             raise ValueError("Missing model name (use --role-model/--env-model or ROLE_MODEL/ENV_MODEL)")
         if not api_key:
             raise ValueError("Missing API key: set the OPENAI_API_KEY environment variable")
+        if reasoning_effort is not None and reasoning_effort not in REASONING_EFFORTS:
+            raise ValueError(f"reasoning effort must be one of {REASONING_EFFORTS}")
         self.model, self.base_url, self.api_key = model, base_url.rstrip("/"), api_key
-        self.timeout, self.max_retries, self.temperature = float(timeout), int(max_retries), temperature
+        self.timeout, self.max_retries = float(timeout), int(max_retries)
+        self.temperature = None if reasoning_effort is not None else temperature
         self.max_tokens, self.backoff, self.json_mode = max_tokens, backoff_seconds, json_mode
         self.extra = dict(extra or {})     # extra request fields, e.g. chat_template_kwargs for Qwen3 reasoning
+        self.reasoning_effort, self.schema, self.schema_name = reasoning_effort, schema, schema_name
+        self.prices = prices if prices is not None else (MODEL_PRICES_PER_M.get(model) or MODEL_PRICES_PER_M.get(str(model).split("/")[-1]))
+        self.budget_usd = float(budget_usd) if budget_usd is not None else None
+        self.api = "chat_reasoning" if reasoning_effort is not None else "chat"
         self._opener = opener or urlopen
         self._sleep = sleep or time.sleep
         self.prompt_log: Path | None = None   # set by simulate(): exact messages of every attempt -> prompts.jsonl
         self.stats = {"calls": 0, "attempts": 0, "successes": 0, "failures": 0,
                       "prompt_tokens": 0, "completion_tokens": 0, "latency_seconds": 0.0}
+        if reasoning_effort is not None:
+            self.stats.update({"cached_tokens": 0, "reasoning_tokens": 0, "cost_usd_estimate": 0.0, "cost_usd_reported": 0.0,
+                               "budget_usd": self.budget_usd, "budget_exhausted": False, "api": self.api,
+                               "reasoning_effort": reasoning_effort})
+
+    @property
+    def strict_schema(self) -> bool:
+        return self.reasoning_effort is not None
+
+    def payload(self, system: str, user: Any) -> dict:
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]
+        if self.reasoning_effort is not None:
+            out = {"model": self.model, "messages": messages, "max_completion_tokens": self.max_tokens,
+                   "reasoning_effort": self.reasoning_effort}
+            if "openrouter.ai" in self.base_url:          # OpenRouter returns the billed cost when asked
+                out["usage"] = {"include": True}
+        else:
+            out = {"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens, "messages": messages}
+        out.update(self.extra)
+        if self.schema is not None:
+            out["response_format"] = {"type": "json_schema", "json_schema": {"name": self.schema_name, "strict": True, "schema": self.schema}}
+        elif self.json_mode:
+            out["response_format"] = {"type": "json_object"}
+        return out
 
     def json(self, system: str, user: Any, context: dict | None = None):
         """Return (parsed_json_object, call_record). Raises LLMCallError after max_retries+1 attempts.
@@ -2950,28 +3952,43 @@ class OpenAICompatible:
         for attempt in range(1, self.max_retries + 2):
             att: dict[str, Any] = {"attempt": attempt}
             t0 = time.perf_counter()
+            if self.budget_usd is not None and self.stats.get("cost_usd_estimate", 0.0) >= self.budget_usd:
+                self.stats["budget_exhausted"] = True
+                self.stats["failures"] += 1
+                record["status"] = "budget_exhausted"
+                raise LLMCallError(f"API budget exhausted: estimated spend {self.stats['cost_usd_estimate']:.4f} USD "
+                                   f">= budget {self.budget_usd:.2f} USD; no request sent", record)
             self.stats["attempts"] += 1
             try:
-                payload_out = {"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens,
-                               "messages": [{"role": "system", "content": system},
-                                            {"role": "user", "content": json.dumps(user, ensure_ascii=False)}]}
+                payload_out = self.payload(system, user)
                 messages = payload_out["messages"]
-                payload_out.update(self.extra)
-                if self.json_mode:
-                    payload_out["response_format"] = {"type": "json_object"}
                 req = Request(self.base_url + "/chat/completions", data=json.dumps(payload_out).encode("utf-8"),
                               headers={"Content-Type": "application/json", "Authorization": "Bearer " + self.api_key},
                               method="POST")
                 with self._opener(req, timeout=self.timeout) as resp:
                     payload = json.loads(resp.read().decode("utf-8"))
+                att["response_model"] = payload.get("model")
                 content = payload["choices"][0]["message"]["content"]
                 usage = payload.get("usage") or {}
                 att["usage"] = {k: usage.get(k) for k in ("prompt_tokens", "completion_tokens")}
                 reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
                 if reasoning is not None:        # reasoning tokens are part of completion_tokens (OpenAI semantics)
                     att["usage"]["reasoning_tokens"] = int(reasoning)
+                cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens")
+                if cached is not None:
+                    att["usage"]["cached_tokens"] = int(cached)
                 self.stats["prompt_tokens"] += int(usage.get("prompt_tokens") or 0)
                 self.stats["completion_tokens"] += int(usage.get("completion_tokens") or 0)
+                if self.reasoning_effort is not None:
+                    self.stats["cached_tokens"] += int(cached or 0)
+                    self.stats["reasoning_tokens"] += int(reasoning or 0)
+                    cost = estimate_cost_usd(self.model, att["usage"], self.prices)
+                    att["cost_usd_estimate"] = cost
+                    if cost is not None:
+                        self.stats["cost_usd_estimate"] = round(self.stats["cost_usd_estimate"] + cost, 6)
+                    if to_float(usage.get("cost")) is not None:      # OpenRouter: the billed amount
+                        att["cost_usd_reported"] = float(usage["cost"])
+                        self.stats["cost_usd_reported"] = round(self.stats["cost_usd_reported"] + float(usage["cost"]), 6)
                 att["raw_text"] = str(content)[:6000]
                 reasoning_text = payload["choices"][0]["message"].get("reasoning_content")
                 if reasoning_text:                   # the model's reasoning block, when the endpoint returns it
@@ -2998,6 +4015,11 @@ class OpenAICompatible:
                 append_jsonl(self.prompt_log, {**(context or {}), "model": self.model, "attempt": attempt,
                                                "temperature": self.temperature, "max_tokens": self.max_tokens,
                                                **({"extra": self.extra} if self.extra else {}),
+                                               **({"api": self.api, "reasoning_effort": self.reasoning_effort,
+                                                   "schema": self.schema_name if self.schema is not None else None,
+                                                   "cost_usd_estimate": att.get("cost_usd_estimate"),
+                                                   "cost_usd_reported": att.get("cost_usd_reported"),
+                                                   "response_model": att.get("response_model")} if self.reasoning_effort is not None else {}),
                                                "messages": messages, "status": att["status"],
                                                "usage": att.get("usage"), "latency_s": att["latency_s"],
                                                "raw_text": att.get("raw_text"), "error": att.get("error"),
@@ -3017,7 +4039,7 @@ class OpenAICompatible:
 
 def estimate_cost_usd(model: str, usage: dict | None, prices: dict | None = None) -> float | None:
     """Estimated price of one call from its token usage and the published list prices (None if unknown)."""
-    table = prices if prices is not None else MODEL_PRICES_PER_M.get(str(model))
+    table = prices if prices is not None else (MODEL_PRICES_PER_M.get(str(model)) or MODEL_PRICES_PER_M.get(str(model).split("/")[-1]))
     if not table or not usage:
         return None
     prompt = int(usage.get("prompt_tokens") or 0)
@@ -3036,6 +4058,7 @@ class OpenAIResponses:
     estimated cost reaches ``budget_usd`` no further request is sent (LLMCallError 'budget exhausted')."""
 
     api = "responses"
+    strict_schema = True
 
     def __init__(self, model: str, base_url: str, api_key: str, timeout: float = 120.0, max_retries: int = 2,
                  reasoning_effort: str = "low", max_output_tokens: int = 4000, schema: dict | None = None,
@@ -3122,6 +4145,7 @@ class OpenAIResponses:
                     payload = json.loads(resp.read().decode("utf-8"))
                 content, usage, problem = self.extract(payload)
                 att["usage"] = usage
+                att["response_model"] = payload.get("model")
                 for k_stats, k_usage in (("prompt_tokens", "prompt_tokens"), ("completion_tokens", "completion_tokens"),
                                          ("cached_tokens", "cached_tokens"), ("reasoning_tokens", "reasoning_tokens")):
                     self.stats[k_stats] += int(usage.get(k_usage) or 0)
@@ -3171,12 +4195,14 @@ class OpenAIResponses:
         raise LLMCallError(f"LLM call failed after {len(record['attempts'])} attempts: {record['attempts'][-1]}", record)
 
 
-def mentioned_district(text: str) -> str | None:
-    """First district named in a text, or 'all' for town-wide wording; None if none."""
+def mentioned_district(text: str, rules: dict | None = None) -> str | None:
+    """First district named in a text, or 'all' for town-wide wording; None if none. v0.8: real labels are read too."""
     t = f" {str(text).lower()} "
     if any(w in t for w in ("town-wide", "townwide", "all districts", "whole town", "every district", "across town", "all five")):
         return "all"
     hits = [(t.find(d.lower()), d) for d in DISTRICT_NAMES if d.lower() in t]
+    if geography(rules):
+        hits += [(t.find(district_label(d, rules).lower()), d) for d in DISTRICT_NAMES if district_label(d, rules).lower() in t]
     return min(hits)[1] if hits else None
 
 
@@ -3220,8 +4246,16 @@ def heuristic_effects(text: str, hints: dict, rules: dict, home: str | None = No
     appeal_hint = pick("attractiveness_adjustment", "attractiveness", "appeal")
     if appeal_hint:
         e["attractiveness_adjustment"] = round(clamp(appeal_hint, rules["attractiveness_adj_min"], rules["attractiveness_adj_max"]), 4)
+    o_from = pick("open_from", "opening_hour", "opens_at")
+    o_to = pick("open_to", "open_until", "close_at", "closing_hour", "closes_at")
+    if o_from is not None:
+        e["open_from"] = int(o_from)
+    if o_to is not None:
+        e["open_to"] = int(o_to)
     if hours is not None and hours:
         e["hours_delta"] = int(hours)
+    elif o_from is not None or o_to is not None:
+        pass                                              # v0.7.2: the window itself is the measure
     elif is_hours and any(w in t for w in ("extend", "longer", "later", "late", "more hours", "open earlier", "breakfast hours")):
         e["hours_delta"] = 2
     elif is_hours and any(w in t for w in ("shorter", "reduce hours", "close earlier", "fewer hours", "cut hours")):
@@ -3246,7 +4280,7 @@ def heuristic_effects(text: str, hints: dict, rules: dict, home: str | None = No
                                                                    "take it over", "purchase the", "purchase mcd", "buyout",
                                                                    "offer the owner", "offer to buy", "offer for the")):
         m = re.search(r"mcd-?\s?(\d+)", t)
-        target = f"MCD-{m.group(1)}" if m else mentioned_district(text)
+        target = f"MCD-{m.group(1)}" if m else mentioned_district(text, rules)
         offer = pick("offer", "offer_price", "acquisition_price", "purchase_price", "takeover_price", "bid", "price_offer")
         if offer is None:
             m2 = re.search(r"for\s+(\d[\d,]*)", text)
@@ -3259,7 +4293,7 @@ def heuristic_effects(text: str, hints: dict, rules: dict, home: str | None = No
                      "canvassing", "street_team")
     spend = pick("spend", "budget", "amount", "investment", "cost", "marketing", "renovate", "renovation", "marketing_budget",
                  "quality_spend", "quality_investment", "promotion", "promotion_budget", "promo_budget", "campaign_budget")
-    target = mentioned_district(text) or home or "all"
+    target = mentioned_district(text, rules) or home or "all"
     sol_target = target if target != "all" else (home or DISTRICT_NAMES[0])
     consumed = False                                   # a generic 'spend' hint is used by at most one measure
     if channels and (is_ad or ad_spend):
@@ -3302,11 +4336,25 @@ class MockRestaurantLLM:
     def rng(self, agent_id: str, month: int) -> random.Random:
         return random.Random(f"{self.seed}:{agent_id}:{month}")
 
-    def reflect(self, info: dict) -> dict:
-        """Deterministic month-end note (pipeline test only)."""
+    def reflect(self, info: dict, stage: str | None = None) -> dict:
+        """Deterministic month-end note (pipeline test only); v0.9 card stages 'review' and 'update'. v0.9.1: in the
+        review stage the mock first asks to read its earliest lesson when the card lists one."""
+        if stage == "update":
+            return {"sections": {k: f"mock {k} after month {info['month']}: {str(info.get('lesson', ''))[:120]}"
+                                 for k in (info.get("sections_to_rewrite") or {})}}
+        refs = ((info.get("working_card") or {}).get("references") or {}).get("lessons") or []
+        if stage == "review" and refs and "records_read" not in info:
+            return {"read": [refs[0]["ref"]]}
         r = info["my_results"]
-        return {"lesson": f"Month {info['month']}: {str(info['my_plan'].get('action', ''))[:60]} -> {info['outcome']['status']}; "
-                          f"net profit {r['net_profit']:.0f}, reputation {r['reputation']:.3f}.",
+        lesson = (f"Month {info['month']}: {str(info['my_plan'].get('action', ''))[:60]} -> {info['outcome']['status']}; "
+                  f"net profit {r['net_profit']:.0f}, reputation {r['reputation']:.3f}.")
+        if stage == "review":
+            due = [e["id"] for e in (info.get("ledger_due") or [])]
+            return {"lesson": lesson,
+                    "ledger_review": [{"id": i, "verdict": "keep" if k % 2 == 0 else "need_more_data",
+                                       "evidence": f"mock: net profit {r['net_profit']:.0f}"} for k, i in enumerate(due)],
+                    "affected_sections": ["tested_facts"]}
+        return {"lesson": lesson,
                 "playbook": f"{self.STYLES.get(info['agent_id'], 'steady')} style; last net profit {r['net_profit']:.0f}; "
                             f"cash {r['ending_cash']:.0f}."}
 
@@ -3315,6 +4363,11 @@ class MockRestaurantLLM:
         store = info["private"]["store"]
         rng = self.rng(aid, month)
         base = {"agent_id": aid, "month": month, "reasoning": "", "expected_effect": ""}
+        refs = (info["private"].get("working_card") or {}).get("references") or {}      # v0.9.1: read records once
+        if aid == "MCD-1" and month >= 2 and refs.get("books") and "records_read" not in info:
+            return {"read": [refs["books"][0]["ref"], "ledger/D01-1", "../other"]}
+        if "records_read" in info:
+            base["reasoning"] = "read " + ", ".join(sorted(info["records_read"]))
         if store["last_profit"] < -1200 and store["price"] < 15:
             return {**base, "action": f"Raise the meal price to {round(store['price'] * 1.07, 2)} to protect margins",
                     "parameters": {"price": round(store["price"] * 1.07, 2)},
@@ -3534,6 +4587,12 @@ def oracle_candidates(store: dict, snapshot: dict, rules: dict) -> list[tuple[st
         out.append(("Extend daily opening hours by 2", {"hours_delta": 2}))
     if hours - 2 >= hmin:
         out.append(("Shorten daily opening hours by 2", {"hours_delta": -2}))
+    if dayparts_enabled(rules):                           # v0.7.2: whole windows (breakfast, evening, all day)
+        cur = (store_open_from(store, rules), hours)
+        for f, t in ((7, 22), (7, 23), (11, 23), (6, 24), (0, 24)):
+            n = 24 if t % 24 == f else (t - f) % 24
+            if (f, n) != cur:
+                out.append((f"Open from {f} to {t}", {"open_from": f, "open_to": t}))
     if store["quality"] < rules["quality_max"]:
         tiers = (1000, 2500, 5000) if rules.get("quality_investment_mode", "step") == "diminishing" else (1000,)
         for spend in tiers:                       # v0.7: under diminishing returns the oracle also weighs larger tiers
@@ -3625,7 +4684,7 @@ def oracle_plan(world: dict, snapshot: dict, scenario: dict | None, aid: str, ho
 
 # ============================================================================================
 def role_system_prompt(disclosure: str = "hidden", profile_world: bool = False, persona: dict | None = None,
-                       brand_shown: bool = False) -> str:
+                       brand_shown: bool = False, plan_detail: str = "legacy", hours_model: str = "legacy") -> str:
     """The restaurants' system prompt. 'hidden': only the basic channels are named and the restaurant is told it may
     propose other measures; 'told': the market channels (advertising, solicitation) are described as well.
     v0.7: ``profile_world`` replaces the town-wide cost sentence by a pointer to the store's own cost structure and
@@ -3633,7 +4692,27 @@ def role_system_prompt(disclosure: str = "hidden", profile_world: bool = False, 
     personality description. With the defaults the text is byte-identical to v0.6.12 (prompts/frozen_prompts_v0612.json)."""
     if disclosure not in DISCLOSURE_LEVELS:
         raise ValueError(f"disclosure must be one of {DISCLOSURE_LEVELS}")
+    if plan_detail not in PLAN_DETAIL_MODES:
+        raise ValueError(f"plan_detail must be one of {PLAN_DETAIL_MODES}")
+    if hours_model not in HOURS_MODELS:
+        raise ValueError(f"hours_model must be one of {HOURS_MODELS}")
+    dayparts = hours_model == "dayparts"
     told = disclosure == "told"
+    specific = (                                     # v0.7.1: every measure with its number, purpose and target
+        " State every measure precisely, in the 'action' text and in 'parameters': the new menu price as a number "
+        "(\"price\"); how many people you hire or let go (\"hire\" or \"layoff\"); "
+        + ("your opening and closing hour on the 24-hour clock (\"open_from\" and \"open_to\")" if dayparts else
+           "by how many hours a day you open longer or shorter (\"hours_delta\")")
+        + "; and for every sum of money, what it buys and how much goes to each "
+        "purpose, as a separate parameter per purpose, for example \"advertising\": 2000 naming the target district "
+        "or 'all', \"quality_investment\": 3000 naming the equipment, renovation or training you buy, "
+        "\"promotion\": 1000 naming the offer you run"
+        + (", \"solicitation\": 800 naming the district, a contract bid naming the institution and the discount, or "
+           "an offer to buy a restaurant naming it and the price" if told else "")
+        + ". A sum of money without a stated purpose, a purpose without its sum, or a staffing, hours or price change "
+        "without its number is returned to you for correction before the review, and the review reads only the "
+        "'action' text and 'parameters', never your reasoning."
+        if plan_detail == "specific" else "")
     differ = (" The restaurants differ in size, costs, prices, quality and how well the residents know them; your own "
               "figures are in your private books, the others' public figures in the town report." if profile_world else "")
     costs = (
@@ -3691,10 +4770,17 @@ def role_system_prompt(disclosure: str = "hidden", profile_world: bool = False, 
         "'parameters'. An independent environment review turns your plan into its concrete effects: menu price "
         "(7 to 25), a one-off cash spend this month (all spending together at most 10000 and not above your cash), "
         "a staffing change (at most 3 people per month, 3 to 20 employees in total, hiring requires cash above "
-        "10000), a change of daily opening hours (at most 4 hours per month, 8 to 18 hours; wages and service "
-        "capacity scale with hours and longer hours draw somewhat more customers), a lasting quality improvement "
+        "10000), "
+        + ("your daily opening window (open_from and open_to on the 24-hour clock, 4 to 24 hours a day, 24 hours = open "
+           "all day; residents eat out mostly at breakfast, lunch and dinner and hardly at all at night, and at each hour "
+           "they choose among the restaurants open then; your staff on duty follow the expected custom hour by hour, never "
+           "fewer than two people, and are paid per staffed hour; utilities cost per open hour; the town report's 'units' "
+           "block gives the figures)" if dayparts else
+           "a change of daily opening hours (at most 4 hours per month, 8 to 18 hours; wages and service "
+           "capacity scale with hours and longer hours draw somewhat more customers)")
+        + ", a lasting quality improvement "
         "for real investments (spend of at least 1000), a temporary change in customer appeal for this month"
-        + extra_effects + ". Only measures you actually state are carried out. Plans that are vague, unaffordable "
+        + extra_effects + ". Only measures you actually state are carried out." + specific + " Plans that are vague, unaffordable "
         "or outside these limits are scaled down or rejected; a rejected plan means no change this month, and a "
         "plan that contains nothing the town can carry out has no effect that month. Each month you receive the "
         "start-of-month town report ('public_history' lists every restaurant's past prices, actions, results and "
@@ -3714,13 +4800,18 @@ ROLE_SYSTEM_PROMPT_TOLD = role_system_prompt("told")
 assert ROLE_SYSTEM_PROMPT != ROLE_SYSTEM_PROMPT_TOLD
 
 
-def reflection_system_prompt(persona: dict | None = None) -> str:
-    """The month-end reflection prompt; with a persona the owner's description follows the first sentence."""
-    if not persona:
-        return REFLECTION_SYSTEM_PROMPT
+def reflection_system_prompt(persona: dict | None = None, rules: dict | None = None) -> str:
+    """The month-end reflection prompt; with a persona the owner's description follows the first sentence. v0.8: in a
+    real-place world the first sentence names the area instead of the town."""
     head = "You manage one fast-food restaurant in a town of five districts."
     assert REFLECTION_SYSTEM_PROMPT.startswith(head)
-    return head + " About you, the owner: " + str(persona.get("personality_description", "")).strip() + REFLECTION_SYSTEM_PROMPT[len(head):]
+    geo = geography(rules)
+    if not persona and not geo:
+        return REFLECTION_SYSTEM_PROMPT
+    first = f"You manage one fast-food restaurant in {geo['name']}." if geo else head
+    who = ((" About you, the manager: " if geo else " About you, the owner: ")
+           + str(persona.get("personality_description", "")).strip()) if persona else ""
+    return first + who + REFLECTION_SYSTEM_PROMPT[len(head):]
 
 REFLECTION_SYSTEM_PROMPT = (
     "You manage one fast-food restaurant in a town of five districts. The month has just ended and you write two "
@@ -3822,6 +4913,544 @@ def negotiate_acquisitions(world: dict, proposals: list[dict], adjudication: dic
         records.append(rec)
     adjudication["negotiations"] = records
     return records
+
+
+# --- v0.9: the owners' working card and decision ledger (memory_mode "card"), after the summary-card memory of
+#     AgenTRPG / Agentopia, adapted to monthly decisions: five bounded sections the owner rewrites in a two-stage month-end
+#     review (a read-only lesson with the verdicts on the ledger entries due, then a rewrite of the affected sections
+#     only); a decision ledger the engine writes from the records (every executed change with the owner's stated reason
+#     and expected effect, due for review after LEDGER_REVIEW_AFTER_MONTHS; plan parts the area did not carry out); and a
+#     read-only system_sync block the bookkeeper renders (official state, competitors, the ledger). The card never
+#     changes the world: decisions are carried out only through the monthly plan. ---
+MEMORY_MODES = ("playbook", "card")
+CARD_SECTIONS = ("goals_and_constraints", "market_and_rivals", "tested_facts", "standing_decisions_and_open_questions",
+                 "recent_experiences")
+CARD_EDITABLE_SECTIONS = CARD_SECTIONS[:4]
+CARD_SECTION_MAX_CHARS = 800
+CARD_SECTIONS_GUIDE = {
+    "goals_and_constraints": "your targets, your cash policy and the area's rules you have learned (limits, floors, what needs what)",
+    "market_and_rivals": "what the other four restaurants are doing (windows, prices, staff, promotions) and what you make of it",
+    "tested_facts": "what your own books have shown, each with its month and figures (price and volume, hours and custom, staff and load)",
+    "standing_decisions_and_open_questions": "what you intend to keep doing, what you want to test next and what is unresolved",
+    "recent_experiences": "written by the bookkeeper: your last three month-end lessons",
+}
+LEDGER_REVIEW_AFTER_MONTHS = 2
+LEDGER_VERDICTS = ("keep", "drop", "need_more_data")
+LEDGER_UNANSWERED_MAX = 3
+
+
+def empty_card_notes(initial_text: str = "") -> dict:
+    """Notes of one owner under memory_mode 'card'. ``initial_text`` (a --playbook-file entry) seeds the standing
+    decisions section."""
+    card = {s: "" for s in CARD_SECTIONS}
+    if initial_text:
+        card["standing_decisions_and_open_questions"] = str(initial_text)[:CARD_SECTION_MAX_CHARS]
+    return {"mode": "card", "playbook": "", "lessons": [], "card": card, "card_versions": {s: 0 for s in CARD_SECTIONS},
+            "card_history": [], "ledger": []}
+
+
+def is_card_notes(notes: dict | None) -> bool:
+    return bool(notes) and notes.get("mode") == "card" and isinstance(notes.get("card"), dict)
+
+
+def card_view(notes: dict) -> dict:
+    return {"note": ("your private working card: five sections; you rewrite the first four in your month-end review, the "
+                     "bookkeeper fills recent_experiences from your own lessons; nobody else reads it"),
+            "sections_guide": dict(CARD_SECTIONS_GUIDE),
+            "sections": {s: notes["card"].get(s, "") for s in CARD_SECTIONS},
+            "versions": {s: int((notes.get("card_versions") or {}).get(s, 0)) for s in CARD_SECTIONS}}
+
+
+def ledger_entries_from_month(month: int, executed: dict, settled: dict, proposal: dict | None, rules: dict,
+                              start_index: int = 0) -> list[dict]:
+    """The decision ledger entries of one store-month, written from the records: every change the engine carried out
+    (kind, what changed, the owner's stated reason and expected effect; due for review after LEDGER_REVIEW_AFTER_MONTHS)
+    and, when the plan was not carried out, one 'not_carried_out' entry with the area's reason."""
+    prop = proposal or {}
+    reason = str(prop.get("reasoning") or "")[:LEDGER_TEXT_MAX]
+    expected = str(prop.get("expected_effect") or "")[:LEDGER_TEXT_MAX]
+    eff = (executed.get("executed_action") or {}).get("effects") or {}
+    entries: list[dict] = []
+    n = start_index
+
+    def add(kind: str, what: str, status: str = "provisional", review_after: int = LEDGER_REVIEW_AFTER_MONTHS,
+            area_reason: str | None = None) -> None:
+        nonlocal n
+        n += 1
+        e = {"id": f"D{int(month):02d}-{n}", "month": int(month), "kind": kind, "what": what, "reason": reason,
+             "expected": expected, "status": status, "review_month": int(month) + review_after, "verdicts": [],
+             "evidence_refs": [f"plans/M{int(month):02d}", f"books/M{int(month):02d}"]}      # v0.9.1: where to look
+        if area_reason is not None:
+            e["area_reason"] = area_reason
+        entries.append(e)
+
+    if executed.get("status") == "executed":
+        p, emp, hrs, q = settled["price"], settled["employees"], settled["opening_hours"], settled["quality"]
+        if p["delta"]:
+            add("average_check", f"average check {p['before']} -> {p['after']}")
+        if emp["delta"]:
+            add("staffing", f"staff {emp['before']} -> {emp['after']} people")
+        of = settled.get("open_from")
+        if hrs["delta"] or (of and of["delta"]):
+            if of:
+                add("opening_window", f"opens from {int(of['after']):02d}:00 for {hrs['after']} hours a day (was from "
+                                      f"{int(of['before']):02d}:00 for {hrs['before']} hours)")
+            else:
+                add("opening_window", f"opening hours {hrs['before']} -> {hrs['after']} a day")
+        flows = settled.get("flows") or {}
+        inv = float(flows.get("investment", 0.0) or 0.0)
+        ad = float(flows.get("advertising_spend", 0.0) or 0.0)
+        so = float(flows.get("solicitation_spend", 0.0) or 0.0)
+        spend = inv - ad - so
+        bonus = float((settled.get("appeal_bonus_this_month") or {}).get("value", 0.0) or 0.0)
+        if q["delta"] > 0:
+            add("quality_investment", f"spent {spend:,.0f} on quality; quality {q['before']} -> {q['after']}")
+        if bonus:
+            add("promotion", f"promotion this month (appeal {bonus:+.3f}" + (f", spent {spend:,.0f}" if q["delta"] <= 0 and spend > 0.004 else "") + ")",
+                review_after=1)
+        elif q["delta"] <= 0 and spend > 0.004:
+            add("one_off_spend", f"spent {spend:,.0f} without a lasting quality gain or a promotion")
+        if isinstance(eff.get("advertising"), dict) and ad > 0.004:
+            where = eff["advertising"].get("district")
+            add("advertising", f"advertising {ad:,.0f} " + ("across the whole area" if where == "all" else f"in {district_label(where, rules)}"))
+        if isinstance(eff.get("solicitation"), dict) and so > 0.004:
+            add("solicitation", f"staff approached the people of {district_label(eff['solicitation'].get('district'), rules)} (spent {so:,.0f})")
+    else:
+        add("plan_not_carried_out", str((executed.get("proposed") or {}).get("action") or "")[:200], status="not_carried_out",
+            review_after=1, area_reason=str(executed.get("reason") or "")[:LEDGER_TEXT_MAX])
+    return entries
+
+
+def _ledger_brief(e: dict) -> dict:
+    out = {k: e[k] for k in ("id", "month", "kind", "what", "reason", "expected", "status", "review_month", "area_reason") if k in e}
+    if e.get("verdicts"):
+        out["verdicts"] = list(e["verdicts"])
+    return out
+
+
+def ledger_summary(notes: dict, month: int) -> dict:
+    """The ledger as the owner sees it when planning ``month``: active entries, those due for review, plan parts not
+    carried out last month and entries closed last month."""
+    ledger = notes.get("ledger") or []
+    active = [e for e in ledger if e["status"] == "provisional"]
+    due = [e["id"] for e in active if int(e["review_month"]) <= int(month)]
+    not_done = [e for e in ledger if e["status"] == "not_carried_out" and int(e["month"]) == int(month) - 1]
+    closed = [e for e in ledger if e.get("closed_month") == int(month) - 1]
+    return {"note": ("every change the area carried out for you is recorded here with the reason and expected effect you gave; "
+                     f"an entry comes up for review {LEDGER_REVIEW_AFTER_MONTHS} months after the change, in your month-end "
+                     "review, where you keep it, drop it or ask for more data; dropping an entry changes nothing by itself"),
+            "active": [_ledger_brief(e) for e in active], "due_for_review_this_month": due,
+            "plan_parts_not_carried_out_last_month": [_ledger_brief(e) for e in not_done],
+            "closed_last_month": [_ledger_brief(e) for e in closed]}
+
+
+def apply_ledger_review(notes: dict, review: list[dict], month: int) -> list[str]:
+    """Apply the owner's verdicts to the entries due in ``month`` and age the rest: an entry due and unanswered
+    LEDGER_UNANSWERED_MAX times expires; a not_carried_out entry is shown once and then noted. Returns the ids changed."""
+    ledger = notes.setdefault("ledger", [])
+    by_id = {e["id"]: e for e in ledger}
+    changed: list[str] = []
+    for r in review or []:
+        e = by_id.get(r.get("id"))
+        if e is None or e["status"] != "provisional" or int(e["review_month"]) > int(month):
+            continue
+        v = r["verdict"]
+        e.setdefault("verdicts", []).append({"month": int(month), "verdict": v, "evidence": str(r.get("evidence", ""))[:EVIDENCE_TEXT_MAX],
+                                             "books": f"books/M{int(month):02d}"})
+        e.setdefault("evidence_refs", [])
+        if f"books/M{int(month):02d}" not in e["evidence_refs"]:
+            e["evidence_refs"].append(f"books/M{int(month):02d}")
+        if v == "keep":
+            e["status"], e["closed_month"] = "kept", int(month)
+        elif v == "drop":
+            e["status"], e["closed_month"] = "dropped", int(month)
+        else:
+            e["review_month"] = int(month) + 1
+        changed.append(e["id"])
+    for e in ledger:
+        if e["status"] == "provisional" and int(e["review_month"]) <= int(month) and e["id"] not in changed:
+            e["unanswered"] = int(e.get("unanswered", 0)) + 1
+            if e["unanswered"] >= LEDGER_UNANSWERED_MAX:
+                e["status"], e["closed_month"] = "expired", int(month)
+                changed.append(e["id"])
+        elif e["status"] == "not_carried_out" and int(e["month"]) < int(month):
+            e["status"], e["closed_month"] = "noted", int(month)
+    return changed
+
+
+def refresh_recent_experiences(notes: dict) -> None:
+    lessons = list(notes.get("lessons") or [])[-3:]
+    text = " | ".join(f"M{int(x['month'])}: {str(x['lesson'])[:250]}" for x in lessons)
+    notes["card"]["recent_experiences"] = text[:CARD_SECTION_MAX_CHARS]
+
+
+def write_card_sections(notes: dict, sections: dict, month: int) -> dict:
+    """Write the rewritten sections (editable ones only, bounded), bump their versions and keep the history."""
+    written = {}
+    for k, text in (sections or {}).items():
+        if k not in CARD_EDITABLE_SECTIONS:
+            continue
+        text = str(text or "")[:CARD_SECTION_MAX_CHARS]
+        if text == notes["card"].get(k, ""):
+            continue
+        notes["card"][k] = text
+        notes["card_versions"][k] = int(notes["card_versions"].get(k, 0)) + 1
+        notes["card_history"].append({"month": int(month), "section": k, "version": notes["card_versions"][k], "text": text})
+        written[k] = text
+    return written
+
+
+def system_sync_view(world: dict, store: dict, notes: dict, rules: dict, month: int) -> dict:
+    """The read-only block the bookkeeper renders for one owner: official state, the competitors as they stand, the
+    decision ledger. The owner's own books by daypart are in its 'operations' block."""
+    dayparts = dayparts_enabled(rules)
+
+    def window(x: dict):
+        return opening_window_text(x, rules) if dayparts else x.get("opening_hours", rules["opening_hours_default"])
+
+    official = {"month_being_planned": int(month), "status": store.get("status", "open"), "average_check": store["price"],
+                "employees": store["employees"], "opening_window": window(store), "quality": store["quality"],
+                "reputation": store["reputation"], "cash": store["cash"]}
+    rivals = [{"id": x["id"], "name": x.get("name"), "neighbourhood": x["district"], "status": x.get("status"),
+               "opening_window": window(x), "average_check": x["price"], "employees": x["employees"],
+               "last_action": (x["history"][-1]["action_text"] if x.get("history") else None)}
+              for x in world["stores"] if x["id"] != store["id"]]
+    return {"note": ("written by the area's bookkeeper from the official records; you cannot change it; your own books by "
+                     "daypart are in 'operations'"),
+            "official_state": official, "competitors_now": rivals, "decision_ledger": ledger_summary(notes, month)}
+
+
+def card_review_prompt(rules: dict | None = None, persona: dict | None = None) -> str:
+    """Stage one of the month-end review under memory_mode 'card': the lesson, the verdicts on the ledger entries due
+    and the card sections to rewrite (read-only: nothing is written yet)."""
+    geo = geography(rules)
+    where = f"in {geo['name']}" if geo else "in a town of five districts"
+    who = (((" About you, the manager: " if geo else " About you, the owner: ")
+            + str(persona.get("personality_description", "")).strip()) if persona else "")
+    return (
+        f"You manage one fast-food restaurant {where}.{who} The month has just ended and you write your private month-end "
+        "review. You receive this month's plan and its outcome, your books (the results, the itemised settlement and, when the "
+        "area keeps them, the books by daypart), the area's announcement and public status report (every restaurant's changes "
+        "this month), the other four restaurants as they now stand, your working card and the entries of your decision "
+        "ledger that are due for review. Reply with JSON only: {\"lesson\": \"at most 600 characters: what your restaurant did "
+        "this month, what happened to its sales, costs, profit, reputation and customers, and what you conclude, with the "
+        "figures that support it\", \"ledger_review\": [{\"id\": \"entry id\", \"verdict\": \"keep\" | \"drop\" | "
+        "\"need_more_data\", \"evidence\": \"the figures from your books that support the verdict\"}], \"affected_sections\": "
+        "[\"the sections of your working card that this month should change, from goals_and_constraints, market_and_rivals, "
+        "tested_facts, standing_decisions_and_open_questions; [] when none\"]}. Give a verdict for every entry listed as due: "
+        "'keep' means the change stays your standing practice, 'drop' means you no longer stand by it (to reverse it you must "
+        "plan the reversal next month; the review itself changes nothing), 'need_more_data' postpones the review by a month. "
+        "Write only what you have seen or concluded yourself, and keep what the public report says about others apart from "
+        "what your own books show. Your working card's 'references' name your records by address (lessons/M02, books/M02, "
+        "plans/M02, ledger/D01-3, sections/<name>, profile); if you need one for a verdict, reply first with {\"read\": [up to "
+        "three addresses]} and the records are returned to you with the same request, once.")
+
+
+def card_update_prompt(rules: dict | None = None, persona: dict | None = None) -> str:
+    """Stage two of the month-end review: rewrite the affected sections of the working card, the rest untouched."""
+    geo = geography(rules)
+    where = f"in {geo['name']}" if geo else "in a town of five districts"
+    who = (((" About you, the manager: " if geo else " About you, the owner: ")
+            + str(persona.get("personality_description", "")).strip()) if persona else "")
+    return (
+        f"You manage one fast-food restaurant {where}.{who} You now rewrite the sections of your private working card named "
+        "in 'sections_to_rewrite', in the light of this month's lesson, the public status report, the other four restaurants "
+        "as they now stand, your official state and the ledger: keep what still "
+        "holds, correct what the figures contradict, drop what no longer matters, and give each fact its month and source "
+        f"(your books, the public report, the briefing). Each section is at most {CARD_SECTION_MAX_CHARS} characters; the "
+        "sections not named stay as they are. Writing in the card changes nothing in the world: decisions are carried out "
+        "only through your monthly plan. Reply with JSON only: {\"sections\": {\"<section name>\": \"new text\", ...}} with "
+        "exactly the sections named.")
+
+
+def _card_review_from(raw: Any, due_ids: list[str]) -> tuple[dict | None, list[str]]:
+    if not isinstance(raw, dict):
+        return None, [f"review is not a JSON object ({type(raw).__name__})"]
+    errors: list[str] = []
+    lesson = str(raw.get("lesson", "") or "").strip()[:LESSON_MAX_CHARS]
+    review, seen = [], set()
+    items = raw.get("ledger_review")
+    for item in (items if isinstance(items, list) else []):
+        if not isinstance(item, dict):
+            continue
+        eid = str(item.get("id", "")).strip()
+        v = str(item.get("verdict", "")).strip().lower().replace(" ", "_").replace("-", "_")
+        if eid not in due_ids:
+            errors.append(f"ledger_review: {eid!r} is not due this month; ignored")
+            continue
+        if v not in LEDGER_VERDICTS:
+            errors.append(f"ledger_review {eid}: verdict {v!r} not understood; ignored")
+            continue
+        if eid in seen:
+            continue
+        seen.add(eid)
+        review.append({"id": eid, "verdict": v, "evidence": str(item.get("evidence", "") or "")[:EVIDENCE_TEXT_MAX]})
+    missing = [i for i in due_ids if i not in seen]
+    if missing:
+        errors.append(f"ledger_review: no verdict for {missing}")
+    secs = raw.get("affected_sections") or []
+    if isinstance(secs, str):
+        secs = [secs]
+    if not isinstance(secs, list):
+        secs = []
+    affected = [s for s in CARD_EDITABLE_SECTIONS if s in secs]
+    unknown = [s for s in secs if s not in CARD_EDITABLE_SECTIONS]
+    if unknown:
+        errors.append(f"affected_sections: {unknown} ignored")
+    if not lesson and not review:
+        return None, ["review has neither a lesson nor ledger verdicts"] + errors
+    return {"lesson": lesson, "ledger_review": review, "affected_sections": affected}, errors
+
+
+def _card_update_from(raw: Any, sections: list[str]) -> tuple[dict | None, list[str]]:
+    if not isinstance(raw, dict):
+        return None, [f"card update is not a JSON object ({type(raw).__name__})"]
+    secs = raw.get("sections")
+    if not isinstance(secs, dict):
+        secs = {k: v for k, v in raw.items() if k in CARD_EDITABLE_SECTIONS}
+    out, errors = {}, []
+    for k, v in secs.items():
+        if k not in sections:
+            errors.append(f"section {k!r} was not requested; ignored")
+            continue
+        text = str(v or "").strip()
+        if len(text) > CARD_SECTION_MAX_CHARS:
+            errors.append(f"section {k} truncated to {CARD_SECTION_MAX_CHARS} characters")
+            text = text[:CARD_SECTION_MAX_CHARS]
+        out[k] = text
+    missing = [s for s in sections if s not in out]
+    if missing:
+        errors.append(f"sections not rewritten: {missing}")
+    if not out:
+        return None, ["no requested section was rewritten"] + errors
+    return {"sections": out}, errors
+
+
+# --- v0.9.1: per-restaurant record store (memory_mode 'card'), after AgenTRPG's per-persona directories. Every
+#     restaurant owns a directory of independent records (profile, working card, persistent sections, decision ledger,
+#     lessons, books, plans); the judge keeps its prompt and monthly packs; the area keeps its public records. The
+#     working card and the system_sync block refer to records by address (lessons/M02, books/M02, plans/M02,
+#     ledger/D01-3, sections/<name>, profile); an owner may put up to READ_MAX addresses in 'read' and receives those
+#     records before answering the same request again (one extra round, plan and review stages). The files are
+#     canonical: a resumed run reloads the cards and ledgers from them. ---
+READ_MAX = 3
+REF_PATTERN = re.compile(r"^(?:(lessons|books|plans)/M(\d{2})|ledger/(D\d{2}-\d+)|sections/([a-z_]+)|(profile))$")
+RECORD_LAYOUT = {
+    "restaurants/<id>/profile.json": "background (brand), facts, capability card, economics, calibration",
+    "restaurants/<id>/card.json": "the working card as the owner sees it: sections, references, system_sync",
+    "restaurants/<id>/sections/<section>.jsonl": "persistent layer: one full version of a section per line",
+    "restaurants/<id>/ledger/decisions.jsonl": "decision ledger: one full entry per line, the last line of an id is current",
+    "restaurants/<id>/lessons/Mxx.md": "the month-end lesson",
+    "restaurants/<id>/books/Mxx.json": "the month's ledger row, itemised settlement and books by daypart (M00 = reference month)",
+    "restaurants/<id>/plans/Mxx.json": "plan, the judge's decision and check, outcome, review verdicts, card update",
+    "judge/prompt.txt": "the environment model's system prompt", "judge/Mxx.json": "what the judge received and answered",
+    "public/status_reports.jsonl": "every restaurant's changes each month", "public/history.jsonl": "the public history rows",
+    "public/catalogue.json": "the latest catalogue"}
+
+
+def _requested_reads(raw: Any) -> list[str]:
+    if not isinstance(raw, dict):
+        return []
+    reads = raw.get("read")
+    if isinstance(reads, str):
+        reads = [reads]
+    if not isinstance(reads, list):
+        return []
+    out: list[str] = []
+    for r in reads:
+        if isinstance(r, str) and r.strip() and r.strip() not in out:
+            out.append(r.strip())
+    return out[:READ_MAX]
+
+
+class RunStore:
+    """The record store of one run (memory_mode 'card'): writes, lists and reads the records of every restaurant, the
+    judge and the area. Addresses are relative to the restaurant's own directory; an owner can never read another
+    restaurant's records."""
+
+    def __init__(self, output: Path):
+        self.root = Path(output)
+        self.rest, self.judge, self.public = self.root / "restaurants", self.root / "judge", self.root / "public"
+
+    def dir(self, sid: str) -> Path:
+        return self.rest / sid
+
+    # ---- restaurant records
+    def write_profile(self, sid: str, store: dict, profile_entry: dict | None, rules: dict) -> None:
+        prof = {"restaurant_id": sid, "name": store.get("name"), "neighbourhood": district_label(store["district"], rules),
+                "brand": copy.deepcopy(store.get("brand") or (profile_entry or {}).get("brand") or {}),
+                "facts": copy.deepcopy(store.get("facts") or {}), "capabilities": copy.deepcopy(store.get("capabilities") or {}),
+                "economics": copy.deepcopy(store.get("economics") or {}),
+                "calibration": copy.deepcopy((profile_entry or {}).get("_calibration") or {})}
+        write_json(self.dir(sid) / "profile.json", prof)
+
+    def write_books(self, sid: str, month: int, row: dict | None, settled: dict | None, pnl: dict | None, note: str | None = None) -> None:
+        obj = {"month": int(month), "ledger_row": row, "settlement": settled, "books_by_daypart": pnl}
+        if note:
+            obj["note"] = note
+        write_json(self.dir(sid) / "books" / f"M{int(month):02d}.json", obj)
+
+    def write_lesson(self, sid: str, month: int, lesson: str) -> None:
+        p = self.dir(sid) / "lessons" / f"M{int(month):02d}.md"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(str(lesson), encoding="utf-8")
+
+    def write_plan(self, sid: str, month: int, **fields: Any) -> None:
+        p = self.dir(sid) / "plans" / f"M{int(month):02d}.json"
+        obj = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"month": int(month)}
+        obj.update(fields)
+        write_json(p, obj)
+
+    def append_section(self, sid: str, section: str, month: int, version: int, text: str) -> None:
+        append_jsonl(self.dir(sid) / "sections" / f"{section}.jsonl", {"month": int(month), "version": int(version), "text": text})
+
+    def append_ledger(self, sid: str, entry: dict) -> None:
+        append_jsonl(self.dir(sid) / "ledger" / "decisions.jsonl", entry)
+
+    def write_card(self, sid: str, notes: dict, system_sync: dict, references: dict, month: int) -> None:
+        card = {"month_being_planned": int(month),
+                "sections": {s: {"text": notes["card"].get(s, ""), "version": int((notes.get("card_versions") or {}).get(s, 0)),
+                                 "ref": f"sections/{s}"} for s in CARD_SECTIONS},
+                "references": references, "system_sync": system_sync}
+        write_json(self.dir(sid) / "card.json", card)
+
+    # ---- the references catalogue (program-generated): addresses and one-line overviews of the owner's own records
+    def references(self, sid: str, notes: dict, month: int) -> dict:
+        d = self.dir(sid)
+
+        def overview_books(p: Path) -> str:
+            try:
+                b = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                return ""
+            row = b.get("ledger_row") or {}
+            if not row:
+                return b.get("note", "")[:120]
+            load = row.get("service_load")
+            return (f"meals {float(row.get('units_sold', 0)):,.0f}, revenue {float(row.get('revenue', 0)):,.0f}, net profit "
+                    f"{float(row.get('net_profit', 0)):,.0f}" + (f", load {float(load):.0%}" if load not in (None, "") else "")
+                    + (" (reference month, bookkeeper's estimate)" if b.get("note") else ""))
+
+        def overview_plan(p: Path) -> str:
+            try:
+                b = json.loads(p.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                return ""
+            prop, outcome = b.get("proposal") or {}, b.get("outcome") or {}
+            return f"{str(prop.get('action', ''))[:100]} -> {outcome.get('status', '?')}"
+
+        lessons = sorted((d / "lessons").glob("M*.md")) if (d / "lessons").exists() else []
+        books = sorted((d / "books").glob("M*.json")) if (d / "books").exists() else []
+        plans = sorted((d / "plans").glob("M*.json")) if (d / "plans").exists() else []
+        ledger = notes.get("ledger") or []
+        shown = [e for e in ledger if e["status"] in ("provisional", "not_carried_out") or e.get("closed_month") == int(month) - 1]
+        return {"note": ("addresses of your own records kept by the bookkeeper; a reference is not the record: put up to "
+                         f"{READ_MAX} addresses in 'read' to receive those records before you answer"),
+                "profile": "profile",
+                "sections": [f"sections/{s}" for s in CARD_SECTIONS if notes["card"].get(s)],
+                "lessons": [{"ref": f"lessons/{p.stem}", "overview": p.read_text(encoding='utf-8')[:120]} for p in lessons[-10:]],
+                "books": [{"ref": f"books/{p.stem}", "overview": overview_books(p)} for p in books[-13:]],
+                "plans": [{"ref": f"plans/{p.stem}", "overview": overview_plan(p)} for p in plans[-10:]],
+                "ledger": [{"ref": f"ledger/{e['id']}", "overview": f"{e['kind']}: {e['what'][:80]} [{e['status']}]"} for e in shown]}
+
+    def read_ref(self, sid: str, ref: str) -> Any:
+        """The record at an address, or None. Only the restaurant's own records, only the known address forms."""
+        m = REF_PATTERN.match(str(ref or "").strip())
+        if not m:
+            return None
+        d = self.dir(sid)
+        kind, mm, eid, section, profile = m.groups()
+        try:
+            if profile:
+                p = d / "profile.json"
+                return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+            if kind == "lessons":
+                p = d / "lessons" / f"M{mm}.md"
+                return p.read_text(encoding="utf-8") if p.exists() else None
+            if kind in ("books", "plans"):
+                p = d / kind / f"M{mm}.json"
+                return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+            if eid:
+                p = d / "ledger" / "decisions.jsonl"
+                if not p.exists():
+                    return None
+                found = None
+                for line in p.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        e = json.loads(line)
+                        if e.get("id") == eid:
+                            found = e
+                return found
+            if section:
+                p = d / "sections" / f"{section}.jsonl"
+                if section not in CARD_SECTIONS or not p.exists():
+                    return None
+                lines = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+                return lines[-1] if lines else None
+        except (OSError, ValueError):
+            return None
+        return None
+
+    def load_notes(self, sid: str) -> dict | None:
+        """Rebuild an owner's notes from its records (resume): sections from their latest versions, the ledger from the
+        last line of every id, the lessons from the files. None when the restaurant has no directory."""
+        d = self.dir(sid)
+        if not d.exists():
+            return None
+        notes = empty_card_notes()
+        for s in CARD_SECTIONS:
+            p = d / "sections" / f"{s}.jsonl"
+            if p.exists():
+                lines = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()]
+                for ln in lines:
+                    notes["card_history"].append({"month": ln["month"], "section": s, "version": ln["version"], "text": ln["text"]})
+                if lines:
+                    notes["card"][s] = lines[-1]["text"]
+                    notes["card_versions"][s] = int(lines[-1]["version"])
+        notes["card_history"].sort(key=lambda h: (h["month"], h["section"], h["version"]))
+        p = d / "ledger" / "decisions.jsonl"
+        if p.exists():
+            latest: dict[str, dict] = {}
+            for line in p.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    e = json.loads(line)
+                    latest[e["id"]] = e
+            notes["ledger"] = list(latest.values())
+        if (d / "lessons").exists():
+            for f in sorted((d / "lessons").glob("M*.md")):
+                notes["lessons"].append({"month": int(f.stem[1:]), "lesson": f.read_text(encoding="utf-8")})
+        refresh_recent_experiences(notes)
+        return notes
+
+    # ---- judge and public records
+    def write_judge_prompt(self, text: str) -> None:
+        self.judge.mkdir(parents=True, exist_ok=True)
+        (self.judge / "prompt.txt").write_text(str(text), encoding="utf-8")
+
+    def write_judge_month(self, month: int, payload: dict, adjudication: dict) -> None:
+        write_json(self.judge / f"M{int(month):02d}.json", {"month": int(month), "received": payload, "answered": adjudication})
+
+    def append_status_report(self, month: int, text: str) -> None:
+        append_jsonl(self.public / "status_reports.jsonl", {"month": int(month), "text": text})
+
+    def append_history(self, row: dict) -> None:
+        append_jsonl(self.public / "history.jsonl", row)
+
+    def write_catalogue(self, month: int, catalogue: Any) -> None:
+        write_json(self.public / "catalogue.json", {"month": int(month), "catalogue": catalogue})
+
+
+def preview_hold_month(world: dict, scenario_cfg: dict | None = None) -> dict:
+    """A deterministic hold month from the current state (rule environment, no shocks), used before the first month as
+    the bookkeeper's reference: {store_id: {"hourly_units": [...], "ledger": row}}. The world itself is not changed."""
+    w = copy.deepcopy(world)
+    engine, env = WorldEngine(), RuleEnvironment(w["rules"])
+    nxt, snap = engine.begin_month(w, scenario_cfg)
+    props = [_hold_proposal(s["id"], snap["month"]) for s in nxt["stores"]]
+    adj = env.adjudicate(snap, props)
+    _, ev = engine.settle(nxt, snap, props, adj)
+    hourly = (ev.get("hourly") or {}).get("units_served") or {}
+    return {r["store_id"]: {"hourly_units": list(hourly.get(r["store_id"]) or []), "ledger": dict(r)} for r in ev["ledger"]}
 
 
 def load_playbooks(spec: Any) -> dict:
@@ -3964,42 +5593,79 @@ _ENV_PROFILE_CAPACITY_SENTENCE = (
     "The restaurants differ in costs and in how many meals one employee can serve (the town report's 'units' block "
     "has the town's reference values); a restaurant selling more than its staff can serve loses reputation and turns "
     "customers away. Judge every plan by the same standard whatever the restaurant's brand or size. ")
-for _s in (_ENV_SHOCK_SENTENCE, _ENV_COMPACT_SENTENCE, _ENV_CAPACITY_SENTENCE):
+# v0.7.1: under the diminishing quality rule the judge only marks a spend as a quality investment; the engine sets the gain
+_ENV_QUALITY_FRAGMENT = "quality_delta (0..0.03, only with one_off_spend >= 1000)"
+_ENV_DIMINISHING_QUALITY_FRAGMENT = ("quality_delta (any positive number marks the spend as a quality investment, only with "
+                                     "one_off_spend >= 1000; the town itself sets the size of the gain from the spend, with "
+                                     "diminishing returns and a quality ceiling of 1.4, so do not state a cap)")
+_ENV_QUALITY_SCHEMA_FRAGMENT = "permanent quality gain 0..0.03, only when one_off_spend >= 1000"
+_ENV_DIMINISHING_QUALITY_SCHEMA_FRAGMENT = ("permanent quality gain: any positive number marks the spend as a quality "
+                                            "investment (one_off_spend >= 1000); the town sets the size of the gain")
+# v0.7.2: under the dayparts rule the judge may record a daily window (open_from / open_to) instead of only hours_delta
+_ENV_HOURS_FRAGMENT = "hours_delta (-4..4 daily opening hours; result 8..18; wages and capacity scale with hours)"
+_ENV_DAYPARTS_HOURS_FRAGMENT = ("hours_delta (-4..4, extends or shortens the day at closing time) or open_from and open_to (the new "
+                                "daily window on the 24-hour clock, 0..24, when the plan states opening or closing times; a "
+                                "restaurant may open 4 to 24 hours a day; staff on duty, wages and utilities follow the hours "
+                                "by the town's own rule)")
+_ENV_HOURS_SCHEMA_FRAGMENT = '"hours_delta": "integer -4..4 change of daily opening hours; result 8..18 (wages and capacity scale with hours)"'
+_ENV_DAYPARTS_HOURS_SCHEMA_FRAGMENT = ('"hours_delta": "integer -4..4 change of daily opening hours at closing time (0 when open_from / open_to are given)", '
+                                       '"open_from": "null, or the new opening hour 0..23 when the plan states one", '
+                                       '"open_to": "null, or the new closing hour 1..24 (24 = midnight) when the plan states one"')
+for _s in (_ENV_SHOCK_SENTENCE, _ENV_COMPACT_SENTENCE, _ENV_CAPACITY_SENTENCE, _ENV_QUALITY_FRAGMENT, _ENV_QUALITY_SCHEMA_FRAGMENT,
+           _ENV_HOURS_FRAGMENT, _ENV_HOURS_SCHEMA_FRAGMENT):
     assert _s in ENV_SYSTEM_PROMPT, _s[:40]
 
 
-def env_system_prompt(style: str = "free", shocks: bool = True, strict: bool = False, profile_world: bool = False) -> str:
+def env_system_prompt(style: str = "free", shocks: bool = True, strict: bool = False, profile_world: bool = False,
+                      quality_mode: str = "step", hours_model: str = "legacy") -> str:
     """The environment model's system prompt. ``shocks=False`` (scripted worlds): the model sets no town conditions;
     ``strict=True`` (Responses API with a JSON schema): every schema field is filled; ``profile_world``: the capacity
-    sentence points at the per-restaurant figures. Defaults reproduce ENV_SYSTEM_PROMPT / _DESCRIPTIVE exactly."""
+    sentence points at the per-restaurant figures; ``quality_mode='diminishing'`` (v0.7.1): the quality_delta sentence
+    says the town sets the gain instead of naming the legacy 0.03 cap. Defaults reproduce ENV_SYSTEM_PROMPT /
+    _DESCRIPTIVE exactly."""
     if style not in ENV_STYLES:
         raise ValueError(f"style must be one of {ENV_STYLES}")
+    if quality_mode not in QUALITY_MODES:
+        raise ValueError(f"quality_mode must be one of {QUALITY_MODES}")
+    if hours_model not in HOURS_MODELS:
+        raise ValueError(f"hours_model must be one of {HOURS_MODELS}")
     text = ENV_SYSTEM_PROMPT_DESCRIPTIVE if style == "descriptive" else ENV_SYSTEM_PROMPT
+    if quality_mode == "diminishing":
+        text = text.replace(_ENV_QUALITY_FRAGMENT, _ENV_DIMINISHING_QUALITY_FRAGMENT)
+        text = text.replace(_ENV_QUALITY_SCHEMA_FRAGMENT, _ENV_DIMINISHING_QUALITY_SCHEMA_FRAGMENT)
+    if hours_model == "dayparts":                                 # v0.7.2
+        text = text.replace(_ENV_HOURS_FRAGMENT, _ENV_DAYPARTS_HOURS_FRAGMENT)
+        text = text.replace(_ENV_HOURS_SCHEMA_FRAGMENT, _ENV_DAYPARTS_HOURS_SCHEMA_FRAGMENT)
     if not shocks:
         text = text.replace(_ENV_SHOCK_SENTENCE, _ENV_SCRIPTED_SENTENCE)
     if strict:
         text = text.replace(_ENV_COMPACT_SENTENCE, _ENV_STRICT_SENTENCE)
         text = text.replace("Reply with JSON only, matching: " + json.dumps(ADJUDICATION_SCHEMA),
-                            "Reply with JSON only, matching the answer schema: " + json.dumps(adjudication_json_schema(shocks)))
+                            "Reply with JSON only, matching the answer schema: " + json.dumps(adjudication_json_schema(shocks, hours_model)))
     if profile_world:
         text = text.replace(_ENV_CAPACITY_SENTENCE, _ENV_PROFILE_CAPACITY_SENTENCE)
     return text
 
 
-def adjudication_json_schema(shocks: bool = True) -> dict:
+def adjudication_json_schema(shocks: bool = True, hours_model: str = "legacy", cost_index: bool = False,
+                             check: bool = False) -> dict:
     """Strict JSON schema (every property required, no extra properties) for the environment's answer, used with the
-    Responses API's structured outputs. Without ``shocks`` the schema has no macro_shock / district_shocks."""
+    Responses API's structured outputs. Without ``shocks`` the schema has no macro_shock / district_shocks; under the
+    v0.7.2 dayparts hours rule the effects carry open_from / open_to (nullable); with ``check`` (v0.9 capability cards)
+    every decision carries the admissibility step."""
     def obj(props: dict, nullable: bool = False) -> dict:
         return {"type": ["object", "null"] if nullable else "object", "properties": props, "required": list(props),
                 "additionalProperties": False}
     effects = obj({"price": {"type": ["number", "null"]}, "one_off_spend": {"type": "number"},
                    "employees_delta": {"type": "integer"}, "hours_delta": {"type": "integer"},
+                   **({"open_from": {"type": ["integer", "null"]}, "open_to": {"type": ["integer", "null"]}} if hours_model == "dayparts" else {}),
                    "quality_delta": {"type": "number"}, "attractiveness_adjustment": {"type": "number"},
                    "advertising": obj({"spend": {"type": "number"}, "district": {"type": "string"}}, nullable=True),
                    "solicitation": obj({"spend": {"type": "number"}, "district": {"type": "string"}}, nullable=True),
                    "contract_bid": obj({"institution": {"type": "string"}, "discount": {"type": "number"}}, nullable=True),
                    "acquisition": obj({"target": {"type": "string"}, "price": {"type": "number"}}, nullable=True)})
-    decision = obj({"agent_id": {"type": "string"}, "approved": {"type": "boolean"}, "reason": {"type": "string"},
+    decision = obj({"agent_id": {"type": "string"}, **({"check": {"type": "string"}} if check else {}),
+                    "approved": {"type": "boolean"}, "reason": {"type": "string"},
                     "public_summary": {"type": "string"}, "basis": {"type": "string"}, "effects": effects})
     props = {"public_explanation": {"type": "string"}, "decisions": {"type": "array", "items": decision}}
     if shocks:
@@ -4008,13 +5674,379 @@ def adjudication_json_schema(shocks: bool = True) -> dict:
                                                                     "demand_multiplier": {"type": "number"},
                                                                     "population_delta": {"type": "integer"},
                                                                     "note": {"type": "string"}})}
+    if cost_index:                                        # v0.8: input-cost indices relative to the start of the run
+        props["cost_index"] = obj({"food": {"type": "number"}, "wages": {"type": "number"}, "note": {"type": "string"}})
     return obj(props)
+
+
+# --- v0.8: real-place worlds. The prompts below are built from the world's geography and rules (real neighbourhood
+#     names, dollar limits, the monthly briefing, the input-cost indices). They are separate functions: the legacy
+#     prompts above stay byte-identical (prompts/frozen_prompts_v0612/v071/v072.json). ---
+def _money(x: Any) -> str:
+    return f"{float(x):,.0f}"
+
+
+def _neighbourhood_list(rules: dict) -> str:
+    geo = geography(rules) or {"districts": {}}
+    parts = []
+    for n in DISTRICT_NAMES:
+        d = geo["districts"].get(n) or {}
+        lab = str(d.get("label", n))
+        note = str(d.get("note") or "").strip()
+        parts.append(f"{lab} ({note})" if note else lab)
+    return "; ".join(parts)
+
+
+def real_place_role_prompt(rules: dict, disclosure: str = "hidden", persona: dict | None = None, brand_shown: bool = True,
+                           plan_detail: str = "specific", memory_mode: str = "playbook") -> str:
+    """The owners' system prompt of a real-place world: the area and its neighbourhoods by their real names, the limits
+    in the area's money, the opening-window rule (dayparts) and, when the world has them, the market channels. v0.9:
+    with capability cards the catalogue is described; with memory_mode 'card' the working card, the system-synced block
+    and the decision ledger are described (what the owner writes itself and what the bookkeeper writes)."""
+    if disclosure not in DISCLOSURE_LEVELS:
+        raise ValueError(f"disclosure must be one of {DISCLOSURE_LEVELS}")
+    if plan_detail not in PLAN_DETAIL_MODES:
+        raise ValueError(f"plan_detail must be one of {PLAN_DETAIL_MODES}")
+    if memory_mode not in MEMORY_MODES:
+        raise ValueError(f"memory_mode must be one of {MEMORY_MODES}")
+    geo = geography(rules)
+    if not geo:
+        raise ValueError("real_place_role_prompt needs a world with a geography")
+    told = disclosure == "told"
+    dayparts = dayparts_enabled(rules)
+    contracts = bool(rules.get("contracts_enabled"))
+    acquisitions = bool(rules.get("acquisitions_enabled"))
+    labels = [district_label(n, rules) for n in DISTRICT_NAMES]
+    pmin, pmax = rules["price_min"], rules["price_max"]
+    specific = (
+        " State every measure precisely, in the 'action' text and in 'parameters': the new average check as a number "
+        "(\"price\"); how many people you hire or let go (\"hire\" or \"layoff\"); "
+        + ("your opening and closing hour on the 24-hour clock (\"open_from\" and \"open_to\")" if dayparts else
+           "by how many hours a day you open longer or shorter (\"hours_delta\")")
+        + "; and for every sum of money, what it buys and how much goes to each purpose, as a separate parameter per "
+        "purpose, for example \"advertising\": 20000 naming the target neighbourhood or 'all', \"quality_investment\": "
+        "30000 naming the equipment, renovation or training you buy, \"promotion\": 10000 naming the offer you run"
+        + (", \"solicitation\": 8000 naming the neighbourhood" if told else "")
+        + (", a contract bid naming the institution and the discount" if told and contracts else "")
+        + (", or an offer to buy a restaurant naming it and the price" if told and acquisitions else "")
+        + ". A sum of money without a stated purpose, a purpose without its sum, or a staffing, hours or price change "
+        "without its number is returned to you for correction before the review, and the review reads only the "
+        "'action' text and 'parameters', never your reasoning."
+        if plan_detail == "specific" else "")
+    institutions = ", ".join(f"{i['name']} in {district_label(i['district'], rules)}" for i in (rules.get("institutions") or []))
+    measures = (
+        "(the average check, staffing, the daily opening window, investing in quality through renovation, equipment or "
+        "training, promotions, advertising campaigns in one neighbourhood or across the whole area, sending staff to "
+        "approach the people of a neighbourhood in person"
+        + (", offering a supply contract to one of the area's institutions" if contracts else "")
+        + (", offering to buy another restaurant" if acquisitions else "")
+        + ", any other measure a restaurant manager could take, or simply holding)"
+        if told else
+        "(the basic channels are the average check, staffing, the daily opening window and investing in quality through "
+        "renovation, equipment or training; you may also propose any other measure a restaurant manager could take, and "
+        "the review will tell you whether the area supports it; or simply holding)")
+    extra_effects = (
+        ", an advertising campaign (any spend within the limit, aimed at one neighbourhood or at all of them: people of "
+        "the target neighbourhood get to know your restaurant better, which raises your sales there for a few months "
+        "before it fades), and customer solicitation in one neighbourhood (any spend within the limit: this month part "
+        "of what that neighbourhood's people would have spent at the other four restaurants comes to you, at a small "
+        "cost to your reputation)"
+        + (f", a supply contract bid ({institutions}: each orders a fixed number of meals a month at a discount; whoever "
+           "offers the highest discount above the institution's minimum wins a contract for its term; current contracts "
+           "and terms are in the area report's 'contracts' block)" if contracts else "")
+        + (", and an offer to buy another restaurant at a stated price (its owner may accept, refuse or counter)" if acquisitions else "")
+        + "; the exact rules are in the area report's 'world_limits'" if told else "")
+    window = (
+        f"your daily opening window (open_from and open_to on the 24-hour clock, {int(rules.get('dayparts_hours_min', 4))} to "
+        f"{int(rules.get('dayparts_hours_max', 24))} hours a day, 24 hours = open all day; people eat out mostly at breakfast, "
+        "lunch and dinner and little at night, and at each hour they choose among the restaurants open then; your staff on "
+        f"duty follow the expected custom hour by hour, never fewer than {int(rules.get('min_staff_on_duty', 2))} people, and "
+        "are paid per staffed hour; utilities cost per open hour; the area report's 'units' block gives the figures)"
+        if dayparts else
+        f"a change of daily opening hours (at most {int(rules.get('hours_delta_max', 4))} hours per month, "
+        f"{int(rules.get('opening_hours_min', 8))} to {int(rules.get('opening_hours_max', 18))} hours; wages and service "
+        "capacity scale with hours and longer hours draw somewhat more customers)")
+    costs = (
+        "Costs differ between restaurants: your own wage per full-time-equivalent employee, occupancy cost, food, "
+        "packaging and other operating cost rates and service capacity per employee are in your private 'operations' "
+        "block ('my_cost_structure'), together with your fixed costs, break-even sales, last month's service load and "
+        "which neighbourhoods last month's revenue came from; the area report's 'units' block has the area's reference "
+        "values. Serving more customers than your staff can handle lowers your reputation, and a restaurant cannot serve "
+        "more than about a quarter above its capacity: customers beyond that are turned away and eat elsewhere (your "
+        "'operations' block shows how many you turned away). Your private 'month_report' block summarises last month's "
+        "books (revenue, each cost line, profit, margin, cash), your capacity use, your share of the five restaurants' "
+        "sales, the competitors' prices, staff, hours and last moves, and the changes from the month before. ")
+    if rules.get("env_cost_index_enabled"):
+        costs += ("Input costs move with the market: the area's monthly report states the level of food-and-packaging "
+                  "costs and of wages relative to the start of the year, and your books carry those levels. ")
+    brand = (" Your private 'my_brand' block describes your restaurant's brand, history and market position; the area "
+             "report shows every restaurant's public brand profile and facts." if brand_shown else "")
+    catalogue = (                                           # v0.9: capability cards
+        " The area report's 'catalogue' states what every restaurant may adjust and within which limits, what the area "
+        "has no channel for, and, for every restaurant including yours, its format (the dayparts its menu serves, the "
+        "longest day it may open, delivery, seats), its current settings and the window its format allows; the review "
+        "checks every plan against it before translating it. Opening in the hours of a daypart your menu does not serve "
+        "draws only a small share of that hour's custom." if capability_cards_enabled(rules) else "")
+    memory = (                                              # v0.9: working card, system-synced block, decision ledger
+        " Your memory has two parts. 'working_card' is yours alone: five sections (goals_and_constraints, market_and_rivals, "
+        "tested_facts, standing_decisions_and_open_questions, recent_experiences) that you rewrite in your private "
+        "month-end review; nobody else reads or changes them, and writing something there changes nothing in the world. "
+        "'system_sync' is written by the area's bookkeeper from the official records and you cannot change it: your "
+        "restaurant's official state, the other four restaurants' current windows, prices and staff, and your decision "
+        "ledger, in which every change you carry out is recorded with the reason and expected effect you gave and comes "
+        "up for review after two months, when you must say from your books whether to keep it, drop it or wait for more "
+        "data; plan parts the area did not carry out are listed there too."
+        + (" Your 'operations' block carries last month's books by daypart and, before your first month, the bookkeeper's "
+           "estimate of a month at your opening settings." if rules.get("report_dayparts_pnl") else "")
+        + " Your working card ends with 'references': the addresses of your own records kept by the bookkeeper (lessons/M02, "
+        "books/M02, plans/M02, ledger/D01-3, sections/<name>, profile), each with a one-line overview; a reference is not "
+        "the record itself. If you need a record before deciding, put up to three addresses in \"read\" in your JSON: the "
+        "records are returned to you and the same request is put to you again, once a month at most."
+        + " Read the card and the ledger before you plan; a decision is carried out only through this month's plan."
+        if memory_mode == "card" else "")
+    who = (" About you, the manager: " + str(persona.get("personality_description", "")).strip()) if persona else ""
+    days = int(rules["operating_days_per_month"])
+    return (
+        f"You manage one fast-food restaurant in {geo['name']}. {str(geo.get('description') or '').strip()} "
+        f"The area is read as five neighbourhoods: {_neighbourhood_list(rules)}. Five fast-food restaurants in these "
+        "neighbourhoods, yours among them, are the restaurants in this review; the other four are your competitors, and "
+        "the area's many other eating places are where people eat when they do not come to one of the five. Your goals: "
+        "stay solvent, earn as much cumulative profit as possible, and become the largest (most customers served), "
+        "strongest (highest profit and cash) and most popular (best reputation) of the five. Each month, describe in "
+        "your own words what your restaurant does this month: one or several concrete measures " + measures +
+        " and put the numbers behind them in 'parameters'. An independent environment review turns your plan into its "
+        f"concrete effects: average check per customer ({pmin:g} to {pmax:g} dollars), a one-off cash spend this month "
+        f"(all spending together at most {_money(rules['spend_max'])} dollars and not above your cash), a staffing change "
+        f"(at most {int(rules['employees_delta_max'])} full-time-equivalent people per month, {int(rules['employees_min'])} to "
+        f"{int(rules['employees_max'])} in total, hiring requires cash above {_money(rules['hire_cash_floor'])}), " + window +
+        f", a lasting quality improvement for real investments (spend of at least {_money(rules['quality_spend_floor'])}), "
+        "a temporary change in customer appeal for this month" + extra_effects + ". Only measures you actually state are "
+        "carried out." + specific + " Plans that are vague, unaffordable or outside these limits are scaled down or "
+        "rejected; a rejected plan means no change this month, and a plan that contains nothing the area can carry out "
+        "has no effect that month. Each month you receive the start-of-month area report ('public_history' lists every "
+        "restaurant's past prices, actions, results and the environment's past announcements; 'demographics' lists each "
+        "neighbourhood's people by age group and how many of them are fast-food customers; 'exogenous_events' lists "
+        "changes to the area that took effect this month"
+        + ("; 'briefing' gives the month's real conditions: consumer prices and input costs, employment and wages, consumer "
+           "sentiment, transit ridership, the campus calendar, weather, events, street works and industry news, the same "
+           "briefing the environment reads when it sets the month's demand and cost levels"
+           if str(rules.get("briefing_audience", "environment")) == "all" else "")
+        + "), your own private books (the 'operations' block) and your own "
+        "memory, whose latest 'my_settlement' entry itemises every change to your restaurant last month: field, before, "
+        "after, and what caused it. You do not see the other restaurants' plans for the current month. A month has "
+        f"{days} operating days; all money is in US dollars. " + costs + "People in the area spend their fast-food "
+        "budget partly at the five restaurants and partly elsewhere; customers choose by price, store quality, "
+        "reputation, how well they know a restaurant, and distance." + brand + catalogue + memory + who
+        + " Reply with JSON only, matching: " + json.dumps(PROPOSAL_SCHEMA_CARD if memory_mode == "card" else PROPOSAL_SCHEMA))
+
+
+def real_place_adjudication_schema(rules: dict, shocks: bool = True) -> dict:
+    """The answer format named in the real-place environment prompt (non-strict endpoints): the legacy schema with the
+    area's limits, neighbourhood labels and, when enabled, the cost indices."""
+    labels = [district_label(n, rules) for n in DISTRICT_NAMES]
+    pmin, pmax = rules["price_min"], rules["price_max"]
+    d, emin, emax = int(rules["employees_delta_max"]), int(rules["employees_min"]), int(rules["employees_max"])
+    effects = {
+        "price": f"null, or the new average check per customer {pmin:g}..{pmax:g}",
+        "one_off_spend": f"cash paid this month for investments, promotions or other measures, 0..{_money(rules['spend_max'])} "
+                         "(0 = none); all spending together (one_off_spend + advertising + solicitation) stays within "
+                         f"{_money(rules['spend_max'])} and the restaurant's cash",
+        "employees_delta": f"integer -{d}..{d}; the result must stay within {emin}..{emax} full-time-equivalent employees; "
+                           f"hiring needs cash above {_money(rules['hire_cash_floor'])}",
+    }
+    hd = int(rules.get("hours_delta_max", 4))
+    if dayparts_enabled(rules):
+        effects.update({"hours_delta": f"integer -{hd}..{hd} change of daily opening hours at closing time (0 when open_from / open_to are given)",
+                        "open_from": "null, or the new opening hour 0..23 when the plan states one",
+                        "open_to": "null, or the new closing hour 1..24 (24 = midnight) when the plan states one"})
+    else:
+        effects["hours_delta"] = (f"integer -{hd}..{hd} change of daily opening hours; result {int(rules.get('opening_hours_min', 8))}.."
+                                  f"{int(rules.get('opening_hours_max', 18))}")
+    if rules.get("quality_investment_mode", "step") == "diminishing":
+        effects["quality_delta"] = ("permanent quality gain: any positive number marks the spend as a quality investment "
+                                    f"(one_off_spend >= {_money(rules['quality_spend_floor'])}); the area's rule sets the size of the gain")
+    else:
+        effects["quality_delta"] = f"permanent quality gain 0..{rules['quality_step']}, only when one_off_spend >= {_money(rules['quality_spend_floor'])}"
+    effects["attractiveness_adjustment"] = "-0.2..0.2 temporary demand effect for this month only (promotions, deals, events)"
+    effects["advertising"] = (f"null, or {{\"spend\": money, \"district\": \"{'|'.join(labels)}|all\"}}: a publicity campaign (flyers, "
+                              "posters, social media, ads) that makes the restaurant better known among the people of the target "
+                              "neighbourhood(s) for a few months; only when the plan describes such publicity")
+    effects["solicitation"] = (f"null, or {{\"spend\": money, \"district\": \"{'|'.join(labels)}\"}}: staff approach the people of that "
+                               "neighbourhood in person this month and divert some customers from the other restaurants, at some cost "
+                               "to reputation; only when the plan describes approaching, canvassing or inviting customers")
+    if rules.get("contracts_enabled"):
+        ids = "|".join(i["id"] for i in (rules.get("institutions") or []))
+        effects["contract_bid"] = (f"null, or {{\"institution\": \"{ids}\", \"discount\": fraction 0..{rules.get('contract_discount_max', 0.5)}}}: "
+                                   "an offer to supply that institution's meals at the discount; only when the plan offers to supply, "
+                                   "cater for or partner with an institution")
+    if rules.get("acquisitions_enabled"):
+        effects["acquisition"] = ("null, or {\"target\": \"MCD-n or the restaurant's name\", \"price\": money}: an offer to buy that "
+                                  "restaurant for the price; only when the plan offers to buy another restaurant for a stated price")
+    schema: dict = {"public_explanation": "string: one public announcement broadcast to every restaurant, written as the month's news"}
+    if shocks:
+        step, dstep, pct = rules["econ_index_step"], rules["district_demand_step"], rules["district_shock_pct"]
+        schema["macro_shock"] = {"economic_index_multiplier": f"number {1 - step:g}..{1 + step:g} (1.0 = no change this month)",
+                                 "note": "string"}
+        schema["district_shocks"] = {"<neighbourhood label>": {
+            "population_delta": f"integer within +/-{100 * pct:g}% of the neighbourhood's population (people moving in or out)",
+            "demand_multiplier": f"number {1 - dstep:g}..{1 + dstep:g} (1.0 = none)",
+            "note": "string"}}
+        if rules.get("env_cost_index_enabled"):
+            fr = rules.get("food_cost_index_range") or DEFAULT_RULES["food_cost_index_range"]
+            wr = rules.get("wage_index_range") or DEFAULT_RULES["wage_index_range"]
+            schema["cost_index"] = {"food": f"number {fr[0]:g}..{fr[1]:g}: level of food-and-packaging costs relative to the start of the run",
+                                    "wages": f"number {wr[0]:g}..{wr[1]:g}: level of the wage bill relative to the start of the run",
+                                    "note": "string"}
+    schema["decisions"] = [{"agent_id": "string",
+                            **({"check": "string: step one, the measures of the plan that are admissible under the restaurant's "
+                                         "catalogue entry and the limits, and those that are not, with the reason"}
+                               if capability_cards_enabled(rules) else {}),
+                            "approved": "boolean", "reason": "string",
+                            "public_summary": "one short public sentence saying what the restaurant did",
+                            "effects": effects,
+                            "basis": "string: for every non-zero effect, the words of the plan it was read from"}]
+    return schema
+
+
+def real_place_env_prompt(rules: dict, style: str = "free", shocks: bool = True, strict: bool = False) -> str:
+    """The environment model's system prompt of a real-place world: the area by its real name, the five neighbourhoods,
+    the limits in the area's money, the monthly briefing (real conditions) from which it sets the area's demand and,
+    when enabled, the input-cost indices."""
+    if style not in ENV_STYLES:
+        raise ValueError(f"style must be one of {ENV_STYLES}")
+    geo = geography(rules)
+    if not geo:
+        raise ValueError("real_place_env_prompt needs a world with a geography")
+    labels = [district_label(n, rules) for n in DISTRICT_NAMES]
+    pmin, pmax = rules["price_min"], rules["price_max"]
+    d, emin, emax = int(rules["employees_delta_max"]), int(rules["employees_min"]), int(rules["employees_max"])
+    hd = int(rules.get("hours_delta_max", 4))
+    contracts, acquisitions = bool(rules.get("contracts_enabled")), bool(rules.get("acquisitions_enabled"))
+    cost_index = bool(rules.get("env_cost_index_enabled")) and shocks
+    hours = (f"hours_delta (-{hd}..{hd}, extends or shortens the day at closing time) or open_from and open_to (the new daily "
+             f"window on the 24-hour clock, 0..24, when the plan states opening or closing times; a restaurant may open "
+             f"{int(rules.get('dayparts_hours_min', 4))} to {int(rules.get('dayparts_hours_max', 24))} hours a day; staff on duty, "
+             "wages and utilities follow the hours by the area's own rule)"
+             if dayparts_enabled(rules) else
+             f"hours_delta (-{hd}..{hd} daily opening hours; result {int(rules.get('opening_hours_min', 8))}.."
+             f"{int(rules.get('opening_hours_max', 18))}; wages and capacity scale with hours)")
+    quality = (("quality_delta (any positive number marks the spend as a quality investment, only with one_off_spend >= "
+                f"{_money(rules['quality_spend_floor'])}; the area itself sets the size of the gain from the spend, with diminishing "
+                f"returns and a quality ceiling of {rules['quality_max']}, so do not state a cap)")
+               if rules.get("quality_investment_mode", "step") == "diminishing" else
+               f"quality_delta (0..{rules['quality_step']}, only with one_off_spend >= {_money(rules['quality_spend_floor'])})")
+    institutions = ", ".join(f"{i['name']} in {district_label(i['district'], rules)}" for i in (rules.get("institutions") or []))
+    channels = (
+        "advertising (null, or {spend, district or 'all'}: only for plans that describe publicity such as flyers, posters, "
+        "social media, ads or sponsorship; people of the target neighbourhood get to know the restaurant better), "
+        "solicitation (null, or {spend, district}: only for plans that describe staff approaching, canvassing, visiting or "
+        "inviting the people of a neighbourhood in person, including street teams and sampling)"
+        + (f", contract_bid (null, or {{institution, discount}}: only for plans that offer to supply, cater for or partner with "
+           f"one of the area's institutions, {institutions}, giving the discount as a fraction such as 0.15)" if contracts else "")
+        + (", acquisition (null, or {target, price}: only for plans that offer to buy another restaurant for a stated price; "
+           "its owner decides afterwards)" if acquisitions else ""))
+    no_channel = ("opening a second branch, borrowing money, changing the rent, " +
+                  ("" if contracts else "supplying an institution under contract, ") +
+                  ("" if acquisitions else "buying another restaurant, ") + "or acting for another restaurant")
+    announcement = (
+        "(2) Write one public announcement that all five restaurants will read: the month's news for the area in plain "
+        "words, including the conditions you set and why. "
+        if style == "free" else
+        "(2) Write a short public note (two sentences at most) that all five restaurants will read: facts only, such as "
+        "an area-wide condition or an event you set this month. The area publishes its own status report with every "
+        "restaurant's changes, resulting state and each neighbourhood's population in any case, so do not repeat those. "
+        "Do not advise, recommend, encourage or evaluate anyone's plans, and do not use words such as 'should', 'advised' "
+        "or 'encouraged'. ")
+    if shocks:
+        step, dstep, pct = rules["econ_index_step"], rules["district_demand_step"], rules["district_shock_pct"]
+        conditions = (
+            "(3) Set the area's conditions for the month from the 'briefing' you receive with the report (the month's real "
+            "prices, employment, consumer sentiment, transit ridership, campus calendar, weather, events, construction and "
+            "industry news) and from what the report shows: macro_shock.economic_index_multiplier "
+            f"{1 - step:g}..{1 + step:g} for area-wide fast-food demand this month relative to last month (consumer "
+            "sentiment, employment, tourism, weather, holidays, city-wide events), demand_multiplier "
+            f"{1 - dstep:g}..{1 + dstep:g} per neighbourhood for local effects relative to last month (office attendance, "
+            "the campus calendar, street works, closures, street events; name the neighbourhood by its label), and "
+            f"district 'flows' in whole people (migration in or out, total within +/-{100 * pct:g}% of the neighbourhood's "
+            "population; 'population' here counts the people who eat in the area, residents, workers and students alike)"
+            + ((f", and cost_index: the level of the restaurants' food-and-packaging costs ({(rules.get('food_cost_index_range') or DEFAULT_RULES['food_cost_index_range'])[0]:g}.."
+                f"{(rules.get('food_cost_index_range') or DEFAULT_RULES['food_cost_index_range'])[1]:g}) and of their wage bill "
+                f"({(rules.get('wage_index_range') or DEFAULT_RULES['wage_index_range'])[0]:g}..{(rules.get('wage_index_range') or DEFAULT_RULES['wage_index_range'])[1]:g}) "
+                "relative to the start of the run, as levels, not changes (for example food 1.04 when input costs stand about 4% "
+                "above their level at the start; wages 1.03 after a 3% minimum-wage rise); the report's 'cost_index_last_month' "
+                "shows the levels you set last time, and a month without a new value keeps them") if cost_index else "")
+            + ". Multipliers compound from month to month, so a condition that persists is set once and then left at 1.0, "
+            "and a condition that ends is reversed. The report's 'demographics' block shows each neighbourhood's people by "
+            "age band and how many of them are customers. Changes listed in 'exogenous_events' are already in effect this "
+            "month; do not add them again. ")
+    else:
+        conditions = ("(3) The area's conditions for the month (economic index, neighbourhood demand, population) are set by "
+                      "the area itself, not by you: you set no shocks and no flows. Changes listed in 'exogenous_events' are "
+                      "already in effect. ")
+    compact = (
+        "Fill in every field of the answer schema (null for an effect object you do not set, 0 for a number you do not set, "
+        "the current price or null for an unchanged price), keep each "
+        if strict else
+        "Keep the answer compact: in 'effects' write only the keys you set (leave out null or zero ones), leave out "
+        "'macro_shock' when there is no change, list under 'district_shocks' only the neighbourhoods you change, keep each ")
+    cards = capability_cards_enabled(rules)
+    schema_text = ("Reply with JSON only, matching the answer schema: "
+                   + json.dumps(adjudication_json_schema(shocks, str(rules.get("hours_model", "legacy")), cost_index=cost_index, check=cards))
+                   if strict else "Reply with JSON only, matching: " + json.dumps(real_place_adjudication_schema(rules, shocks)))
+    step_one = (
+        # v0.9: with capability cards the review has two steps, admissibility against the restaurant's catalogue entry and
+        # the limits, then translation of the admissible measures into effects
+        "You see every restaurant's plan and the area report, never a restaurant's private notes. (1) For each restaurant, "
+        "work in two steps. Step one, admissibility: the report's 'catalogue' states what every restaurant may adjust and "
+        "within which limits, what the area has no channel for, and, per restaurant, its format (the dayparts its menu "
+        "serves, the longest day it may open, delivery, seats), its current settings and the window its format allows. "
+        "Check every measure of the plan against the catalogue and against the limits below and write the result in "
+        "'check': which measures are admissible and which are "
+        "not, with the reason (a window longer than the format allows, a number outside the limits, a second branch, "
+        "borrowing, acting for another restaurant, and so on). A plan whose measures all fail is rejected (approved false, "
+        "all effects zero, the reason naming the failure). A plan with some inadmissible measures is approved for its "
+        "admissible measures only: name the failed ones in 'check' and in 'reason' and leave them out of the effects. "
+        "Opening in the hours of a daypart the menu does not serve is admissible but draws little custom; note it in "
+        "'check' instead of refusing it. Step two, translation: give a short reason, write a one-sentence public_summary, "
+        "and translate the admissible measures into their concrete effects: "
+        if cards else
+        "(1) For each restaurant: decide whether its plan is approved, give a short reason, write a one-sentence "
+        "public_summary, and translate the plan into its concrete effects: ")
+    return (
+        f"You are the environment of {geo['name']}. {str(geo.get('description') or '').strip()} The area is read as five "
+        f"neighbourhoods: {_neighbourhood_list(rules)}. Five fast-food restaurants in these neighbourhoods are under review; "
+        "the area's many other eating places are 'elsewhere'. You own none of the five and favour none. At the start of "
+        "each month you receive the area report (including 'public_history': every restaurant's past actions and results "
+        "and your own past announcements) together with every restaurant's plan for the month"
+        + (" and a 'briefing' with the month's real conditions" if shocks else "") + ", and you return one adjudication. "
+        + step_one +
+        f"price (null or {pmin:g}..{pmax:g}, the "
+        "restaurant's average check per customer), one_off_spend (cash for investments, promotions or other measures), "
+        f"employees_delta (-{d}..{d} full-time-equivalent people; the result must stay within {emin}..{emax}; hiring requires "
+        f"cash above {_money(rules['hire_cash_floor'])}), " + hours + ", " + quality + ", attractiveness_adjustment (-0.2..0.2, "
+        "this month only, for promotions, deals, coupons, loyalty offers and events: record their cost as one_off_spend "
+        "and their pull as attractiveness_adjustment), " + channels + ". Equipment, training, renovation and other real "
+        "investments are one_off_spend with a quality_delta. Money for advertising or solicitation goes only inside those "
+        "objects, not into one_off_spend as well. All spending together (one_off_spend + advertising + solicitation) stays "
+        f"within {_money(rules['spend_max'])} and the restaurant's cash. Translate only what a plan itself states in its text "
+        "or parameters: never add a measure the plan does not mention, never copy another restaurant's plan, and give for "
+        "each restaurant a 'basis' naming the words of its plan each effect comes from. If a plan asks for something the "
+        f"area has no channel for (for example {no_channel}), set approved to false with the reason 'no channel for ...' "
+        "and all effects to zero instead of translating it into something else. Be proportionate and consistent across "
+        "months and across restaurants: a small promotion is a small spend and a small adjustment; vague or impossible "
+        "plans get zero effects; reject plans that break these limits or common sense. The restaurants differ in costs "
+        "and in how many customers one employee can serve (the area report's 'units' block has the reference values); a "
+        "restaurant serving more than its staff can handle loses reputation and turns customers away. Judge every plan by "
+        "the same standard whatever the restaurant's brand or size. " + announcement + conditions +
+        "Do not state revenue, profit, cash or sales figures; they follow from the effects you record. " + compact +
+        "'reason', 'basis' and 'public_summary' under 25 words and the public text under 200 words. " + schema_text)
 
 
 def status_report(event: dict, world: dict) -> str:
     """Deterministic, advice-free public status report built from the month-end settlement."""
     st = event["settlement"]
-    districts = {s["id"]: s["district"] for s in world["stores"]}
+    rules = world["rules"]
+    districts = {s["id"]: district_label(s["district"], rules) for s in world["stores"]}
     exec_by = {r["agent_id"]: r for r in event["executed_actions"]}
     lines = [f"Month {event['month']} status report."]
     for sid, f in st["stores"].items():
@@ -4025,17 +6057,19 @@ def status_report(event: dict, world: dict) -> str:
             x = f[key]
             if x["delta"]:
                 changes.append(f"{label} {fmt.format(x['before'])} -> {fmt.format(x['after'])}")
+        if "open_from" in f and (f["open_from"]["delta"] or f["opening_hours"]["delta"]):
+            changes.append(f"opens from {int(f['open_from']['after']):02d}:00 for {f['opening_hours']['after']} hours a day")
         if f["flows"]["investment"]:
             changes.append(f"spent {f['flows']['investment']:,.0f}")
         if f["appeal_bonus_this_month"]["value"]:
             changes.append("ran a promotion")
         if isinstance(eff.get("advertising"), dict):
             ad = eff["advertising"]
-            changes.append(f"advertised {'town-wide' if ad['district'] == 'all' else 'in ' + ad['district']} "
+            changes.append(f"advertised {'town-wide' if ad['district'] == 'all' else 'in ' + district_label(ad['district'], rules)} "
                            f"(spent {ad['spend']:,.0f})")
         if isinstance(eff.get("solicitation"), dict):
             so = eff["solicitation"]
-            changes.append(f"sent staff to approach residents of {so['district']} (spent {so['spend']:,.0f})")
+            changes.append(f"sent staff to approach residents of {district_label(so['district'], rules)} (spent {so['spend']:,.0f})")
         if f["owner"]["before"] != f["owner"]["after"]:
             changes.append(f"owner {f['owner']['before']} -> {f['owner']['after']}")
         if f.get("contract_result"):
@@ -4085,7 +6119,7 @@ def status_report(event: dict, world: dict) -> str:
         if env:
             parts.append(f"{env:+d} other migration")
         detail = ", ".join(parts) if parts else "unchanged"
-        lines.append(f"{name}: population {p['before']} -> {p['after']} ({detail}); customer-equivalents "
+        lines.append(f"{district_label(name, rules)}: population {p['before']} -> {p['after']} ({detail}); customer-equivalents "
                      f"{d['customer_equivalents']['before']:.1f} -> {d['customer_equivalents']['after']:.1f}.")
     t = st["town"]
     idx_b, idx_a = t["economic_index"]["before"], t["economic_index"]["after"]
@@ -4103,6 +6137,10 @@ def status_report(event: dict, world: dict) -> str:
     lines.append(f"Town: economic index {idx_text}; {market}; total population "
                  f"{sum(d['population']['before'] for d in t['districts'].values())} -> "
                  f"{sum(d['population']['after'] for d in t['districts'].values())}.")
+    ci = event.get("cost_index_applied")                     # v0.8: input-cost indices set by the environment
+    if ci:
+        lines.append(f"Input costs this month: food and packaging at {100 * float(ci['food']):.0f}% and wages at "
+                     f"{100 * float(ci['wages']):.0f}% of their level at the start of the run.")
     return " ".join(lines)
 
 
@@ -4169,25 +6207,56 @@ class _ReflectMixin:
         record.update(attempts=[call], errors=errors, status="ok" if out else "invalid", raw_output=raw)
         return out, record
 
-    def reflect(self, info: dict):
-        """Month-end note of one restaurant: ({lesson, playbook} or None, record). Scripted policies keep none."""
+    def reflect(self, info: dict, stage: str | None = None):
+        """Month-end note of one restaurant: ({lesson, playbook} or None, record). Scripted policies keep none.
+        v0.9 memory_mode 'card': stage 'review' -> ({lesson, ledger_review, affected_sections}, record) and stage
+        'update' -> ({sections}, record)."""
         record: dict[str, Any] = {"agent_id": self.agent_id, "month": info["month"], "source": "", "status": "ok",
-                                  "errors": [], "attempts": []}
+                                  "errors": [], "attempts": [], **({"stage": stage} if stage else {})}
         if isinstance(self.llm, PolicyRestaurant):
             return None, {**record, "source": self.llm.model, "status": "skipped"}
+        due_ids = [e["id"] for e in (info.get("ledger_due") or [])] if stage == "review" else []
+        sections = list((info.get("sections_to_rewrite") or {}).keys()) if stage == "update" else []
+
+        def parse(raw: Any):
+            if stage == "review":
+                return _card_review_from(raw, due_ids)
+            if stage == "update":
+                return _card_update_from(raw, sections)
+            return _reflection_from(raw)
+
+        reader = getattr(self, "_records_for", None)
         if isinstance(self.llm, MockRestaurantLLM):
-            out, errors = _reflection_from(self.llm.reflect(info))
+            raw = self.llm.reflect(info, stage) if stage else self.llm.reflect(info)
+            if stage == "review" and reader is not None:        # v0.9.1: one read round in the review stage
+                reads, records = reader(raw, False)
+                if records is not None:
+                    record["reads"] = [{"requested": reads, "returned": [r for r in reads if records[r] != "no such record"]}]
+                    raw = self.llm.reflect({**info, "records_read": records}, stage)
+            out, errors = parse(raw)
             record.update(source="mock", errors=errors, status="ok" if out else "invalid")
             return out, record
         record["source"] = "llm"
+        prompt = ({"review": getattr(self, "review_prompt", None), "update": getattr(self, "update_prompt", None)}.get(stage)
+                  or getattr(self, "reflection_prompt", REFLECTION_SYSTEM_PROMPT))
+        role = {"review": "restaurant_review", "update": "restaurant_card_update"}.get(stage, "restaurant_reflection")
         try:
-            raw, call = self.llm.json(getattr(self, "reflection_prompt", REFLECTION_SYSTEM_PROMPT), info,
-                                      context={"role": "restaurant_reflection", "agent_id": self.agent_id, "month": info["month"]})
+            raw, call = self.llm.json(prompt, info, context={"role": role, "agent_id": self.agent_id, "month": info["month"]})
+            calls = [call]
+            if stage == "review" and reader is not None:
+                reads, records = reader(raw, False)
+                if records is not None:
+                    record["reads"] = [{"requested": reads, "returned": [r for r in reads if records[r] != "no such record"]}]
+                    info = {**info, "records_read": records,
+                            "note": "the records you asked for are attached; now answer the same request with your review"}
+                    raw, call = self.llm.json(prompt, info, context={"role": role, "agent_id": self.agent_id,
+                                                                    "month": info["month"], "read_round": True})
+                    calls.append(call)
         except LLMCallError as e:
             record.update(status="llm_call_failed", errors=[str(e)[:300]], attempts=[e.record])
             return None, record
-        out, errors = _reflection_from(raw)
-        record.update(attempts=[call], errors=errors, status="ok" if out else "invalid", raw_output=raw)
+        out, errors = parse(raw)
+        record.update(attempts=calls, errors=errors, status="ok" if out else "invalid", raw_output=raw)
         return out, record
 
 
@@ -4197,11 +6266,34 @@ class RestaurantAgent(_ReflectMixin):
     matching system prompt."""
 
     def __init__(self, llm, agent_id: str, max_retries: int = 1, disclosure: str = "hidden", persona: dict | None = None,
-                 profile_world: bool = False, brand_shown: bool = False):
+                 profile_world: bool = False, brand_shown: bool = False, plan_detail: str = "legacy", hours_model: str = "legacy",
+                 rules: dict | None = None, memory_mode: str = "playbook"):
         self.llm, self.agent_id, self.max_retries = llm, agent_id, max_retries
         self.persona = dict(persona) if persona else None
-        self.system_prompt = role_system_prompt(disclosure, profile_world=profile_world, persona=self.persona, brand_shown=brand_shown)
-        self.reflection_prompt = reflection_system_prompt(self.persona)
+        self.plan_detail = plan_detail
+        self.rules = rules                                 # v0.8: the world's rules (real-place geography -> labels, limits)
+        if memory_mode not in MEMORY_MODES:
+            raise ValueError(f"memory_mode must be one of {MEMORY_MODES}")
+        self.memory_mode = memory_mode                     # v0.9: 'card' = working card + decision ledger + system_sync
+        if geography(rules):                               # v0.8: real-place world, prompt built from the geography and the rules
+            self.system_prompt = real_place_role_prompt(rules, disclosure=disclosure, persona=self.persona, brand_shown=brand_shown,
+                                                        plan_detail=plan_detail, memory_mode=memory_mode)
+        else:
+            if memory_mode == "card":
+                raise ValueError("memory_mode 'card' needs a real-place world (a profile set with a geography)")
+            self.system_prompt = role_system_prompt(disclosure, profile_world=profile_world, persona=self.persona, brand_shown=brand_shown,
+                                                   plan_detail=plan_detail, hours_model=hours_model)
+        self.reflection_prompt = reflection_system_prompt(self.persona, rules=rules)
+        self.review_prompt = card_review_prompt(rules, self.persona)
+        self.update_prompt = card_update_prompt(rules, self.persona)
+        self.record_reader = None                          # v0.9.1: set by simulate(): address -> the owner's own record
+
+    def _records_for(self, raw: Any, used: bool) -> tuple[list[str], dict | None]:
+        """The records an answer asks for with 'read' (at most READ_MAX, once per request), fetched through the reader."""
+        reads = _requested_reads(raw)
+        if not reads or used or self.record_reader is None:
+            return [], None
+        return reads, {r: (lambda v: v if v is not None else "no such record")(self.record_reader(r)) for r in reads}
 
     def propose(self, snapshot: dict, private: dict, manual: dict | None = None):
         month = snapshot["month"]
@@ -4221,6 +6313,10 @@ class RestaurantAgent(_ReflectMixin):
         info = {"agent_id": self.agent_id, "snapshot": snapshot, "private": private}
         if isinstance(self.llm, (MockRestaurantLLM, PolicyRestaurant)):
             raw = self.llm.decide(info)
+            reads, records = self._records_for(raw, False)      # v0.9.1: one read round for the mock as well
+            if records is not None:
+                record["reads"] = [{"requested": reads, "returned": [r for r in reads if records[r] != "no such record"]}]
+                raw = self.llm.decide({**info, "records_read": records})
             record["source"] = "mock" if isinstance(self.llm, MockRestaurantLLM) else self.llm.model
             record["raw_output"] = raw
             prop, errors = validate_proposal(raw, self.agent_id, month)
@@ -4228,26 +6324,53 @@ class RestaurantAgent(_ReflectMixin):
             record["source"] = "llm"
             prop, errors = None, ["no attempt made"]
             feedback = None
+            records_read: dict | None = None               # v0.9.1: the records the owner asked for (once per month)
             for attempt in range(1, self.max_retries + 2):
-                user = dict(info)
+                user = dict(localize(info, self.rules))     # v0.8: a real-place world shows the districts' real labels
                 if feedback:
                     user["validation_feedback"] = feedback
+                if records_read is not None:
+                    user["records_read"] = records_read
                 try:
                     raw, call = self.llm.json(self.system_prompt, user,
                                               context={"role": "restaurant", "agent_id": self.agent_id,
                                                        "month": month, "schema_attempt": attempt})
+                    reads, fetched = self._records_for(raw, records_read is not None)
+                    if fetched is not None:                 # the owner asked to read its records: answer once more
+                        records_read = fetched
+                        record.setdefault("reads", []).append({"attempt": attempt, "requested": reads,
+                                                               "returned": [r for r in reads if fetched[r] != "no such record"]})
+                        record["attempts"].append({"attempt": attempt, "status": "read_round", "reads": reads, "call": call})
+                        user = {**user, "records_read": records_read,
+                                "note": "the records you asked for are attached; now answer the same request with your plan"}
+                        raw, call = self.llm.json(self.system_prompt, user,
+                                                  context={"role": "restaurant", "agent_id": self.agent_id,
+                                                           "month": month, "schema_attempt": attempt, "read_round": True})
                 except LLMCallError as e:
                     record["attempts"].append({"attempt": attempt, "status": "llm_call_failed", "detail": e.record})
                     prop, errors = Proposal(self.agent_id, month, "hold", {}, "fallback: LLM call failed", "", "hold"), [str(e)[:300]]
                     break
                 record["raw_output"] = raw
                 prop, errors = validate_proposal(raw, self.agent_id, month)
+                detail = (plan_detail_errors(prop.action, raw.get("parameters") if isinstance(raw, dict) else None, self.rules)
+                          if not errors and self.plan_detail == "specific" and prop.action_type == OPEN_ACTION else [])
                 record["attempts"].append({"attempt": attempt, "status": "ok" if not errors else "schema_invalid",
-                                           "errors": errors, "call": call})
-                if not errors:
+                                           "errors": errors, "detail_errors": detail, "call": call})
+                last = attempt == self.max_retries + 1
+                if detail:                           # v0.7.1: a vague plan goes back to the owner with the corrections needed
+                    spec = record.setdefault("specificity", {"ok": False, "returned": 0, "errors": []})
+                    spec["returned"] += 0 if last else 1
+                    spec["errors"] = detail
+                if not errors and not detail:
+                    if "specificity" in record:
+                        record["specificity"].update(ok=True, errors=[])
                     break
-                feedback = {"previous_output_rejected": raw, "errors": errors,
-                            "instruction": "Fix the errors and reply with valid JSON only"}
+                if not errors and last:
+                    break                            # still vague after the retries: submitted as it stands, flagged
+                feedback = ({"previous_output_rejected": raw, "errors": errors,
+                             "instruction": "Fix the errors and reply with valid JSON only"} if errors else
+                            {"previous_plan_returned": raw, "corrections_needed": detail,
+                             "instruction": "State every measure with its number, purpose and target, then reply with valid JSON only"})
         record["validation"] = {"ok": not errors, "errors": errors}
         record["fallback_applied"] = bool(errors)
         return prop.to_dict(), {**record, **prop.to_dict()}
@@ -4257,7 +6380,7 @@ class EnvironmentModel:
     """Replaceable interface: adjudicate(snapshot, proposals) -> Adjudication dict."""
     kind = "abstract"
 
-    def adjudicate(self, snapshot: dict, proposals: list[dict]) -> dict:
+    def adjudicate(self, snapshot: dict, proposals: list[dict], briefing: dict | None = None) -> dict:
         raise NotImplementedError
 
 
@@ -4269,7 +6392,7 @@ class RuleEnvironment(EnvironmentModel):
     def __init__(self, rules: dict | None = None):
         self.rules = rules or DEFAULT_RULES
 
-    def adjudicate(self, snapshot: dict, proposals: list[dict]) -> dict:
+    def adjudicate(self, snapshot: dict, proposals: list[dict], briefing: dict | None = None) -> dict:
         rules = self.rules
         stores = {s["id"]: s for s in snapshot["stores"]}
         decisions, approved, rejected = {}, [], []
@@ -4325,21 +6448,31 @@ class EnvironmentAgent(EnvironmentModel):
         self.style = self.rules.get("environment_announcement_style", "free")
         self.fallback = RuleEnvironment(self.rules)
         shocks = self.rules.get("env_shocks_source", "model") == "model"
-        strict = isinstance(llm, OpenAIResponses)
-        if strict and llm.schema is None:
-            llm.schema = adjudication_json_schema(shocks)
-        self.prompt = env_system_prompt(self.style, shocks=shocks, strict=strict,
-                                        profile_world=bool(self.rules.get("store_profiles_enabled")))
+        strict = bool(getattr(llm, "strict_schema", False))       # Responses API, or reasoning chat (OpenRouter)
+        hours_model = str(self.rules.get("hours_model", "legacy"))
+        cost_index = bool(self.rules.get("env_cost_index_enabled")) and shocks        # v0.8
+        if strict and getattr(llm, "schema", None) is None:
+            llm.schema = adjudication_json_schema(shocks, hours_model, cost_index=cost_index,
+                                                  check=capability_cards_enabled(self.rules))
+        if geography(self.rules):                          # v0.8: real-place world
+            self.prompt = real_place_env_prompt(self.rules, style=self.style, shocks=shocks, strict=strict)
+        else:
+            self.prompt = env_system_prompt(self.style, shocks=shocks, strict=strict,
+                                            profile_world=bool(self.rules.get("store_profiles_enabled")),
+                                            quality_mode=str(self.rules.get("quality_investment_mode", "step")),
+                                            hours_model=hours_model)
 
-    def adjudicate(self, snapshot: dict, proposals: list[dict]) -> dict:
+    def adjudicate(self, snapshot: dict, proposals: list[dict], briefing: dict | None = None) -> dict:
         call = None
         if isinstance(self.llm, MockEnvironmentLLM):
             raw, source = self.llm.judge(snapshot, proposals), "mock"
         else:
+            payload = {"snapshot": localize(snapshot, self.rules), "proposals": localize(proposals, self.rules),   # v0.8: real labels
+                       "env_kind": self.kind}
+            if briefing:                                   # v0.8: this month's real-world conditions (macro and local data)
+                payload["briefing"] = briefing
             try:
-                raw, call = self.llm.json(self.prompt, {"snapshot": snapshot, "proposals": proposals,
-                                                       "env_kind": self.kind},
-                                          context={"role": "environment", "month": snapshot["month"]})
+                raw, call = self.llm.json(self.prompt, payload, context={"role": "environment", "month": snapshot["month"]})
                 source = "llm"
             except LLMCallError as e:
                 if self.fallback_mode == "abort":
@@ -4397,7 +6530,8 @@ def build_models(mode: str, env_kind: str, seed: int, role_model=None, env_model
                  role_temperature: float = 0.2, role_max_tokens: int = 800, role_think: bool = False,
                  role_think_budget: int = 2500, role_base_url=None, env_base_url=None, env_api=None,
                  env_reasoning_effort: str = "low", env_max_output_tokens: int = 4000, api_budget_usd: float | None = None,
-                 allow_remote_role: bool = False):
+                 allow_remote_role: bool = False, role_api: str = "chat", role_reasoning_effort: str = "low",
+                 role_budget_usd: float | None = None):
     """Role model and environment model for a run. ``role_policy`` replaces the restaurants by a scripted baseline
     policy (hold / random / heuristic); the environment still follows ``mode`` and ``env_kind``.
     ``role_temperature`` / ``role_max_tokens`` / ``role_think`` (Qwen3 reasoning before the answer, requested per
@@ -4410,21 +6544,33 @@ def build_models(mode: str, env_kind: str, seed: int, role_model=None, env_model
     if mode == "mock":
         return role or MockRestaurantLLM(seed), (None if env_kind == "rule_env" else MockEnvironmentLLM(seed))
     ep = resolve_endpoints(role_model, env_model, base_url, role_base_url, env_base_url, env_api,
-                           need_role=role is None, need_env=env_kind != "rule_env", allow_remote_role=allow_remote_role)
-    if role is None:
+                           need_role=role is None, need_env=env_kind != "rule_env", allow_remote_role=allow_remote_role,
+                           role_api=role_api)
+    if role is None and role_api == "chat_reasoning":   # v0.8: a remote reasoning model as the restaurants (no temperature,
+        role = OpenAICompatible(ep["role"]["model"], ep["role"]["base_url"], ep["role"]["api_key"], timeout, max_retries,
+                                max_tokens=role_max_tokens, json_mode=json_mode, reasoning_effort=role_reasoning_effort,
+                                budget_usd=role_budget_usd)                      # cost accounting and a spending cap)
+    elif role is None:
         role = OpenAICompatible(ep["role"]["model"], ep["role"]["base_url"], ep["role"]["api_key"], timeout, max_retries,
                                 temperature=role_temperature, max_tokens=role_max_tokens, json_mode=json_mode,
                                 extra={**ROLE_THINK_EXTRA, "thinking_budget": role_think_budget} if role_think else None)
     env = None
     if env_kind != "rule_env":
-        e = ep["env"]
-        if e["api"] == "responses":
-            env = OpenAIResponses(e["model"], e["base_url"], e["api_key"], timeout, max_retries,
-                                  reasoning_effort=env_reasoning_effort, max_output_tokens=env_max_output_tokens,
-                                  budget_usd=api_budget_usd)
-        else:
-            env = OpenAICompatible(e["model"], e["base_url"], e["api_key"], timeout, max_retries, max_tokens=2500, json_mode=json_mode)
+        env = build_env_client(ep["env"], timeout, max_retries, env_reasoning_effort, env_max_output_tokens, api_budget_usd, json_mode)
     return role, env
+
+
+def build_env_client(ep: dict, timeout: float = 60.0, max_retries: int = 2, reasoning_effort: str = "low",
+                     max_output_tokens: int = 4000, budget_usd: float | None = None, json_mode: bool = False):
+    """The environment model's client for a resolved endpoint: Responses API (api.openai.com), reasoning chat
+    (OpenRouter relay of a reasoning model: no temperature, strict response_format, cost) or the legacy chat client."""
+    if ep["api"] == "responses":
+        return OpenAIResponses(ep["model"], ep["base_url"], ep["api_key"], timeout, max_retries, reasoning_effort=reasoning_effort,
+                               max_output_tokens=max_output_tokens, budget_usd=budget_usd)
+    if ep["api"] == "chat_reasoning":
+        return OpenAICompatible(ep["model"], ep["base_url"], ep["api_key"], timeout, max_retries, max_tokens=max_output_tokens,
+                                reasoning_effort=reasoning_effort, budget_usd=budget_usd)
+    return OpenAICompatible(ep["model"], ep["base_url"], ep["api_key"], timeout, max_retries, max_tokens=2500, json_mode=json_mode)
 
 
 def _is_local_url(url: str) -> bool:
@@ -4432,8 +6578,43 @@ def _is_local_url(url: str) -> bool:
     return host in ("127.0.0.1", "localhost", "::1", "0.0.0.0") or host.startswith("192.168.") or host.startswith("10.")
 
 
+def _persisted_env(name: str) -> str | None:
+    """Windows only: a variable saved for the user or the machine (setx / System settings) that is not in this
+    process's environment yet, which happens when the editor or terminal was started before the variable was set.
+    Read straight from the registry into the program; the value is never printed or logged."""
+    if os.name != "nt":
+        return None
+    try:
+        import winreg
+    except ImportError:          # pragma: no cover - not Windows
+        return None
+    for hive, path in ((winreg.HKEY_CURRENT_USER, "Environment"),
+                       (winreg.HKEY_LOCAL_MACHINE, r"SYSTEM\CurrentControlSet\Control\Session Manager\Environment")):
+        try:
+            with winreg.OpenKey(hive, path) as key:
+                value, _ = winreg.QueryValueEx(key, name)
+            if value:
+                return str(value)
+        except OSError:
+            continue
+    return None
+
+
+def env_var(name: str) -> tuple[str, str | None]:
+    """(value, where) of a configuration variable: the process environment first, then (Windows) the saved user or
+    machine variable. ``where`` is 'process', 'saved' or None; it is what the metadata records, never the value."""
+    if name in os.environ:            # present in the process (an explicitly empty value means 'none': no fallback)
+        v = os.environ[name]
+        return (v, "process") if v else ("", None)
+    v = _persisted_env(name)
+    if v:
+        return v, "saved"
+    return "", None
+
+
 def resolve_endpoints(role_model=None, env_model=None, base_url=None, role_base_url=None, env_base_url=None, env_api=None,
-                      need_role: bool = True, need_env: bool = True, allow_remote_role: bool = False) -> dict:
+                      need_role: bool = True, need_env: bool = True, allow_remote_role: bool = False,
+                      role_api: str = "chat") -> dict:
     """v0.7: two independent model connections. Restaurants: --role-model / ROLE_MODEL at --role-base-url / ROLE_BASE_URL
     (else the legacy --base-url / OPENAI_BASE_URL) with ROLE_API_KEY (else OPENAI_API_KEY). Environment: --env-model /
     ENV_MODEL at --env-base-url / ENV_BASE_URL (else the restaurants' endpoint) with ENV_API_KEY; the legacy OPENAI_API_KEY
@@ -4441,25 +6622,39 @@ def resolve_endpoints(role_model=None, env_model=None, base_url=None, role_base_
     environment model is never called with another key. Keys are returned for the clients and never logged: the
     metadata gets only the NAME of the variable each key came from. ``api``: 'responses' for api.openai.com (or
     --env-api responses), else the chat-completions client."""
-    legacy_url = base_url or os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1"
-    role_url = role_base_url or os.environ.get("ROLE_BASE_URL") or legacy_url
-    role_key_src = "ROLE_API_KEY" if os.environ.get("ROLE_API_KEY") else ("OPENAI_API_KEY" if os.environ.get("OPENAI_API_KEY") else None)
-    role_key = os.environ.get("ROLE_API_KEY") or os.environ.get("OPENAI_API_KEY") or ""
+    openai_url, _ = env_var("OPENAI_BASE_URL")
+    legacy_url = base_url or openai_url or "https://api.openai.com/v1"
+    role_url = role_base_url or env_var("ROLE_BASE_URL")[0] or legacy_url
+    role_key, role_where = env_var("ROLE_API_KEY")
+    role_key_src = f"ROLE_API_KEY ({role_where})" if role_key else None
+    if not role_key:
+        role_key, role_where = env_var("OPENAI_API_KEY")
+        role_key_src = f"OPENAI_API_KEY ({role_where})" if role_key else None
     if not role_key and _is_local_url(role_url):          # a local server needs no real key: any non-empty string
         role_key, role_key_src = "local", "default-local"
-    role_name = role_model or os.environ.get("ROLE_MODEL", "")
-    env_name = env_model or os.environ.get("ENV_MODEL", "") or role_name
-    env_url = env_base_url or os.environ.get("ENV_BASE_URL") or legacy_url if (env_base_url or os.environ.get("ENV_BASE_URL") or base_url
-                                                                             or os.environ.get("OPENAI_BASE_URL")) else role_url
-    if os.environ.get("ENV_API_KEY"):
-        env_key, env_key_src = os.environ["ENV_API_KEY"], "ENV_API_KEY"
+    role_name = role_model or env_var("ROLE_MODEL")[0]
+    env_name = env_model or env_var("ENV_MODEL")[0] or role_name
+    env_url_var, _ = env_var("ENV_BASE_URL")
+    env_url = env_base_url or env_url_var or legacy_url if (env_base_url or env_url_var or base_url or openai_url) else role_url
+    env_key, env_where = env_var("ENV_API_KEY")
+    if env_key:
+        env_key_src = f"ENV_API_KEY ({env_where})"
     elif env_url.rstrip("/") == role_url.rstrip("/") or _is_local_url(env_url):
         env_key, env_key_src = role_key, role_key_src
     else:
         env_key, env_key_src = "", None
-    api = env_api or ("responses" if (urlparse(env_url).hostname or "").endswith("api.openai.com") else "chat")
+    env_host = (urlparse(env_url).hostname or "").lower()
+    api = env_api or ("responses" if env_host.endswith("api.openai.com") else
+                      "chat_reasoning" if env_host.endswith("openrouter.ai") else "chat")
     if api not in ENV_APIS:
         raise ValueError(f"env api must be one of {ENV_APIS}")
+    if role_api not in ROLE_APIS:
+        raise ValueError(f"role api must be one of {ROLE_APIS}")
+    # v0.8: a remote restaurant model on the SAME host as the environment model may use the environment's key (one
+    # account, one service); any other remote host still needs ROLE_API_KEY. The key itself is never logged.
+    if not role_key and env_key and not _is_local_url(role_url) and \
+            (urlparse(role_url).hostname or "").lower() == env_host:
+        role_key, role_key_src = env_key, f"{env_key_src} (shared with the restaurants: same host)"
     if need_role:
         if not role_name:
             raise ValueError("Missing restaurant model name (use --role-model or ROLE_MODEL)")
@@ -4477,7 +6672,7 @@ def resolve_endpoints(role_model=None, env_model=None, base_url=None, role_base_
             raise ValueError(f"ENV_API_KEY is not set. The environment model {env_name!r} at {urlparse(env_url).hostname} needs "
                              "its own key: set the ENV_API_KEY environment variable (the program reads it only from there and "
                              "never writes it anywhere). No other key is used for a remote environment model.")
-    return {"role": {"model": role_name, "base_url": role_url, "api_key": role_key, "key_source": role_key_src, "api": "chat",
+    return {"role": {"model": role_name, "base_url": role_url, "api_key": role_key, "key_source": role_key_src, "api": role_api,
                      "local": _is_local_url(role_url)},
             "env": {"model": env_name, "base_url": env_url, "api_key": env_key, "key_source": env_key_src, "api": api,
                     "local": _is_local_url(env_url)}}
@@ -4506,8 +6701,13 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
              quality_mode: str | None = None, env_shocks: str | None = None, env_fallback: str = "rule",
              role_base_url: str | None = None, env_base_url: str | None = None, env_api: str | None = None,
              env_reasoning_effort: str = "low", env_max_output_tokens: int = 4000, api_budget_usd: float | None = None,
-             rule_overrides: dict | None = None, allow_remote_role: bool = False) -> dict:
+             rule_overrides: dict | None = None, allow_remote_role: bool = False, plan_detail: str = "legacy",
+             hours_model: str | None = None, role_fallback: str = "hold", role_api: str = "chat",
+             role_reasoning_effort: str = "low", role_budget_usd: float | None = None, memory_mode: str = "playbook") -> dict:
     """Run the monthly pipeline and persist every artifact. Returns the final world state.
+
+    v0.9: ``memory_mode`` 'card' replaces the playbook by the five-section working card, the decision ledger and the
+    bookkeeper's system_sync block (implies the month-end review; real-place worlds only; kept across --resume).
 
     v0.7 options: ``profiles`` (restaurant profile file; heterogeneous stores), ``profile_rotation`` (which profile sits
     in which district), ``owner_profiles`` + ``personality_mode`` 'assigned' + ``personality_rotation`` (private owner
@@ -4530,9 +6730,12 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
     if role_policy is not None and role_policy not in POLICIES:
         raise ValueError(f"role_policy must be one of {POLICIES}")
     for value, allowed, label in ((personality_mode, PERSONALITY_MODES, "personality_mode"), (env_fallback, ENV_FALLBACKS, "env_fallback"),
+                                  (memory_mode, MEMORY_MODES, "memory_mode"),
                                   (feedback_mode, FEEDBACK_MODES + (None,), "feedback_mode"),
                                   (quality_mode, QUALITY_MODES + (None,), "quality_mode"),
-                                  (env_shocks, SHOCK_SOURCES + (None,), "env_shocks"), (env_api, ENV_APIS + (None,), "env_api")):
+                                  (env_shocks, SHOCK_SOURCES + (None,), "env_shocks"), (env_api, ENV_APIS + (None,), "env_api"),
+                                  (plan_detail, PLAN_DETAIL_MODES, "plan_detail"), (hours_model, HOURS_MODELS + (None,), "hours_model"),
+                                  (role_fallback, ROLE_FALLBACKS, "role_fallback")):
         if value not in allowed:
             raise ValueError(f"{label} must be one of {[a for a in allowed if a is not None]}")
     output = Path(output_dir)
@@ -4579,6 +6782,8 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
             overrides["env_shocks_source"] = env_shocks
         if feedback_mode is not None:
             overrides["feedback_mode"] = feedback_mode
+        if hours_model is not None:                        # v0.7.2
+            overrides["hours_model"] = hours_model
         overrides["brand_stories_shown"] = bool(brand_stories)
         world = new_world(scenario_cfg, bankruptcy_limit, seed, profiles=profiles, profile_rotation=profile_rotation,
                           rule_overrides=overrides)
@@ -4586,6 +6791,7 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
             world["rules"]["reveal_scenario_to_agents"] = True
         world["rules"]["environment_announcement_style"] = env_style
         world["rules"]["mechanism_disclosure"] = disclosure
+        world["rules"]["plan_detail"] = plan_detail              # v0.7.1: kept in the world so a resumed run keeps it
         world["rules"]["reflection_enabled"] = bool(reflection)
         if history_months is not None:           # bounded public history keeps prompts within the local model's VRAM
             world["rules"]["public_history_months"] = max(0, int(history_months))
@@ -4610,11 +6816,12 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
         if mode == "llm":
             endpoints = endpoint_metadata(resolve_endpoints(role_model, env_model, base_url, role_base_url, env_base_url, env_api,
                                                             need_role=role_policy is None, need_env=env_kind != "rule_env",
-                                                            allow_remote_role=allow_remote_role))
+                                                            allow_remote_role=allow_remote_role, role_api=role_api))
         role_llm, env_llm = build_models(mode, env_kind, seed, role_model, env_model, base_url, timeout,
                                          max_retries, json_mode, role_policy, role_temperature, role_max_tokens,
                                          role_think, role_think_budget, role_base_url, env_base_url, env_api,
-                                         env_reasoning_effort, env_max_output_tokens, api_budget_usd, allow_remote_role)
+                                         env_reasoning_effort, env_max_output_tokens, api_budget_usd, allow_remote_role,
+                                         role_api=role_api, role_reasoning_effort=role_reasoning_effort, role_budget_usd=role_budget_usd)
     environment = make_environment(env_kind, env_llm, world["rules"], fallback=env_fallback)
     if isinstance(role_llm, PolicyRestaurant):
         role_llm.horizon = int(oracle_horizon)
@@ -4628,15 +6835,30 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
             persona = (world.get("owner_personas") or {}).get(sid)
             agents_by_id[sid] = RestaurantAgent(role_llm, sid, max_retries=max_retries, disclosure=disclosure, persona=persona,
                                                 profile_world=bool(world["rules"].get("store_profiles_enabled")),
-                                                brand_shown=bool(world["rules"].get("brand_stories_shown")))
+                                                brand_shown=bool(world["rules"].get("brand_stories_shown")),
+                                                plan_detail=str(world["rules"].get("plan_detail", "legacy")),
+                                                hours_model=str(world["rules"].get("hours_model", "legacy")),
+                                                rules=world["rules"], memory_mode=memory_mode)
+            if run_store is not None:                      # v0.9.1: the owner may read its own records by address
+                agents_by_id[sid].record_reader = (lambda ref, _sid=sid: run_store.read_ref(_sid, ref))
         return agents_by_id[sid]
     engine = WorldEngine()
     incomplete: dict | None = None               # v0.7: set when the environment model fails and no substitute is allowed
+    run_store: RunStore | None = None             # v0.9.1: per-restaurant record store (memory_mode 'card')
     if ckpt:
         store_ids = [s["id"] for s in world["stores"]]
         memories: dict[str, list] = {aid: list(ckpt["memories"].get(aid, [])) for aid in store_ids}
-        notes: dict[str, dict] = {aid: dict((ckpt.get("notes") or {}).get(aid) or {"playbook": "", "lessons": []})
+        memory_mode = str(ckpt.get("memory_mode", "playbook"))     # v0.9: the memory mode travels with the run
+        reflection = reflection or memory_mode == "card"
+        notes: dict[str, dict] = {aid: dict((ckpt.get("notes") or {}).get(aid)
+                                            or (empty_card_notes() if memory_mode == "card" else {"playbook": "", "lessons": []}))
                                   for aid in store_ids}
+        if memory_mode == "card":                                  # v0.9.1: the record files are canonical
+            run_store = RunStore(output)
+            for aid in store_ids:
+                loaded = run_store.load_notes(aid)
+                if loaded is not None:
+                    notes[aid] = loaded
         ledger_rows, flow_rows = list(ckpt["ledger_rows"]), list(ckpt["flow_rows"])
         delta_rows, population_rows = list(ckpt["delta_rows"]), list(ckpt["population_rows"])
         counts = dict(ckpt["counts"])
@@ -4644,8 +6866,32 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
             if hasattr(llm, "stats") and isinstance((ckpt.get("llm_stats") or {}).get(key), dict):
                 llm.stats.update(ckpt["llm_stats"][key])
     else:
+        reflection = reflection or memory_mode == "card"          # v0.9: the card is written in the month-end review
         memories = {s["id"]: [] for s in world["stores"]}
-        notes = {s["id"]: {"playbook": initial_playbooks.get(s["id"], ""), "lessons": []} for s in world["stores"]}
+        notes = {s["id"]: (empty_card_notes(initial_playbooks.get(s["id"], "")) if memory_mode == "card" else
+                           {"playbook": initial_playbooks.get(s["id"], ""), "lessons": []}) for s in world["stores"]}
+        if dayparts_enabled(world["rules"]) and (memory_mode == "card" or world["rules"].get("report_dayparts_pnl")):
+            preview = preview_hold_month(world, scenario_cfg)      # v0.9: the bookkeeper's reference month before month 1
+            for s in world["stores"]:
+                if s["id"] in preview:
+                    s["prior_hourly_units"], s["prior_ledger"] = preview[s["id"]]["hourly_units"], preview[s["id"]]["ledger"]
+        if memory_mode == "card":                                  # v0.9.1: one record directory per restaurant, judge, area
+            run_store = RunStore(output)
+            entries = ({r["profile_id"]: r for r in load_restaurant_profiles(profiles)["restaurants"]} if profiles is not None else {})
+            for s in world["stores"]:
+                nb = notes[s["id"]]
+                run_store.write_profile(s["id"], s, entries.get(s.get("profile_id")), world["rules"])
+                if s.get("prior_ledger"):
+                    run_store.write_books(s["id"], 0, s["prior_ledger"], None,
+                                          daypart_pnl(s, world["rules"], s.get("prior_hourly_units"), s["prior_ledger"]),
+                                          note="reference month: the bookkeeper's estimate of a month at the opening settings, "
+                                               "before any change and without the year's conditions")
+                seed = nb["card"].get("standing_decisions_and_open_questions", "")
+                if seed:
+                    run_store.append_section(s["id"], "standing_decisions_and_open_questions", 0, 0, seed)
+                run_store.write_card(s["id"], nb, system_sync_view(world, s, nb, world["rules"], 1),
+                                     run_store.references(s["id"], nb, 1), 1)
+            run_store.write_judge_prompt(getattr(environment, "prompt", "") or "")
         write_json(output / "initial_world.json", world)
         delta_rows, population_rows = [], []
         ledger_rows, flow_rows, counts = [], [], {"proposals": 0, "manual_proposals": 0, "executed": 0, "no_effect": 0,
@@ -4659,7 +6905,7 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
             role_llm.world, role_llm.scenario = world, scenario_cfg
         for s in world["stores"]:                 # entrants (v0.6.2) get an agent, an empty memory and empty notes
             memories.setdefault(s["id"], [])
-            notes.setdefault(s["id"], {"playbook": "", "lessons": []})
+            notes.setdefault(s["id"], empty_card_notes() if memory_mode == "card" else {"playbook": "", "lessons": []})
         agents = [agent_for(s["id"]) for s in world["stores"]]
         counts["entries"] = counts.get("entries", 0) + len(world.get("entries_this_month") or [])
         # 2. independent proposals: snapshot + own private view only (never other agents' proposals)
@@ -4667,7 +6913,10 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
         for a in agents:
             key = (snapshot["month"], a.agent_id)
             plan = manual_plans.get(key)
-            p, rec = a.propose(snapshot, private_view(world, a.agent_id, memories[a.agent_id], notes[a.agent_id]), manual=plan)
+            p, rec = a.propose(snapshot, private_view(world, a.agent_id, memories[a.agent_id], notes[a.agent_id],
+                                                      memory_mode=memory_mode, month=snapshot["month"],
+                                                      references=(run_store.references(a.agent_id, notes[a.agent_id], snapshot["month"])
+                                                                  if run_store is not None else None)), manual=plan)
             if rec.get("source") == "manual":
                 if key in scripted_plans:
                     rec["source"] = "scripted"
@@ -4676,9 +6925,24 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
                     counts["manual_proposals"] += 1
             proposals.append(p)
             records.append(rec)
+        # 2b. v0.7.2: with role_fallback='abort' a month in which every restaurant-model call failed stops the run here,
+        #     before the judge is paid for adjudicating five substitute holds (an unreachable local server, for example)
+        llm_recs = [r for r in records if r.get("source") == "llm"]
+        failed = [r for r in llm_recs if any(a.get("status") == "llm_call_failed" for a in r.get("attempts", []))]
+        if role_fallback == "abort" and llm_recs and len(failed) == len(llm_recs):
+            detail = (failed[0].get("attempts") or [{}])[-1].get("detail") or {}
+            incomplete = {"month": snapshot["month"], "reason": f"restaurant model unavailable in month {snapshot['month']}: every call "
+                                                                f"failed ({str(detail.get('error') or detail)[:200]})",
+                          "detail": {"agents": [r["agent_id"] for r in failed], "last_error": detail},
+                          "note": "role_fallback='abort' forbids substitute holds; no environment call was made for this month; "
+                                  "the months before this one are complete and the checkpoint allows --resume"}
+            if not quiet:
+                print(f"Month {snapshot['month']:02d} | restaurant model unavailable; run stopped before the environment call")
+            break
         # 3. ONE unified adjudication over the full snapshot and all proposals
+        briefing = briefing_for(scenario_cfg, snapshot["month"])      # v0.8: this month's real-world conditions, if any
         try:
-            adjudication = environment.adjudicate(snapshot, proposals)
+            adjudication = environment.adjudicate(snapshot, proposals, briefing=briefing)
         except EnvironmentUnavailable as e:
             incomplete = {"month": snapshot["month"], "reason": str(e)[:600], "detail": e.record,
                           "note": "the environment model failed and env_fallback='abort' forbids a rule-based substitute; "
@@ -4694,6 +6958,34 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
         # 4. trusted deterministic settlement
         world_before = world
         world, event = engine.settle(world, snapshot, proposals, adjudication, records)
+        if run_store is not None:                                  # v0.9.1: the month's records, one file each
+            run_store.write_judge_month(event["month"], {"snapshot": localize(snapshot, world["rules"]),
+                                                         "proposals": localize(proposals, world["rules"]), "briefing": briefing},
+                                        adjudication)
+            run_store.append_status_report(event["month"], event.get("status_report") or status_report(event, world))
+            hist = public_history(world, 1)
+            if hist:
+                run_store.append_history(hist[-1])
+            if snapshot.get("catalogue") is not None:
+                run_store.write_catalogue(event["month"], snapshot["catalogue"])
+            for rec in records:
+                sid = rec["agent_id"]
+                ex = next((r for r in event["executed_actions"] if r["agent_id"] == sid), None)
+                d = (adjudication.get("decisions") or {}).get(sid) or {}
+                run_store.write_plan(sid, event["month"],
+                                     proposal={k: rec.get(k) for k in ("action", "parameters", "reasoning", "expected_effect", "action_type",
+                                                                      "source", "validation", "specificity", "reads") if k in rec},
+                                     decision={k: d.get(k) for k in ("approved", "environment_check", "reason", "public_summary",
+                                                                     "effects", "effects_source") if k in d},
+                                     outcome=({"status": ex.get("status"), "reason": ex.get("reason"), "notes": ex.get("notes", [])}
+                                              if ex else None))
+                row = next((r for r in event["ledger"] if r["store_id"] == sid), None)
+                st = next((s for s in world["stores"] if s["id"] == sid), None)
+                if row is not None and st is not None:
+                    run_store.write_books(sid, event["month"], row, (event["settlement"]["stores"] or {}).get(sid),
+                                          daypart_pnl(st, world["rules"], row=row) if world["rules"].get("report_dayparts_pnl") else None)
+        if briefing:
+            event["briefing"] = briefing
         # 4b. v0.7 'enhanced' feedback: the town's bookkeeper replays the month with each store holding (everything
         #     else as it happened) and tells the owner what last month's measure was worth
         if world["rules"].get("feedback_mode") == "enhanced":
@@ -4733,7 +7025,23 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
                                          "cash": store["cash"], "reputation": store["reputation"],
                                          "public_explanation": bulletin["public_explanation"],
                                          "my_settlement": event["settlement"]["stores"][a.agent_id]})
-        # 5b. month-end reflection (v0.6.1): each restaurant writes a lesson and revises its playbook
+        # 5a. decision ledger (v0.9, memory_mode 'card'): the engine writes it from the records before the owner reviews
+        if memory_mode == "card":
+            for a in agents:
+                ex = next((r for r in event["executed_actions"] if r["agent_id"] == a.agent_id), None)
+                settled = event["settlement"]["stores"].get(a.agent_id)
+                if ex is None or settled is None:
+                    continue
+                prop = next((p for p in proposals if p["agent_id"] == a.agent_id), None)
+                nb = notes[a.agent_id]
+                new_entries = ledger_entries_from_month(event["month"], ex, settled, prop, world["rules"],
+                                                        start_index=sum(1 for e in nb["ledger"] if e["month"] == event["month"]))
+                nb["ledger"].extend(new_entries)
+                if run_store is not None:
+                    for e in new_entries:
+                        run_store.append_ledger(a.agent_id, e)
+        # 5b. month-end reflection (v0.6.1): each restaurant writes a lesson and revises its playbook; v0.9 card mode: a
+        #     two-stage review (lesson, verdicts on the ledger entries due, affected sections; then those sections rewritten)
         if reflection:
             event["reflections"] = {}
             for a in agents:
@@ -4752,7 +7060,79 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
                         "town_report": bulletin["public_explanation"],
                         "previous_playbook": notes[a.agent_id]["playbook"],
                         "previous_lessons": notes[a.agent_id]["lessons"][-3:]}
-                out, rec = a.reflect(info)
+                if memory_mode == "card":
+                    nb = notes[a.agent_id]
+                    due = [e for e in nb["ledger"] if e["status"] == "provisional" and int(e["review_month"]) <= event["month"]]
+                    due_ids = [e["id"] for e in due]
+                    info.pop("previous_playbook", None)
+                    sync_now = system_sync_view(world, store, nb, world["rules"], event["month"] + 1)
+                    card = card_view(nb)
+                    if run_store is not None:                      # v0.9.1: the addresses of the owner's records
+                        card["references"] = run_store.references(a.agent_id, nb, event["month"] + 1)
+                    info.update({"working_card": card, "ledger_due": [_ledger_brief(e) for e in due],
+                                 "books_by_daypart": (daypart_pnl(store, world["rules"], row=row)
+                                                      if world["rules"].get("report_dayparts_pnl") else None),
+                                 "public_status_report": event.get("status_report") or status_report(event, world),
+                                 "competitors_now": sync_now["competitors_now"]})
+
+                    def persist_card(sid: str = a.agent_id, nb_: dict = nb, st_: dict = store, touched: list | None = None) -> None:
+                        """v0.9.1: write the ledger lines touched this month and the card as the owner will see it next month."""
+                        if run_store is None:
+                            return
+                        for e in nb_["ledger"]:
+                            if touched is not None and (e["id"] in touched or e.get("closed_month") == event["month"]):
+                                run_store.append_ledger(sid, e)
+                        run_store.write_card(sid, nb_, system_sync_view(world, st_, nb_, world["rules"], event["month"] + 1),
+                                             run_store.references(sid, nb_, event["month"] + 1), event["month"] + 1)
+
+                    out, rec = a.reflect(localize(info, world["rules"]), stage="review")
+                    if rec.get("status") == "skipped":
+                        persist_card(touched=[])
+                        continue
+                    counts["reflections"] += 1
+                    if out is None:
+                        counts["reflection_failures"] += 1
+                        changed = apply_ledger_review(nb, [], event["month"])
+                        event["reflections"][a.agent_id] = rec
+                        persist_card(touched=due_ids + changed)
+                        continue
+                    changed = apply_ledger_review(nb, out["ledger_review"], event["month"])
+                    if out["lesson"]:
+                        nb["lessons"].append({"month": event["month"], "lesson": out["lesson"]})
+                        if run_store is not None:
+                            run_store.write_lesson(a.agent_id, event["month"], out["lesson"])
+                    refresh_recent_experiences(nb)
+                    written, rec_b = {}, None
+                    if out["affected_sections"]:
+                        info_b = {"agent_id": a.agent_id, "month": event["month"], "lesson": out["lesson"],
+                                  "sections_to_rewrite": {s: {"current_text": nb["card"][s], "version": nb["card_versions"][s]}
+                                                          for s in out["affected_sections"]},
+                                  "sections_guide": {s: CARD_SECTIONS_GUIDE[s] for s in out["affected_sections"]},
+                                  "official_state": sync_now["official_state"],
+                                  "competitors_now": sync_now["competitors_now"],
+                                  "public_status_report": event.get("status_report") or status_report(event, world),
+                                  "ledger_verdicts_this_month": out["ledger_review"]}
+                        out_b, rec_b = a.reflect(localize(info_b, world["rules"]), stage="update")
+                        counts["card_updates"] = counts.get("card_updates", 0) + 1
+                        if out_b is None:
+                            counts["card_update_failures"] = counts.get("card_update_failures", 0) + 1
+                        else:
+                            written = write_card_sections(nb, out_b["sections"], event["month"])
+                            if run_store is not None:
+                                for sec, text in written.items():
+                                    run_store.append_section(a.agent_id, sec, event["month"], nb["card_versions"][sec], text)
+                    memories[a.agent_id][-1]["reflection"] = {"lesson": out["lesson"]}
+                    event["reflections"][a.agent_id] = {**out, "ledger_changed": changed, "sections_written": written,
+                                                        "review": rec, "update": rec_b}
+                    if run_store is not None:
+                        run_store.write_plan(a.agent_id, event["month"],
+                                             review={"lesson": out["lesson"], "ledger_review": out["ledger_review"],
+                                                     "affected_sections": out["affected_sections"],
+                                                     "reads": rec.get("reads", [])},
+                                             card_update={"sections_written": sorted(written)})
+                    persist_card(touched=due_ids + changed)
+                    continue
+                out, rec = a.reflect(localize(info, world["rules"]))     # v0.8: real labels for a real-place world
                 if rec.get("status") == "skipped":
                     continue
                 counts["reflections"] += 1
@@ -4770,7 +7150,10 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
         append_jsonl(output / "snapshots.jsonl", world)
         ledger_rows.extend(event["ledger"])
         flow_rows.extend(event["district_flows"])
-        write_csv(output / "financial_ledger.csv", ledger_rows, LEDGER_COLUMNS)
+        write_csv(output / "financial_ledger.csv", ledger_rows,
+                  LEDGER_COLUMNS + [c for c in ("utilities", "open_from", "open_to", "staffed_hours_per_day",      # v0.7.2 dayparts
+                                                "food_cost_index", "wage_index")                                    # v0.8 cost indices
+                                    if any(c in r for r in ledger_rows)])
         write_csv(output / "district_flows.csv", flow_rows, FLOW_COLUMNS)
         d_rows, p_rows = settlement_rows(event["month"], event["settlement"])
         delta_rows.extend(d_rows)
@@ -4781,6 +7164,10 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
         for r in event["executed_actions"]:
             counts[r["status"]] = counts.get(r["status"], 0) + 1
         counts["fallback_holds"] += sum(1 for r in records if r.get("fallback_applied"))
+        counts["plans_returned_for_detail"] = counts.get("plans_returned_for_detail", 0) + sum(
+            1 for r in records if (r.get("specificity") or {}).get("returned"))
+        counts["vague_plans_submitted"] = counts.get("vague_plans_submitted", 0) + sum(
+            1 for r in records if r.get("specificity") and not r["specificity"]["ok"])
         counts["contracts_awarded"] = counts.get("contracts_awarded", 0) + len(event.get("contract_awards", []))
         for acq in event.get("acquisitions", []):                 # the buyer's playbook travels with the purchase
             if acq["buyer"] in notes:
@@ -4788,7 +7175,11 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
         counts["environment_fallbacks"] += 1 if adjudication.get("source") == "fallback_rule_env" else 0
         counts["bankruptcies"] += sum(1 for f in event["failures"] if f["type"] == "bankruptcy")
         llm_stats_now = {"role_model": getattr(role_llm, "stats", None), "environment_model": getattr(env_llm, "stats", None)}
-        write_json(ckpt_path, {"version": VERSION, "world": world, "memories": memories, "notes": notes, "counts": counts,
+        write_json(ckpt_path, {"version": VERSION, "world": world, "memories": memories,
+                               "notes": ({} if run_store is not None else notes),      # v0.9.1: card mode keeps its notes in files
+                               "memory": {"mode": memory_mode, "root": ("restaurants" if run_store is not None else None),
+                                          "layout": (RECORD_LAYOUT if run_store is not None else None)},
+                               "counts": counts, "memory_mode": memory_mode,
                                "ledger_rows": ledger_rows, "flow_rows": flow_rows, "delta_rows": delta_rows,
                                "population_rows": population_rows, "scenario_cfg": scenario_cfg,
                                "mode": mode, "env_kind": env_kind, "env_style": env_style, "seed": seed,
@@ -4803,7 +7194,7 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
             for r in event["executed_actions"]:
                 if not quiet and mode == "llm":
                     print(f"    {r['agent_id']}: {r['proposed']['action'][:70]!r} -> {r['status']} "
-                          f"[{describe_effects(r['executed_action']['effects'])}]")
+                          f"[{describe_effects(r['executed_action']['effects'], world['rules'])}]")
             print("  settlement:")
             for line in settlement_summary_lines(event["settlement"]):
                 print(line)
@@ -4851,6 +7242,8 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
         "role_policy": role_policy,
         "oracle_horizon": int(oracle_horizon) if role_policy in ("oracle", "oracle_solo") else None,
         "reflection_enabled": reflection,
+        "memory_mode": memory_mode,
+        "capability_cards_enabled": bool(world["rules"].get("capability_cards_enabled", False)),
         "playbook_file": str(playbooks) if isinstance(playbooks, (str, Path)) else ("inline" if playbooks else None),
         "actions_file": str(actions) if isinstance(actions, (str, Path)) else ("inline" if actions else None),
         "manual_plans": len(manual_plans),
@@ -4859,13 +7252,18 @@ def simulate(months: int = 6, mode: str = "mock", seed: int = 42, output_dir: st
         "endpoints": endpoints,
         "env_api": getattr(env_llm, "api", "chat" if env_llm is not None else None) if mode == "llm" and env_llm is not None else None,
         "env_reasoning_effort": getattr(env_llm, "reasoning_effort", None),
+        "role_reasoning_effort": getattr(role_llm, "reasoning_effort", None),
         "env_fallback": env_fallback,
+        "role_fallback": role_fallback,
         "api_budget_usd": api_budget_usd,
         "api_cost_usd_estimate": (getattr(env_llm, "stats", None) or {}).get("cost_usd_estimate") if env_llm is not None else None,
         "restaurant_profiles": str(profiles) if isinstance(profiles, (str, Path)) else ("inline" if profiles else None),
         "profile_set": world.get("profile_set"),
         "owner_assignment": world.get("owner_assignment"),
         "brand_stories_shown": bool(world["rules"].get("brand_stories_shown", False)),
+        "plan_detail": world["rules"].get("plan_detail", "legacy"),
+        "hours_model": world["rules"].get("hours_model", "legacy"),
+        "district_rent_multiplier": world["rules"].get("district_rent_multiplier") or {},
         "feedback_mode": world["rules"].get("feedback_mode", "basic"),
         "distance_decay": world["rules"].get("distance_decay"),
         "quality_investment_mode": world["rules"].get("quality_investment_mode", "step"),
@@ -4916,6 +7314,10 @@ def main(argv: list[str] | None = None):
                          "which it sees again next month (kept across --resume)")
     ap.add_argument("--playbook-file", default=None,
                     help="JSON {agent_id or '*': text} with initial playbooks (new runs only)")
+    ap.add_argument("--memory-mode", choices=list(MEMORY_MODES), default="playbook",
+                    help="playbook (default): one private playbook plus recent lessons; card: the five-section working card, "
+                         "the decision ledger and the bookkeeper's system_sync block (v0.9; implies --reflection; real-place "
+                         "worlds only; kept across --resume)")
     ap.add_argument("--history-months", type=int, default=None,
                     help="months of public history in every snapshot (default: rule public_history_months, 12); "
                          "6 keeps prompts near 12-15k tokens in a 12-month run")
@@ -4949,6 +7351,15 @@ def main(argv: list[str] | None = None):
                     help="step (default): +0.03 for any spend >= 1000; diminishing: gain rises with the spend, concave")
     ap.add_argument("--env-shocks", choices=list(SHOCK_SOURCES), default=None,
                     help="model (default): the environment model may set bounded shocks; scripted: only scenario events do")
+    ap.add_argument("--plan-detail", choices=list(PLAN_DETAIL_MODES), default="legacy",
+                    help="specific: owners must state the number, purpose and target of every measure (price, hires, hours, "
+                         "one amount per purpose with its district); a vague plan is sent back once per retry, then submitted flagged")
+    ap.add_argument("--hours-model", choices=list(HOURS_MODELS), default=None,
+                    help="legacy (default): one daily length 8..18; dayparts: 24-hour day with meal peaks, hour-by-hour customer "
+                         "choice among the restaurants open then, staff paid per staffed hour, utilities per open hour, windows 4..24 h")
+    ap.add_argument("--role-fallback", choices=list(ROLE_FALLBACKS), default="hold",
+                    help="hold (default): a failed restaurant-model call becomes a hold for that store; abort: a month in which "
+                         "every call failed stops the run before the environment model is called")
     ap.add_argument("--env-fallback", choices=list(ENV_FALLBACKS), default="rule",
                     help="rule (default): a failed environment call is replaced by rule_env for that month and recorded; "
                          "abort: the run stops and is marked incomplete")
@@ -4963,6 +7374,14 @@ def main(argv: list[str] | None = None):
                     help="stop calling a Responses-API environment model once its estimated spend reaches this amount")
     ap.add_argument("--allow-remote-role", action="store_true",
                     help="allow a restaurant model whose name looks local (contains '/') on a non-local endpoint")
+    ap.add_argument("--role-api", choices=list(ROLE_APIS), default="chat",
+                    help="chat (default): chat completions with temperature; chat_reasoning: a remote reasoning model as the "
+                         "restaurants (no temperature, reasoning effort, cost accounting; e.g. openai/gpt-6.1-sol via OpenRouter, "
+                         "which may share ENV_API_KEY when it runs on the same host as the environment model)")
+    ap.add_argument("--role-reasoning-effort", choices=list(REASONING_EFFORTS), default="low",
+                    help="reasoning effort of a chat_reasoning restaurant model (default low)")
+    ap.add_argument("--role-budget-usd", type=float, default=None,
+                    help="stop calling a chat_reasoning restaurant model once its estimated spend reaches this amount")
     ap.add_argument("--output-dir", default="outputs")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
@@ -4972,7 +7391,7 @@ def main(argv: list[str] | None = None):
                  command="python town.py " + " ".join(argv if argv is not None else sys.argv[1:]),
                  json_mode=a.json_mode, reveal_scenario=a.reveal_scenario, actions=a.actions, env_style=a.env_style,
                  resume=a.resume, disclosure=a.disclosure, role_policy=a.role_policy, reflection=a.reflection,
-                 playbooks=a.playbook_file, history_months=a.history_months, role_temperature=a.role_temperature,
+                 playbooks=a.playbook_file, memory_mode=a.memory_mode, history_months=a.history_months, role_temperature=a.role_temperature,
                  role_max_tokens=a.role_max_tokens, role_think=a.role_think, role_think_budget=a.role_think_budget,
                  oracle_horizon=a.oracle_horizon,
                  profiles=a.restaurant_profiles, profile_rotation=a.profile_rotation, owner_profiles=a.owner_profiles,
@@ -4981,7 +7400,9 @@ def main(argv: list[str] | None = None):
                  quality_mode=a.quality_mode, env_shocks=a.env_shocks, env_fallback=a.env_fallback,
                  role_base_url=a.role_base_url, env_base_url=a.env_base_url, env_api=a.env_api,
                  env_reasoning_effort=a.env_reasoning_effort, env_max_output_tokens=a.env_max_output_tokens,
-                 api_budget_usd=a.api_budget_usd, allow_remote_role=a.allow_remote_role)
+                 api_budget_usd=a.api_budget_usd, allow_remote_role=a.allow_remote_role, plan_detail=a.plan_detail,
+                 hours_model=a.hours_model, role_fallback=a.role_fallback, role_api=a.role_api,
+                 role_reasoning_effort=a.role_reasoning_effort, role_budget_usd=a.role_budget_usd)
     except EnvironmentUnavailable as e:
         print(f"RUN INCOMPLETE: {e}", file=sys.stderr)
         sys.exit(3)

@@ -1,0 +1,92 @@
+{
+  "month": 3,
+  "proposal": {
+    "action": "hold",
+    "parameters": {},
+    "reasoning": "Reviewed the card and D01-1–4. Retain 21 staff: noon demand is 75.9 meals against 77.3 capacity despite low aggregate utilization. Keep $17 and 10:00–23:00; every open daypart contributed positively in February. Retain refrigeration without further investment; do not renew advertising without evidence of payback. Spring break and Panda Express add uncertainty, offsetting warmer weather and office returns.",
+    "expected_effect": "Preserve positive cash flow and approximately February's $53,484 operating profit if demand holds, while protecting peak service and avoiding unproven spending.",
+    "action_type": "hold",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Holding current settings is admissible: $17 average check, 21 employees and 10:00–23:00 opening, lasting 13 hours within the 18-hour format. No new spending is requested; continued refrigeration use is not a new quality investment.",
+    "reason": "Holding current operations introduces no inadmissible measure or new expenditure.",
+    "public_summary": "Chipotle maintains its current price, staffing and opening window without new spending.",
+    "effects": {
+      "price": null,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null
+    },
+    "effects_source": "structured_rules"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $17, 21 staff and 10-23; no ads or investment. Meals rose 3.8% to 16,263; sales rose $10,070 to $276,477. Operating costs rose $4,973 to $217,896, with wages unchanged at $82,522. Operating/net profit rose $5,097 to $58,581; cash reached $537,170. Reputation stayed 1.0; all demand was served at 71.37% load. Foggy Bottom sales reached $119,827 without new ads. Persistent slack warrants testing fewer staff; the added hour and advertising still lack demonstrated incremental returns.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "drop",
+        "evidence": "With 21 staff and 13-hour days, M01-M03 loads were 67.28%, 68.77% and 71.37%, with zero customers turned away each month. Monthly wages remained $82,521.62. Persistent slack does not justify the additional three staff as standing policy. This does not prove cuts are harmless at peaks; a reduction requires a separate plan and monitoring."
+      },
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "M03's two-hour 10-11 band served 1,993.6 meals and contributed $6,069.56, versus $5,444.74 in M02. The M00 estimate's one-hour band contributed $5,640.29, but staffing and market conditions also differed. Neither comparison isolates the added 10:00 hour's incremental profit; test against a comparable 11-23 schedule."
+      },
+      {
+        "id": "D01-3",
+        "verdict": "keep",
+        "evidence": "The M01 $20,000 investment raised quality from 1.08 to 1.1043; quality remained 1.1043 through M03 with no further investment. M03 reputation remained 1.0 and net profit was $58,580.76. Retain the installed equipment without new spending; these figures establish persistence of the quality gain, not recovery of its purchase cost."
+      },
+      {
+        "id": "D01-4",
+        "verdict": "drop",
+        "evidence": "M01's $5,000 advertising raised local awareness from 0.9700 to 0.9785; it faded to 0.9741 by M03. Foggy Bottom sales rose from $114,321.74 in M01 to $118,455.75 in M02 and $119,826.93 in M03, with no new ads in M02-M03. Incremental profit covering the ad cost remains unproven; do not retain paid advertising as routine practice without a controlled test."
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ],
+        "returned": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "month": 2,
+  "proposal": {
+    "action": "Test one additional trading hour: open daily from 10:00 to 01:00 the following morning, a 15-hour window, using our existing late-night menu and pickup/delivery channels. Keep the average check at $19 and retain all 23 employees, hiring 0 people. Track the added midnight-to-01:00 hour's sales, staffed wages and utilities separately to evaluate its contribution.",
+    "parameters": {
+      "price": 19,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 1
+    },
+    "reasoning": "M1's 22:00–24:00 contribution was $2,554, and all rivals currently close by midnight. Test one exclusive late hour rather than raise prices amid weak sentiment. Current costs suggest roughly 190 additional monthly meals would cover that hour's wages and utilities. Retain staffing because noon already exceeds hourly capacity.",
+    "expected_effect": "Capture additional late-night customers without discounting or increasing headcount. Seek positive incremental contribution and more meals served while preserving cash; use the added hour's books to decide whether to retain it.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: $19 average check, zero hires with 23 retained, and 10:00–01:00 the following morning. This 15-hour overnight window fits its 20-hour format and night menu. Internal tracking has no separate modeled effect.",
+    "reason": "The explicit overnight window adds one supported late-night hour without changing staffing, menu or delivery capability.",
+    "public_summary": "Shake Shack extends daily closing to 01:00 while retaining its $19 average check and 23 employees.",
+    "effects": {
+      "price": 19.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 1
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Extended to 10:00–01:00 at $19 with 23 staff. Meals rose 3.9% to 16,912; sales reached $321,331 (+$12,100). Costs: food/other $130,139, wages $93,993, utilities $8,820, rent $25,359. Operating/net profit was $63,020: operating +$5,063, net +$30,063 without last month's $25,000 outlay. Reputation held 1.0; load was 81.57%, none turned away. Midnight–01:00 served 313 meals and contributed $1,401 before rent. Provisionally retain the extra hour; its positive contribution does not establish how much total sales growth it caused.",
+    "ledger_review": [],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "month": 5,
+  "proposal": {
+    "action": "Lower the average check from $17 to $16 as a value-pricing test during the campus transition into summer. Retain all 20 employees and the daily 10:00–23:00 opening window.",
+    "parameters": {
+      "price": 16,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "reasoning": "Reviewed the working card and ledger. Our $17 check exceeds CAVA's $15, while campus departures threaten May demand. Test price alone, holding staffing and hours fixed. April's 73.6% aggregate load and zero turnaways leave room for additional customers, although noon capacity needs monitoring. Keep early opening provisionally; seasonal changes limit the usefulness of an hours comparison this month.",
+    "expected_effect": "Improve value and defend customer volume against rival pricing and the campus slowdown. Seek higher contribution without added payroll; assess net profit, hourly congestion, turnaways and reputation before further changes.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $16 average check is within $5–$60; retaining 20 employees is valid; 10:00–23:00 covers supported dayparts and is 13 hours, below the 18-hour maximum.",
+    "reason": "The lower average check is admissible; staffing and hours remain unchanged, with no separately funded promotional offer.",
+    "public_summary": "Chipotle lowers its average check to $16 while retaining 20 employees and daily 10:00–23:00 service.",
+    "effects": {
+      "price": 16.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut $17 to $16; kept 20 staff and 10-23. Meals rose 7.6% to 17,180; sales $271,388 to $274,880. Costs rose $212,663 to $214,123, with wages unchanged at $78,592; operating/net profit rose $58,724 to $60,757. Reputation held at 1.0; no turnaways at 79.16% load. Retain $16 provisionally: public reports of weaker demand and rival cuts confound attribution. The two-hour 10-11 band's $6,455.99 contribution still cannot establish the added hour's return; test 11-23.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "M05's combined two-hour 10-11 band served 2,105.9 meals, generated $33,694.08 revenue and contributed $6,455.99, versus M04's $6,206.50 contribution. This does not isolate the added 10:00 hour's incremental profit; the average check also fell from $17 to $16. A comparable 11-23 trial remains necessary."
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

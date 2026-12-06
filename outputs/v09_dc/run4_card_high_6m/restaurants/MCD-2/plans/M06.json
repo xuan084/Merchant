@@ -1,0 +1,79 @@
+{
+  "month": 6,
+  "proposal": {
+    "action": "Hold: retain the $16 average check, all 18 employees with zero hires or layoffs, and daily opening hours of 10:00–24:00. Make no discretionary expenditures this month. Continue the current price trial, monitoring operating profit, hourly turnaways and late-evening contribution before making further changes.",
+    "parameters": {
+      "price": 16,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "May's additional price cut coincided with only 1.2% more meals and 4.2% less profit, although weaker demand confounds attribution. Hold rather than discount again. Only 104 meals were turned away; recovering those alone would not fund another employee. Late-evening contribution remains positive. Summer campus demand and June visitor effects warrant another month of evidence without added spending.",
+    "expected_effect": "Preserve cash and the current profitable operation without adding fixed costs. Establish another month of evidence on the $16 check while watching lunch and dinner bottlenecks and retaining positive late-evening contribution.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible. The $16 check is within bounds; 10:00–24:00 is 14 hours, within the 18-hour format limit and served dayparts. Retaining 18 employees and zero discretionary spending is admissible. Monitoring has no separate modeled effect.",
+    "reason": "Holding the current price, staffing and 14-hour schedule is admissible; no new spending or unsupported measures are requested.",
+    "public_summary": "Chipotle retains its $16 check, 18 employees and daily 10:00–24:00 service.",
+    "effects": {
+      "price": 16.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $16, 18 staff and 10–24; no discretionary spend. Meals 18,092 (+0.3%), sales $289,472 (+0.3%); food/other $121,850 (+1.0%), wages $72,348, utilities $7,812 and rent $13,388 unchanged. Operating/net profit $74,074 (-0.5%); cash $795,179. Quality 1.1116/reputation 1.0 held; load 91.12%, turnaways 113 versus 104. Combined 22–24 contribution was $2,501, not an isolated last-hour return. Extra volume again failed to protect profit; inspect peak constraints before hiring or further price cuts. Price causality remains unresolved.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "keep",
+        "evidence": "The $30,000 M1 training raised quality from 1.08 to 1.1116; that improvement persisted through M6 without further investment. Reputation remains 1.0 at 91.12% service load. Retain the trained standard on this durable quality evidence; these books do not establish incremental profit or justify automa"
+      },
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "Following M1's $8,000 campaign, Foggy Bottom awareness has faded from .9824 to .9721, including .9730→.9721 this month without advertising. Local sales fell $121,321.50→$120,716.07 despite holding the $16 check. Neither the remaining awareness lift nor these sales establish incremental advertising p"
+      },
+      {
+        "id": "D04-1",
+        "verdict": "need_more_data",
+        "evidence": "The initial $17→$16.50 cut coincided with M3→M4 meals rising 16,868.6→17,828, revenue $286,766→$294,157 and operating profit $74,215.93→$77,662.89. However, $16.50 was replaced by $16 in M5. Holding $16 in M6 produced $74,073.64 profit versus M5's $74,418.34, with 112.94 turnaways. The favorable ini"
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

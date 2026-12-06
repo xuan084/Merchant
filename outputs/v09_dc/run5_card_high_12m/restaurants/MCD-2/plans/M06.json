@@ -1,0 +1,86 @@
+{
+  "month": 6,
+  "proposal": {
+    "action": "Lower the average check from $16 to $15.50 as a smaller follow-up value-pricing test. Retain all 20 employees and daily opening from 10:00 to 23:00. Keep the existing refrigeration equipment and make no new one-off expenditures. Defer the proposed 11:00 opening trial: May's hourly sales indicate that the 10:00 hour covered its avoidable operating costs.",
+    "parameters": {
+      "price": 15.5,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "reasoning": "Reviewed the card and ledger. Keep D04-1: 20 staff served all May demand at 79.2% aggregate load with reputation intact. Keep D01-2: 10:00 sales imply roughly $1,900 contribution after hourly wages and utilities, arguing against closure. May's price cut increased meals 7.6% and profit $2,033 despite weaker demand, although attribution is uncertain. Test a smaller cut while protecting peak capacity.",
+    "expected_effect": "Seek approximately 4–7% more customers and higher operating profit without added payroll. Noon capacity is the main risk; compare hourly demand, turnaways, reputation and net profit before cutting prices further.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: $15.50 average check; unchanged 20 employees; 10:00–23:00 opening, 13 hours within the 18-hour format maximum and served dayparts. The 11:00 opening trial is explicitly deferred. Retaining existing refrigeration creates no new quality investment. No spending requested.",
+    "reason": "The price reduction is admissible; staffing and hours remain unchanged, with no separate promotion or new equipment investment.",
+    "public_summary": "Chipotle lowers its average check to $15.50 while retaining 20 employees and daily 10:00–23:00 service.",
+    "effects": {
+      "price": 15.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut $16 to $15.50; kept 20 staff, 10-23 and equipment; no one-offs or ads. Meals rose 7.4% to 18,451; sales $274,880->$285,992; operating costs $214,123->$219,620; operating/net profit $60,757->$66,373; cash $723,024. Reputation held at 1.0; no turnaways at 85.02% load. Retain $15.50 provisionally and 20 staff, monitoring peaks. Publicly reported demand recovery and rival changes confound price attribution. Combined 10-11 contribution of $7,144.69 does not establish 10:00 alone pays; its review remains unresolved.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "May's $6,455.99 and June's $7,144.69 contributions cover the combined two-hour 10-11 band, serving 2,105.9 and 2,261.7 meals respectively. Neither isolates 10:00 revenue or avoidable costs, so the plan's claim that May established that hour's profitability is unsupported. No 11-23 comparison was executed; the price also changed. Obtain isolated-hour evidence or a comparable opening-window trial."
+      },
+      {
+        "id": "D04-1",
+        "verdict": "keep",
+        "evidence": "The M04 reduction lowered monthly wages from about $82,522 to $78,592; June wages remain $78,592.02. With 20 staff, June served all 18,451.13 meals demanded, versus May's 17,180.01, with zero turnaways at 85.02% load. Quality stayed 1.1043 and reputation 1.0. Retain 20 with peak monitoring; these results do not establish that further cuts would be safe."
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M05",
+          "books/M06"
+        ],
+        "returned": [
+          "books/M05",
+          "books/M06"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

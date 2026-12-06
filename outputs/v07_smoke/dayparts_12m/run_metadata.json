@@ -1,0 +1,123 @@
+{
+  "command": "python town.py --mode llm --months 12 --seed 1 --role-model Qwen/Qwen3-8B --role-base-url http://127.0.0.1:8008/v1 --env-model openai/gpt-6.1-sol --env-fallback abort --role-fallback abort --env-shocks scripted --quality-mode diminishing --restaurant-profiles profiles/restaurants_v07.json --brand-stories --owner-profiles profiles/owners_v07.json --personality-mode assigned --personality-rotation 0 --history-months 6 --timeout 600 --max-retries 2 --api-budget-usd 1.0 --plan-detail specific --hours-model dayparts --output-dir outputs/v07_smoke/dayparts_12m",
+  "commands": [
+    "python town.py --mode llm --months 12 --seed 1 --role-model Qwen/Qwen3-8B --role-base-url http://127.0.0.1:8008/v1 --env-model openai/gpt-6.1-sol --env-fallback abort --role-fallback abort --env-shocks scripted --quality-mode diminishing --restaurant-profiles profiles/restaurants_v07.json --brand-stories --owner-profiles profiles/owners_v07.json --personality-mode assigned --personality-rotation 0 --history-months 6 --timeout 600 --max-retries 2 --api-budget-usd 1.0 --plan-detail specific --hours-model dayparts --output-dir outputs/v07_smoke/dayparts_12m"
+  ],
+  "segments": [
+    12
+  ],
+  "started_at_utc": "2026-11-19T01:19:13.636433+00:00",
+  "finished_at_utc": "2026-11-19T01:38:46.129196+00:00",
+  "duration_seconds": 1172.476,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "town_version": "0.7.2",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "baseline",
+  "seed": 1,
+  "months": 12,
+  "role_model": "Qwen/Qwen3-8B",
+  "env_model": "openai/gpt-6.1-sol",
+  "base_url": "http://127.0.0.1:8008/v1",
+  "llm_stats": {
+    "role_model": {
+      "calls": 60,
+      "attempts": 60,
+      "successes": 60,
+      "failures": 0,
+      "prompt_tokens": 997599,
+      "completion_tokens": 10231,
+      "latency_seconds": 992.367
+    },
+    "environment_model": {
+      "calls": 12,
+      "attempts": 12,
+      "successes": 12,
+      "failures": 0,
+      "prompt_tokens": 120907,
+      "completion_tokens": 14880,
+      "latency_seconds": 179.566,
+      "cached_tokens": 24576,
+      "reasoning_tokens": 559,
+      "cost_usd_estimate": 0.343922,
+      "cost_usd_reported": 0.392066,
+      "budget_usd": 1.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "low"
+    }
+  },
+  "reveal_scenario_to_agents": false,
+  "environment_announcement_style": "free",
+  "mechanism_disclosure": "hidden",
+  "market_channels_enabled": true,
+  "role_policy": null,
+  "oracle_horizon": null,
+  "reflection_enabled": false,
+  "playbook_file": null,
+  "actions_file": null,
+  "manual_plans": 0,
+  "status": "complete",
+  "endpoints": {
+    "role": {
+      "model": "Qwen/Qwen3-8B",
+      "base_url": "http://127.0.0.1:8008/v1",
+      "key_source": "default-local",
+      "api": "chat",
+      "local": true
+    },
+    "env": {
+      "model": "openai/gpt-6.1-sol",
+      "base_url": "https://openrouter.ai/api/v1",
+      "key_source": "ENV_API_KEY (process)",
+      "api": "chat_reasoning",
+      "local": false
+    }
+  },
+  "env_api": "chat_reasoning",
+  "env_reasoning_effort": "low",
+  "env_fallback": "abort",
+  "role_fallback": "abort",
+  "api_budget_usd": 1.0,
+  "api_cost_usd_estimate": 0.343922,
+  "restaurant_profiles": "profiles/restaurants_v07.json",
+  "profile_set": {
+    "name": "competitive_burger_town_v07",
+    "rotation": 0,
+    "assignment": {
+      "MCD-1": "leader",
+      "MCD-2": "value",
+      "MCD-3": "premium",
+      "MCD-4": "efficient",
+      "MCD-5": "challenger"
+    }
+  },
+  "owner_assignment": {
+    "mode": "assigned",
+    "rotation": 0,
+    "assignment": {
+      "MCD-1": "P1_conservative",
+      "MCD-2": "P2_analytical",
+      "MCD-3": "P3_long_term",
+      "MCD-4": "P4_aggressive",
+      "MCD-5": "P5_competitive"
+    },
+    "owner_profiles": "profiles/owners_v07.json"
+  },
+  "brand_stories_shown": true,
+  "plan_detail": "specific",
+  "hours_model": "dayparts",
+  "district_rent_multiplier": {
+    "Central": 1.25,
+    "East": 1.05,
+    "West": 0.95,
+    "North": 0.9,
+    "South": 0.85
+  },
+  "feedback_mode": "basic",
+  "distance_decay": 0.7,
+  "quality_investment_mode": "diminishing",
+  "env_shocks_source": "scripted",
+  "scripted_plans": 0
+}

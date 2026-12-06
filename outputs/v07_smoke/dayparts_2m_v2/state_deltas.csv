@@ -1,0 +1,125 @@
+month,entity,field,unit,before,delta,after,sources
+1,MCD-1,employees,people,8,0,8,
+1,MCD-1,opening_hours,hours/day,12,0,12,
+1,MCD-1,open_from,hour,10,0,10,
+1,MCD-1,price,money/meal,13.0,1.0,14.0,kind=plan; text=I will increase the menu price slightly to improve profitability and invest in quality improvements to enhance customer satisfaction and reputation.; approved_by=environment; effect=price -> 14.0
+1,MCD-1,quality,index,1.05,0.0432,1.0932,kind=plan; text=I will increase the menu price slightly to improve profitability and invest in quality improvements to enhance customer satisfaction and reputation.; approved_by=environment; effect=quality_delta +0.0432 (spend 5000)
+1,MCD-1,reputation,index,1.0,0.0,1.0,
+1,MCD-1,service_capacity,meals/month,2640.0,0.0,2640.0,
+1,MCD-1,cash,money,70000.0,-1332.97,68667.03,kind=engine; item=operating_profit; amount=3667.03 | kind=plan; item=investment; amount=-5000.0
+1,MCD-2,employees,people,7,0,7,
+1,MCD-2,opening_hours,hours/day,12,0,12,
+1,MCD-2,open_from,hour,10,0,10,
+1,MCD-2,price,money/meal,11.0,0.0,11.0,
+1,MCD-2,quality,index,0.9,0.0,0.9,
+1,MCD-2,reputation,index,1.0,-0.0032,0.9968,"kind=engine; rule=service load 1.04: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-2,service_capacity,meals/month,2537.5,0.0,2537.5,
+1,MCD-2,cash,money,45000.0,3263.03,48263.03,kind=engine; item=operating_profit; amount=5263.03 | kind=plan; item=investment; amount=-2000.0
+1,MCD-3,employees,people,7,1,8,kind=plan; text=Enhance customer appeal and improve service capacity by extending opening hours and investing in quality improvements.; approved_by=environment; effect=employees_delta +1
+1,MCD-3,opening_hours,hours/day,12,2,14,kind=plan; text=Enhance customer appeal and improve service capacity by extending opening hours and investing in quality improvements.; approved_by=environment; effect=hours_delta +2
+1,MCD-3,open_from,hour,10,-1,9,kind=plan; text=Enhance customer appeal and improve service capacity by extending opening hours and investing in quality improvements.; approved_by=environment; effect=open 09-23
+1,MCD-3,price,money/meal,16.0,0.0,16.0,
+1,MCD-3,quality,index,1.25,0.0432,1.2932,kind=plan; text=Enhance customer appeal and improve service capacity by extending opening hours and investing in quality improvements.; approved_by=environment; effect=quality_delta +0.0432 (spend 5000)
+1,MCD-3,reputation,index,1.05,-0.0125,1.0375,"kind=engine; rule=service load 0.76: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-3,service_capacity,meals/month,1925.0,496.08,2421.08,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-3,cash,money,55000.0,-2766.5,52233.5,kind=engine; item=operating_profit; amount=2233.5 | kind=plan; item=investment; amount=-5000.0
+1,MCD-4,employees,people,6,0,6,
+1,MCD-4,opening_hours,hours/day,12,0,12,
+1,MCD-4,open_from,hour,10,0,10,
+1,MCD-4,price,money/meal,12.5,0.0,12.5,
+1,MCD-4,quality,index,0.98,0.0432,1.0232,"kind=plan; text=Launch a promotional campaign to attract more customers and increase brand visibility in the West district, while also investing in quality improvements to enha; approved_by=environment; effect=quality_delta +0.0432 (spend 5000)"
+1,MCD-4,reputation,index,1.0,0.0,1.0,
+1,MCD-4,service_capacity,meals/month,2400.0,0.0,2400.0,
+1,MCD-4,cash,money,50000.0,1538.65,51538.65,kind=engine; item=operating_profit; amount=6538.65 | kind=plan; item=investment; amount=-5000.0
+1,MCD-5,employees,people,6,0,6,
+1,MCD-5,opening_hours,hours/day,12,0,12,
+1,MCD-5,open_from,hour,10,0,10,
+1,MCD-5,price,money/meal,12.5,0.0,12.5,
+1,MCD-5,quality,index,1.05,0.0,1.05,
+1,MCD-5,reputation,index,1.0,-0.005,0.995,"kind=engine; rule=service load 1.07: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-5,service_capacity,meals/month,1980.0,0.0,1980.0,
+1,MCD-5,cash,money,30000.0,2043.26,32043.26,kind=engine; item=operating_profit; amount=4043.26 | kind=plan; item=investment; amount=-2000.0
+1,town,economic_index,index,1.0,0.0,1.0,
+1,town,customer_equivalents,customer-equivalents,4124.0,-1.0,4123.0,
+1,North,population,people,900,0,900,
+1,North,potential_customers,people,855,0,855,
+1,North,customer_equivalents,customer-equivalents,742.5,-0.5,742.0,
+1,North,district_index,index,1.0,0.0,1.0,
+1,East,population,people,1050,1,1051,kind=engine; rule=baseline births and deaths
+1,East,potential_customers,people,997,0,997,
+1,East,customer_equivalents,customer-equivalents,866.0,-0.5,865.5,
+1,East,district_index,index,1.0,0.0,1.0,
+1,South,population,people,850,0,850,
+1,South,potential_customers,people,807,0,807,
+1,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+1,South,district_index,index,1.0,0.0,1.0,
+1,West,population,people,950,0,950,
+1,West,potential_customers,people,902,0,902,
+1,West,customer_equivalents,customer-equivalents,783.5,-0.5,783.0,
+1,West,district_index,index,1.0,0.0,1.0,
+1,Central,population,people,1250,1,1251,kind=engine; rule=baseline births and deaths
+1,Central,potential_customers,people,1187,1,1188,
+1,Central,customer_equivalents,customer-equivalents,1031.0,0.5,1031.5,
+1,Central,district_index,index,1.0,0.0,1.0,
+2,MCD-1,employees,people,8,0,8,
+2,MCD-1,opening_hours,hours/day,12,2,14,"kind=plan; text=Crown & Griddle will extend its opening hours to capture more customers during lunch and dinner, and it will run a limited-time promotion to boost sales and rep; approved_by=environment; effect=hours_delta +2"
+2,MCD-1,open_from,hour,10,-1,9,"kind=plan; text=Crown & Griddle will extend its opening hours to capture more customers during lunch and dinner, and it will run a limited-time promotion to boost sales and rep; approved_by=environment; effect=open 09-23"
+2,MCD-1,price,money/meal,14.0,0.0,14.0,
+2,MCD-1,quality,index,1.0932,0.0,1.0932,
+2,MCD-1,reputation,index,1.0,0.0,1.0,
+2,MCD-1,service_capacity,meals/month,2640.0,265.3,2905.3,kind=derived; from=staff on duty by hour x meals per staffed hour
+2,MCD-1,cash,money,68667.03,3188.03,71855.06,kind=engine; item=operating_profit; amount=5188.03 | kind=plan; item=investment; amount=-2000.0
+2,MCD-2,employees,people,7,0,7,
+2,MCD-2,opening_hours,hours/day,12,0,12,
+2,MCD-2,open_from,hour,10,0,10,
+2,MCD-2,price,money/meal,11.0,0.0,11.0,
+2,MCD-2,quality,index,0.9,0.0,0.9,
+2,MCD-2,reputation,index,0.9968,-0.0014,0.9954,"kind=engine; rule=service load 1.03: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-2,service_capacity,meals/month,2537.5,0.0,2537.5,
+2,MCD-2,cash,money,48263.03,3134.05,51397.08,kind=engine; item=operating_profit; amount=5134.05 | kind=plan; item=investment; amount=-2000.0
+2,MCD-3,employees,people,8,0,8,
+2,MCD-3,opening_hours,hours/day,14,0,14,
+2,MCD-3,open_from,hour,9,0,9,
+2,MCD-3,price,money/meal,16.0,0.0,16.0,
+2,MCD-3,quality,index,1.2932,0.048,1.3412,kind=plan; text=Ember & Oak Burgers will focus on enhancing customer experience by investing in staff training and optimizing our menu to better meet customer preferences.; approved_by=environment; effect=quality_delta +0.048 (spend 8000)
+2,MCD-3,reputation,index,1.0375,-0.0094,1.0281,"kind=engine; rule=service load 0.75: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-3,service_capacity,meals/month,2421.08,0.0,2421.08,
+2,MCD-3,cash,money,52233.5,-5775.25,46458.25,kind=engine; item=operating_profit; amount=2224.75 | kind=plan; item=investment; amount=-8000.0
+2,MCD-4,employees,people,6,1,7,"kind=plan; text=Quickfire Burger Works will expand its opening hours to capture more customers during lunch and dinner, and invest in staff training to improve service quality ; approved_by=environment; effect=employees_delta +1"
+2,MCD-4,opening_hours,hours/day,12,2,14,"kind=plan; text=Quickfire Burger Works will expand its opening hours to capture more customers during lunch and dinner, and invest in staff training to improve service quality ; approved_by=environment; effect=hours_delta +2"
+2,MCD-4,open_from,hour,10,-1,9,"kind=plan; text=Quickfire Burger Works will expand its opening hours to capture more customers during lunch and dinner, and invest in staff training to improve service quality ; approved_by=environment; effect=open 09-23"
+2,MCD-4,price,money/meal,12.5,0.0,12.5,
+2,MCD-4,quality,index,1.0232,0.0349,1.0581,"kind=plan; text=Quickfire Burger Works will expand its opening hours to capture more customers during lunch and dinner, and invest in staff training to improve service quality ; approved_by=environment; effect=quality_delta +0.0349 (spend 3000)"
+2,MCD-4,reputation,index,1.0,0.0,1.0,
+2,MCD-4,service_capacity,meals/month,2400.0,681.38,3081.38,kind=derived; from=staff on duty by hour x meals per staffed hour
+2,MCD-4,cash,money,51538.65,2748.83,54287.48,kind=engine; item=operating_profit; amount=5748.83 | kind=plan; item=investment; amount=-3000.0
+2,MCD-5,employees,people,6,0,6,
+2,MCD-5,opening_hours,hours/day,12,2,14,"kind=plan; text=Sprout Burger Collective will increase its menu price slightly to match the town's reference price, invest in quality improvements to enhance its reputation, an; approved_by=environment; effect=hours_delta +2"
+2,MCD-5,open_from,hour,10,0,10,"kind=plan; text=Sprout Burger Collective will increase its menu price slightly to match the town's reference price, invest in quality improvements to enhance its reputation, an; approved_by=environment; effect=open 10-00"
+2,MCD-5,price,money/meal,12.5,0.5,13.0,"kind=plan; text=Sprout Burger Collective will increase its menu price slightly to match the town's reference price, invest in quality improvements to enhance its reputation, an; approved_by=environment; effect=price -> 13.0"
+2,MCD-5,quality,index,1.05,0.0432,1.0932,"kind=plan; text=Sprout Burger Collective will increase its menu price slightly to match the town's reference price, invest in quality improvements to enhance its reputation, an; approved_by=environment; effect=quality_delta +0.0432 (spend 5000)"
+2,MCD-5,reputation,index,0.995,0.0012,0.9962,"kind=engine; rule=service load 0.96: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-5,service_capacity,meals/month,1980.0,139.8,2119.8,kind=derived; from=staff on duty by hour x meals per staffed hour
+2,MCD-5,cash,money,32043.26,-944.98,31098.28,kind=engine; item=operating_profit; amount=4055.02 | kind=plan; item=investment; amount=-5000.0
+2,town,economic_index,index,1.0,0.0,1.0,
+2,town,customer_equivalents,customer-equivalents,4123.0,0.0,4123.0,
+2,North,population,people,900,0,900,kind=engine; rule=baseline births and deaths
+2,North,potential_customers,people,855,0,855,
+2,North,customer_equivalents,customer-equivalents,742.0,0.0,742.0,
+2,North,district_index,index,1.0,0.0,1.0,
+2,East,population,people,1051,0,1051,kind=engine; rule=baseline births and deaths
+2,East,potential_customers,people,997,0,997,
+2,East,customer_equivalents,customer-equivalents,865.5,0.0,865.5,
+2,East,district_index,index,1.0,0.0,1.0,
+2,South,population,people,850,0,850,kind=engine; rule=baseline births and deaths
+2,South,potential_customers,people,807,0,807,
+2,South,customer_equivalents,customer-equivalents,701.0,0.0,701.0,
+2,South,district_index,index,1.0,0.0,1.0,
+2,West,population,people,950,0,950,kind=engine; rule=baseline births and deaths
+2,West,potential_customers,people,902,0,902,
+2,West,customer_equivalents,customer-equivalents,783.0,0.0,783.0,
+2,West,district_index,index,1.0,0.0,1.0,
+2,Central,population,people,1251,0,1251,kind=engine; rule=baseline births and deaths
+2,Central,potential_customers,people,1188,0,1188,
+2,Central,customer_equivalents,customer-equivalents,1031.5,0.0,1031.5,
+2,Central,district_index,index,1.0,0.0,1.0,

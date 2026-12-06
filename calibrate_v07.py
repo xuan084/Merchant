@@ -25,8 +25,9 @@ import town
 HERE = Path(__file__).resolve().parent
 
 
-def world_for(profiles: str, rotation: int, decay: float | None, quality_mode: str) -> dict:
-    overrides = {"quality_investment_mode": quality_mode, "env_shocks_source": "scripted", "brand_stories_shown": False}
+def world_for(profiles: str, rotation: int, decay: float | None, quality_mode: str, hours_model: str = "legacy") -> dict:
+    overrides = {"quality_investment_mode": quality_mode, "env_shocks_source": "scripted", "brand_stories_shown": False,
+                 "hours_model": hours_model}
     if decay is not None:
         overrides["distance_decay"] = float(decay)
     return town.new_world(profiles=profiles, profile_rotation=rotation, rule_overrides=overrides)
@@ -62,6 +63,13 @@ def measure_values(world: dict, horizon: int) -> dict:
                  ("advertising home 500", f"Run an advertising campaign with flyers and posters in {s['district']}", {"advertising_spend": 500}),
                  ("advertising home 1500", f"Run an advertising campaign with flyers and posters in {s['district']}", {"advertising_spend": 1500}),
                  ("promotion 500", "Run a one-month promotion with meal deals", {"spend": 500})]
+        if town.dayparts_enabled(rules):                   # v0.7.2: whole windows
+            cands += [("open 7-22", "Open from 7 to 22", {"open_from": 7, "open_to": 22}),
+                      ("open 7-23", "Open from 7 to 23", {"open_from": 7, "open_to": 23}),
+                      ("open 11-23", "Open from 11 to 23", {"open_from": 11, "open_to": 23}),
+                      ("open 6-24", "Open from 6 to 24", {"open_from": 6, "open_to": 24}),
+                      ("open 0-24 (all day)", "Open all day, from 0 to 24", {"open_from": 0, "open_to": 24}),
+                      ("open 11-21 (10 h)", "Open from 11 to 21", {"open_from": 11, "open_to": 21})]
         for spend in (1000, 2500, 5000, 10000):
             cands.append((f"quality {spend}", f"Invest {spend} in kitchen equipment and staff training to raise quality",
                           {"spend": spend, "quality": 0.03}))
@@ -128,6 +136,7 @@ def main() -> int:
     ap.add_argument("--profiles", default=str(HERE / "profiles" / "restaurants_v07.json"))
     ap.add_argument("--decay", type=float, default=None, help="distance decay (default: the profile file's world rule)")
     ap.add_argument("--quality-mode", choices=list(town.QUALITY_MODES), default="diminishing")
+    ap.add_argument("--hours-model", choices=list(town.HOURS_MODELS), default="legacy")
     ap.add_argument("--months", type=int, default=12)
     ap.add_argument("--horizon", type=int, default=3)
     ap.add_argument("--skip-oracle", action="store_true")
@@ -136,12 +145,12 @@ def main() -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     sys.stdout.reconfigure(encoding="utf-8")
-    base = world_for(a.profiles, 0, a.decay, a.quality_mode)
+    base = world_for(a.profiles, 0, a.decay, a.quality_mode, a.hours_model)
     decay = base["rules"]["distance_decay"]
-    L = ["# v0.7 world calibration", "", f"Profiles `{a.profiles}`, distance_decay {decay}, quality mode `{a.quality_mode}`, "
+    L = ["# v0.7 world calibration", "", f"Profiles `{a.profiles}`, distance_decay {decay}, quality mode `{a.quality_mode}`, hours model `{a.hours_model}`, "
          f"rule_env, no shocks. Deterministic engine runs; no model.", "", "## 1. Hold for 12 months at every profile rotation", "",
          "Store slot i (MCD-(i+1), district i) runs profile (i + rotation) mod 5; every store holds all year.", ""]
-    rot_rows = {r: hold_run(world_for(a.profiles, r, a.decay, a.quality_mode), a.months) for r in range(5)}
+    rot_rows = {r: hold_run(world_for(a.profiles, r, a.decay, a.quality_mode, a.hours_model), a.months) for r in range(5)}
     L += ["| rotation | " + " | ".join(f"{sid} ({d})" for sid, d in zip(town.AGENT_IDS, town.DISTRICT_NAMES)) + " | town |", "|---|" + "---|" * 6]
     for r, rows in rot_rows.items():
         cells = [f"{v['profile']}: {v['cumulative_profit']:,.0f} (rep {v['reputation']:.2f})" for v in rows.values()]
@@ -175,7 +184,7 @@ def main() -> int:
     print("\n".join(L[:14]))
     # --- baselines ---
     B = ["# v0.7 deterministic baselines (rotation 0)", "", f"Profiles `{a.profiles}`, distance_decay {decay}, quality mode "
-         f"`{a.quality_mode}`, rule_env, scripted (no) shocks, {a.months} months, seed 1. Scripted policies, no model.", "",
+         f"`{a.quality_mode}`, hours model `{a.hours_model}`, rule_env, scripted (no) shocks, {a.months} months, seed 1. Scripted policies, no model.", "",
          "| policy | town profit | " + " | ".join(town.AGENT_IDS) + " |", "|---|---|" + "---|" * 5]
     policies = ["hold", "random", "heuristic"] + ([] if a.skip_oracle else ["oracle", "oracle_solo"])
     details = {}
@@ -183,6 +192,7 @@ def main() -> int:
         d = out / f"base_{pol}_r0_s1"
         w = town.simulate(months=a.months, mode="mock", seed=1, output_dir=str(d), scenario="baseline", env_kind="rule_env", quiet=True,
                           role_policy=pol, profiles=a.profiles, distance_decay=a.decay, quality_mode=a.quality_mode, env_shocks="scripted",
+                          hours_model=a.hours_model,
                           oracle_horizon=a.horizon, command=f"calibrate_v07 {pol}")
         summ = json.loads((d / "summary.json").read_text(encoding="utf-8"))
         details[pol] = summ

@@ -1,0 +1,79 @@
+{
+  "month": 6,
+  "proposal": {
+    "action": "Reduce staffing by 1 full-time-equivalent employee, from 18 to 17, as a payroll-efficiency test. Maintain the $11.00 average check and daily opening window of 06:00–24:00. Make no other changes this month.",
+    "parameters": {
+      "price": 11,
+      "layoff": 1,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "reasoning": "May's $11 check produced $32,179 profit, supporting retention. A one-person reduction should save approximately $5,200 monthly at unchanged wage rates. Aggregate utilization was 82.7%, but breakfast and lunch already exceeded hourly capacity at some peaks. Limit the test to one position and assess hourly loads, turnaways and reputation before considering further cuts.",
+    "expected_effect": "Save approximately $5,200 in monthly payroll before any wage-rate change. Capacity remains above May's aggregate demand, but tighter peaks could offset savings through lost sales or reputation damage; monitor both.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: $11 average check; one employee reduction, leaving 17 within the 4–60 range; 06:00–24:00 opening, 18 hours within the 24-hour format maximum. All requested dayparts are served. No spending requested. Reduced peak capacity remains a risk, not an admissibility failure.",
+    "reason": "The one-person reduction and unchanged price and hours satisfy all limits; hourly capacity rules determine any service consequences.",
+    "public_summary": "McDonald’s reduces staffing from 18 to 17 while retaining its $11 average check and daily 06:00–24:00 service.",
+    "effects": {
+      "price": 11.0,
+      "one_off_spend": 0.0,
+      "employees_delta": -1,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut staff 18→17; held $11/06–24, no ads/investment. Meals 27,192 (+0.1%); sales $299,110 (+$350). Wages fell ~$5,223 to $88,796; food/other rose ~$1,070 to $133,158. Total costs fell ~$4,153 to $262,429. Operating/net profit reached $36,682 (+$4,503); cash $638,010. Reputation stayed 1.0; load 87.7%, no turnaways. Breakfast contributed $24,024 before rent. Retain 17 staff and $11 provisionally; monitor capacity. Public demand recovery and rival cuts limit causal comparisons.",
+    "ledger_review": [
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "M6 quality remains 1.0316 after the $30,000 M1 renovation, with $0 new investment; reputation remains 1.0. Operating/net profit rose from $32,178.59 to $36,681.95 alongside the staffing reduction, with wages now $88,795.52. Sustained quality is observed, but incremental renovation sales and payback remain unmeasured."
+      },
+      {
+        "id": "D04-1",
+        "verdict": "drop",
+        "evidence": "Do not retain $11.50 as the standing check; prefer $11 provisionally, not a return to $12. M4 at $11.50 sold 25,521 meals and earned $29,241.50; M5 at $11 sold 27,160 and earned $32,178.59 with staffing/hours unchanged. M6 at $11 sold 27,191.86 and earned $36,681.95, now with 17 staff. Market changes confound price attribution, and M6 also benefits from lower payroll."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

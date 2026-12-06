@@ -1,0 +1,79 @@
+{
+  "month": 9,
+  "proposal": {
+    "action": "Reduce the average check from $14.50 to $14.00 to retest value pricing. Retain all 18 full-time-equivalent employees, hiring 0. Maintain daily opening from 10:00 to 24:00. Keep the installed equipment and make no new one-off expenditures this month.",
+    "parameters": {
+      "price": 14,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "Card and ledger reviewed. July's $14 trial raised visits while wages rose $1,881 and demand weakened; its lower profit did not isolate the discount. August's restoration coincided with a 9.5% volume decline versus 3% area contraction. Retest $14 with crew and hours fixed. Noon already serves 83 meals against 71 normal hourly capacity, arguing against layoffs. Avoid speculative spending amid Dupont construction.",
+    "expected_effect": "Recover visits and revenue; target 18,000–19,500 meals and $54,000–$63,000 monthly profit, conditional on September demand, disruption and rival plans. Preserve service coverage while monitoring peak-hour turnaways and reputation.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $14 check is within $5–$60; retaining 18 employees is within 4–60; 10:00–24:00 is 14 hours, below the 16-hour maximum and within served dayparts. Keeping installed equipment creates no new quality investment. No separate promotion or expenditure requested.",
+    "reason": "The price reduction is admissible; retained equipment and a value-pricing retest create no additional quality or promotional effects.",
+    "public_summary": "CAVA lowers its average check to $14 while retaining 18 employees, installed equipment and daily 10:00–24:00 service.",
+    "effects": {
+      "price": 14.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut $14.50→$14; held 18 staff, 10–24 and $0 one-offs. Meals rose 7.9% to 18,846; sales rose ~$10,521 to $263,839. Costs rose ~$4,258 to $206,041; wages stayed $74,229. Operating/net profit rose $6,263 to $57,798; cash reached $859,939. Reputation stayed 1.0; load was 87.9%, with 16 meals turned away. Recovery supports leaving $14 provisional, but July's cut coincided with lower profit. Publicly reported market/rival changes prevent isolating pricing; midnight's incremental return remains unresolved.",
+    "ledger_review": [
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 upgrade's quality increase from 1.18 to 1.2116 persists through M9 with $0 new investment and reputation 1.0. M9 operating/net profit was $57,797.82 versus $51,535.13 in M8. Persistent quality is established, but these aggregate profits do not identify the equipment's incremental earnings or payback."
+      },
+      {
+        "id": "D03-1",
+        "verdict": "need_more_data",
+        "evidence": "M9's combined 22:00–24:00 band served 893.3 meals and earned $12,506.20 revenue, less $5,061.51 food/other costs, $4,143.02 wages and $1,086 utilities: $2,215.67 contribution before rent, versus $1,899.79 in M8. This supports late-evening service overall but does not isolate 23:00–24:00 or establish its targeted 300–400 additional meals and $500–$1,500 incremental monthly profit."
+      },
+      {
+        "id": "D07-1",
+        "verdict": "need_more_data",
+        "evidence": "The M9 $14 retest increased meals from about 17,470 to 18,845.62 and operating/net profit from $51,535.13 to $57,797.82, with wages unchanged at $74,229.08. However, the original M7 cut coincided with profit falling from $65,212.89 to $62,452.99. M9 reputation held at 1.0, with 16.44 meals turned away. The mixed comparisons and publicly reported market/rival changes leave the durable profit advantage over $14.50 unresolved."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

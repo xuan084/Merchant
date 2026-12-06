@@ -1,0 +1,308 @@
+{
+  "month_being_planned": 7,
+  "sections": {
+    "goals_and_constraints": {
+      "text": "",
+      "version": 0,
+      "ref": "sections/goals_and_constraints"
+    },
+    "market_and_rivals": {
+      "text": "M6 public report/M7 briefing: all 5 open. Golden Triangle McDonald's $11, 05–24 (was 06–24), 16 staff, ~74 turnaways. Dupont Shake Shack $18→$17.50, 10–03, 23 staff, ~517 turnaways, quality 1.27. Dupont CAVA $14.75, 10–24, 18 staff, quality 1.21; West End Domino's $25.50→$25, 10–23, 10 staff. M7 briefing lists no promotions. M6 report: economic index .9589→.9685; populations/customer-equivalents unchanged; food/packaging 103%, wages 100% of starting costs. CAVA undercuts our $16 with matching hours; Shack's late closing and turnaways do not establish a return to copying it. Rival cuts, hours and demand/input shifts confound our price results; no automatic matching.",
+      "version": 6,
+      "ref": "sections/market_and_rivals"
+    },
+    "tested_facts": {
+      "text": "M6 books vs M5: held $16, 18 staff, 10–24; no discretionary spend. Meals 18,036→18,092 (+0.3%), sales $288,582→$289,472 (+0.3%); food/other $120,616→$121,850 (+1.0%). Wages $72,348, utilities $7,812, rent $13,388 unchanged. Operating/net profit $74,418.34→$74,073.64 (-0.5%). M6 lesson/report: load 90.8%→91.12%, turnaways 104→113. M6 books/M7 briefing: quality 1.1116/reputation 1.0 held; cash $795,178.64; $16/18 staff/10–24 current. M6 lesson: combined 22–24 contribution $2,501 versus M5 ledger's $2,510; not an isolated 23–24 return. More volume again failed to protect profit; price causality unresolved.",
+      "version": 6,
+      "ref": "sections/tested_facts"
+    },
+    "standing_decisions_and_open_questions": {
+      "text": "M7 intention from M6 books/report: keep $16, 18 staff, 10–24 provisionally; no new spend. Inspect peak bottlenecks before hiring, cuts or ads; isolate 23–24 contribution. M6 ledger: M1's $30k training raised quality 1.08→1.1116 through M6; retain standard, not automatic retraining; incremental profit/payback unproved. M6 ledger: after M1's $8k ads, awareness .9824→.9721 (.9730→.9721 in M6); M5→M6 local sales $121,321.50→$120,716.07 at $16. No isolated ad payoff. If capacity permits, consider capped local ads alone with price/staff/hours/training fixed; track awareness, local sales, net profit. Price/rival/demand effects unresolved. Only monthly plan executes; card changes nothing.",
+      "version": 6,
+      "ref": "sections/standing_decisions_and_open_questions"
+    },
+    "recent_experiences": {
+      "text": "M4: Cut check $17→$16.50; held 18 staff and 10–24 with no new spending. Meals 17,828 (+5.7%); sales $294,157 (+2.6%); operating/net profit $77,663 (+4.6%). Food/other $122,946 (+3.3%); wages $72,348, utilities $7,812 and rent $13,388 unchanged. Quality 1 | M5: Cut check $16.50→$16; held 18 staff/10–24, no new spend. Meals 18,036 (+1.2%), sales $288,582 (-1.9%); food/other $120,616 versus $122,946, wages $72,348, utilities $7,812 and rent $13,388 unchanged. Operating/net profit $74,418 (-4.2%); reputation 1 | M6: Held $16, 18 staff and 10–24; no discretionary spend. Meals 18,092 (+0.3%), sales $289,472 (+0.3%); food/other $121,850 (+1.0%), wages $72,348, utilities $7,812 and rent $13,388 unchanged. Operating/net profit $74,074 (-0.5%); cash $795,179. Quality ",
+      "version": 0,
+      "ref": "sections/recent_experiences"
+    }
+  },
+  "references": {
+    "note": "addresses of your own records kept by the bookkeeper; a reference is not the record: put up to 3 addresses in 'read' to receive those records before you answer",
+    "profile": "profile",
+    "sections": [
+      "sections/market_and_rivals",
+      "sections/tested_facts",
+      "sections/standing_decisions_and_open_questions",
+      "sections/recent_experiences"
+    ],
+    "lessons": [
+      {
+        "ref": "lessons/M01",
+        "overview": "Kept $17/18 staff, opened 10–23, spent $30k on training and $8k on Foggy Bottom ads. Sold 15,611 meals; sales $265,395 ("
+      },
+      {
+        "ref": "lessons/M02",
+        "overview": "Held $17, 18 staff and 10–23; no new spending. Meals reached 15,956.9 (+2.2%); sales $271,267 (+2.2% vs M1). Food/other "
+      },
+      {
+        "ref": "lessons/M03",
+        "overview": "Held $17/18 staff; extended closing from 23:00 to midnight, with no new spending. Meals 16,868.6; sales $286,766 (+5.7%)"
+      },
+      {
+        "ref": "lessons/M04",
+        "overview": "Cut check $17→$16.50; held 18 staff and 10–24 with no new spending. Meals 17,828 (+5.7%); sales $294,157 (+2.6%); operat"
+      },
+      {
+        "ref": "lessons/M05",
+        "overview": "Cut check $16.50→$16; held 18 staff/10–24, no new spend. Meals 18,036 (+1.2%), sales $288,582 (-1.9%); food/other $120,6"
+      },
+      {
+        "ref": "lessons/M06",
+        "overview": "Held $16, 18 staff and 10–24; no discretionary spend. Meals 18,092 (+0.3%), sales $289,472 (+0.3%); food/other $121,850 "
+      }
+    ],
+    "books": [
+      {
+        "ref": "books/M00",
+        "overview": "meals 15,751, revenue 267,764, net profit 70,262, load 85% (reference month, bookkeeper's estimate)"
+      },
+      {
+        "ref": "books/M01",
+        "overview": "meals 15,611, revenue 265,395, net profit 26,677, load 80%"
+      },
+      {
+        "ref": "books/M02",
+        "overview": "meals 15,957, revenue 271,267, net profit 68,130, load 82%"
+      },
+      {
+        "ref": "books/M03",
+        "overview": "meals 16,869, revenue 286,766, net profit 74,216, load 84%"
+      },
+      {
+        "ref": "books/M04",
+        "overview": "meals 17,828, revenue 294,157, net profit 77,663, load 90%"
+      },
+      {
+        "ref": "books/M05",
+        "overview": "meals 18,036, revenue 288,582, net profit 74,418, load 91%"
+      },
+      {
+        "ref": "books/M06",
+        "overview": "meals 18,092, revenue 289,472, net profit 74,074, load 91%"
+      }
+    ],
+    "plans": [
+      {
+        "ref": "plans/M01",
+        "overview": "Keep the average check at $17 and retain the existing 18 employees, with no hiring or layoffs. Open  -> executed"
+      },
+      {
+        "ref": "plans/M02",
+        "overview": "Keep the average check at $17, retain all 18 employees with zero hires, and remain open daily from 1 -> executed"
+      },
+      {
+        "ref": "plans/M03",
+        "overview": "Keep the average check at $17 and retain all 18 employees, with zero hires. Extend daily service fro -> executed"
+      },
+      {
+        "ref": "plans/M04",
+        "overview": "Test a lower average check of $16.50 to encourage repeat student visits and compete for office lunch -> executed"
+      },
+      {
+        "ref": "plans/M05",
+        "overview": "Test a lower average check of $16.00 for May to encourage repeat visits as the campus enters summer. -> executed"
+      },
+      {
+        "ref": "plans/M06",
+        "overview": "Hold: retain the $16 average check, all 18 employees with zero hires or layoffs, and daily opening h -> executed"
+      }
+    ],
+    "ledger": [
+      {
+        "ref": "ledger/D01-2",
+        "overview": "quality_investment: spent 30,000 on quality; quality 1.08 -> 1.1116 [kept]"
+      },
+      {
+        "ref": "ledger/D01-3",
+        "overview": "advertising: advertising 8,000 in Foggy Bottom [provisional]"
+      },
+      {
+        "ref": "ledger/D04-1",
+        "overview": "average_check: average check 17.0 -> 16.5 [provisional]"
+      },
+      {
+        "ref": "ledger/D05-1",
+        "overview": "average_check: average check 16.5 -> 16.0 [provisional]"
+      }
+    ]
+  },
+  "system_sync": {
+    "note": "written by the area's bookkeeper from the official records; you cannot change it; your own books by daypart are in 'operations'",
+    "official_state": {
+      "month_being_planned": 7,
+      "status": "open",
+      "average_check": 16.0,
+      "employees": 18,
+      "opening_window": "10:00-00:00 (past midnight)",
+      "quality": 1.1116,
+      "reputation": 1.0,
+      "cash": 795178.64
+    },
+    "competitors_now": [
+      {
+        "id": "MCD-1",
+        "name": "McDonald's (1916 M St NW)",
+        "neighbourhood": "East",
+        "status": "open",
+        "opening_window": "05:00-00:00 (past midnight)",
+        "average_check": 11.0,
+        "employees": 16,
+        "last_action": "McDonald’s opens at 05:00, retaining its $11 check, 16 employees and midnight closing. [price -> 11.0, hours +1, open 05-00]"
+      },
+      {
+        "id": "MCD-3",
+        "name": "Shake Shack (Dupont Circle)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-03:00 (past midnight)",
+        "average_check": 17.5,
+        "employees": 23,
+        "last_action": "Shake Shack lowers its regular check to $17.50, retaining 23 employees and 10:00–03:00 service. [price -> 17.5]"
+      },
+      {
+        "id": "MCD-4",
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 14.75,
+        "employees": 18,
+        "last_action": "CAVA retains its $14.75 check, 18 employees and daily 10:00–24:00 service. [price -> 14.75]"
+      },
+      {
+        "id": "MCD-5",
+        "name": "Domino's Pizza (2029 K St NW)",
+        "neighbourhood": "West",
+        "status": "open",
+        "opening_window": "10:00-23:00",
+        "average_check": 25.0,
+        "employees": 10,
+        "last_action": "Domino’s lowers its check to $25, retaining 10 employees and daily 10:00–23:00 service. [price -> 25.0]"
+      }
+    ],
+    "decision_ledger": {
+      "note": "every change the area carried out for you is recorded here with the reason and expected effect you gave; an entry comes up for review 2 months after the change, in your month-end review, where you keep it, drop it or ask for more data; dropping an entry changes nothing by itself",
+      "active": [
+        {
+          "id": "D01-3",
+          "month": 1,
+          "kind": "advertising",
+          "what": "advertising 8,000 in Foggy Bottom",
+          "reason": "The reference month earns about $70,262 at 85% aggregate capacity use. January's disrupted travel and partial campus calendar argue against immediate hiring or discounting. Training addresses documented service weaknesses, local advertising",
+          "expected": "Improve service consistency and lasting quality, attract nearby pickup customers, and capture additional late-morning sales. Aim to remain profitable after the $38,000 investment while retaining cash and testing whether staffing needs expan",
+          "status": "provisional",
+          "review_month": 7,
+          "verdicts": [
+            {
+              "month": 3,
+              "verdict": "need_more_data",
+              "evidence": "The $8,000 M1 Foggy Bottom campaign raised awareness from .9700 to .9824; without further ads it faded to .9787 in M2 and .9761 in M3. Local sales nevertheless rose from $118,719.57 to $121,171.22 to $124,246.90. Awareness lift is documented, but incremental sales and profit attributable to advertis",
+              "books": "books/M03"
+            },
+            {
+              "month": 4,
+              "verdict": "need_more_data",
+              "evidence": "After M1's $8,000 Foggy Bottom campaign, awareness declined from .9824 to .9787, .9761 and .9743 without further ads. Local sales nevertheless rose from $118,719.57 to $121,171.22, $124,246.90 and $128,439.35. M4's lower check further confounds comparison: these books establish neither incremental a",
+              "books": "books/M04"
+            },
+            {
+              "month": 5,
+              "verdict": "need_more_data",
+              "evidence": "Following M1's $8,000 campaign, Foggy Bottom awareness faded from .9824 to .9730; this month it fell from .9743 without new advertising. Local sales fell $128,439.35→$121,321.50 while our check fell $16.50→$16. These observations do not isolate advertising's incremental sales or profit; no automatic",
+              "books": "books/M05"
+            },
+            {
+              "month": 6,
+              "verdict": "need_more_data",
+              "evidence": "Following M1's $8,000 campaign, Foggy Bottom awareness has faded from .9824 to .9721, including .9730→.9721 this month without advertising. Local sales fell $121,321.50→$120,716.07 despite holding the $16 check. Neither the remaining awareness lift nor these sales establish incremental advertising p",
+              "books": "books/M06"
+            }
+          ]
+        },
+        {
+          "id": "D04-1",
+          "month": 4,
+          "kind": "average_check",
+          "what": "average check 17.0 -> 16.5",
+          "reason": "March earned $74,216 with 84.4% aggregate capacity use and no turnaways. Weak sentiment and CAVA's $15.75 check support a modest, reversible value test. Volume must rise more than 3.03% to increase revenue at $16.50. Lunch peaks are already",
+          "expected": "Target 4–7% more meals than under unchanged pricing, with a modest revenue and profit gain if peak-hour constraints do not absorb the benefit. Preserve cash and monitor service quality.",
+          "status": "provisional",
+          "review_month": 7,
+          "verdicts": [
+            {
+              "month": 6,
+              "verdict": "need_more_data",
+              "evidence": "The initial $17→$16.50 cut coincided with M3→M4 meals rising 16,868.6→17,828, revenue $286,766→$294,157 and operating profit $74,215.93→$77,662.89. However, $16.50 was replaced by $16 in M5. Holding $16 in M6 produced $74,073.64 profit versus M5's $74,418.34, with 112.94 turnaways. The favorable ini",
+              "books": "books/M06"
+            }
+          ]
+        },
+        {
+          "id": "D05-1",
+          "month": 5,
+          "kind": "average_check",
+          "what": "average check 16.5 -> 16.0",
+          "reason": "April's price cut coincided with 5.7% more meals and $3,447 more profit, although demand changes and rival moves confound attribution. This further cut needs more than 3.125% additional volume to raise revenue before capacity effects. Summe",
+          "expected": "Seek 4–7% more meals than holding at $16.50, cushioning summer demand losses and modestly improving profit versus unchanged pricing. Preserve cash and monitor peak-hour overload; total sales may still decline from April.",
+          "status": "provisional",
+          "review_month": 7
+        }
+      ],
+      "due_for_review_this_month": [
+        "D01-3",
+        "D04-1",
+        "D05-1"
+      ],
+      "plan_parts_not_carried_out_last_month": [],
+      "closed_last_month": [
+        {
+          "id": "D01-2",
+          "month": 1,
+          "kind": "quality_investment",
+          "what": "spent 30,000 on quality; quality 1.08 -> 1.1116",
+          "reason": "The reference month earns about $70,262 at 85% aggregate capacity use. January's disrupted travel and partial campus calendar argue against immediate hiring or discounting. Training addresses documented service weaknesses, local advertising",
+          "expected": "Improve service consistency and lasting quality, attract nearby pickup customers, and capture additional late-morning sales. Aim to remain profitable after the $38,000 investment while retaining cash and testing whether staffing needs expan",
+          "status": "kept",
+          "review_month": 6,
+          "verdicts": [
+            {
+              "month": 3,
+              "verdict": "need_more_data",
+              "evidence": "The $30,000 M1 training investment raised quality from 1.08 to 1.1116, sustained through M3 without further spending; reputation remains 1.0. Operating profit was $64,677.49, $68,130.35 and $74,215.93 in M1–M3, but simultaneous advertising, hours changes and changing demand prevent attributing enoug",
+              "books": "books/M03"
+            },
+            {
+              "month": 4,
+              "verdict": "need_more_data",
+              "evidence": "M1's $30,000 training raised quality from 1.08 to 1.1116, sustained through M4 without further investment; reputation remains 1.0. M4 operating/net profit reached $77,662.89 versus M3's $74,215.93, but the check also fell $17→$16.50. Persistent quality improvement is established; incremental trainin",
+              "books": "books/M04"
+            },
+            {
+              "month": 5,
+              "verdict": "need_more_data",
+              "evidence": "M1's $30,000 training raised quality 1.08→1.1116, sustained through M5 without further investment; reputation remains 1.0. M5 operating/net profit was $74,418.34 versus M4's $77,662.89, with another price cut. Durable quality improvement is established, but incremental training profit and payback re",
+              "books": "books/M05"
+            },
+            {
+              "month": 6,
+              "verdict": "keep",
+              "evidence": "The $30,000 M1 training raised quality from 1.08 to 1.1116; that improvement persisted through M6 without further investment. Reputation remains 1.0 at 91.12% service load. Retain the trained standard on this durable quality evidence; these books do not establish incremental profit or justify automa",
+              "books": "books/M06"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+RUN INCOMPLETE: run incomplete: environment model call failed in month 1 and the run does not allow a rule-based substitute: LLM call failed after 3 attempts: {'attempt': 3, 'status': 'http_error', 'error': 'HTTP 400: Bad Request {\n  "error": {\n    "message": "Unsupported parameter: \'max_tokens\' is not supported with this model. Use \'max_completion_tokens\' instead.",\n    "type": "invalid_request_error",\n    "param
+Month 01 | environment model unavailable; run stopped: environment model call failed in month 1 and the run does not allow a rule-based substitute: LLM call failed after 3 attempts: {'attempt': 3, 'status': 'http_error', 'error': 'HTTP 400: Bad Request {\
+exit 3

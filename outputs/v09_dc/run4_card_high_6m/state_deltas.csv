@@ -1,0 +1,397 @@
+month,entity,field,unit,before,delta,after,sources
+1,MCD-1,employees,people,18,0,18,
+1,MCD-1,opening_hours,hours/day,24,-6,18,"kind=plan; text=Open daily from 06:00 to 24:00, ending overnight service. Keep the average check at $11 and retain all 18 employees, with no hiring or layoffs. Spend $20,000 on; approved_by=environment; effect=hours_delta -6"
+1,MCD-1,open_from,hour,0,6,6,"kind=plan; text=Open daily from 06:00 to 24:00, ending overnight service. Keep the average check at $11 and retain all 18 employees, with no hiring or layoffs. Spend $20,000 on; approved_by=environment; effect=open 06-00"
+1,MCD-1,price,money/meal,11.0,0.0,11.0,
+1,MCD-1,quality,index,1.0,0.0243,1.0243,"kind=plan; text=Open daily from 06:00 to 24:00, ending overnight service. Keep the average check at $11 and retain all 18 employees, with no hiring or layoffs. Spend $20,000 on; approved_by=environment; effect=quality_delta +0.0243 (spend 20000)"
+1,MCD-1,reputation,index,1.0,0.0,1.0,
+1,MCD-1,service_capacity,meals/month,35347.68,-2518.4,32829.28,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-1,cash,money,500000.0,12347.37,512347.37,kind=engine; item=operating_profit; amount=32347.37 | kind=plan; item=investment; amount=-20000.0
+1,MCD-2,employees,people,18,0,18,
+1,MCD-2,opening_hours,hours/day,12,1,13,"kind=plan; text=Keep the average check at $17 and retain the existing 18 employees, with no hiring or layoffs. Open daily from 10:00 to 23:00, adding one late-morning hour with; approved_by=environment; effect=hours_delta +1"
+1,MCD-2,open_from,hour,11,-1,10,"kind=plan; text=Keep the average check at $17 and retain the existing 18 employees, with no hiring or layoffs. Open daily from 10:00 to 23:00, adding one late-morning hour with; approved_by=environment; effect=open 10-23"
+1,MCD-2,price,money/meal,17.0,0.0,17.0,
+1,MCD-2,quality,index,1.08,0.0316,1.1116,"kind=plan; text=Keep the average check at $17 and retain the existing 18 employees, with no hiring or layoffs. Open daily from 10:00 to 23:00, adding one late-morning hour with; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+1,MCD-2,reputation,index,1.0,0.0,1.0,
+1,MCD-2,service_capacity,meals/month,18529.29,1003.59,19532.88,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-2,cash,money,400000.0,26677.49,426677.49,kind=engine; item=operating_profit; amount=64677.49 | kind=plan; item=investment; amount=-30000.0 | kind=plan; item=advertising; amount=-8000.0
+1,MCD-2,awareness_South,index,0.97,0.0124,0.9824,"kind=plan; text=Keep the average check at $17 and retain the existing 18 employees, with no hiring or layoffs. Open daily from 10:00 to 23:00, adding one late-morning hour with; approved_by=environment; effect=advertising South spend 8000: +0.0124"
+1,MCD-3,employees,people,23,0,23,
+1,MCD-3,opening_hours,hours/day,14,0,14,
+1,MCD-3,open_from,hour,10,0,10,
+1,MCD-3,price,money/meal,19.0,0.0,19.0,
+1,MCD-3,quality,index,1.25,0.0243,1.2743,"kind=plan; text=Keep the average check at $19, retain all 23 employees with no hiring or layoffs, and remain open daily from 10:00 to 24:00. Invest $20,000 in a kitchen-pass eq; approved_by=environment; effect=quality_delta +0.0243 (spend 20000)"
+1,MCD-3,reputation,index,1.0,0.0,1.0,
+1,MCD-3,service_capacity,meals/month,20391.91,0.0,20391.91,
+1,MCD-3,cash,money,495000.0,32956.57,527956.57,kind=engine; item=operating_profit; amount=57956.57 | kind=plan; item=investment; amount=-20000.0 | kind=plan; item=advertising; amount=-5000.0
+1,MCD-3,awareness_North,index,0.95,0.0142,0.9642,"kind=plan; text=Keep the average check at $19, retain all 23 employees with no hiring or layoffs, and remain open daily from 10:00 to 24:00. Invest $20,000 in a kitchen-pass eq; approved_by=environment; effect=advertising North spend 5000: +0.0142"
+1,MCD-4,employees,people,17,1,18,"kind=plan; text=Set the average check to $15.75. Hire 1 full-time-equivalent employee, bringing staffing to 18. Open daily from 10:00 to 23:00, serving the existing menu. Spend; approved_by=environment; effect=employees_delta +1"
+1,MCD-4,opening_hours,hours/day,11,2,13,"kind=plan; text=Set the average check to $15.75. Hire 1 full-time-equivalent employee, bringing staffing to 18. Open daily from 10:00 to 23:00, serving the existing menu. Spend; approved_by=environment; effect=hours_delta +2"
+1,MCD-4,open_from,hour,11,-1,10,"kind=plan; text=Set the average check to $15.75. Hire 1 full-time-equivalent employee, bringing staffing to 18. Open daily from 10:00 to 23:00, serving the existing menu. Spend; approved_by=environment; effect=open 10-23"
+1,MCD-4,price,money/meal,15.5,0.25,15.75,"kind=plan; text=Set the average check to $15.75. Hire 1 full-time-equivalent employee, bringing staffing to 18. Open daily from 10:00 to 23:00, serving the existing menu. Spend; approved_by=environment; effect=price -> 15.75"
+1,MCD-4,quality,index,1.18,0.0316,1.2116,"kind=plan; text=Set the average check to $15.75. Hire 1 full-time-equivalent employee, bringing staffing to 18. Open daily from 10:00 to 23:00, serving the existing menu. Spend; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+1,MCD-4,reputation,index,1.0,0.0,1.0,
+1,MCD-4,service_capacity,meals/month,18121.52,2862.92,20984.44,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-4,cash,money,360000.0,13223.97,373223.97,kind=engine; item=operating_profit; amount=51223.97 | kind=plan; item=investment; amount=-30000.0 | kind=plan; item=advertising; amount=-8000.0
+1,MCD-4,awareness_East,index,0.9,0.0413,0.9413,"kind=plan; text=Set the average check to $15.75. Hire 1 full-time-equivalent employee, bringing staffing to 18. Open daily from 10:00 to 23:00, serving the existing menu. Spend; approved_by=environment; effect=advertising East spend 8000: +0.0413"
+1,MCD-5,employees,people,9,1,10,"kind=plan; text=Keep the average check at $27 and operate daily from 10:00 to 24:00. Hire 1 FTE cross-trained for pizza preparation and delivery dispatch, bringing staffing to ; approved_by=environment; effect=employees_delta +1"
+1,MCD-5,opening_hours,hours/day,14,0,14,
+1,MCD-5,open_from,hour,10,0,10,
+1,MCD-5,price,money/meal,27.0,0.0,27.0,
+1,MCD-5,quality,index,0.95,0.0077,0.9577,"kind=plan; text=Keep the average check at $27 and operate daily from 10:00 to 24:00. Hire 1 FTE cross-trained for pizza preparation and delivery dispatch, bringing staffing to ; approved_by=environment; effect=quality_delta +0.0077 (spend 5000)"
+1,MCD-5,reputation,index,1.0,0.0,1.0,
+1,MCD-5,service_capacity,meals/month,4997.34,537.03,5534.37,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-5,cash,money,172000.0,-207.04,171792.96,kind=engine; item=operating_profit; amount=6792.96 | kind=plan; item=investment; amount=-5000.0 | kind=plan; item=advertising; amount=-2000.0
+1,MCD-5,awareness_West,index,0.92,0.01,0.93,"kind=plan; text=Keep the average check at $27 and operate daily from 10:00 to 24:00. Hire 1 FTE cross-trained for pizza preparation and delivery dispatch, bringing staffing to ; approved_by=environment; effect=advertising West spend 2000: +0.01"
+1,town,economic_index,index,1.0,-0.04,0.96,kind=environment; effect=macro multiplier 0.96
+1,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+1,North,population,people,9000,0,9000,
+1,North,potential_customers,people,8910,0,8910,
+1,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+1,North,district_index,index,1.0,0.0,1.0,
+1,East,population,people,19000,0,19000,
+1,East,potential_customers,people,18810,0,18810,
+1,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+1,East,district_index,index,1.0,-0.02,0.98,kind=environment; effect=demand multiplier 0.98
+1,South,population,people,18600,0,18600,
+1,South,potential_customers,people,18414,0,18414,
+1,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+1,South,district_index,index,1.0,-0.04,0.96,kind=environment; effect=demand multiplier 0.96
+1,West,population,people,14500,0,14500,
+1,West,potential_customers,people,14210,0,14210,
+1,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+1,West,district_index,index,1.0,-0.01,0.99,kind=environment; effect=demand multiplier 0.99
+1,Central,population,people,18000,0,18000,
+1,Central,potential_customers,people,17820,0,17820,
+1,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+1,Central,district_index,index,1.0,-0.04,0.96,kind=environment; effect=demand multiplier 0.96
+2,MCD-1,employees,people,18,0,18,
+2,MCD-1,opening_hours,hours/day,18,0,18,
+2,MCD-1,open_from,hour,6,0,6,
+2,MCD-1,price,money/meal,11.0,0.0,11.0,
+2,MCD-1,quality,index,1.0243,0.0,1.0243,
+2,MCD-1,reputation,index,1.0,0.0,1.0,
+2,MCD-1,service_capacity,meals/month,32829.28,0.0,32829.28,
+2,MCD-1,cash,money,512347.37,36430.04,548777.41,kind=engine; item=operating_profit; amount=36430.04
+2,MCD-2,employees,people,18,0,18,
+2,MCD-2,opening_hours,hours/day,13,0,13,
+2,MCD-2,open_from,hour,10,0,10,
+2,MCD-2,price,money/meal,17.0,0.0,17.0,
+2,MCD-2,quality,index,1.1116,0.0,1.1116,
+2,MCD-2,reputation,index,1.0,0.0,1.0,
+2,MCD-2,service_capacity,meals/month,19532.88,0.0,19532.88,
+2,MCD-2,cash,money,426677.49,68130.35,494807.84,kind=engine; item=operating_profit; amount=68130.35
+2,MCD-2,awareness_South,index,0.9824,-0.0037,0.9787,kind=engine; rule=awareness fades toward its initial level; effect=-0.0037
+2,MCD-3,employees,people,23,0,23,
+2,MCD-3,opening_hours,hours/day,14,1,15,"kind=plan; text=Test one additional trading hour: open daily from 10:00 to 01:00 the following morning, a 15-hour window, using our existing late-night menu and pickup/delivery; approved_by=environment; effect=hours_delta +1"
+2,MCD-3,open_from,hour,10,0,10,"kind=plan; text=Test one additional trading hour: open daily from 10:00 to 01:00 the following morning, a 15-hour window, using our existing late-night menu and pickup/delivery; approved_by=environment; effect=open 10-01"
+2,MCD-3,price,money/meal,19.0,0.0,19.0,
+2,MCD-3,quality,index,1.2743,0.0,1.2743,
+2,MCD-3,reputation,index,1.0,0.0,1.0,
+2,MCD-3,service_capacity,meals/month,20391.91,341.45,20733.36,kind=derived; from=staff on duty by hour x meals per staffed hour
+2,MCD-3,cash,money,527956.57,63020.45,590977.02,kind=engine; item=operating_profit; amount=63020.45
+2,MCD-3,awareness_North,index,0.9642,-0.0043,0.9599,kind=engine; rule=awareness fades toward its initial level; effect=-0.0043
+2,MCD-4,employees,people,18,0,18,
+2,MCD-4,opening_hours,hours/day,13,0,13,
+2,MCD-4,open_from,hour,10,0,10,
+2,MCD-4,price,money/meal,15.75,0.0,15.75,
+2,MCD-4,quality,index,1.2116,0.0,1.2116,
+2,MCD-4,reputation,index,1.0,0.0,1.0,
+2,MCD-4,service_capacity,meals/month,20984.44,0.0,20984.44,
+2,MCD-4,cash,money,373223.97,53891.87,427115.84,kind=engine; item=operating_profit; amount=53891.87
+2,MCD-4,awareness_East,index,0.9413,-0.0124,0.9289,kind=engine; rule=awareness fades toward its initial level; effect=-0.0124
+2,MCD-5,employees,people,10,0,10,
+2,MCD-5,opening_hours,hours/day,14,0,14,
+2,MCD-5,open_from,hour,10,0,10,
+2,MCD-5,price,money/meal,27.0,-1.0,26.0,"kind=plan; text=Reduce the average check from $27 to $26 for a one-month price test using the existing menu. Retain 10 FTE, with 0 hires, and keep operating daily from 10:00 to; approved_by=environment; effect=price -> 26.0"
+2,MCD-5,quality,index,0.9577,0.0,0.9577,
+2,MCD-5,reputation,index,1.0,0.0,1.0,
+2,MCD-5,service_capacity,meals/month,5534.37,0.0,5534.37,
+2,MCD-5,cash,money,171792.96,10727.62,182520.58,kind=engine; item=operating_profit; amount=10727.62
+2,MCD-5,awareness_West,index,0.93,-0.003,0.927,kind=engine; rule=awareness fades toward its initial level; effect=-0.003
+2,town,economic_index,index,0.96,-0.0096,0.9504,kind=environment; effect=macro multiplier 0.99
+2,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+2,North,population,people,9000,0,9000,
+2,North,potential_customers,people,8910,0,8910,
+2,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+2,North,district_index,index,1.0,0.0,1.0,
+2,East,population,people,19000,0,19000,
+2,East,potential_customers,people,18810,0,18810,
+2,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+2,East,district_index,index,0.98,0.0392,1.0192,kind=environment; effect=demand multiplier 1.04
+2,South,population,people,18600,0,18600,
+2,South,potential_customers,people,18414,0,18414,
+2,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+2,South,district_index,index,0.96,0.0336,0.9936,kind=environment; effect=demand multiplier 1.035
+2,West,population,people,14500,0,14500,
+2,West,potential_customers,people,14210,0,14210,
+2,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+2,West,district_index,index,0.99,0.0099,0.9999,kind=environment; effect=demand multiplier 1.01
+2,Central,population,people,18000,0,18000,
+2,Central,potential_customers,people,17820,0,17820,
+2,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+2,Central,district_index,index,0.96,0.0576,1.0176,kind=environment; effect=demand multiplier 1.06
+3,MCD-1,employees,people,18,0,18,
+3,MCD-1,opening_hours,hours/day,18,0,18,
+3,MCD-1,open_from,hour,6,0,6,
+3,MCD-1,price,money/meal,11.0,0.5,11.5,"kind=plan; text=Test an average check of $11.50, up from $11. Retain all 18 employees with zero hires, and continue daily service from 06:00 to 24:00. Make no other changes.; approved_by=environment; effect=price -> 11.5"
+3,MCD-1,quality,index,1.0243,0.0,1.0243,
+3,MCD-1,reputation,index,1.0,0.0,1.0,
+3,MCD-1,service_capacity,meals/month,32829.28,0.0,32829.28,
+3,MCD-1,cash,money,548777.41,33906.27,582683.68,kind=engine; item=operating_profit; amount=33906.27
+3,MCD-2,employees,people,18,0,18,
+3,MCD-2,opening_hours,hours/day,13,1,14,"kind=plan; text=Keep the average check at $17 and retain all 18 employees, with zero hires. Extend daily service from 10:00–23:00 to 10:00–24:00, testing one additional late-ev; approved_by=environment; effect=hours_delta +1"
+3,MCD-2,open_from,hour,10,0,10,"kind=plan; text=Keep the average check at $17 and retain all 18 employees, with zero hires. Extend daily service from 10:00–23:00 to 10:00–24:00, testing one additional late-ev; approved_by=environment; effect=open 10-00"
+3,MCD-2,price,money/meal,17.0,0.0,17.0,
+3,MCD-2,quality,index,1.1116,0.0,1.1116,
+3,MCD-2,reputation,index,1.0,0.0,1.0,
+3,MCD-2,service_capacity,meals/month,19532.88,446.04,19978.92,kind=derived; from=staff on duty by hour x meals per staffed hour
+3,MCD-2,cash,money,494807.84,74215.93,569023.77,kind=engine; item=operating_profit; amount=74215.93
+3,MCD-2,awareness_South,index,0.9787,-0.0026,0.9761,kind=engine; rule=awareness fades toward its initial level; effect=-0.0026
+3,MCD-3,employees,people,23,0,23,
+3,MCD-3,opening_hours,hours/day,15,0,15,
+3,MCD-3,open_from,hour,10,0,10,
+3,MCD-3,price,money/meal,19.0,-0.5,18.5,"kind=plan; text=Test an average check of $18.50 this month to attract value-conscious lunch and dinner customers. Retain all 23 employees, hire 0 people, and remain open daily ; approved_by=environment; effect=price -> 18.5"
+3,MCD-3,quality,index,1.2743,0.0,1.2743,
+3,MCD-3,reputation,index,1.0,0.0,1.0,
+3,MCD-3,service_capacity,meals/month,20733.36,0.0,20733.36,
+3,MCD-3,cash,money,590977.02,77426.08,668403.1,kind=engine; item=operating_profit; amount=77426.08
+3,MCD-3,awareness_North,index,0.9599,-0.003,0.9569,kind=engine; rule=awareness fades toward its initial level; effect=-0.003
+3,MCD-4,employees,people,18,0,18,
+3,MCD-4,opening_hours,hours/day,13,1,14,"kind=plan; text=Test one additional late-evening hour by opening daily from 10:00 to 24:00, serving our existing menu through counter service, pickup and delivery. Retain the $; approved_by=environment; effect=hours_delta +1"
+3,MCD-4,open_from,hour,10,0,10,"kind=plan; text=Test one additional late-evening hour by opening daily from 10:00 to 24:00, serving our existing menu through counter service, pickup and delivery. Retain the $; approved_by=environment; effect=open 10-00"
+3,MCD-4,price,money/meal,15.75,0.0,15.75,
+3,MCD-4,quality,index,1.2116,0.0,1.2116,
+3,MCD-4,reputation,index,1.0,0.0,1.0,
+3,MCD-4,service_capacity,meals/month,20984.44,479.19,21463.63,kind=derived; from=staff on duty by hour x meals per staffed hour
+3,MCD-4,cash,money,427115.84,61438.6,488554.44,kind=engine; item=operating_profit; amount=61438.6
+3,MCD-4,awareness_East,index,0.9289,-0.0087,0.9202,kind=engine; rule=awareness fades toward its initial level; effect=-0.0087
+3,MCD-5,employees,people,10,0,10,
+3,MCD-5,opening_hours,hours/day,14,0,14,
+3,MCD-5,open_from,hour,10,0,10,
+3,MCD-5,price,money/meal,26.0,-0.5,25.5,"kind=plan; text=Lower the average check from $26 to $25.50 for a one-month price test using the existing menu. Retain 10 FTE, hiring 0 people, and continue operating daily from; approved_by=environment; effect=price -> 25.5"
+3,MCD-5,quality,index,0.9577,0.0,0.9577,
+3,MCD-5,reputation,index,1.0,0.0,1.0,
+3,MCD-5,service_capacity,meals/month,5534.37,0.0,5534.37,
+3,MCD-5,cash,money,182520.58,14715.72,197236.3,kind=engine; item=operating_profit; amount=14715.72
+3,MCD-5,awareness_West,index,0.927,-0.0021,0.9249,kind=engine; rule=awareness fades toward its initial level; effect=-0.0021
+3,town,economic_index,index,0.9504,0.038,0.9884,kind=environment; effect=macro multiplier 1.04
+3,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+3,North,population,people,9000,0,9000,
+3,North,potential_customers,people,8910,0,8910,
+3,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+3,North,district_index,index,1.0,0.01,1.01,kind=environment; effect=demand multiplier 1.01
+3,East,population,people,19000,0,19000,
+3,East,potential_customers,people,18810,0,18810,
+3,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+3,East,district_index,index,1.0192,0.0204,1.0396,kind=environment; effect=demand multiplier 1.02
+3,South,population,people,18600,0,18600,
+3,South,potential_customers,people,18414,0,18414,
+3,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+3,South,district_index,index,0.9936,-0.0298,0.9638,kind=environment; effect=demand multiplier 0.97
+3,West,population,people,14500,0,14500,
+3,West,potential_customers,people,14210,0,14210,
+3,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+3,West,district_index,index,0.9999,0.02,1.0199,kind=environment; effect=demand multiplier 1.02
+3,Central,population,people,18000,0,18000,
+3,Central,potential_customers,people,17820,0,17820,
+3,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+3,Central,district_index,index,1.0176,0.0305,1.0481,kind=environment; effect=demand multiplier 1.03
+4,MCD-1,employees,people,18,-2,16,kind=plan; text=Reduce headcount from 18 to 16 employees by laying off 2 full-time-equivalent employees. Retain the $11.50 average check and daily opening window of 06:00–24:00; approved_by=environment; effect=employees_delta -2
+4,MCD-1,opening_hours,hours/day,18,0,18,
+4,MCD-1,open_from,hour,6,0,6,
+4,MCD-1,price,money/meal,11.5,0.0,11.5,
+4,MCD-1,quality,index,1.0243,0.0,1.0243,
+4,MCD-1,reputation,index,1.0,0.0,1.0,
+4,MCD-1,service_capacity,meals/month,32829.28,-3647.7,29181.58,kind=derived; from=staff on duty by hour x meals per staffed hour
+4,MCD-1,cash,money,582683.68,41467.74,624151.42,kind=engine; item=operating_profit; amount=41467.74
+4,MCD-2,employees,people,18,0,18,
+4,MCD-2,opening_hours,hours/day,14,0,14,
+4,MCD-2,open_from,hour,10,0,10,
+4,MCD-2,price,money/meal,17.0,-0.5,16.5,kind=plan; text=Test a lower average check of $16.50 to encourage repeat student visits and compete for office lunches. Retain all 18 employees with zero hires and keep daily s; approved_by=environment; effect=price -> 16.5
+4,MCD-2,quality,index,1.1116,0.0,1.1116,
+4,MCD-2,reputation,index,1.0,0.0,1.0,
+4,MCD-2,service_capacity,meals/month,19978.92,0.0,19978.92,
+4,MCD-2,cash,money,569023.77,77662.89,646686.66,kind=engine; item=operating_profit; amount=77662.89
+4,MCD-2,awareness_South,index,0.9761,-0.0018,0.9743,kind=engine; rule=awareness fades toward its initial level; effect=-0.0018
+4,MCD-3,employees,people,23,0,23,
+4,MCD-3,opening_hours,hours/day,15,1,16,"kind=plan; text=Test an $18.00 average check and extend daily service from 10:00 until 02:00 the following morning, using our existing late-night menu, pickup and delivery chan; approved_by=environment; effect=hours_delta +1"
+4,MCD-3,open_from,hour,10,0,10,"kind=plan; text=Test an $18.00 average check and extend daily service from 10:00 until 02:00 the following morning, using our existing late-night menu, pickup and delivery chan; approved_by=environment; effect=open 10-02"
+4,MCD-3,price,money/meal,18.5,-0.5,18.0,"kind=plan; text=Test an $18.00 average check and extend daily service from 10:00 until 02:00 the following morning, using our existing late-night menu, pickup and delivery chan; approved_by=environment; effect=price -> 18.0"
+4,MCD-3,quality,index,1.2743,0.0,1.2743,
+4,MCD-3,reputation,index,1.0,0.0,1.0,
+4,MCD-3,service_capacity,meals/month,20733.36,264.74,20998.1,kind=derived; from=staff on duty by hour x meals per staffed hour
+4,MCD-3,cash,money,668403.1,79647.75,748050.85,kind=engine; item=operating_profit; amount=79647.75
+4,MCD-3,awareness_North,index,0.9569,-0.0021,0.9548,kind=engine; rule=awareness fades toward its initial level; effect=-0.0021
+4,MCD-4,employees,people,18,0,18,
+4,MCD-4,opening_hours,hours/day,14,0,14,
+4,MCD-4,open_from,hour,10,0,10,
+4,MCD-4,price,money/meal,15.75,-0.5,15.25,"kind=plan; text=Test a $15.25 average check for April on the existing menu. Retain 18 employees, hiring 0, and keep daily opening hours at 10:00–24:00 with existing counter, pi; approved_by=environment; effect=price -> 15.25"
+4,MCD-4,quality,index,1.2116,0.0,1.2116,
+4,MCD-4,reputation,index,1.0,0.0,1.0,
+4,MCD-4,service_capacity,meals/month,21463.63,0.0,21463.63,
+4,MCD-4,cash,money,488554.44,64969.46,553523.9,kind=engine; item=operating_profit; amount=64969.46
+4,MCD-4,awareness_East,index,0.9202,-0.0061,0.9141,kind=engine; rule=awareness fades toward its initial level; effect=-0.0061
+4,MCD-5,employees,people,10,0,10,
+4,MCD-5,opening_hours,hours/day,14,-1,13,"kind=plan; text=Keep the average check at $25.50 and retain 10 FTE, with 0 hires. Test operating daily from 10:00 to 23:00, closing one hour earlier than midnight. Continue exi; approved_by=environment; effect=hours_delta -1"
+4,MCD-5,open_from,hour,10,0,10,"kind=plan; text=Keep the average check at $25.50 and retain 10 FTE, with 0 hires. Test operating daily from 10:00 to 23:00, closing one hour earlier than midnight. Continue exi; approved_by=environment; effect=open 10-23"
+4,MCD-5,price,money/meal,25.5,0.0,25.5,
+4,MCD-5,quality,index,0.9577,0.0,0.9577,
+4,MCD-5,reputation,index,1.0,0.0,1.0,
+4,MCD-5,service_capacity,meals/month,5534.37,-164.02,5370.35,kind=derived; from=staff on duty by hour x meals per staffed hour
+4,MCD-5,cash,money,197236.3,13587.39,210823.69,kind=engine; item=operating_profit; amount=13587.39
+4,MCD-5,awareness_West,index,0.9249,-0.0015,0.9234,kind=engine; rule=awareness fades toward its initial level; effect=-0.0015
+4,town,economic_index,index,0.9884,-0.0099,0.9785,kind=environment; effect=macro multiplier 0.99
+4,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+4,North,population,people,9000,0,9000,
+4,North,potential_customers,people,8910,0,8910,
+4,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+4,North,district_index,index,1.01,0.0,1.01,
+4,East,population,people,19000,0,19000,
+4,East,potential_customers,people,18810,0,18810,
+4,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+4,East,district_index,index,1.0396,0.0,1.0396,
+4,South,population,people,18600,0,18600,
+4,South,potential_customers,people,18414,0,18414,
+4,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+4,South,district_index,index,0.9638,0.0193,0.9831,kind=environment; effect=demand multiplier 1.02
+4,West,population,people,14500,0,14500,
+4,West,potential_customers,people,14210,0,14210,
+4,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+4,West,district_index,index,1.0199,0.0,1.0199,
+4,Central,population,people,18000,0,18000,
+4,Central,potential_customers,people,17820,0,17820,
+4,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+4,Central,district_index,index,1.0481,0.0105,1.0586,kind=environment; effect=demand multiplier 1.01
+5,MCD-1,employees,people,16,0,16,
+5,MCD-1,opening_hours,hours/day,18,0,18,
+5,MCD-1,open_from,hour,6,0,6,
+5,MCD-1,price,money/meal,11.5,-0.5,11.0,"kind=plan; text=Test reducing the average check from $11.50 to $11.00 for May. Retain all 16 employees with zero hires or layoffs, and continue daily service from 06:00 to 24:0; approved_by=environment; effect=price -> 11.0"
+5,MCD-1,quality,index,1.0243,0.0,1.0243,
+5,MCD-1,reputation,index,1.0,0.0,1.0,
+5,MCD-1,service_capacity,meals/month,29181.58,0.0,29181.58,
+5,MCD-1,cash,money,624151.42,44511.53,668662.95,kind=engine; item=operating_profit; amount=44511.53
+5,MCD-2,employees,people,18,0,18,
+5,MCD-2,opening_hours,hours/day,14,0,14,
+5,MCD-2,open_from,hour,10,0,10,
+5,MCD-2,price,money/meal,16.5,-0.5,16.0,kind=plan; text=Test a lower average check of $16.00 for May to encourage repeat visits as the campus enters summer. Retain all 18 employees with zero hires or layoffs and main; approved_by=environment; effect=price -> 16.0
+5,MCD-2,quality,index,1.1116,0.0,1.1116,
+5,MCD-2,reputation,index,1.0,0.0,1.0,
+5,MCD-2,service_capacity,meals/month,19978.92,0.0,19978.92,
+5,MCD-2,cash,money,646686.66,74418.34,721105.0,kind=engine; item=operating_profit; amount=74418.34
+5,MCD-2,awareness_South,index,0.9743,-0.0013,0.973,kind=engine; rule=awareness fades toward its initial level; effect=-0.0013
+5,MCD-3,employees,people,23,0,23,
+5,MCD-3,opening_hours,hours/day,16,1,17,"kind=plan; text=Test one additional late-night hour: open daily from 10:00 until 03:00 the following morning, using our existing menu, pickup and delivery channels. Keep the av; approved_by=environment; effect=hours_delta +1"
+5,MCD-3,open_from,hour,10,0,10,"kind=plan; text=Test one additional late-night hour: open daily from 10:00 until 03:00 the following morning, using our existing menu, pickup and delivery channels. Keep the av; approved_by=environment; effect=open 10-03"
+5,MCD-3,price,money/meal,18.0,0.0,18.0,
+5,MCD-3,quality,index,1.2743,0.0,1.2743,
+5,MCD-3,reputation,index,1.0,0.0,1.0,
+5,MCD-3,service_capacity,meals/month,20998.1,264.75,21262.85,kind=derived; from=staff on duty by hour x meals per staffed hour
+5,MCD-3,cash,money,748050.85,74100.55,822151.4,kind=engine; item=operating_profit; amount=74100.55
+5,MCD-3,awareness_North,index,0.9548,-0.0014,0.9534,kind=engine; rule=awareness fades toward its initial level; effect=-0.0014
+5,MCD-4,employees,people,18,0,18,
+5,MCD-4,opening_hours,hours/day,14,0,14,
+5,MCD-4,open_from,hour,10,0,10,
+5,MCD-4,price,money/meal,15.25,-0.5,14.75,"kind=plan; text=Test a $14.75 average check on the existing menu. Retain 18 employees, hiring 0, and daily opening hours of 10:00–24:00. Continue existing counter, pickup and d; approved_by=environment; effect=price -> 14.75"
+5,MCD-4,quality,index,1.2116,0.0,1.2116,
+5,MCD-4,reputation,index,1.0,0.0,1.0,
+5,MCD-4,service_capacity,meals/month,21463.63,0.0,21463.63,
+5,MCD-4,cash,money,553523.9,66255.79,619779.69,kind=engine; item=operating_profit; amount=66255.79
+5,MCD-4,awareness_East,index,0.9141,-0.0042,0.9099,kind=engine; rule=awareness fades toward its initial level; effect=-0.0042
+5,MCD-5,employees,people,10,0,10,
+5,MCD-5,opening_hours,hours/day,13,0,13,
+5,MCD-5,open_from,hour,10,0,10,
+5,MCD-5,price,money/meal,25.5,0.0,25.5,
+5,MCD-5,quality,index,0.9577,0.0,0.9577,
+5,MCD-5,reputation,index,1.0,0.0,1.0,
+5,MCD-5,service_capacity,meals/month,5370.35,0.0,5370.35,
+5,MCD-5,cash,money,210823.69,11029.58,221853.27,kind=engine; item=operating_profit; amount=11029.58
+5,MCD-5,awareness_West,index,0.9234,-0.001,0.9224,kind=engine; rule=awareness fades toward its initial level; effect=-0.001
+5,town,economic_index,index,0.9785,-0.0196,0.9589,kind=environment; effect=macro multiplier 0.98
+5,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+5,North,population,people,9000,0,9000,
+5,North,potential_customers,people,8910,0,8910,
+5,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+5,North,district_index,index,1.01,0.0404,1.0504,kind=environment; effect=demand multiplier 1.04
+5,East,population,people,19000,0,19000,
+5,East,potential_customers,people,18810,0,18810,
+5,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+5,East,district_index,index,1.0396,0.0,1.0396,
+5,South,population,people,18600,0,18600,
+5,South,potential_customers,people,18414,0,18414,
+5,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+5,South,district_index,index,0.9831,-0.059,0.9241,kind=environment; effect=demand multiplier 0.94
+5,West,population,people,14500,0,14500,
+5,West,potential_customers,people,14210,0,14210,
+5,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+5,West,district_index,index,1.0199,0.0102,1.0301,kind=environment; effect=demand multiplier 1.01
+5,Central,population,people,18000,0,18000,
+5,Central,potential_customers,people,17820,0,17820,
+5,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+5,Central,district_index,index,1.0586,-0.0106,1.048,kind=environment; effect=demand multiplier 0.99
+6,MCD-1,employees,people,16,0,16,
+6,MCD-1,opening_hours,hours/day,18,1,19,"kind=plan; text=Test opening one hour earlier: serve daily from 05:00 to 24:00, adding only the 05:00–06:00 hour. Retain the $11 average check and all 16 employees, with zero h; approved_by=environment; effect=hours_delta +1"
+6,MCD-1,open_from,hour,6,-1,5,"kind=plan; text=Test opening one hour earlier: serve daily from 05:00 to 24:00, adding only the 05:00–06:00 hour. Retain the $11 average check and all 16 employees, with zero h; approved_by=environment; effect=open 05-00"
+6,MCD-1,price,money/meal,11.0,0.0,11.0,
+6,MCD-1,quality,index,1.0243,0.0,1.0243,
+6,MCD-1,reputation,index,1.0,0.0,1.0,
+6,MCD-1,service_capacity,meals/month,29181.58,419.08,29600.66,kind=derived; from=staff on duty by hour x meals per staffed hour
+6,MCD-1,cash,money,668662.95,45318.19,713981.14,kind=engine; item=operating_profit; amount=45318.19
+6,MCD-2,employees,people,18,0,18,
+6,MCD-2,opening_hours,hours/day,14,0,14,
+6,MCD-2,open_from,hour,10,0,10,
+6,MCD-2,price,money/meal,16.0,0.0,16.0,
+6,MCD-2,quality,index,1.1116,0.0,1.1116,
+6,MCD-2,reputation,index,1.0,0.0,1.0,
+6,MCD-2,service_capacity,meals/month,19978.92,0.0,19978.92,
+6,MCD-2,cash,money,721105.0,74073.64,795178.64,kind=engine; item=operating_profit; amount=74073.64
+6,MCD-2,awareness_South,index,0.973,-0.0009,0.9721,kind=engine; rule=awareness fades toward its initial level; effect=-0.0009
+6,MCD-3,employees,people,23,0,23,
+6,MCD-3,opening_hours,hours/day,17,0,17,
+6,MCD-3,open_from,hour,10,0,10,
+6,MCD-3,price,money/meal,18.0,-0.5,17.5,"kind=plan; text=Set the regular average check to $17.50 per customer. Retain all 23 employees, hiring 0 people. Continue daily service from 10:00 until 03:00 the following morn; approved_by=environment; effect=price -> 17.5"
+6,MCD-3,quality,index,1.2743,0.0,1.2743,
+6,MCD-3,reputation,index,1.0,0.0,1.0,
+6,MCD-3,service_capacity,meals/month,21262.85,0.0,21262.85,
+6,MCD-3,cash,money,822151.4,79149.41,901300.81,kind=engine; item=operating_profit; amount=79149.41
+6,MCD-3,awareness_North,index,0.9534,-0.001,0.9524,kind=engine; rule=awareness fades toward its initial level; effect=-0.001
+6,MCD-4,employees,people,18,0,18,
+6,MCD-4,opening_hours,hours/day,14,0,14,
+6,MCD-4,open_from,hour,10,0,10,
+6,MCD-4,price,money/meal,14.75,0.0,14.75,
+6,MCD-4,quality,index,1.2116,0.0,1.2116,
+6,MCD-4,reputation,index,1.0,0.0,1.0,
+6,MCD-4,service_capacity,meals/month,21463.63,0.0,21463.63,
+6,MCD-4,cash,money,619779.69,66802.71,686582.4,kind=engine; item=operating_profit; amount=66802.71
+6,MCD-4,awareness_East,index,0.9099,-0.003,0.9069,kind=engine; rule=awareness fades toward its initial level; effect=-0.003
+6,MCD-5,employees,people,10,0,10,
+6,MCD-5,opening_hours,hours/day,13,0,13,
+6,MCD-5,open_from,hour,10,0,10,
+6,MCD-5,price,money/meal,25.5,-0.5,25.0,"kind=plan; text=Test a lower average check of $25.00 this month using the existing menu. Retain 10 FTE, hiring 0 people, and continue daily delivery and carry-out service from ; approved_by=environment; effect=price -> 25.0"
+6,MCD-5,quality,index,0.9577,0.0,0.9577,
+6,MCD-5,reputation,index,1.0,0.0,1.0,
+6,MCD-5,service_capacity,meals/month,5370.35,0.0,5370.35,
+6,MCD-5,cash,money,221853.27,12592.54,234445.81,kind=engine; item=operating_profit; amount=12592.54
+6,MCD-5,awareness_West,index,0.9224,-0.0007,0.9217,kind=engine; rule=awareness fades toward its initial level; effect=-0.0007
+6,town,economic_index,index,0.9589,0.0096,0.9685,kind=environment; effect=macro multiplier 1.01
+6,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+6,North,population,people,9000,0,9000,
+6,North,potential_customers,people,8910,0,8910,
+6,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+6,North,district_index,index,1.0504,0.021,1.0714,kind=environment; effect=demand multiplier 1.02
+6,East,population,people,19000,0,19000,
+6,East,potential_customers,people,18810,0,18810,
+6,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+6,East,district_index,index,1.0396,0.0,1.0396,
+6,South,population,people,18600,0,18600,
+6,South,potential_customers,people,18414,0,18414,
+6,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+6,South,district_index,index,0.9241,-0.0092,0.9149,kind=environment; effect=demand multiplier 0.99
+6,West,population,people,14500,0,14500,
+6,West,potential_customers,people,14210,0,14210,
+6,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+6,West,district_index,index,1.0301,0.0,1.0301,
+6,Central,population,people,18000,0,18000,
+6,Central,potential_customers,people,17820,0,17820,
+6,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+6,Central,district_index,index,1.048,0.0105,1.0585,kind=environment; effect=demand multiplier 1.01

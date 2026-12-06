@@ -1,0 +1,97 @@
+{
+  "month": 3,
+  "proposal": {
+    "action": "Test an average check of $12.00, up from $11.50. Retain all 18 employees, with 0 hires and no layoffs. Continue opening daily from 06:00 to 24:00, preserving breakfast through late evening. Make no one-off expenditures this month.",
+    "parameters": {
+      "price": 12,
+      "hire": 0,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "reasoning": "Test price alone to learn elasticity while remaining $3.50 below the next-cheapest rival. February profit was $26,668. Keep staffing: lunch demand reached 85.8 meals/hour against 83.8 capacity despite only 75.7% aggregate load. Warmer weather and office returns could tighten peaks. High existing awareness makes additional advertising unattractive.",
+    "expected_effect": "Revenue and contribution improve if meals decline less than 4.2%, assuming unchanged cost rates. Preserve breakfast access and peak staffing. Compare meals, revenue, operating profit and hourly loads, allowing for March's demand changes.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "The $12 average check is within $5–$60. Retaining 18 employees is admissible. The unchanged 06:00–24:00 window lasts 18 hours, within the 24-hour format, and serves supported dayparts. No spending or other changes are requested.",
+    "reason": "The price-only test and unchanged staffing and opening window satisfy all limits.",
+    "public_summary": "McDonald's raises its average check to $12 while retaining 18 employees and daily 06:00–24:00 service.",
+    "effects": {
+      "price": 12.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Tested $12 vs $11.50; kept 18 staff/06–24, no ads or investment. Meals fell 5.0% to 23,605; sales $283,263 (-0.9%) and operating/net profit $24,400 (-$2,268 vs M2). Food/other costs fell $216 to $124,370; wages $94,019, rent $33,050, utilities $7,425 unchanged. Cash reached $539,908. Reputation held 1.0; load 71.9%, no turnaways. Breakfast contributed $19,769 before rent: preserve it. $12 has not improved profit; public demand, input-cost and rival changes prevent attributing the decline solely to price.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "need_more_data",
+        "evidence": "At $11.50, M1 sold 24,411.72 meals with $23,840.61 operating profit; M2 sold 24,847.57 with $26,667.58. The $11 reference month was estimated, not a control, and M1 also changed hours, quality and advertising. M3 tested $12, selling 23,605.26 meals with $24,399.82 profit; it does not isolate the original $11→$11.50 increase."
+      },
+      {
+        "id": "D01-2",
+        "verdict": "keep",
+        "evidence": "Keep 06–24. The estimated reference overnight contribution was -$99.34, not an observed current loss. Wages fell from the reference $101,231.16 to $94,018.79 and utilities from $9,900 to $7,425. M3's retained bands all contributed positively before rent: breakfast $19,768.99 and late evening $725.68. Load was 71.9%, with no turnaways during open hours; closed-night demand remains unmeasured."
+      },
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 M1 investment raised quality from 1.0 to 1.0316, which persisted through M3 without further investment. Reputation remained 1.0. M1–M3 operating profits were $23,840.61, $26,667.58 and $24,399.82, but simultaneous price, hours, advertising and market changes leave incremental sales and investment payback unmeasured."
+      },
+      {
+        "id": "D01-4",
+        "verdict": "drop",
+        "evidence": "Do not retain the $5,000 advertising buy as standing practice. M1 awareness rose 0.9700→0.9785, but incremental profit was not established. With no ads, M2 sold 24,847.57 meals and earned $26,667.58 net; M3 earned $24,399.82 as awareness faded to 0.9741. These results support continuing without the spend, not a claim that advertising had no effect; M3 also changed price."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ],
+        "returned": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

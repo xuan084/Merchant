@@ -1,0 +1,1105 @@
+{
+ "snapshot": {
+  "month": 10,
+  "phase": "start_of_month",
+  "economic_index": 0.9496,
+  "districts": {
+   "Dupont Circle": {
+    "population": 9000,
+    "economic_index": 0.9924,
+    "max_population": 27000
+   },
+   "Golden Triangle": {
+    "population": 19000,
+    "economic_index": 1.0342,
+    "max_population": 57000
+   },
+   "Foggy Bottom": {
+    "population": 18850,
+    "economic_index": 1.0047,
+    "max_population": 55800
+   },
+   "West End": {
+    "population": 14500,
+    "economic_index": 1.0146,
+    "max_population": 43500
+   },
+   "Farragut Square": {
+    "population": 18000,
+    "economic_index": 1.0177,
+    "max_population": 54000
+   }
+  },
+  "total_population": 79350,
+  "stores": [
+   {
+    "id": "MCD-1",
+    "name": "McDonald's (1916 M St NW)",
+    "district": "Golden Triangle",
+    "owner": "MCD-1",
+    "opened_month": 0,
+    "status": "open",
+    "price": 10.0,
+    "employees": 24,
+    "opening_hours": 24,
+    "open_from": 0,
+    "cash": 682179.13,
+    "quality": 1.0812,
+    "reputation": 1.0,
+    "last_revenue": 361407.4,
+    "last_units": 36140.74,
+    "last_profit": 15510.26,
+    "cumulative_profit": 182179.13,
+    "brand": {
+     "name": "McDonald's (1916 M St NW)",
+     "archetype": "Global market leader, franchised unit",
+     "positioning": "The best-known fast-food brand in the world: burgers, fries, breakfast and coffee at everyday prices, served fast all day and most of the night.",
+     "public_description": "The McDonald's at 19th and M Street serves the office crowd of the Golden Triangle at breakfast and lunch, students and late-night customers after the offices close, and a steady delivery trade; it is the only one of the five that is open around the clock."
+    },
+    "facts": {
+     "address": "1916 M Street NW, Washington, DC 20036 (19th and M, Golden Triangle)",
+     "format": "McDonald's franchised restaurant, dining room with booths, counter, kiosks and mobile pick-up; no drive-thru; delivery through third-party apps",
+     "opening_hours_2025": "listed as open 24 hours a day; late-night service not confirmed",
+     "building": "ground floor of a 9,400 square-foot building on a 0.07-acre corner lot",
+     "ratings_early_2025": "about 3.7 of 5 across review sites from about 1,400 reviews; 4.7 on delivery apps; reviewers praise speed and complain about cleanliness and safety late at night"
+    }
+   },
+   {
+    "id": "MCD-2",
+    "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+    "district": "Foggy Bottom",
+    "owner": "MCD-2",
+    "opened_month": 0,
+    "status": "open",
+    "price": 15.5,
+    "employees": 32,
+    "opening_hours": 13,
+    "open_from": 10,
+    "cash": 788183.32,
+    "quality": 1.2088,
+    "reputation": 1.0,
+    "last_revenue": 316771.1,
+    "last_units": 20436.85,
+    "last_profit": 18050.92,
+    "cumulative_profit": 388183.32,
+    "brand": {
+     "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+     "archetype": "Fast-casual leader, company-operated unit",
+     "positioning": "Burritos, bowls, tacos and salads built to order from a short list of fresh ingredients, at a mid-range check and in a few minutes.",
+     "public_description": "The Chipotle in the Western Market building at 2000 Pennsylvania Avenue is the campus Chipotle: a lunch and dinner line of students and staff from the university across the street and office workers from the blocks east of it, with a large share of orders placed in the app for pick-up or delivery."
+    },
+    "facts": {
+     "address": "2000 Pennsylvania Avenue NW, Lobby 15, Washington, DC 20006 (The Shops at 2000 Penn / Western Market, at the George Washington University campus)",
+     "format": "Chipotle company-operated restaurant, assembly line counter, 33 seats, in-store pick-up shelves and delivery; no drive-thru lane",
+     "opened": "October 2013",
+     "opening_hours_2025": "10:45 to 23:00 every day",
+     "ratings_early_2025": "about 3.4 of 5 on map and review sites from about 500 reviews; 4.5 on delivery apps; reviewers complain about dirty tables, items running out and slow lines at lunch"
+    }
+   },
+   {
+    "id": "MCD-3",
+    "name": "Shake Shack (Dupont Circle)",
+    "district": "Dupont Circle",
+    "owner": "MCD-3",
+    "opened_month": 0,
+    "status": "open",
+    "price": 21.0,
+    "employees": 23,
+    "opening_hours": 16,
+    "open_from": 10,
+    "cash": 507987.63,
+    "quality": 1.4,
+    "reputation": 1.0,
+    "last_revenue": 288285.65,
+    "last_units": 13727.89,
+    "last_profit": -7408.57,
+    "cumulative_profit": 12987.63,
+    "brand": {
+     "name": "Shake Shack (Dupont Circle)",
+     "archetype": "Premium 'fine casual' burger brand, company-operated unit",
+     "positioning": "A better burger: all-natural Angus beef, crinkle fries, frozen custard shakes and beer at a premium check, in a modern restaurant that people treat as a destination.",
+     "public_description": "The Dupont Circle Shake Shack at 18th Street and Jefferson Place was the brand's first Washington restaurant and remains one of its busiest in the city: lunch from the offices on M and L Street, evening and late-night trade from Dupont Circle's bars and apartments, and tourists at the weekend."
+    },
+    "facts": {
+     "address": "1216 18th Street NW, Washington, DC 20036 (18th Street and Jefferson Place, just south of Dupont Circle)",
+     "format": "Shake Shack company-operated restaurant, counter service with kiosks, dining room and outdoor tables; delivery and app pick-up; no drive-thru",
+     "opened": "May 2011, Shake Shack's first restaurant in Washington, DC",
+     "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 2:00 Friday and Saturday",
+     "ratings_early_2025": "about 4.2 of 5 on map sites from about 3,000 reviews, 3.4 on Yelp, 4.4 on travel sites; reviewers praise the staff and the burgers and complain about prices and lunch waits"
+    }
+   },
+   {
+    "id": "MCD-4",
+    "name": "CAVA (1222 Connecticut Ave NW)",
+    "district": "Dupont Circle",
+    "owner": "MCD-4",
+    "opened_month": 0,
+    "status": "open",
+    "price": 14.5,
+    "employees": 17,
+    "opening_hours": 12,
+    "open_from": 11,
+    "cash": 764599.81,
+    "quality": 1.4,
+    "reputation": 0.9834,
+    "last_revenue": 279446.17,
+    "last_units": 19272.15,
+    "last_profit": 44110.07,
+    "cumulative_profit": 404599.81,
+    "brand": {
+     "name": "CAVA (1222 Connecticut Ave NW)",
+     "archetype": "Fast-growing Mediterranean fast-casual brand on its home ground, company-operated unit",
+     "positioning": "Mediterranean bowls and pitas built to order from a line of grilled proteins, dips, greens and grains, at a check a little below Chipotle's rivals and with a health halo.",
+     "public_description": "The CAVA on Connecticut Avenue just south of Dupont Circle is one of the brand's home-city restaurants and the one it uses to test new dishes: a long lunch line of office workers from the surrounding blocks, dinner from the apartments around the circle, and a large share of orders picked up from the digital shelf."
+    },
+    "facts": {
+     "address": "1222 Connecticut Avenue NW, Washington, DC 20036 (Connecticut Avenue between M and N Street, south of Dupont Circle)",
+     "format": "CAVA company-operated restaurant, assembly line counter with an open kitchen, a digital pick-up area and about 40 seats; delivery through third-party apps",
+     "opened": "April 2016; used since 2019 as the brand's test kitchen for new menu items",
+     "opening_hours_2025": "10:30 or 10:45 to 22:00 every day (listings differ)",
+     "ratings_early_2025": "about 4.4 of 5 on map sites from about 700 reviews, 4.0 on Yelp, 4.5 on delivery apps; reviewers praise the food and complain about lunch queues and prices"
+    }
+   },
+   {
+    "id": "MCD-5",
+    "name": "Domino's Pizza (2029 K St NW)",
+    "district": "West End",
+    "owner": "MCD-5",
+    "opened_month": 0,
+    "status": "open",
+    "price": 18.5,
+    "employees": 19,
+    "opening_hours": 13,
+    "open_from": 10,
+    "cash": 33952.39,
+    "quality": 1.153,
+    "reputation": 0.9769,
+    "last_revenue": 183939.95,
+    "last_units": 9942.7,
+    "last_profit": 7165.27,
+    "cumulative_profit": -138047.61,
+    "brand": {
+     "name": "Domino's Pizza (2029 K St NW)",
+     "archetype": "Delivery-first pizza chain, franchised unit",
+     "positioning": "Pizza, wings, sandwiches and desserts ordered online and delivered or carried out in minutes, with everyday deals (Mix and Match at 6.99 an item, 7.99 large carry-out pizzas) and a rewards programme.",
+     "public_description": "The Domino's on K Street serves the apartment towers and hotels of the West End, the campus to the south and the offices around it: evening and late-night delivery of pizza to homes, dorms and hotel rooms, lunch deliveries to offices, and carry-out customers who walk in from K Street."
+    },
+    "facts": {
+     "address": "2029 K Street NW, Suite 2, Washington, DC 20006 (K Street between 20th and 21st, at the edge of the West End and the Golden Triangle)",
+     "format": "Domino's franchised delivery and carry-out store with a few seats; orders mostly online and by phone, delivered by drivers and bicycle couriers",
+     "opened": "before 2016 (exact year not published)",
+     "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 1:00 Friday and Saturday",
+     "ratings_early_2025": "about 1.8-2 of 5 on Yelp and local review sites from about 150 reviews, 4.0 on delivery apps; reviewers praise delivery speed and complain about cold pizza, service and prices"
+    }
+   }
+  ],
+  "announcements": [
+   {
+    "month": 9,
+    "economic_index": 0.9496,
+    "total_population": 79350,
+    "public_explanation": "September demand is broadly steady: fall routines, mild weather and transit use offset weak confidence and employment pressures. Existing federal and policing disruption is not deducted again. Foggy Bottom gains from a full month of classes, tempered by university layoffs and a brief Metro interruption. Dupont Circle faces a modest, part-month construction penalty; the late-month coffee-shop closure has little immediate effect. Food and wage cost levels remain unchanged. McDonald's exceeds the spending limit; Domino's exceeds available funds and cannot hire below the cash threshold. Both plans are rejected. Other plans are approved, with stated opening windows preserving existing schedules, including Shake Shack's overnight hours. Quality spending does not receive an additional unfunded promotional boost. National menu announcements do not automatically change restaurant prices."
+   }
+  ],
+  "public_history": [
+   {
+    "month": 4,
+    "economic_index": 0.9789,
+    "total_population": 79100,
+    "customer_equivalents": 74707.0,
+    "market_revenue": 1458949.94,
+    "stores": {
+     "MCD-1": {
+      "price": 10.0,
+      "employees": 24,
+      "revenue": 385276.02,
+      "units_sold": 38527.6,
+      "net_profit": 35384.43,
+      "cash": 575449.24,
+      "quality": 1.0812,
+      "reputation": 1.0,
+      "action": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+      "status": "rejected_by_environment",
+      "opening_hours": 24,
+      "open_from": 0
+     },
+     "MCD-2": {
+      "price": 15.5,
+      "employees": 22,
+      "revenue": 324043.32,
+      "units_sold": 20906.02,
+      "net_profit": 58616.0,
+      "cash": 631827.97,
+      "quality": 1.1269,
+      "reputation": 1.0,
+      "action": "Chipotle hires two employees and funds quality improvements, advertising and a lunch promotion while retaining its price and hours. [price -> 15.5, spend 18000, staff +2, quality +0.0226, attractivene",
+      "status": "executed",
+      "opening_hours": 13,
+      "open_from": 10
+     },
+     "MCD-3": {
+      "price": 21.0,
+      "employees": 23,
+      "revenue": 309104.1,
+      "units_sold": 14719.24,
+      "net_profit": 9598.77,
+      "cash": 516526.4,
+      "quality": 1.3972,
+      "reputation": 1.0,
+      "action": "Shake Shack funds quality improvements and retains its existing price and overnight hours, without a separately funded promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+      "status": "executed",
+      "opening_hours": 16,
+      "open_from": 10
+     },
+     "MCD-4": {
+      "price": 14.5,
+      "employees": 17,
+      "revenue": 273796.71,
+      "units_sold": 18882.53,
+      "net_profit": 44867.59,
+      "cash": 545325.54,
+      "quality": 1.2432,
+      "reputation": 0.9948,
+      "action": "CAVA funds staff training and a temporary menu promotion while keeping its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+      "status": "executed",
+      "opening_hours": 12,
+      "open_from": 11
+     },
+     "MCD-5": {
+      "price": 19.0,
+      "employees": 15,
+      "revenue": 166729.79,
+      "units_sold": 8775.25,
+      "net_profit": -32255.3,
+      "cash": 81576.87,
+      "quality": 1.0718,
+      "reputation": 0.9261,
+      "action": "Domino's hires two employees and funds training and a value promotion, retaining its existing price and hours. [price -> 19.0, spend 50000, staff +2, quality +0.0406, attractiveness +0.08]",
+      "status": "executed",
+      "opening_hours": 13,
+      "open_from": 10
+     }
+    }
+   },
+   {
+    "month": 5,
+    "economic_index": 0.9691,
+    "total_population": 79100,
+    "customer_equivalents": 74707.0,
+    "market_revenue": 1441653.47,
+    "stores": {
+     "MCD-1": {
+      "price": 10.0,
+      "employees": 24,
+      "revenue": 374849.12,
+      "units_sold": 37484.91,
+      "net_profit": 29663.18,
+      "cash": 605112.42,
+      "quality": 1.0812,
+      "reputation": 1.0,
+      "action": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+      "status": "rejected_by_environment",
+      "opening_hours": 24,
+      "open_from": 0
+     },
+     "MCD-2": {
+      "price": 15.5,
+      "employees": 24,
+      "revenue": 313717.09,
+      "units_sold": 20239.81,
+      "net_profit": 46838.84,
+      "cash": 678666.81,
+      "quality": 1.1476,
+      "reputation": 1.0,
+      "action": "Chipotle hires two employees and funds quality improvements, Foggy Bottom advertising and a lunch promotion, retaining its price and hours. [price -> 15.5, spend 16000, staff +2, quality +0.0207, attr",
+      "status": "executed",
+      "opening_hours": 13,
+      "open_from": 10
+     },
+     "MCD-3": {
+      "price": 21.0,
+      "employees": 23,
+      "revenue": 301956.06,
+      "units_sold": 14378.86,
+      "net_profit": 5446.46,
+      "cash": 521972.86,
+      "quality": 1.4,
+      "reputation": 1.0,
+      "action": "Shake Shack funds quality improvements while retaining its price and overnight hours, without a separately funded promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+      "status": "executed",
+      "opening_hours": 16,
+      "open_from": 10
+     },
+     "MCD-4": {
+      "price": 14.5,
+      "employees": 17,
+      "revenue": 273164.26,
+      "units_sold": 18838.91,
+      "net_profit": 44492.96,
+      "cash": 589818.5,
+      "quality": 1.2748,
+      "reputation": 0.9927,
+      "action": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+      "status": "executed",
+      "opening_hours": 12,
+      "open_from": 11
+     },
+     "MCD-5": {
+      "price": 19.0,
+      "employees": 17,
+      "revenue": 177966.94,
+      "units_sold": 9366.68,
+      "net_profit": -34338.61,
+      "cash": 47238.26,
+      "quality": 1.1124,
+      "reputation": 0.938,
+      "action": "Domino's hires two employees and funds training and a value promotion while keeping its current price and hours. [price -> 19.0, spend 50000, staff +2, quality +0.0406, attractiveness +0.08]",
+      "status": "executed",
+      "opening_hours": 13,
+      "open_from": 10
+     }
+    }
+   },
+   {
+    "month": 6,
+    "economic_index": 0.9788,
+    "total_population": 79100,
+    "customer_equivalents": 74707.0,
+    "market_revenue": 1445337.8,
+    "stores": {
+     "MCD-1": {
+      "price": 10.0,
+      "employees": 24,
+      "revenue": 377585.47,
+      "units_sold": 37758.55,
+      "net_profit": 30009.21,
+      "cash": 635121.63,
+      "quality": 1.0812,
+      "reputation": 1.0,
+      "action": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+      "status": "rejected_by_environment",
+      "opening_hours": 24,
+      "open_from": 0
+     },
+     "MCD-2": {
+      "price": 15.5,
+      "employees": 26,
+      "revenue": 311956.77,
+      "units_sold": 20126.24,
+      "net_profit": 44041.16,
+      "cash": 722707.97,
+      "quality": 1.1629,
+      "reputation": 1.0,
+      "action": "Chipotle hires two employees and funds quality improvements, Foggy Bottom advertising and a lunch promotion while retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153,",
+      "status": "executed",
+      "opening_hours": 13,
+      "open_from": 10
+     },
+     "MCD-3": {
+      "price": 21.0,
+      "employees": 23,
+      "revenue": 305112.28,
+      "units_sold": 14529.16,
+      "net_profit": 6419.5,
+      "cash": 528392.36,
+      "quality": 1.4,
+      "reputation": 1.0,
+      "action": "Shake Shack funds quality improvements and retains its price and overnight hours, without a separately funded promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+      "status": "executed",
+      "opening_hours": 16,
+      "open_from": 10
+     },
+     "MCD-4": {
+      "price": 14.5,
+      "employees": 17,
+      "revenue": 278605.93,
+      "units_sold": 19214.2,
+      "net_profit": 46900.02,
+      "cash": 636718.52,
+      "quality": 1.3064,
+      "reputation": 0.9885,
+      "action": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+      "status": "executed",
+      "opening_hours": 12,
+      "open_from": 11
+     },
+     "MCD-5": {
+      "price": 19.0,
+      "employees": 17,
+      "revenue": 172077.35,
+      "units_sold": 9056.7,
+      "net_profit": 12083.49,
+      "cash": 59321.75,
+      "quality": 1.1124,
+      "reputation": 0.9513,
+      "action": "rejected_by_environment: Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+      "status": "rejected_by_environment",
+      "opening_hours": 13,
+      "open_from": 10
+     }
+    }
+   },
+   {
+    "month": 7,
+    "economic_index": 0.969,
+    "total_population": 78850,
+    "customer_equivalents": 74457.0,
+    "market_revenue": 1418047.56,
+    "stores": {
+     "MCD-1": {
+      "price": 10.0,
+      "employees": 24,
+      "revenue": 362237.98,
+      "units_sold": 36223.8,
+      "net_profit": 18175.27,
+      "cash": 653296.9,
+      "quality": 1.0812,
+      "reputation": 1.0,
+      "action": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+      "status": "rejected_by_environment",
+      "opening_hours": 24,
+      "open_from": 0
+     },
+     "MCD-2": {
+      "price": 15.5,
+      "employees": 28,
+      "revenue": 301162.68,
+      "units_sold": 19429.85,
+      "net_profit": 27167.29,
+      "cash": 749875.26,
+      "quality": 1.1782,
+      "reputation": 1.0,
+      "action": "Chipotle hires two employees and funds quality work and a lunch promotion while retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153, attractiveness +0.03]",
+      "status": "executed",
+      "opening_hours": 13,
+      "open_from": 10
+     },
+     "MCD-3": {
+      "price": 21.0,
+      "employees": 23,
+      "revenue": 290532.95,
+      "units_sold": 13834.9,
+      "net_profit": -4483.53,
+      "cash": 523908.83,
+      "quality": 1.4,
+      "reputation": 1.0,
+      "action": "Shake Shack funds quality improvements while retaining its price and overnight hours, without an additional promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+      "status": "executed",
+      "opening_hours": 16,
+      "open_from": 10
+     },
+     "MCD-4": {
+      "price": 14.5,
+      "employees": 17,
+      "revenue": 273615.42,
+      "units_sold": 18870.03,
+      "net_profit": 42310.87,
+      "cash": 679029.39,
+      "quality": 1.338,
+      "reputation": 0.9877,
+      "action": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+      "status": "executed",
+      "opening_hours": 12,
+      "open_from": 11
+     },
+     "MCD-5": {
+      "price": 18.5,
+      "employees": 19,
+      "revenue": 190498.53,
+      "units_sold": 10297.22,
+      "net_profit": -38307.39,
+      "cash": 21014.36,
+      "quality": 1.153,
+      "reputation": 0.9591,
+      "action": "Domino's lowers its average check, hires two employees and funds training and a value promotion, retaining existing hours. [price -> 18.5, spend 50000, staff +2, quality +0.0406, attractiveness +0.08]",
+      "status": "executed",
+      "opening_hours": 13,
+      "open_from": 10
+     }
+    }
+   },
+   {
+    "month": 8,
+    "economic_index": 0.9496,
+    "total_population": 79150,
+    "customer_equivalents": 74757.0,
+    "market_revenue": 1406274.52,
+    "public_explanation": "August demand weakens modestly as downtown disruption and employment losses outweigh cooler, drier weather and transit support. Seated-dining declines are not applied directly to fast food. Farragut Square faces additional local disruption; late-August university arrivals lift Foggy Bottom, partly offset by renewed campus competition. Existing construction effects persist without another deduction. Food and packaging costs rise to 1.08 of January levels as commodity and tariff pressures increase; wages remain at 1.026. McDonald's exceeds the spending limit. Domino's exceeds available funds and cannot hire below the hiring threshold. Both plans are rejected. Other plans are approved: explicit opening windows preserve existing schedules, including Shake Shack's overnight window. Quality investments receive no separately unfunded promotional boost. Industry-wide price announcements do not override submitted restaurant prices.",
+    "stores": {
+     "MCD-1": {
+      "price": 10.0,
+      "employees": 24,
+      "revenue": 357444.08,
+      "units_sold": 35744.41,
+      "net_profit": 13371.97,
+      "cash": 666668.87,
+      "quality": 1.0812,
+      "reputation": 1.0,
+      "action": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+      "status": "rejected_by_environment",
+      "opening_hours": 24,
+      "open_from": 0
+     },
+     "MCD-2": {
+      "price": 15.5,
+      "employees": 30,
+      "revenue": 306388.71,
+      "units_sold": 19767.01,
+      "net_profit": 20257.14,
+      "cash": 770132.4,
+      "quality": 1.1935,
+      "reputation": 1.0,
+      "action": "Chipotle hires two employees and funds quality improvements and a lunch promotion while retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153, attractiveness +0.03]",
+      "status": "executed",
+      "opening_hours": 13,
+      "open_from": 10
+     },
+     "MCD-3": {
+      "price": 21.0,
+      "employees": 23,
+      "revenue": 286356.97,
+      "units_sold": 13636.05,
+      "net_profit": -8512.63,
+      "cash": 515396.2,
+      "quality": 1.4,
+      "reputation": 1.0,
+      "action": "Shake Shack funds quality improvements and retains its price and overnight hours without a separately funded promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+      "status": "executed",
+      "opening_hours": 16,
+      "open_from": 10
+     },
+     "MCD-4": {
+      "price": 14.5,
+      "employees": 17,
+      "revenue": 274905.55,
+      "units_sold": 18959.0,
+      "net_profit": 41460.35,
+      "cash": 720489.74,
+      "quality": 1.3696,
+      "reputation": 0.9865,
+      "action": "CAVA funds staff training and a temporary menu promotion while retaining its current price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+      "status": "executed",
+      "opening_hours": 12,
+      "open_from": 11
+     },
+     "MCD-5": {
+      "price": 18.5,
+      "employees": 19,
+      "revenue": 181179.21,
+      "units_sold": 9793.47,
+      "net_profit": 5772.76,
+      "cash": 26787.12,
+      "quality": 1.153,
+      "reputation": 0.9693,
+      "action": "rejected_by_environment: Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+      "status": "rejected_by_environment",
+      "opening_hours": 13,
+      "open_from": 10
+     }
+    }
+   },
+   {
+    "month": 9,
+    "economic_index": 0.9496,
+    "total_population": 79350,
+    "customer_equivalents": 74957.0,
+    "market_revenue": 1429850.27,
+    "public_explanation": "September demand is broadly steady: fall routines, mild weather and transit use offset weak confidence and employment pressures. Existing federal and policing disruption is not deducted again. Foggy Bottom gains from a full month of classes, tempered by university layoffs and a brief Metro interruption. Dupont Circle faces a modest, part-month construction penalty; the late-month coffee-shop closure has little immediate effect. Food and wage cost levels remain unchanged. McDonald's exceeds the spending limit; Domino's exceeds available funds and cannot hire below the cash threshold. Both plans are rejected. Other plans are approved, with stated opening windows preserving existing schedules, including Shake Shack's overnight hours. Quality spending does not receive an additional unfunded promotional boost. National menu announcements do not automatically change restaurant prices.",
+    "stores": {
+     "MCD-1": {
+      "price": 10.0,
+      "employees": 24,
+      "revenue": 361407.4,
+      "units_sold": 36140.74,
+      "net_profit": 15510.26,
+      "cash": 682179.13,
+      "quality": 1.0812,
+      "reputation": 1.0,
+      "action": "rejected_by_environment: McDonald's introduces a limited-time breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.",
+      "status": "rejected_by_environment",
+      "opening_hours": 24,
+      "open_from": 0
+     },
+     "MCD-2": {
+      "price": 15.5,
+      "employees": 32,
+      "revenue": 316771.1,
+      "units_sold": 20436.85,
+      "net_profit": 18050.92,
+      "cash": 788183.32,
+      "quality": 1.2088,
+      "reputation": 1.0,
+      "action": "Chipotle hires two employees and funds quality work and a lunch promotion, retaining its price and hours. [price -> 15.5, spend 11000, staff +2, quality +0.0153, attractiveness +0.03]",
+      "status": "executed",
+      "opening_hours": 13,
+      "open_from": 10
+     },
+     "MCD-3": {
+      "price": 21.0,
+      "employees": 23,
+      "revenue": 288285.65,
+      "units_sold": 13727.89,
+      "net_profit": -7408.57,
+      "cash": 507987.63,
+      "quality": 1.4,
+      "reputation": 1.0,
+      "action": "Shake Shack funds quality improvements while retaining its price and overnight hours, without an additional promotional boost. [price -> 21.0, spend 40000, quality +0.0368]",
+      "status": "executed",
+      "opening_hours": 16,
+      "open_from": 10
+     },
+     "MCD-4": {
+      "price": 14.5,
+      "employees": 17,
+      "revenue": 279446.17,
+      "units_sold": 19272.15,
+      "net_profit": 44110.07,
+      "cash": 764599.81,
+      "quality": 1.4,
+      "reputation": 0.9834,
+      "action": "CAVA funds staff training and a temporary menu promotion while retaining its price and hours. [price -> 14.5, spend 30000, quality +0.0316, attractiveness +0.08]",
+      "status": "executed",
+      "opening_hours": 12,
+      "open_from": 11
+     },
+     "MCD-5": {
+      "price": 18.5,
+      "employees": 19,
+      "revenue": 183939.95,
+      "units_sold": 9942.7,
+      "net_profit": 7165.27,
+      "cash": 33952.39,
+      "quality": 1.153,
+      "reputation": 0.9769,
+      "action": "rejected_by_environment: Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+      "status": "rejected_by_environment",
+      "opening_hours": 13,
+      "open_from": 10
+     }
+    }
+   }
+  ],
+  "exogenous_events": [],
+  "world_limits": {
+   "price": [
+    5.0,
+    60.0
+   ],
+   "one_off_spend_max": 60000.0,
+   "employees_delta_max": 5,
+   "employees_range": [
+    4,
+    60
+   ],
+   "hire_cash_floor": 50000.0,
+   "quality_delta_max": 0.05,
+   "quality_spend_floor": 5000.0,
+   "attractiveness_adjustment": [
+    -0.2,
+    0.2
+   ],
+   "wage_per_employee": 3795.0,
+   "rent": 15000.0,
+   "variable_cost_rate": 0.38,
+   "opening_hours_per_day": [
+    4,
+    24
+   ],
+   "opening_window": "open_from 0..23 and open_to 1..24 on the 24-hour clock (see units.opening_hours)"
+  },
+  "units": {
+   "decision_period": "1 month = 30 operating days",
+   "price_unit": "money per meal",
+   "wage_per_employee": {
+    "per_day": 126.5,
+    "per_month": 3795.0
+   },
+   "rent": {
+    "per_day": 500.0,
+    "per_month": 15000.0
+   },
+   "service_capacity_per_employee": {
+    "meals_per_day": 40.0,
+    "meals_per_month": 1200.0,
+    "note": "selling more meals than the staff can serve lowers reputation; a restaurant can serve at most 25% more meals than its capacity, customers beyond that are turned away"
+   },
+   "variable_cost_rate": 0.38,
+   "cost_structure_note": "wages, occupancy cost, food / packaging / other operating cost rates and service capacity per employee differ between restaurants; the figures above are the town's reference values and each restaurant's own are in its private 'operations' block",
+   "quality_investment": {
+    "rule": "the quality gain of an investment rises with the spend but each extra unit buys less; the gain is quality_delta_max x (1 - exp(-spend / scale))",
+    "quality_delta_max": 0.05,
+    "scale": 30000.0,
+    "minimum_spend": 5000.0,
+    "quality_max": 1.4
+   },
+   "opening_hours": {
+    "model": "hourly",
+    "default_window": "10:00-22:00 (12 hours)",
+    "range": [
+     4,
+     24
+    ],
+    "unit": "hours per day; 24 = open all day",
+    "how_to_state": "open_from and open_to on the 24-hour clock (for example open_from 7, open_to 23; open_to 24 = midnight; open_from 0 with open_to 24 = all day), or hours_delta to extend or shorten the day at closing time",
+    "max_change_per_month": {
+     "hours_delta": 4,
+     "open_from_and_open_to": "any window"
+    },
+    "customers_by_time_of_day_percent": {
+     "night 0-5": 3.9,
+     "breakfast 6-9": 19.2,
+     "late morning 10-11": 9.3,
+     "lunch 12-14": 23.7,
+     "afternoon 15-17": 11.3,
+     "dinner 18-21": 29.2,
+     "late evening 22-23": 3.4
+    },
+    "customers_by_hour_percent": [
+     1.03,
+     0.69,
+     0.55,
+     0.41,
+     0.41,
+     0.82,
+     2.4,
+     6.18,
+     6.86,
+     3.77,
+     3.09,
+     6.18,
+     10.98,
+     8.92,
+     3.77,
+     2.75,
+     3.09,
+     5.49,
+     10.3,
+     9.61,
+     5.83,
+     3.43,
+     2.06,
+     1.37
+    ],
+    "staffing": "staff on duty follow the expected custom hour by hour, never fewer than 3 people and never more than the headcount; wages are paid per staffed hour (the default window with the whole headcount costs the monthly wage per employee above)",
+    "utilities_per_open_hour_per_day": 10.0,
+    "effect": "at each hour the residents choose among the restaurants open then (and eating elsewhere); a closed restaurant gets none of that hour's custom; the service capacity of an hour is the staff on duty then",
+    "budget_note": "the residents' fast-food budget covers the whole day; the default window holds about 73% of it, the rest is spent at breakfast, late evening and night"
+   },
+   "resident_fast_food_budget_per_month_average": 14.595956,
+   "budget_per_customer_equivalent_per_month": 38.635607,
+   "age_bands": {
+    "age_0_4": {
+     "label": "0-4 years",
+     "consumption_weight": 0.0
+    },
+    "age_5_14": {
+     "label": "5-14 years",
+     "consumption_weight": 0.5
+    },
+    "age_15_64": {
+     "label": "15-64 years",
+     "consumption_weight": 1.0
+    },
+    "age_65_plus": {
+     "label": "65 years and older",
+     "consumption_weight": 0.5
+    }
+   },
+   "customer_equivalents": "sum over age bands of residents x consumption weight; children under 5 buy nothing"
+  },
+  "exogenous_events_note": "changes listed in exogenous_events took effect at the start of this month",
+  "demographics": {
+   "Dupont Circle": {
+    "population": 9000,
+    "by_age": {
+     "age_0_4": 90,
+     "age_5_14": 180,
+     "age_15_64": 7650,
+     "age_65_plus": 1080
+    },
+    "potential_customers": 8910,
+    "customer_equivalents": 8280.0,
+    "monthly_budget": 410507.63,
+    "flows_at_start_of_month": {
+     "births": 0,
+     "deaths": 0,
+     "deaths_by_band": {
+      "age_0_4": 0,
+      "age_5_14": 0,
+      "age_15_64": 0,
+      "age_65_plus": 0
+     },
+     "aging_5": 0,
+     "aging_15": 0,
+     "aging_65": 0,
+     "net_population_change": 0
+    }
+   },
+   "Golden Triangle": {
+    "population": 19000,
+    "by_age": {
+     "age_0_4": 190,
+     "age_5_14": 190,
+     "age_15_64": 17480,
+     "age_65_plus": 1140
+    },
+    "potential_customers": 18810,
+    "customer_equivalents": 18145.0,
+    "monthly_budget": 937487.85,
+    "flows_at_start_of_month": {
+     "births": 0,
+     "deaths": 0,
+     "deaths_by_band": {
+      "age_0_4": 0,
+      "age_5_14": 0,
+      "age_15_64": 0,
+      "age_65_plus": 0
+     },
+     "aging_5": 0,
+     "aging_15": 0,
+     "aging_65": 0,
+     "net_population_change": 0
+    }
+   },
+   "Foggy Bottom": {
+    "population": 18850,
+    "by_age": {
+     "age_0_4": 186,
+     "age_5_14": 186,
+     "age_15_64": 17920,
+     "age_65_plus": 558
+    },
+    "potential_customers": 18664,
+    "customer_equivalents": 18292.0,
+    "monthly_budget": 918124.84,
+    "flows_at_start_of_month": {
+     "births": 0,
+     "deaths": 0,
+     "deaths_by_band": {
+      "age_0_4": 0,
+      "age_5_14": 0,
+      "age_15_64": 0,
+      "age_65_plus": 0
+     },
+     "aging_5": 0,
+     "aging_15": 0,
+     "aging_65": 0,
+     "net_population_change": 0
+    }
+   },
+   "West End": {
+    "population": 14500,
+    "by_age": {
+     "age_0_4": 290,
+     "age_5_14": 435,
+     "age_15_64": 11890,
+     "age_65_plus": 1885
+    },
+    "potential_customers": 14210,
+    "customer_equivalents": 13050.0,
+    "monthly_budget": 661469.02,
+    "flows_at_start_of_month": {
+     "births": 0,
+     "deaths": 0,
+     "deaths_by_band": {
+      "age_0_4": 0,
+      "age_5_14": 0,
+      "age_15_64": 0,
+      "age_65_plus": 0
+     },
+     "aging_5": 0,
+     "aging_15": 0,
+     "aging_65": 0,
+     "net_population_change": 0
+    }
+   },
+   "Farragut Square": {
+    "population": 18000,
+    "by_age": {
+     "age_0_4": 180,
+     "age_5_14": 180,
+     "age_15_64": 16560,
+     "age_65_plus": 1080
+    },
+    "potential_customers": 17820,
+    "customer_equivalents": 17190.0,
+    "monthly_budget": 873976.58,
+    "flows_at_start_of_month": {
+     "births": 0,
+     "deaths": 0,
+     "deaths_by_band": {
+      "age_0_4": 0,
+      "age_5_14": 0,
+      "age_15_64": 0,
+      "age_65_plus": 0
+     },
+     "aging_5": 0,
+     "aging_15": 0,
+     "aging_65": 0,
+     "net_population_change": 0
+    }
+   },
+   "town": {
+    "population": 79350,
+    "by_age": {
+     "age_0_4": 936,
+     "age_5_14": 1171,
+     "age_15_64": 71500,
+     "age_65_plus": 5743
+    },
+    "potential_customers": 78414,
+    "customer_equivalents": 74957.0,
+    "market_budget": 3801565.92,
+    "note": "births, deaths and ageing are applied at the start of each month; children under 5 are not customers; exogenous_events and environment flows are listed separately",
+    "market_note": "monthly_budget is what residents spend on fast food in total; part of it goes to home cooking and other food shops, the rest to the town's restaurants according to their appeal",
+    "last_month": {
+     "spent_at_restaurants": 1429850.27,
+     "spent_elsewhere": 2371715.65
+    }
+   }
+  },
+  "briefing": {
+   "month": 10,
+   "period": "2025-10",
+   "title": "October 2025",
+   "text": "Prices: the October consumer-price and average-price releases were never published because of the federal shutdown; September's levels are the latest known (restaurant meals +3.7% on the year, beef 6.32, coffee 9.14). Labour: the DC unemployment rate for October was not published; DC employment fell to 728,100 (-17,600 on the month) with federal employment down to 170,400 (-15,300) as deferred resignations took effect on September 30; hourly earnings 23.01. Demand: consumer sentiment 53.6; US restaurant sales +4.1% on the year (flat on the month); chain same-store traffic -2.0%. Local: the federal government shut down from October 1 (it lasted 43 days, to November 12); roughly 670,000-750,000 federal workers were furloughed nationwide and about 191,000 federal jobs are located in the District; DC restaurants reported business down by as much as 60% and many ran specials for federal employees; the National Guard remained on the streets; the university's fall break was October 9-10; a 'No Kings' rally of 200,000 or more filled Pennsylvania Avenue east of the area on October 18; the Marine Corps Marathon on October 26 brought about 30,000 runners; a pasta restaurant signed for a space in the Western Market food hall. Metrorail weekday ridership 468,000, only 4% above last October. Weather: mean 60 F, dry.",
+   "data": {
+    "cpi_all_yoy": null,
+    "cpi_food_away_yoy": null,
+    "note": "October CPI and average prices not published (lapse in appropriations); September values are the latest",
+    "dc_min_wage": 17.95,
+    "dc_unemployment_pct": null,
+    "dc_nonfarm_k": 728.1,
+    "dc_nonfarm_change_k": -17.6,
+    "dc_federal_k": 170.4,
+    "dc_federal_change_k": -15.3,
+    "us_lh_hourly_earnings": 23.01,
+    "umich_sentiment": 53.6,
+    "us_restaurant_sales_yoy": 4.1,
+    "us_restaurant_sales_mom": 0.0,
+    "chain_same_store_traffic_yoy": -2.0,
+    "metrorail_weekday_avg": 468000,
+    "metrorail_weekday_yoy_pct": 4,
+    "temp_mean_f": 60.3,
+    "campus": "fall break Oct 9-10",
+    "events": "federal shutdown Oct 1-Nov 12; No Kings rally Oct 18; Marine Corps Marathon Oct 26"
+   }
+  },
+  "cost_index_last_month": {
+   "food": 1.08,
+   "wages": 1.026
+  },
+  "snapshot_hash": "4bdd5a1bd272cc6615d38fc7f9937ac2454414490ccefbfbb5fdbf197cabcfaa"
+ },
+ "proposals": [
+  {
+   "agent_id": "MCD-1",
+   "month": 10,
+   "action": "Introduce a limited-time breakfast menu, extend opening hours, and invest in staff training to improve service and customer satisfaction.",
+   "parameters": {
+    "price": 10,
+    "hire": 3,
+    "open_from": 6,
+    "open_to": 23,
+    "quality_investment": 50000,
+    "promotion": 20000
+   },
+   "reasoning": "Introducing a limited-time breakfast menu will attract more customers during the morning rush. Extending opening hours will allow us to capture more of the day's traffic, especially during the late morning and early afternoon. Investing in staff training will improve service quality and customer satisfaction, which can help increase our reputation and sales.",
+   "expected_effect": "The limited-time breakfast menu and extended hours should increase our customer base during the morning and early afternoon. Staff training will improve service quality, leading to better customer satisfaction and potentially higher sales.",
+   "action_type": "open"
+  },
+  {
+   "agent_id": "MCD-2",
+   "month": 10,
+   "action": "Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.",
+   "parameters": {
+    "price": 15.5,
+    "hire": 2,
+    "open_from": 10,
+    "open_to": 23,
+    "quality_investment": 5000,
+    "advertising": 2000,
+    "spend": 20000
+   },
+   "reasoning": "Extending opening hours to 10:00 PM will capture more evening trade, while the lunch promotion and quality improvements will attract more customers and enhance reputation.",
+   "expected_effect": "Increased evening trade and lunch sales, improved customer satisfaction, and enhanced brand reputation.",
+   "action_type": "open"
+  },
+  {
+   "agent_id": "MCD-3",
+   "month": 10,
+   "action": "Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.",
+   "parameters": {
+    "price": 21,
+    "quality_investment": 40000,
+    "open_from": 10,
+    "open_to": 2,
+    "attractiveness_adjustment": 0.04
+   },
+   "reasoning": "Introducing a limited-time menu item will attract customers seeking variety, while extending evening hours will capture more of the late-night dining demand. The quality investment will enhance the dining experience and improve our reputation.",
+   "expected_effect": "The limited-time menu item and extended hours should increase customer traffic, especially during the evening and late-night periods, while the quality investment will improve customer satisfaction and reputation.",
+   "action_type": "open"
+  },
+  {
+   "agent_id": "MCD-4",
+   "month": 10,
+   "action": "CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve service quality.",
+   "parameters": {
+    "price": 14.5,
+    "spend": 30000,
+    "quality_investment": 10000,
+    "open_from": 11,
+    "open_to": 23,
+    "attractiveness_adjustment": 0.08
+   },
+   "reasoning": "Extending opening hours to 23:00 will capture more evening trade, especially from Dupont Circle's nightlife and weekend visitors. The limited-time menu promotion will attract customers with new offerings, while staff training will improve service quality and customer satisfaction.",
+   "expected_effect": "The extended hours and menu promotion should increase evening and weekend sales, while staff training will enhance service quality, potentially improving reputation and customer retention.",
+   "action_type": "open"
+  },
+  {
+   "agent_id": "MCD-5",
+   "month": 10,
+   "action": "Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.",
+   "parameters": {
+    "price": 18.5,
+    "spend": 50000,
+    "hire": 2,
+    "open_from": 10,
+    "open_to": 23,
+    "quality_investment": 30000,
+    "promotion": 20000
+   },
+   "reasoning": "To improve our standing in the West End, we will introduce a value meal promotion to attract more customers, extend our opening hours to capture more of the evening trade, hire additional staff to improve service, and invest in quality improvements to enhance our reputation.",
+   "expected_effect": "This plan should increase our customer base, improve our service quality, and boost our reputation, leading to higher sales and profitability.",
+   "action_type": "open"
+  }
+ ],
+ "env_kind": "hybrid_env",
+ "briefing": {
+  "month": 10,
+  "period": "2025-10",
+  "title": "October 2025",
+  "text": "Prices: the October consumer-price and average-price releases were never published because of the federal shutdown; September's levels are the latest known (restaurant meals +3.7% on the year, beef 6.32, coffee 9.14). Labour: the DC unemployment rate for October was not published; DC employment fell to 728,100 (-17,600 on the month) with federal employment down to 170,400 (-15,300) as deferred resignations took effect on September 30; hourly earnings 23.01. Demand: consumer sentiment 53.6; US restaurant sales +4.1% on the year (flat on the month); chain same-store traffic -2.0%. Local: the federal government shut down from October 1 (it lasted 43 days, to November 12); roughly 670,000-750,000 federal workers were furloughed nationwide and about 191,000 federal jobs are located in the District; DC restaurants reported business down by as much as 60% and many ran specials for federal employees; the National Guard remained on the streets; the university's fall break was October 9-10; a 'No Kings' rally of 200,000 or more filled Pennsylvania Avenue east of the area on October 18; the Marine Corps Marathon on October 26 brought about 30,000 runners; a pasta restaurant signed for a space in the Western Market food hall. Metrorail weekday ridership 468,000, only 4% above last October. Weather: mean 60 F, dry.",
+  "data": {
+   "cpi_all_yoy": null,
+   "cpi_food_away_yoy": null,
+   "note": "October CPI and average prices not published (lapse in appropriations); September values are the latest",
+   "dc_min_wage": 17.95,
+   "dc_unemployment_pct": null,
+   "dc_nonfarm_k": 728.1,
+   "dc_nonfarm_change_k": -17.6,
+   "dc_federal_k": 170.4,
+   "dc_federal_change_k": -15.3,
+   "us_lh_hourly_earnings": 23.01,
+   "umich_sentiment": 53.6,
+   "us_restaurant_sales_yoy": 4.1,
+   "us_restaurant_sales_mom": 0.0,
+   "chain_same_store_traffic_yoy": -2.0,
+   "metrorail_weekday_avg": 468000,
+   "metrorail_weekday_yoy_pct": 4,
+   "temp_mean_f": 60.3,
+   "campus": "fall break Oct 9-10",
+   "events": "federal shutdown Oct 1-Nov 12; No Kings rally Oct 18; Marine Corps Marathon Oct 26"
+  }
+ }
+}

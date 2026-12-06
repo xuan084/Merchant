@@ -1,0 +1,26 @@
+{
+ "actions": {
+  "I will increase the menu price slightly to improve profitability and invest in quality improvements to enhance customer satisfaction and reputation.": "小幅提价以改善盈利，并投入质量改进提升满意度和口碑",
+  "Launch a limited-time promotion to attract price-sensitive customers and increase visibility in the East district.": "限时促销，吸引价格敏感的顾客、提高在东区的能见度",
+  "Enhance customer appeal and improve service capacity by extending opening hours and investing in quality improvements.": "延长营业时间（9 点到 23 点）并投入质量改进，提升吸引力和接待能力；多招 1 人",
+  "Launch a promotional campaign to attract more customers and increase brand visibility in the West district, while also investing in quality improvements to enhance the dining experience.": "在西区做促销活动提高品牌能见度，并投入质量改进（营业窗口写了 10–22，即不变）",
+  "Launch a limited-time promotion to attract new customers and increase visibility in the Central district": "限时促销，吸引新客、提高在中区的能见度（营业窗口写了 10–22，即不变）",
+  "Crown & Griddle will extend its opening hours to capture more customers during lunch and dinner, and it will run a limited-time promotion to boost sales and reputation.": "延长营业时间到 9–23 点以多接待午晚餐顾客，并做一次限时促销",
+  "Penny Patty maintains its price and runs a limited-time promotion aimed at East customers.": "维持价格 11，针对东区顾客做限时促销",
+  "Ember & Oak Burgers will focus on enhancing customer experience by investing in staff training and optimizing our menu to better meet customer preferences.": "投入员工培训和菜单优化提升顾客体验（质量 3,000 + 培训 3,000 + 促销 2,000）",
+  "Quickfire Burger Works will expand its opening hours to capture more customers during lunch and dinner, and invest in staff training to improve service quality and customer satisfaction.": "延长营业时间到 9–23 点，投入员工培训，多招 1 人",
+  "Sprout Burger Collective will increase its menu price slightly to match the town's reference price, invest in quality improvements to enhance its reputation, and extend its opening hours to attract more customers during the evening.": "小幅提价到 13 与镇参考价持平，投入质量改进，并延长营业时间 2 小时吸引晚间顾客"
+ },
+ "reasons": {
+  "The stated price and quality investment are within the permitted limits.": "写明的价格和质量投入在允许范围内。",
+  "The limited-time promotion is affordable; no explicit publicity activity is specified.": "限时促销可负担；未写明任何宣传活动。",
+  "The opening window, quality spending, and additional employee meet all applicable limits.": "营业窗口、质量支出和新增 1 名员工都符合适用上限。",
+  "Promotion and quality spending are within limits; the visibility goal specifies no separate publicity activity.": "促销和质量支出在上限内；\"提高能见度\"的目标没有写明单独的宣传活动。",
+  "The limited-time promotion is within limits; no explicit publicity activity is specified.": "限时促销在上限内；未写明任何宣传活动。",
+  "The stated opening window and promotion meet operating and spending limits.": "写明的营业窗口和促销符合营业与支出上限。",
+  "The promotion matches last month's approved scale and stays within budget.": "促销与上月批准的规模一致，在预算内。",
+  "The separately specified investment, training, and promotion budgets fit spending limits; the town determines the quality gain.": "分别写明的投入、培训和促销预算符合支出上限；质量增益由小镇决定。",
+  "The requested opening window, training investment, and additional employee meet all limits.": "要求的营业窗口、培训投入和新增 1 名员工都符合上限。",
+  "The price, investment, and two-hour closing extension meet all limits.": "价格、投入和关门时间延长 2 小时都符合上限。"
+ }
+}

@@ -1,0 +1,281 @@
+{
+  "month_being_planned": 7,
+  "sections": {
+    "goals_and_constraints": {
+      "text": "",
+      "version": 0,
+      "ref": "sections/goals_and_constraints"
+    },
+    "market_and_rivals": {
+      "text": "M06 public report/briefing: all 5 open. Chipotle $16, 18 staff, 10:00–24:00 (~113 meals turned away); Shack $18→$17.50, 23 staff, 10:00–03:00 (~517 away); CAVA $14.75, 18 staff, 10:00–24:00; Domino's $25.50→$25, 10 staff, 10:00–23:00. Promotions unreported. We remain cheapest and sole pre-10:00 opener; Shack's late close does not establish our overnight demand. M06 public report: economic index 0.9589→0.9685; population/customer-equivalents unchanged; food/packaging 103%, wages 100% of starting levels. M06 lesson: recovery and rival cuts confound attribution of our growth to the extra hour.",
+      "version": 6,
+      "ref": "sections/market_and_rivals"
+    },
+    "tested_facts": {
+      "text": "M06 books/lesson: extended 06:00–24:00 to 05:00–24:00; held $11, 16 staff, no discretionary spend. M05→M06: meals 27,467→28,015 (+2.0%); sales $302,142→$308,169; costs $257,630→$262,850, including wages $83,572→$84,772; operating/net profit $44,512→$45,318. Load 94.3%→94.9%, turnaways ~53→74; reputation stayed 1.0. M06 books/lesson: 05:00–06:00 served 329 meals, contributing $394 before rent; recovery/rival cuts prevent a clean causal claim. M04 books/M06 ledger: 18→16 staff cut wages ~$94,019→$83,572 as profit rose $33,906→$41,468. M03–M05 books/ledger: no clean support for $11.50 over $11; price episodes did not isolate causality.",
+      "version": 6,
+      "ref": "sections/tested_facts"
+    },
+    "standing_decisions_and_open_questions": {
+      "text": "M07 intent only—requires monthly plan: provisionally retain $11, 16 staff, 05:00–24:00 and no discretionary spend (M06 books/lesson; ledger supports 16 staff). M06 books/ledger: 94.9% load, 73.8 turnaways (0.26% of 28,089 demanded); monitor profit, hourly margins and unmet demand, not automatic expansion. If constraints persist, evaluate a one-lever staffing test against wage cost. Post-midnight demand remains unobserved while closed (M06 books/lesson). M01 books/M06 ledger: $20,000 renovation's quality gain to 1.0243 persists; incremental earnings/payback unproven. M07 opening official state: open, cash $713,981.14, quality 1.0243, reputation 1.0. Cash alone does not justify investment.",
+      "version": 6,
+      "ref": "sections/standing_decisions_and_open_questions"
+    },
+    "recent_experiences": {
+      "text": "M4: Cut staff 18→16; held $11.50 and 06:00–24:00, with no discretionary spend. Versus M03, meals fell 1.2% to 25,799 and sales $300,210→$296,686. Costs fell ~$266,304→$255,218, including wages ~$94,019→$83,572; operating/net profit rose $33,906→$41,468.  | M5: Cut check $11.50→$11; kept 16 staff, 06:00–24:00 and no discretionary spend. Versus M04, meals rose 25,799→27,467 (+6.5%); sales $296,686→$302,142; costs ~$255,218→$257,630 (wages $83,572 unchanged); operating/net profit $41,468→$44,512. Reputation h | M6: Opened 05:00–24:00 (+1h), holding $11/16 staff and no discretionary spend. Versus M05, meals rose 2.0% to 28,015; sales $302,142→$308,169; costs $257,630→$262,850 (wages $83,572→$84,772); operating/net profit $44,512→$45,318. Reputation stayed 1.0; l",
+      "version": 0,
+      "ref": "sections/recent_experiences"
+    }
+  },
+  "references": {
+    "note": "addresses of your own records kept by the bookkeeper; a reference is not the record: put up to 3 addresses in 'read' to receive those records before you answer",
+    "profile": "profile",
+    "sections": [
+      "sections/market_and_rivals",
+      "sections/tested_facts",
+      "sections/standing_decisions_and_open_questions",
+      "sections/recent_experiences"
+    ],
+    "lessons": [
+      {
+        "ref": "lessons/M01",
+        "overview": "Kept $11/18 staff, cut hours to 06:00–24:00 and spent $20,000 on surfaces. Versus the M00 estimate, meals fell 10.5% to "
+      },
+      {
+        "ref": "lessons/M02",
+        "overview": "Held $11, 18 staff and 06:00–24:00 with no new spending. Meals rose 2.4% to 27,551; sales increased $295,818→$303,056. C"
+      },
+      {
+        "ref": "lessons/M03",
+        "overview": "Raised check $11→$11.50; kept 18 staff and 06:00–24:00, with no new investment. Versus M02, meals fell 5.2% to 26,105; s"
+      },
+      {
+        "ref": "lessons/M04",
+        "overview": "Cut staff 18→16; held $11.50 and 06:00–24:00, with no discretionary spend. Versus M03, meals fell 1.2% to 25,799 and sal"
+      },
+      {
+        "ref": "lessons/M05",
+        "overview": "Cut check $11.50→$11; kept 16 staff, 06:00–24:00 and no discretionary spend. Versus M04, meals rose 25,799→27,467 (+6.5%"
+      },
+      {
+        "ref": "lessons/M06",
+        "overview": "Opened 05:00–24:00 (+1h), holding $11/16 staff and no discretionary spend. Versus M05, meals rose 2.0% to 28,015; sales "
+      }
+    ],
+    "books": [
+      {
+        "ref": "books/M00",
+        "overview": "meals 30,044, revenue 330,488, net profit 42,214, load 85% (reference month, bookkeeper's estimate)"
+      },
+      {
+        "ref": "books/M01",
+        "overview": "meals 26,893, revenue 295,818, net profit 12,347, load 82%"
+      },
+      {
+        "ref": "books/M02",
+        "overview": "meals 27,551, revenue 303,056, net profit 36,430, load 84%"
+      },
+      {
+        "ref": "books/M03",
+        "overview": "meals 26,105, revenue 300,210, net profit 33,906, load 80%"
+      },
+      {
+        "ref": "books/M04",
+        "overview": "meals 25,799, revenue 296,686, net profit 41,468, load 88%"
+      },
+      {
+        "ref": "books/M05",
+        "overview": "meals 27,467, revenue 302,142, net profit 44,512, load 94%"
+      },
+      {
+        "ref": "books/M06",
+        "overview": "meals 28,015, revenue 308,169, net profit 45,318, load 95%"
+      }
+    ],
+    "plans": [
+      {
+        "ref": "plans/M01",
+        "overview": "Open daily from 06:00 to 24:00, ending overnight service. Keep the average check at $11 and retain a -> executed"
+      },
+      {
+        "ref": "plans/M02",
+        "overview": "Hold: keep the average check at $11, retain all 18 employees with zero hires, and continue opening d -> executed"
+      },
+      {
+        "ref": "plans/M03",
+        "overview": "Test an average check of $11.50, up from $11. Retain all 18 employees with zero hires, and continue  -> executed"
+      },
+      {
+        "ref": "plans/M04",
+        "overview": "Reduce headcount from 18 to 16 employees by laying off 2 full-time-equivalent employees. Retain the  -> executed"
+      },
+      {
+        "ref": "plans/M05",
+        "overview": "Test reducing the average check from $11.50 to $11.00 for May. Retain all 16 employees with zero hir -> executed"
+      },
+      {
+        "ref": "plans/M06",
+        "overview": "Test opening one hour earlier: serve daily from 05:00 to 24:00, adding only the 05:00–06:00 hour. Re -> executed"
+      }
+    ],
+    "ledger": [
+      {
+        "ref": "ledger/D01-2",
+        "overview": "quality_investment: spent 20,000 on quality; quality 1.0 -> 1.0243 [provisional]"
+      },
+      {
+        "ref": "ledger/D04-1",
+        "overview": "staffing: staff 18 -> 16 people [kept]"
+      },
+      {
+        "ref": "ledger/D05-1",
+        "overview": "average_check: average check 11.5 -> 11.0 [provisional]"
+      },
+      {
+        "ref": "ledger/D06-1",
+        "overview": "opening_window: opens from 05:00 for 19 hours a day (was from 06:00 for 18 hours) [provisional]"
+      }
+    ]
+  },
+  "system_sync": {
+    "note": "written by the area's bookkeeper from the official records; you cannot change it; your own books by daypart are in 'operations'",
+    "official_state": {
+      "month_being_planned": 7,
+      "status": "open",
+      "average_check": 11.0,
+      "employees": 16,
+      "opening_window": "05:00-00:00 (past midnight)",
+      "quality": 1.0243,
+      "reputation": 1.0,
+      "cash": 713981.14
+    },
+    "competitors_now": [
+      {
+        "id": "MCD-2",
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "neighbourhood": "South",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 16.0,
+        "employees": 18,
+        "last_action": "Chipotle retains its $16 check, 18 employees and daily 10:00–24:00 service. [price -> 16.0]"
+      },
+      {
+        "id": "MCD-3",
+        "name": "Shake Shack (Dupont Circle)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-03:00 (past midnight)",
+        "average_check": 17.5,
+        "employees": 23,
+        "last_action": "Shake Shack lowers its regular check to $17.50, retaining 23 employees and 10:00–03:00 service. [price -> 17.5]"
+      },
+      {
+        "id": "MCD-4",
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 14.75,
+        "employees": 18,
+        "last_action": "CAVA retains its $14.75 check, 18 employees and daily 10:00–24:00 service. [price -> 14.75]"
+      },
+      {
+        "id": "MCD-5",
+        "name": "Domino's Pizza (2029 K St NW)",
+        "neighbourhood": "West",
+        "status": "open",
+        "opening_window": "10:00-23:00",
+        "average_check": 25.0,
+        "employees": 10,
+        "last_action": "Domino’s lowers its check to $25, retaining 10 employees and daily 10:00–23:00 service. [price -> 25.0]"
+      }
+    ],
+    "decision_ledger": {
+      "note": "every change the area carried out for you is recorded here with the reason and expected effect you gave; an entry comes up for review 2 months after the change, in your month-end review, where you keep it, drop it or ask for more data; dropping an entry changes nothing by itself",
+      "active": [
+        {
+          "id": "D01-2",
+          "month": 1,
+          "kind": "quality_investment",
+          "what": "spent 20,000 on quality; quality 1.0 -> 1.0243",
+          "reason": "Reference overnight contribution is negative $99, while breakfast contributes $23,778. January's severe cold makes thin overnight demand particularly unattractive. Preserve value pricing and existing daytime staffing until settled demand is",
+          "expected": "Remove marginal overnight operations while preserving breakfast through late evening. Improve lasting quality by approximately 0.024 and support cleanliness perceptions, while retaining a substantial cash reserve.",
+          "status": "provisional",
+          "review_month": 7,
+          "verdicts": [
+            {
+              "month": 3,
+              "verdict": "need_more_data",
+              "evidence": "The M01 $20,000 investment raised quality from 1.0 to 1.0243, maintained through M03, but reputation remains 1.0. M03 meals fell to 26,105 from M02's 27,551 and operating profit to $33,906 from $36,430 while price also changed. These books do not isolate incremental renovation earnings or demonstrat",
+              "books": "books/M03"
+            },
+            {
+              "month": 4,
+              "verdict": "need_more_data",
+              "evidence": "The M01 $20,000 investment raised quality from 1.0 to 1.0243, maintained through M04; reputation remains 1.0. M04 sales fell from about $300,210 to $296,686 while operating profit rose from about $33,906 to $41,468 and wages fell from about $94,019 to $83,572 after layoffs. These results do not isol",
+              "books": "books/M04"
+            },
+            {
+              "month": 5,
+              "verdict": "need_more_data",
+              "evidence": "The M01 $20,000 renovation raised quality from 1.0 to 1.0243, still maintained in M05; reputation remains 1.0. M05 operating/net profit was $44,511.53, but price changed and meals rose to 27,467.42. These books do not isolate incremental renovation earnings or establish its payback.",
+              "books": "books/M05"
+            },
+            {
+              "month": 6,
+              "verdict": "need_more_data",
+              "evidence": "The $20,000 renovation's quality increase to 1.0243 persists; reputation remains 1.0. M06 operating/net profit was $45,318.19 versus M05's $44,511.53, but opening hours also increased from 18 to 19. These books do not isolate renovation earnings or establish payback.",
+              "books": "books/M06"
+            }
+          ]
+        },
+        {
+          "id": "D05-1",
+          "month": 5,
+          "kind": "average_check",
+          "what": "average check 11.5 -> 11.0",
+          "reason": "The higher check coincided with lower March revenue despite market recovery, although rival changes confound attribution. Retest $11 with the leaner staffing. April's 88.4% aggregate load and zero turnaways provide some headroom; May's camp",
+          "expected": "Recover visits and seek higher operating profit through additional revenue without additional payroll. Preserve customer-volume leadership, while checking whether lunch-hour capacity limits the benefit.",
+          "status": "provisional",
+          "review_month": 7
+        },
+        {
+          "id": "D06-1",
+          "month": 6,
+          "kind": "opening_window",
+          "what": "opens from 05:00 for 19 hours a day (was from 06:00 for 18 hours)",
+          "reason": "M00's whole-night contribution was -$99, but that does not establish the 05:00 hour's margin. May's 06:00 volume and hourly demand weights suggest roughly 325 meals/month at 05:00; minimum staffing and utilities imply break-even near 263. T",
+          "expected": "Seek roughly 300–350 additional monthly visits and a small positive contribution from 05:00–06:00, without increasing peak staffing. Use June's hourly books to assess whether to retain the earlier opening.",
+          "status": "provisional",
+          "review_month": 8
+        }
+      ],
+      "due_for_review_this_month": [
+        "D01-2",
+        "D05-1"
+      ],
+      "plan_parts_not_carried_out_last_month": [],
+      "closed_last_month": [
+        {
+          "id": "D04-1",
+          "month": 4,
+          "kind": "staffing",
+          "what": "staff 18 -> 16 people",
+          "reason": "March capacity utilization was 79.5%, with no turnaways. Two fewer employees should leave approximately 29,200 meals of monthly capacity against 26,105 sold, while saving about $10,400 in wages. Lunch-hour headroom will be narrow, so avoid ",
+          "expected": "Improve monthly profit through lower wages while preserving customer-volume leadership and breakfast coverage. Target roughly 90% aggregate capacity utilization at March demand; monitor lunch queues, turnaways and reputation.",
+          "status": "kept",
+          "review_month": 6,
+          "verdicts": [
+            {
+              "month": 6,
+              "verdict": "keep",
+              "evidence": "The M04 staffing cut reduced wages from about $94,019 to $83,572 while profit rose from $33,906 to $41,468. With 16 staff in M06, operating/net profit reached $45,318.19 and reputation held at 1.0. We served 28,015.33 of 28,089.13 demanded meals; 73.8 were turned away (0.26%). Retain 16 staff while ",
+              "books": "books/M06"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "month_being_planned": 13,
+  "sections": {
+    "goals_and_constraints": {
+      "text": "",
+      "version": 0,
+      "ref": "sections/goals_and_constraints"
+    },
+    "market_and_rivals": {
+      "text": "M12 public report/briefing: all 5 open; rivals held prices/windows but cut staff. McDonald's $11, 14→13, 06:00–00:00; Chipotle $15, 16→15, 10:00–23:00; Shake Shack $17, 22→20, 10:00–02:00; CAVA $14, 16→14, 10:00–00:00. Rival quality 1.03/1.10/1.28/1.21; our $23.50/0.9577 (M13 state) remains highest-priced/lowest-quality, not a proven premium. M12 report: Chipotle/Shack/CAVA turnaways ≈379/292/388; their cuts and longer hours do not prove optimal staffing or profitability. Population/customer-equivalents flat; economy 0.8593→0.8421; food/packaging 104%, wages 103% of initial. M12 ledger D08-1 cites seasonal demand weakness, confounding our hours/price inference.",
+      "version": 12,
+      "ref": "sections/market_and_rivals"
+    },
+    "tested_facts": {
+      "text": "M12 books/lesson vs M11: 10:00–23:00→10:00–22:00; held $23.50, 8 staff, cabinet; no new spend. Meals 4,302.88→4,028.27 (−6.4%); sales $101,117.73→$94,664.23; variable costs $48,819.64→$45,703.88; contribution $52,298.09→$48,960.35. Wages $32,380.75→$31,149.36; utilities $2,129.40→$1,965.60; rent held $6,881. Operating/net profit $10,906.94→$8,964.39 (−$1,942.55). Quality held 0.9577; reputation 0.9958→0.9969; load 104.47%→99.58%; turnaways 203.14→103.59. M13 state: cash $301,861.41. M12 lesson/ledger D08-1/D10-1: seasonal weakness confounds the hours test; lower costs and service gains prove neither profit benefit nor optimal staffing.",
+      "version": 12,
+      "ref": "sections/tested_facts"
+    },
+    "standing_decisions_and_open_questions": {
+      "text": "M13 intent (M12 lesson; M13 state): provisionally retain $23.50, 8 staff, 10:00–22:00 and cabinet; no new spend. Execute only through monthly plan. M12 books/ledger D10-1: lower load/turnaways and rising reputation do not justify another staff cut or settle peak coverage after demand recovers. Next assess a controlled 22:00–23:00 reopening test: incremental contribution versus avoidable labor/utilities, accounting for seasonality and rival cuts (M12 report/ledger). M12 lesson: cost savings alone did not show earlier closing raised profit. M12 ledger D04-1/D08-1: best check and benefits from reversing past price cuts remain unresolved; isolate price from hours, demand and capacity before drawing conclusions.",
+      "version": 12,
+      "ref": "sections/standing_decisions_and_open_questions"
+    },
+    "recent_experiences": {
+      "text": "M10: Cut staff 9→8; held $23.50, 10:00–23:00 and cabinet; no new spend. Meals fell 12.0% to 4,164.79; sales fell $13,286.48 to $97,872.47. Variable costs fell $6,414.72 to $47,252.82; wages fell $3,905.19 to $32,380.75; rent/utilities held $6,881/$2,129.4 | M11: Held $23.50, 8 staff, 10:00–23:00 and cabinet; no new spend. Meals +3.3% to 4,302.88; sales +$3,245.26 to $101,117.73. Variable costs +$1,566.82 to $48,819.64; wages/rent/utilities held $32,380.75/$6,881/$2,129.40. Operating/net profit +$1,678.44 to  | M12: Closed 23:00→22:00; held $23.50, eight staff and cabinet; no new spend. Meals fell 6.4% to 4,028.27; sales fell $6,453.50 to $94,664.23. Variable costs fell $3,115.76, wages $1,231.39 and utilities $163.80; rent held $6,881. Operating/net profit fell",
+      "version": 0,
+      "ref": "sections/recent_experiences"
+    }
+  },
+  "references": {
+    "note": "addresses of your own records kept by the bookkeeper; a reference is not the record: put up to 3 addresses in 'read' to receive those records before you answer",
+    "profile": "profile",
+    "sections": [
+      "sections/market_and_rivals",
+      "sections/tested_facts",
+      "sections/standing_decisions_and_open_questions",
+      "sections/recent_experiences"
+    ],
+    "lessons": [
+      {
+        "ref": "lessons/M03",
+        "overview": "Held $25.50, 10:00–22:00, 10 staff and cabinet; no new spend. Meals rose 4.2% to 4,507.46; sales rose $4,667.10 to $114,"
+      },
+      {
+        "ref": "lessons/M04",
+        "overview": "Cut $25.50→$24.50; kept 10 staff, 10:00–22:00 and cabinet, no new spend. Meals +6.3% to 4,793.08; sales +$2,490.37 to $1"
+      },
+      {
+        "ref": "lessons/M05",
+        "overview": "Held $24.50, 10 staff, 10:00–22:00 and cabinet; no new spend. Meals fell 3.8% to 4,609.07; sales fell $4,508.23 to $112,"
+      },
+      {
+        "ref": "lessons/M06",
+        "overview": "Cut staff 10→9; kept $24.50, 10:00–22:00 and cabinet; no new spend. Meals fell 2.4% to 4,499.63; sales fell $2,681.45 to"
+      },
+      {
+        "ref": "lessons/M07",
+        "overview": "Extended closing 22:00→23:00 at $24.50 with 9 staff. Meals fell 0.5% to 4,475.78; sales fell $584.19 to $109,656.67. Var"
+      },
+      {
+        "ref": "lessons/M08",
+        "overview": "Cut check $24.50→$23.50; kept 9 staff and 10:00–23:00. Meals rose 5.9% to 4,741.25; sales +$1,762.69 to $111,419.36. Var"
+      },
+      {
+        "ref": "lessons/M09",
+        "overview": "Held $23.50, 9 staff, 10:00–23:00 and cabinet; no new spend. Meals fell 0.23% to 4,730.17; sales fell $260.41 to $111,15"
+      },
+      {
+        "ref": "lessons/M10",
+        "overview": "Cut staff 9→8; held $23.50, 10:00–23:00 and cabinet; no new spend. Meals fell 12.0% to 4,164.79; sales fell $13,286.48 t"
+      },
+      {
+        "ref": "lessons/M11",
+        "overview": "Held $23.50, 8 staff, 10:00–23:00 and cabinet; no new spend. Meals +3.3% to 4,302.88; sales +$3,245.26 to $101,117.73. V"
+      },
+      {
+        "ref": "lessons/M12",
+        "overview": "Closed 23:00→22:00; held $23.50, eight staff and cabinet; no new spend. Meals fell 6.4% to 4,028.27; sales fell $6,453.5"
+      }
+    ],
+    "books": [
+      {
+        "ref": "books/M00",
+        "overview": "meals 4,248, revenue 114,701, net profit 15,050, load 85% (reference month, bookkeeper's estimate)"
+      },
+      {
+        "ref": "books/M01",
+        "overview": "meals 3,938, revenue 106,319, net profit -2,322, load 71%"
+      },
+      {
+        "ref": "books/M02",
+        "overview": "meals 4,324, revenue 110,273, net profit 11,648, load 83%"
+      },
+      {
+        "ref": "books/M03",
+        "overview": "meals 4,507, revenue 114,940, net profit 13,754, load 87%"
+      },
+      {
+        "ref": "books/M04",
+        "overview": "meals 4,793, revenue 117,431, net profit 14,690, load 93%"
+      },
+      {
+        "ref": "books/M05",
+        "overview": "meals 4,609, revenue 112,922, net profit 12,330, load 89%"
+      },
+      {
+        "ref": "books/M06",
+        "overview": "meals 4,500, revenue 110,241, net profit 14,368, load 99%"
+      },
+      {
+        "ref": "books/M07",
+        "overview": "meals 4,476, revenue 109,657, net profit 11,769, load 94%"
+      },
+      {
+        "ref": "books/M08",
+        "overview": "meals 4,741, revenue 111,419, net profit 12,330, load 101%"
+      },
+      {
+        "ref": "books/M09",
+        "overview": "meals 4,730, revenue 111,159, net profit 12,195, load 101%"
+      },
+      {
+        "ref": "books/M10",
+        "overview": "meals 4,165, revenue 97,872, net profit 9,228, load 99%"
+      },
+      {
+        "ref": "books/M11",
+        "overview": "meals 4,303, revenue 101,118, net profit 10,907, load 104%"
+      },
+      {
+        "ref": "books/M12",
+        "overview": "meals 4,028, revenue 94,664, net profit 8,964, load 100%"
+      }
+    ],
+    "plans": [
+      {
+        "ref": "plans/M03",
+        "overview": "Maintain the $25.50 average check and daily delivery and carry-out hours of 10:00–22:00. Retain all  -> executed"
+      },
+      {
+        "ref": "plans/M04",
+        "overview": "Reduce the average check from $25.50 to $24.50 by repricing existing menu combinations for delivery  -> executed"
+      },
+      {
+        "ref": "plans/M05",
+        "overview": "Maintain the $24.50 average check, retain all 10 employees, and continue daily delivery and carry-ou -> executed"
+      },
+      {
+        "ref": "plans/M06",
+        "overview": "Let go of 1 full-time-equivalent employee, reducing staffing from 10 to 9. Maintain the $24.50 avera -> executed"
+      },
+      {
+        "ref": "plans/M07",
+        "overview": "Extend daily delivery and carry-out service by one hour: open at 10:00 and close at 23:00. Keep the  -> executed"
+      },
+      {
+        "ref": "plans/M08",
+        "overview": "Lower the average check from $24.50 to $23.50 by repricing existing menu combinations for delivery a -> executed"
+      },
+      {
+        "ref": "plans/M09",
+        "overview": "Maintain the $23.50 average check, retain all nine employees, and continue daily delivery and carry- -> executed"
+      },
+      {
+        "ref": "plans/M10",
+        "overview": "Lay off one full-time-equivalent employee, reducing staffing from nine to eight in response to the f -> executed"
+      },
+      {
+        "ref": "plans/M11",
+        "overview": "Maintain the $23.50 average check, retain all eight full-time-equivalent employees, and continue dai -> executed"
+      },
+      {
+        "ref": "plans/M12",
+        "overview": "For December, shorten daily delivery and carry-out service to 10:00–22:00, closing one hour earlier  -> executed"
+      }
+    ],
+    "ledger": [
+      {
+        "ref": "ledger/D04-1",
+        "overview": "average_check: average check 25.5 -> 24.5 [provisional]"
+      },
+      {
+        "ref": "ledger/D08-1",
+        "overview": "average_check: average check 24.5 -> 23.5 [provisional]"
+      },
+      {
+        "ref": "ledger/D10-1",
+        "overview": "staffing: staff 9 -> 8 people [provisional]"
+      },
+      {
+        "ref": "ledger/D12-1",
+        "overview": "opening_window: opens from 10:00 for 12 hours a day (was from 10:00 for 13 hours) [provisional]"
+      }
+    ]
+  },
+  "system_sync": {
+    "note": "written by the area's bookkeeper from the official records; you cannot change it; your own books by daypart are in 'operations'",
+    "official_state": {
+      "month_being_planned": 13,
+      "status": "open",
+      "average_check": 23.5,
+      "employees": 8,
+      "opening_window": "10:00-22:00",
+      "quality": 0.9577,
+      "reputation": 0.9969,
+      "cash": 301861.41
+    },
+    "competitors_now": [
+      {
+        "id": "MCD-1",
+        "name": "McDonald's (1916 M St NW)",
+        "neighbourhood": "East",
+        "status": "open",
+        "opening_window": "06:00-00:00 (past midnight)",
+        "average_check": 11.0,
+        "employees": 13,
+        "last_action": "McDonald’s reduces staffing to 13 while retaining its $11 average check and daily 06:00–24:00 service without new spending. [price -> 11.0, staff -1]"
+      },
+      {
+        "id": "MCD-2",
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "neighbourhood": "South",
+        "status": "open",
+        "opening_window": "10:00-23:00",
+        "average_check": 15.0,
+        "employees": 15,
+        "last_action": "Chipotle reduces staffing to 15 while retaining its $15 average check, existing equipment and daily 10:00–23:00 service. [price -> 15.0, staff -1]"
+      },
+      {
+        "id": "MCD-3",
+        "name": "Shake Shack (Dupont Circle)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-02:00 (past midnight)",
+        "average_check": 17.0,
+        "employees": 20,
+        "last_action": "Shake Shack reduces staffing to 20 while retaining its $17 average check and daily 10:00–02:00 service. [price -> 17.0, staff -2]"
+      },
+      {
+        "id": "MCD-4",
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 14.0,
+        "employees": 14,
+        "last_action": "CAVA reduces staffing to 14 while retaining its $14 average check, installed equipment and daily 10:00–24:00 service. [price -> 14.0, staff -2]"
+      }
+    ],
+    "decision_ledger": {
+      "note": "every change the area carried out for you is recorded here with the reason and expected effect you gave; an entry comes up for review 2 months after the change, in your month-end review, where you keep it, drop it or ask for more data; dropping an entry changes nothing by itself",
+      "active": [
+        {
+          "id": "D04-1",
+          "month": 4,
+          "kind": "average_check",
+          "what": "average check 25.5 -> 24.5",
+          "reason": "March earned $13,754 at 86.9% overall capacity use. Test a further $1 value improvement while holding staffing and hours constant; weaker sentiment favors affordability. Retain the earlier close provisionally because January's late-evening contribution was negative. Lunch is near its hourly service ceiling, so evaluate contribution alongside turnaways and reputation.",
+          "expected": "Aim for modest order growth and higher operating profit. Compare contribution, peak-hour service load, turnaways and reputation before retaining the lower check.",
+          "status": "provisional",
+          "review_month": 13,
+          "verdicts": [
+            {
+              "month": 6,
+              "verdict": "need_more_data",
+              "evidence": "The $25.50→$24.50 cut initially coincided with meals rising 4,507.46→4,793.08 and profit $13,753.88→$14,690.03 at unchanged staffing/hours. M5 then fell to 4,609.07 meals and $12,329.52 profit. M6 sold 4,499.63 meals; revenue less variable costs fell $1,756.77 to $57,369.35. Profit recovered to $14,367.75 because wages fell $3,795, not because contribution recovered. Reputation held 1.0, but turnaways rose 6.79→103.42. Initial price evidence was favorable, but subsequent results are mixed and this month's staffing change confounds the comparison; reassess next month.",
+              "books": "books/M06"
+            },
+            {
+              "month": 7,
+              "verdict": "need_more_data",
+              "evidence": "The initial $25.50→$24.50 cut coincided with M4 meals rising 4,507.46→4,793.08 and profit $13,753.88→$14,690.03 at unchanged staffing/hours. Subsequent results remain mixed. M7 meals fell 4,499.63→4,475.78; revenue less variable costs fell $57,369.35→$57,065.34; profit fell $14,367.75→$11,769. Reputation held 1.0 and turnaways fell 103.42→43.42, but opening hours changed and wages rose $2,130.94. Separately, the public report describes weaker demand and rival price cuts. These observations do not isolate the lower check's effect or establish that reverting would improve profit.",
+              "books": "books/M07"
+            },
+            {
+              "month": 8,
+              "verdict": "need_more_data",
+              "evidence": "The original $25.50→$24.50 cut coincided with M4 meals rising 4,507.46→4,793.08 and profit $13,753.88→$14,690.03 at unchanged staffing/hours, but subsequent results were mixed. M8 changed price again to $23.50: meals rose 4,475.78→4,741.25, revenue less variable costs $57,065.34→$57,626.09, and profit $11,769→$12,329.75. This supports continued price testing, not a clean verdict on $24.50. Separately, the public report describes weaker overall demand, campus recovery and two rival price increases.",
+              "books": "books/M08"
+            },
+            {
+              "month": 9,
+              "verdict": "need_more_data",
+              "evidence": "The original $25.50→$24.50 cut coincided with M3→M4 meals rising 4,507.46→4,793.08 and profit $13,753.88→$14,690.03, but M5 profit fell to $12,329.52. M9 held the newer $23.50 check: revenue less variable costs was $57,491.41, down $134.68 from M8; profit was $12,195.07. Load remained 101.01% and reputation fell to 0.9985. This supplies no fresh comparison of $24.50 with $25.50 and does not establish whether reversing the original cut would improve profit.",
+              "books": "books/M09"
+            },
+            {
+              "month": 10,
+              "verdict": "need_more_data",
+              "evidence": "The original $25.50→$24.50 cut coincided with profit rising $13,753.88→$14,690.03, then falling to $12,329.52 in M5. M10 retained the newer $23.50 price and reduced staffing: revenue less variable costs fell $57,491.41→$50,619.65, while wages fell $3,905.19. These books provide no fresh comparison of $24.50 with $25.50 and do not establish that reversing the original cut would improve profit.",
+              "books": "books/M10"
+            },
+            {
+              "month": 11,
+              "verdict": "need_more_data",
+              "evidence": "The original $25.50→$24.50 cut coincided with M3→M4 profit rising $13,753.88→$14,690.03, followed by $12,329.52 in M5. M11 retained the newer $23.50 check: sales were $101,117.73 and operating profit $10,906.94. There is no fresh comparison of $24.50 against $25.50, so these books establish neither the original cut's lasting benefit nor a benefit from reversing it.",
+              "books": "books/M11"
+            },
+            {
+              "month": 12,
+              "verdict": "need_more_data",
+              "evidence": "The original cut coincided with M3→M4 profit rising $13,753.88→$14,690.03, followed by $12,329.52 in M5. December retained the newer $23.50 check and shortened hours: sales were $94,664.23 and operating profit $8,964.39. There is no fresh $24.50 versus $25.50 comparison establishing either the original cut's lasting benefit or a benefit from reversing it.",
+              "books": "books/M12"
+            }
+          ]
+        },
+        {
+          "id": "D08-1",
+          "month": 8,
+          "kind": "average_check",
+          "what": "average check 24.5 -> 23.5",
+          "reason": "Retain nine staff provisionally: June's reduction lifted profit $2,038, and July reputation held at 1.0. Earlier price-cut results remain confounded by market and operating changes. Test another $1 reduction for value-conscious customers and returning students, holding staffing and hours fixed. July's added evening hour contributed positively, though narrowly.",
+          "expected": "Target modest order growth and stable-to-higher operating profit versus holding price under the same demand conditions. Monitor peak turnaways, contribution and reputation during August's uncertain downtown demand.",
+          "status": "provisional",
+          "review_month": 13,
+          "verdicts": [
+            {
+              "month": 10,
+              "verdict": "need_more_data",
+              "evidence": "The $24.50→$23.50 cut initially coincided with meals rising 4,475.78→4,741.25 and profit rising $11,769→$12,329.75 at unchanged staffing and hours. M9 profit eased to $12,195.07. M10 held $23.50 but cut staff 9→8: meals fell to 4,164.79 and profit to $9,228.50; turnaways eased to 111.70 and reputation recovered to 0.9989. Separately, the area report describes an 8% demand decline plus district reductions. Staffing and market changes prevent attributing this month's decline to price or establishing the better check.",
+              "books": "books/M10"
+            },
+            {
+              "month": 11,
+              "verdict": "need_more_data",
+              "evidence": "At unchanged $23.50, eight staff and hours, M10→M11 meals rose 4,164.79→4,302.88; revenue less variable costs rose $50,619.65→$52,298.09; profit rose $9,228.50→$10,906.94. However, turnaways rose 111.70→203.14, load reached 104.47%, and reputation fell 0.9989→0.9958. Separately, the area announcement reports a 3% demand recovery. Profitable recovery supports retaining the check provisionally, but does not isolate the price cut's effect or establish the better check under capacity constraints.",
+              "books": "books/M11"
+            },
+            {
+              "month": 12,
+              "verdict": "need_more_data",
+              "evidence": "At unchanged $23.50, M11→M12 meals fell 4,302.88→4,028.27; revenue less variable costs fell $52,298.09→$48,960.35; operating profit fell $10,906.94→$8,964.39. Hours also shortened, while load eased 104.47%→99.58% and reputation recovered 0.9958→0.9969. Separately, the area announcement reports weaker seasonal demand. These observations do not isolate the price cut's effect or establish the better check.",
+              "books": "books/M12"
+            }
+          ]
+        },
+        {
+          "id": "D10-1",
+          "month": 10,
+          "kind": "staffing",
+          "what": "staff 9 -> 8 people",
+          "reason": "The shutdown changes the staffing outlook: Golden Triangle and Farragut Square supplied 38.5% of September revenue, with additional exposure around campus. Lower demand should ease September's 101% service load. Reduce payroll by one position rather than fund promotions into uncertain demand. Retain value pricing provisionally and the evening hour, whose direct contribution has been positive for three months.",
+          "expected": "Reduce payroll and protect cash and profit during weaker office demand. Aim to keep service load near or below capacity; monitor lunch and dinner turnaways and reputation before retaining eight staff after the shutdown.",
+          "status": "provisional",
+          "review_month": 13,
+          "verdicts": [
+            {
+              "month": 12,
+              "verdict": "need_more_data",
+              "evidence": "With eight staff retained, M11→M12 load eased 104.47%→99.58%, turnaways fell 203.14→103.59 and reputation rose 0.9958→0.9969. However, meals fell 6.4% and service shortened by one hour. Payroll fell $32,380.75→$31,149.36 without another staff cut; operating profit fell $10,906.94→$8,964.39. December shows improved service under these conditions, but does not resolve November's strain or establish eight staff as the standing level after seasonal demand changes.",
+              "books": "books/M12"
+            }
+          ]
+        },
+        {
+          "id": "D12-1",
+          "month": 12,
+          "kind": "opening_window",
+          "what": "opens from 10:00 for 12 hours a day (was from 10:00 for 13 hours)",
+          "reason": "November's final hour contributed only $98.43 after avoidable wages and utilities; a 6.6% sales decline would erase that margin. Campus departures and unusually cold weather justify testing an earlier close. Retain eight staff provisionally: 203 turnaways and 104.47% service load argue against another staffing cut. Keep $23.50 provisional because previous price comparisons remain confounded.",
+          "expected": "Save approximately $1,395 in monthly wages and utilities while sacrificing late-hour sales. Improve profit versus retaining 23:00 if that hour's demand falls more than 6.6%; otherwise the closure has a small opportunity cost. Monitor remaining-hour turnaways and reputation.",
+          "status": "provisional",
+          "review_month": 14
+        }
+      ],
+      "due_for_review_this_month": [
+        "D04-1",
+        "D08-1",
+        "D10-1"
+      ],
+      "plan_parts_not_carried_out_last_month": [],
+      "closed_last_month": []
+    }
+  }
+}

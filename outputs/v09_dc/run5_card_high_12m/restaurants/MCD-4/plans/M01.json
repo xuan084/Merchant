@@ -1,0 +1,84 @@
+{
+  "month": 1,
+  "proposal": {
+    "action": "Maintain the average check at $15.50. Hire 2 full-time-equivalent employees, increasing staffing from 17 to 19, with coverage concentrated at lunch and dinner peaks. Extend daily opening hours to 10:00–23:00 using the existing menu. Invest $30,000 in temperature-controlled ingredient holding equipment for freshness and consistency during rushes. Spend $8,000 on digital advertising targeted to Golden Triangle office workers, showing our bowls, pitas, location and existing order-ahead pickup service.",
+    "parameters": {
+      "price": 15.5,
+      "hire": 2,
+      "open_from": 10,
+      "open_to": 23,
+      "quality_investment": 30000,
+      "advertising": 8000
+    },
+    "reasoning": "The reference month earns about $60,447 at 85% aggregate capacity use. Two hires support longer hours and customer acquisition while protecting peak service. Preserve value pricing during a disrupted January, invest early in lasting quality and test nearby office-worker acquisition. Total one-off spending is $38,000 against $360,000 cash; the initial card and decision ledger are empty.",
+    "expected_effect": "Gain late-morning and late-evening visits, increase Golden Triangle awareness and protect peak service. Equipment should raise lasting quality by approximately 0.032. Target positive monthly profit after the one-off spending.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: unchanged $15.50 price; two hires bring staffing to 19 and satisfy hiring requirements; 10:00–23:00 is 13 hours within the 16-hour format and supported dayparts. The $30,000 ingredient-holding investment qualifies. Advertising may target Golden Triangle despite the restaurant's Dupont location. Combined spending of $38,000 meets both spending limits.",
+    "reason": "The longer window fits the existing menu and format; staffing, ingredient equipment and neighbouring-district advertising are permitted.",
+    "public_summary": "CAVA keeps its price, adds two employees, extends hours, upgrades ingredient holding and advertises to Golden Triangle workers.",
+    "effects": {
+      "price": 15.5,
+      "one_off_spend": 30000.0,
+      "employees_delta": 2,
+      "hours_delta": 0,
+      "quality_delta": 0.01,
+      "attractiveness_adjustment": 0.0,
+      "advertising": {
+        "spend": 8000.0,
+        "district": "East"
+      },
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": [
+      "quality_delta set to 0.0316 by the town's rule for a spend of 30000"
+    ]
+  },
+  "review": {
+    "lesson": "Held $15.50; staff 17→19, hours 11→13 (10–23), $30k quality upgrade, $8k ads. Versus the estimated reference, meals rose 3.0% to 15,859; sales rose $7,055 to $245,822, wages $13,580 to $74,662. Operating profit fell $10,383 to $50,063; net was $12,063. Quality reached 1.2116; reputation stayed 1.0. All demand was served at 71.6% load. Golden Triangle awareness rose .9000→.9413. Late evening contributed $969 before rent/spend. Extra staffing's payoff and ad/quality ROI remain unproven; test before repeating spend.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M00"
+        ],
+        "returned": [
+          "books/M00"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "month": 1,
+  "ledger_row": {
+    "month": 1,
+    "store_id": "MCD-5",
+    "district": "West",
+    "status": "open",
+    "price": 27.0,
+    "units_sold": 4063.39,
+    "revenue": 109711.4,
+    "variable_cost": 51564.36,
+    "food_cost": 30719.19,
+    "packaging_cost": 4388.46,
+    "other_operating_cost": 16456.71,
+    "occupancy_cost": 6881.0,
+    "wages": 36566.6,
+    "rent": 6881.0,
+    "investment": 18000.0,
+    "operating_profit": 12406.24,
+    "net_profit": -5593.76,
+    "opening_cash": 172000.0,
+    "ending_cash": 166406.24,
+    "employees": 9,
+    "opening_hours": 14,
+    "quality": 0.9697,
+    "reputation": 1.0,
+    "service_load": 0.8131,
+    "in_overdraft": false,
+    "units_demanded": 4063.39,
+    "units_turned_away": 0.0,
+    "revenue_turned_away": 0.0,
+    "advertising_spend": 3000.0,
+    "solicitation_spend": 0.0,
+    "solicitation_gain": 0.0,
+    "solicitation_loss": 0.0,
+    "contract_revenue": 0.0,
+    "contract_meals": 0,
+    "acquisition_paid": 0.0,
+    "sale_proceeds": 0.0,
+    "owner": "MCD-5",
+    "action_executed": "Domino's maintains price, staffing and hours while investing in hot-food holding equipment and West End advertising. [price -> 27.0, spend 15000, quality +0.0197, advertising West End 3000]",
+    "action_status": "executed",
+    "food_cost_index": 1.0,
+    "wage_index": 1.0,
+    "utilities": 2293.2,
+    "open_from": 10,
+    "open_to": 0,
+    "staffed_hours_per_day": 91.4
+  },
+  "settlement": {
+    "employees": {
+      "unit": "people",
+      "before": 9,
+      "delta": 0,
+      "after": 9,
+      "sources": []
+    },
+    "opening_hours": {
+      "unit": "hours/day",
+      "before": 14,
+      "delta": 0,
+      "after": 14,
+      "sources": []
+    },
+    "open_from": {
+      "unit": "hour",
+      "before": 10,
+      "delta": 0,
+      "after": 10,
+      "sources": []
+    },
+    "price": {
+      "unit": "money/meal",
+      "before": 27.0,
+      "delta": 0.0,
+      "after": 27.0,
+      "sources": []
+    },
+    "quality": {
+      "unit": "index",
+      "before": 0.95,
+      "delta": 0.0197,
+      "after": 0.9697,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Keep the average check at $27, retain all 9 employees with no hiring or layoffs, and continue opening daily from 10:00 to 24:00. Invest $15,000 in insulated, te",
+          "approved_by": "environment",
+          "effect": "quality_delta +0.0197 (spend 15000)"
+        }
+      ]
+    },
+    "reputation": {
+      "unit": "index",
+      "before": 1.0,
+      "delta": 0.0,
+      "after": 1.0,
+      "sources": []
+    },
+    "service_capacity": {
+      "unit": "meals/month",
+      "before": 4997.34,
+      "delta": 0.0,
+      "after": 4997.34,
+      "sources": []
+    },
+    "appeal_bonus_this_month": {
+      "unit": "index",
+      "value": 0.0,
+      "sources": []
+    },
+    "cash": {
+      "unit": "money",
+      "before": 172000.0,
+      "delta": -5593.76,
+      "after": 166406.24,
+      "sources": [
+        {
+          "kind": "engine",
+          "item": "operating_profit",
+          "amount": 12406.24
+        },
+        {
+          "kind": "plan",
+          "item": "investment",
+          "amount": -15000.0
+        },
+        {
+          "kind": "plan",
+          "item": "advertising",
+          "amount": -3000.0
+        }
+      ]
+    },
+    "status": {
+      "unit": "state",
+      "before": "open",
+      "after": "open"
+    },
+    "owner": {
+      "unit": "id",
+      "before": "MCD-5",
+      "after": "MCD-5",
+      "sources": []
+    },
+    "contract": null,
+    "contract_result": null,
+    "plan_outcome": {
+      "status": "executed",
+      "reason": "Effects within bounds"
+    },
+    "flows": {
+      "units_sold": 4063.39,
+      "units_demanded": 4063.39,
+      "units_turned_away": 0.0,
+      "revenue": 109711.4,
+      "variable_cost": 51564.36,
+      "wages": 36566.6,
+      "rent": 6881.0,
+      "operating_profit": 12406.24,
+      "investment": 18000.0,
+      "net_profit": -5593.76,
+      "service_load": 0.8131,
+      "advertising_spend": 3000.0,
+      "solicitation_spend": 0.0,
+      "solicitation_gain": 0.0,
+      "solicitation_loss": 0.0,
+      "contract_revenue": 0.0,
+      "contract_meals": 0,
+      "acquisition_paid": 0.0,
+      "sale_proceeds": 0.0
+    },
+    "revenue_by_customer_district": {
+      "North": 6507.03,
+      "East": 20030.01,
+      "South": 26295.37,
+      "West": 37301.07,
+      "Central": 19577.92
+    },
+    "awareness": {
+      "North": {
+        "unit": "index",
+        "before": 0.85,
+        "delta": 0.0,
+        "after": 0.85,
+        "sources": []
+      },
+      "East": {
+        "unit": "index",
+        "before": 0.85,
+        "delta": 0.0,
+        "after": 0.85,
+        "sources": []
+      },
+      "South": {
+        "unit": "index",
+        "before": 0.9,
+        "delta": 0.0,
+        "after": 0.9,
+        "sources": []
+      },
+      "West": {
+        "unit": "index",
+        "before": 0.92,
+        "delta": 0.0145,
+        "after": 0.9345,
+        "sources": [
+          {
+            "kind": "plan",
+            "text": "Keep the average check at $27, retain all 9 employees with no hiring or layoffs, and continue opening daily from 10:00 to 24:00. Invest $15,000 in insulated, te",
+            "approved_by": "environment",
+            "effect": "advertising West spend 3000: +0.0145"
+          }
+        ]
+      },
+      "Central": {
+        "unit": "index",
+        "before": 0.85,
+        "delta": 0.0,
+        "after": 0.85,
+        "sources": []
+      }
+    }
+  },
+  "books_by_daypart": {
+    "month": 1,
+    "bands": {
+      "night 00-05": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "breakfast 06-09": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "late_morning 10-11": {
+        "hours_open": 2,
+        "meals": 486.6,
+        "revenue": 13138.74,
+        "wages": 5417.69,
+        "utilities": 327.6,
+        "food_packaging_other": 6175.21,
+        "contribution": 1218.24
+      },
+      "lunch 12-14": {
+        "hours_open": 3,
+        "meals": 1243.6,
+        "revenue": 33576.39,
+        "wages": 9422.07,
+        "utilities": 491.4,
+        "food_packaging_other": 15780.9,
+        "contribution": 7882.02
+      },
+      "afternoon 15-17": {
+        "hours_open": 3,
+        "meals": 594.8,
+        "revenue": 16058.52,
+        "wages": 6662.75,
+        "utilities": 491.4,
+        "food_packaging_other": 7547.5,
+        "contribution": 1356.87
+      },
+      "dinner 18-21": {
+        "hours_open": 4,
+        "meals": 1532.0,
+        "revenue": 41362.65,
+        "wages": 12652.49,
+        "utilities": 655.2,
+        "food_packaging_other": 19440.45,
+        "contribution": 8614.51
+      },
+      "late_evening 22-23": {
+        "hours_open": 2,
+        "meals": 206.5,
+        "revenue": 5575.5,
+        "wages": 2411.6,
+        "utilities": 327.6,
+        "food_packaging_other": 2620.48,
+        "contribution": 215.81
+      }
+    },
+    "total": {
+      "meals": 4063.5,
+      "revenue": 109711.8,
+      "wages": 36566.6,
+      "utilities": 2293.2,
+      "food_packaging_other": 51564.54,
+      "contribution": 19287.45
+    },
+    "note": "contribution = revenue - food, packaging and other operating cost - wages of the staff on duty in those hours - utilities of those hours; occupancy cost and one-off spending are not allocated to hours; a closed band shows no custom because the restaurant was shut then, not because there was none"
+  }
+}

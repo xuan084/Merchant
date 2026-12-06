@@ -1,0 +1,890 @@
+{
+  "version": "0.8.0",
+  "month": 0,
+  "seed": 1,
+  "scenario": {
+    "name": "dc_foggy_dupont_2025",
+    "description": "Calendar year 2025 in central Washington, DC (Foggy Bottom, West End, Golden Triangle, Farragut Square, Dupont Circle). No scripted events: the environment model reads the monthly briefing (published prices, employment, consumer sentiment, transit ridership, the campus calendar, weather, events, street works and industry news of that month) and sets the area's demand conditions and input-cost levels itself, within the engine's bounds. Month 1 = January 2025.",
+    "events": []
+  },
+  "profile_set": {
+    "name": "dc_foggy_dupont_2025",
+    "rotation": 0,
+    "assignment": {
+      "MCD-1": "mcdonalds_1916_m_st",
+      "MCD-2": "chipotle_2000_penn",
+      "MCD-3": "shake_shack_dupont",
+      "MCD-4": "cava_dupont",
+      "MCD-5": "dominos_2029_k_st"
+    }
+  },
+  "rules": {
+    "budget_per_person": 14.595956,
+    "distance_decay": 0.7,
+    "price_elasticity": 1.35,
+    "reference_price": 15.0,
+    "price_min": 5.0,
+    "price_max": 60.0,
+    "spend_max": 60000.0,
+    "marketing_min": 0.0,
+    "marketing_max": 40000.0,
+    "hire_min": 1,
+    "hire_max": 5,
+    "hire_cash_floor": 50000.0,
+    "layoff_min": 1,
+    "layoff_max": 5,
+    "employees_delta_max": 5,
+    "employees_min": 4,
+    "employees_max": 60,
+    "renovate_min": 5000.0,
+    "renovate_max": 60000.0,
+    "quality_step": 0.03,
+    "quality_max": 1.4,
+    "quality_spend_floor": 5000.0,
+    "variable_cost_rate": 0.38,
+    "operating_days_per_month": 30,
+    "daily_wage_per_employee": 126.5,
+    "daily_rent": 500.0,
+    "meals_per_employee_per_day": 40.0,
+    "wage_per_employee": 3795.0,
+    "rent": 15000.0,
+    "capacity_per_employee": 1200.0,
+    "opening_hours_default": 12,
+    "opening_hours_min": 8,
+    "opening_hours_max": 18,
+    "hours_delta_max": 4,
+    "hours_appeal_elasticity": 0.25,
+    "service_capacity_cap_enabled": true,
+    "capacity_overload_max": 0.25,
+    "demographics_enabled": false,
+    "age_bands": [
+      "age_0_4",
+      "age_5_14",
+      "age_15_64",
+      "age_65_plus"
+    ],
+    "age_band_labels": {
+      "age_0_4": "0-4 years",
+      "age_5_14": "5-14 years",
+      "age_15_64": "15-64 years",
+      "age_65_plus": "65 years and older"
+    },
+    "age_band_shares": {
+      "age_0_4": 0.05,
+      "age_5_14": 0.1,
+      "age_15_64": 0.7,
+      "age_65_plus": 0.15
+    },
+    "age_band_budget_weight": {
+      "age_0_4": 0.0,
+      "age_5_14": 0.5,
+      "age_15_64": 1.0,
+      "age_65_plus": 0.5
+    },
+    "budget_per_customer_equivalent": 38.635607,
+    "birth_rate_per_month": 0.0,
+    "death_rate_per_month": {
+      "age_0_4": 0.0,
+      "age_5_14": 0.0,
+      "age_15_64": 0.0,
+      "age_65_plus": 0.0
+    },
+    "aging_months": {
+      "age_0_4": 60,
+      "age_5_14": 120,
+      "age_15_64": 600
+    },
+    "environment_birth_death_shock_max_multiple": 2.0,
+    "reputation_min": 0.7,
+    "reputation_max": 1.3,
+    "reputation_speed": 0.25,
+    "overload_penalty": 0.3,
+    "attractiveness_adj_min": -0.2,
+    "attractiveness_adj_max": 0.2,
+    "econ_index_min": 0.6,
+    "econ_index_max": 1.5,
+    "econ_index_step": 0.2,
+    "district_index_min": 0.7,
+    "district_index_max": 1.3,
+    "district_demand_step": 0.1,
+    "district_shock_pct": 0.02,
+    "population_cap_multiplier": 3.0,
+    "public_history_months": 6,
+    "public_history_report_months": 2,
+    "reveal_scenario_to_agents": false,
+    "environment_announcement_style": "free",
+    "market_channels_enabled": true,
+    "outside_option_share_initial": 0.6,
+    "awareness_initial": 0.5,
+    "awareness_max": 1.0,
+    "awareness_decay": 0.3,
+    "awareness_appeal_elasticity": 1.0,
+    "advertising_spend_scale": 15000.0,
+    "solicitation_share_max": 0.15,
+    "solicitation_spend_scale": 10000.0,
+    "solicitation_reputation_cost_per_1000": 0.01,
+    "solicitation_reputation_cost_max": 0.03,
+    "mechanism_disclosure": "hidden",
+    "entry_exit_enabled": true,
+    "bankruptcy_limit_default": 250000.0,
+    "entry_delay_months": 1000,
+    "entrant_cash": 300000.0,
+    "max_stores": 5,
+    "contracts_enabled": false,
+    "institutions": [
+      {
+        "id": "north_school",
+        "name": "the school in North",
+        "district": "North",
+        "meals_per_month": 400,
+        "min_discount": 0.1,
+        "term_months": 6
+      },
+      {
+        "id": "east_factory",
+        "name": "the factory in East",
+        "district": "East",
+        "meals_per_month": 600,
+        "min_discount": 0.15,
+        "term_months": 6
+      },
+      {
+        "id": "south_clinic",
+        "name": "the clinic in South",
+        "district": "South",
+        "meals_per_month": 300,
+        "min_discount": 0.1,
+        "term_months": 6
+      },
+      {
+        "id": "west_office_park",
+        "name": "the office park in West",
+        "district": "West",
+        "meals_per_month": 500,
+        "min_discount": 0.1,
+        "term_months": 6
+      },
+      {
+        "id": "central_university",
+        "name": "the university in Central",
+        "district": "Central",
+        "meals_per_month": 800,
+        "min_discount": 0.15,
+        "term_months": 6
+      }
+    ],
+    "contract_discount_max": 0.5,
+    "contract_substitution_share": 1.0,
+    "acquisitions_enabled": false,
+    "acquisition_counter_tolerance": 0.1,
+    "owner_valuation_profit_months": 6,
+    "initial_cash": 50000.0,
+    "initial_price": 13.0,
+    "initial_employees": 7,
+    "store_profiles_enabled": true,
+    "brand_stories_shown": true,
+    "report_version": 2,
+    "feedback_mode": "basic",
+    "quality_investment_mode": "diminishing",
+    "quality_delta_max": 0.05,
+    "quality_spend_scale": 30000.0,
+    "env_shocks_source": "model",
+    "district_rent_multiplier": {},
+    "plan_detail": "specific",
+    "hours_model": "dayparts",
+    "hourly_demand_profile": [
+      0.15,
+      0.1,
+      0.08,
+      0.06,
+      0.06,
+      0.12,
+      0.35,
+      0.9,
+      1.0,
+      0.55,
+      0.45,
+      0.9,
+      1.6,
+      1.3,
+      0.55,
+      0.4,
+      0.45,
+      0.8,
+      1.5,
+      1.4,
+      0.85,
+      0.5,
+      0.3,
+      0.2
+    ],
+    "open_from_default": 10,
+    "dayparts_hours_min": 4,
+    "dayparts_hours_max": 24,
+    "min_staff_on_duty": 3,
+    "utility_cost_per_open_hour": 10.0,
+    "briefing_audience": "all",
+    "env_cost_index_enabled": true,
+    "food_cost_index_range": [
+      0.85,
+      1.25
+    ],
+    "wage_index_range": [
+      0.9,
+      1.2
+    ],
+    "geography": {
+      "name": "central Washington, DC, between the George Washington University campus and Dupont Circle",
+      "description": "It is the start of 2025. The area is about a mile across: a university campus and hospital on its southern edge, a dense office district of law firms, lobbying firms, consultancies and international organisations in the middle, hotels and apartment towers to the west, and a walkable mixed neighbourhood of rowhouses, apartments, embassies and small offices around Dupont Circle to the north. About 19,000 people live in the area, around 90,000 work in it on a working day (many on hybrid schedules) and about 24,000 students attend the university; the Foggy Bottom-GWU, Farragut North, Farragut West and Dupont Circle Metro stations bring most of them in. Trade is heaviest at weekday lunch, strong at breakfast and after-work dinner near the offices, and in the evening near the campus and Dupont Circle; weekends are quiet in the office district and busy around Dupont Circle.",
+      "districts": {
+        "North": {
+          "label": "Dupont Circle",
+          "note": "the circle and the Connecticut Avenue, 18th and 19th Street blocks between M Street and Q Street: apartments, rowhouses, embassies, hotels, bars and small offices; busy in the evening and at weekends",
+          "population": 9000,
+          "age_band_shares": {
+            "age_0_4": 0.01,
+            "age_5_14": 0.02,
+            "age_15_64": 0.85,
+            "age_65_plus": 0.12
+          },
+          "_basis": "residents about 4,000 (ZCTA 20036 has 4,605; part of it lies south of M Street) plus half of about 10,000 office and hotel workers present on a working day",
+          "label_zh": "杜邦环岛"
+        },
+        "East": {
+          "label": "Golden Triangle",
+          "note": "the office blocks between 16th and 21st Street from Pennsylvania Avenue up to M Street: law, lobbying, consulting and finance offices, two Metro stations; crowded at weekday lunch, empty at weekends",
+          "population": 19000,
+          "age_band_shares": {
+            "age_0_4": 0.01,
+            "age_5_14": 0.01,
+            "age_15_64": 0.92,
+            "age_65_plus": 0.06
+          },
+          "_basis": "about 1,500 residents plus half of about 35,000 office workers present on a working day (the business improvement district counted 89,000 workers in 2018; hybrid work has cut daily attendance since)",
+          "label_zh": "金三角"
+        },
+        "South": {
+          "label": "Foggy Bottom",
+          "note": "the George Washington University campus and its surroundings between Pennsylvania Avenue and the river: students, faculty, the university hospital, the State Department and the World Bank offices to the south-east",
+          "population": 18600,
+          "age_band_shares": {
+            "age_0_4": 0.01,
+            "age_5_14": 0.01,
+            "age_15_64": 0.95,
+            "age_65_plus": 0.03
+          },
+          "_basis": "about 6,100 residents (campus tract and ZCTA 20006, mostly students) plus half of about 25,000 students and staff present on a weekday in term",
+          "label_zh": "雾谷（GWU）"
+        },
+        "West": {
+          "label": "West End",
+          "note": "the blocks west of 21st Street up to Rock Creek: apartment towers, hotels, the university hospital, a cinema and the K Street offices at its eastern edge; residents and hotel guests all week",
+          "population": 14500,
+          "age_band_shares": {
+            "age_0_4": 0.02,
+            "age_5_14": 0.03,
+            "age_15_64": 0.82,
+            "age_65_plus": 0.13
+          },
+          "_basis": "about 7,000 residents (the larger part of ZCTA 20037) plus half of about 15,000 hospital, hotel and office workers present on a working day",
+          "label_zh": "西端"
+        },
+        "Central": {
+          "label": "Farragut Square",
+          "note": "the square at 17th and K Street and the office blocks around it towards the White House: the densest office core, two Metro stations, almost no residents",
+          "population": 18000,
+          "age_band_shares": {
+            "age_0_4": 0.01,
+            "age_5_14": 0.01,
+            "age_15_64": 0.92,
+            "age_65_plus": 0.06
+          },
+          "_basis": "about 500 residents plus half of about 35,000 office workers present on a working day",
+          "label_zh": "法拉格特广场"
+        }
+      },
+      "distances": {
+        "North": {
+          "East": 0.6,
+          "Central": 1.4,
+          "West": 1.2,
+          "South": 1.6
+        },
+        "East": {
+          "Central": 1.0,
+          "West": 0.9,
+          "South": 1.1
+        },
+        "Central": {
+          "West": 1.6,
+          "South": 1.4
+        },
+        "West": {
+          "South": 1.0
+        }
+      },
+      "_distances_basis": "walking distance between the sub-area centres in kilometres divided by 0.5 (one ring step of the synthetic town = about 500 m); the appeal of a restaurant falls by exp(-distance_decay x steps)",
+      "_population_basis": "population here means the people who eat in the area on a typical day: residents plus half of the workers and students present on a working day (they are there five days out of seven and mostly for one meal). Residents from the 2020-2024 American Community Survey (ZCTAs 20036, 20037, 20006); daytime population from the Golden Triangle BID and the Washington DC Economic Partnership, adjusted for hybrid work; GWU enrolment 24,500 (Fall 2025).",
+      "name_zh": "华盛顿特区 Foggy Bottom 至 Dupont Circle 片区"
+    },
+    "reflection_enabled": false
+  },
+  "bankruptcy_limit": 250000.0,
+  "economic_index": 1.0,
+  "districts": {
+    "North": {
+      "name": "North",
+      "population": 9000,
+      "initial_population": 9000,
+      "max_population": 27000,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 90,
+        "age_5_14": 180,
+        "age_15_64": 7650,
+        "age_65_plus": 1080
+      },
+      "carry": {},
+      "months_without_open_store": 0,
+      "outside_option_weight": 9.444504
+    },
+    "East": {
+      "name": "East",
+      "population": 19000,
+      "initial_population": 19000,
+      "max_population": 57000,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 190,
+        "age_5_14": 190,
+        "age_15_64": 17480,
+        "age_65_plus": 1140
+      },
+      "carry": {},
+      "months_without_open_store": 0,
+      "outside_option_weight": 8.154165
+    },
+    "South": {
+      "name": "South",
+      "population": 18600,
+      "initial_population": 18600,
+      "max_population": 55800,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 186,
+        "age_5_14": 186,
+        "age_15_64": 17670,
+        "age_65_plus": 558
+      },
+      "carry": {},
+      "months_without_open_store": 0,
+      "outside_option_weight": 6.328089
+    },
+    "West": {
+      "name": "West",
+      "population": 14500,
+      "initial_population": 14500,
+      "max_population": 43500,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 290,
+        "age_5_14": 435,
+        "age_15_64": 11890,
+        "age_65_plus": 1885
+      },
+      "carry": {},
+      "months_without_open_store": 0,
+      "outside_option_weight": 6.328367
+    },
+    "Central": {
+      "name": "Central",
+      "population": 18000,
+      "initial_population": 18000,
+      "max_population": 54000,
+      "economic_index": 1.0,
+      "age": {
+        "age_0_4": 180,
+        "age_5_14": 180,
+        "age_15_64": 16560,
+        "age_65_plus": 1080
+      },
+      "carry": {},
+      "months_without_open_store": 0,
+      "outside_option_weight": 4.7901
+    }
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "name": "McDonald's (1916 M St NW)",
+      "district": "East",
+      "owner": "MCD-1",
+      "opened_month": 0,
+      "status": "open",
+      "price": 11.0,
+      "employees": 18,
+      "opening_hours": 24,
+      "cash": 500000.0,
+      "quality": 1.0,
+      "reputation": 1.0,
+      "awareness": {
+        "North": 0.95,
+        "East": 0.97,
+        "South": 0.95,
+        "West": 0.95,
+        "Central": 0.97
+      },
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 0.0,
+      "last_units": 0.0,
+      "last_profit": 0.0,
+      "cumulative_profit": 0.0,
+      "history": [],
+      "open_from": 0,
+      "awareness_baseline": {
+        "North": 0.95,
+        "East": 0.97,
+        "South": 0.95,
+        "West": 0.95,
+        "Central": 0.97
+      },
+      "economics": {
+        "food_cost_rate": 0.265,
+        "packaging_cost_rate": 0.041,
+        "other_operating_cost_rate": 0.13,
+        "occupancy_cost_per_month": 33050.0,
+        "meals_per_employee_per_day": 44.171,
+        "utility_cost_per_open_hour": 13.75,
+        "reference_price": 11.0,
+        "brand_appeal": 0.9125
+      },
+      "profile_id": "mcdonalds_1916_m_st",
+      "facts": {
+        "address": "1916 M Street NW, Washington, DC 20036 (19th and M, Golden Triangle)",
+        "format": "McDonald's franchised restaurant, dining room with booths, counter, kiosks and mobile pick-up; no drive-thru; delivery through third-party apps",
+        "opening_hours_2025": "listed as open 24 hours a day; late-night service not confirmed",
+        "building": "ground floor of a 9,400 square-foot building on a 0.07-acre corner lot",
+        "ratings_early_2025": "about 3.7 of 5 across review sites from about 1,400 reviews; 4.7 on delivery apps; reviewers praise speed and complain about cleanliness and safety late at night"
+      },
+      "brand_public": {
+        "name": "McDonald's (1916 M St NW)",
+        "archetype": "Global market leader, franchised unit",
+        "positioning": "The best-known fast-food brand in the world: burgers, fries, breakfast and coffee at everyday prices, served fast all day and most of the night.",
+        "public_description": "The McDonald's at 19th and M Street serves the office crowd of the Golden Triangle at breakfast and lunch, students and late-night customers after the offices close, and a steady delivery trade; it is the only one of the five that is open around the clock."
+      },
+      "brand": {
+        "name": "McDonald's (1916 M St NW)",
+        "archetype": "Global market leader, franchised unit",
+        "positioning": "The best-known fast-food brand in the world: burgers, fries, breakfast and coffee at everyday prices, served fast all day and most of the night.",
+        "public_description": "The McDonald's at 19th and M Street serves the office crowd of the Golden Triangle at breakfast and lunch, students and late-night customers after the offices close, and a steady delivery trade; it is the only one of the five that is open around the clock.",
+        "history": "McDonald's has operated in downtown Washington for decades; the 1916 M Street restaurant is one of about 13,500 McDonald's in the United States, 95% of which are run by independent franchisees who pay the company a royalty and rent on sales. In 2024 the average traditional franchised McDonald's in the United States sold about 3.97 million dollars; sales in the company's own US restaurants were flat in 2024, with more spent per visit but fewer visits, and the company ended the year pushing value: a 5-dollar meal deal, a 'McValue' menu and 'buy one, add one for a dollar'.",
+        "business_philosophy": "Volume, speed and consistency: the same menu and the same service in every restaurant, low everyday prices and value bundles that keep lower-income customers coming, and digital ordering, loyalty rewards and delivery to grow visits. Franchisees run the restaurant to the system's standards and compete on execution, hours and local marketing.",
+        "product_positioning": "Burgers, chicken sandwiches and nuggets, fries, breakfast sandwiches and McCafe coffee at the lowest average check among the five; a large menu with value bundles and limited-time items.",
+        "target_customers": "Everyone: office workers at breakfast and lunch, students, families, tourists, shift workers and late-night customers; price-sensitive customers above all.",
+        "competitive_advantages": [
+          "The widest awareness of any restaurant brand: everyone in the area knows the menu and the prices",
+          "The lowest average check and the largest value menu among the five, with loyalty rewards in the app",
+          "Open around the clock and the fastest service, with the largest crew",
+          "Breakfast and coffee trade that the other four hardly compete for"
+        ],
+        "competitive_weaknesses": [
+          "Thin margins: a franchised McDonald's pays rent and royalty to the company as a share of sales and keeps about 13-15% of sales as restaurant-level margin",
+          "A tired, crowded downtown dining room; reviews complain about cleanliness and late-night safety",
+          "Price increases have been pushed back by customers since 2024 and the company itself is steering franchisees towards value pricing"
+        ],
+        "operating_challenges": [
+          "Keeping a 24-hour operation staffed at DC wages when night trade is thin",
+          "Holding the lunch crowd against newer fast-casual rivals that office workers prefer"
+        ],
+        "operating_risks": [
+          "Fewer office workers downtown would hit breakfast and lunch, the two biggest dayparts",
+          "Beef and labour costs rising faster than the prices customers accept"
+        ],
+        "operating_history": "2024 was flat for McDonald's in the United States: comparable sales up 0.2% for the year and down 1.4% in the fourth quarter, with the average check up and guest counts down; the restaurant entered 2025 with the national value campaign and a crew sized for 24-hour service."
+      }
+    },
+    {
+      "id": "MCD-2",
+      "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+      "district": "South",
+      "owner": "MCD-2",
+      "opened_month": 0,
+      "status": "open",
+      "price": 17.0,
+      "employees": 18,
+      "opening_hours": 12,
+      "cash": 400000.0,
+      "quality": 1.08,
+      "reputation": 1.0,
+      "awareness": {
+        "North": 0.85,
+        "East": 0.9,
+        "South": 0.97,
+        "West": 0.9,
+        "Central": 0.88
+      },
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 0.0,
+      "last_units": 0.0,
+      "last_profit": 0.0,
+      "cumulative_profit": 0.0,
+      "history": [],
+      "open_from": 11,
+      "awareness_baseline": {
+        "North": 0.85,
+        "East": 0.9,
+        "South": 0.97,
+        "West": 0.9,
+        "Central": 0.88
+      },
+      "economics": {
+        "food_cost_rate": 0.26,
+        "packaging_cost_rate": 0.038,
+        "other_operating_cost_rate": 0.114,
+        "occupancy_cost_per_month": 13388.0,
+        "meals_per_employee_per_day": 34.933,
+        "utility_cost_per_open_hour": 18.6,
+        "reference_price": 17.0,
+        "brand_appeal": 1.1621
+      },
+      "profile_id": "chipotle_2000_penn",
+      "facts": {
+        "address": "2000 Pennsylvania Avenue NW, Lobby 15, Washington, DC 20006 (The Shops at 2000 Penn / Western Market, at the George Washington University campus)",
+        "format": "Chipotle company-operated restaurant, assembly line counter, 33 seats, in-store pick-up shelves and delivery; no drive-thru lane",
+        "opened": "October 2013",
+        "opening_hours_2025": "10:45 to 23:00 every day",
+        "ratings_early_2025": "about 3.4 of 5 on map and review sites from about 500 reviews; 4.5 on delivery apps; reviewers complain about dirty tables, items running out and slow lines at lunch"
+      },
+      "brand_public": {
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "archetype": "Fast-casual leader, company-operated unit",
+        "positioning": "Burritos, bowls, tacos and salads built to order from a short list of fresh ingredients, at a mid-range check and in a few minutes.",
+        "public_description": "The Chipotle in the Western Market building at 2000 Pennsylvania Avenue is the campus Chipotle: a lunch and dinner line of students and staff from the university across the street and office workers from the blocks east of it, with a large share of orders placed in the app for pick-up or delivery."
+      },
+      "brand": {
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "archetype": "Fast-casual leader, company-operated unit",
+        "positioning": "Burritos, bowls, tacos and salads built to order from a short list of fresh ingredients, at a mid-range check and in a few minutes.",
+        "public_description": "The Chipotle in the Western Market building at 2000 Pennsylvania Avenue is the campus Chipotle: a lunch and dinner line of students and staff from the university across the street and office workers from the blocks east of it, with a large share of orders placed in the app for pick-up or delivery.",
+        "history": "Chipotle opened at 2000 Pennsylvania Avenue in October 2013 as its thirteenth restaurant in the District, in a 1982 building owned by the university and redeveloped as the Western Market food hall in 2021. Chipotle operates all of its 3,700 restaurants itself; in 2024 the average restaurant sold 3.21 million dollars, comparable sales rose 7.4% with 5.3% more transactions, 35% of sales came through digital orders and the company ran a restaurant-level margin of 26.7%.",
+        "business_philosophy": "'Food with integrity': a short menu of responsibly sourced ingredients prepared in the restaurant, generous portions, throughput on the line as the main operating metric, digital ordering and a loyalty programme to grow visits, and only modest menu price increases so that a burrito stays an everyday purchase.",
+        "product_positioning": "Burritos, bowls, tacos, quesadillas and salads with chicken, steak, carnitas, barbacoa or sofritas; chips, guacamole and drinks; a mid-range average check with guacamole and double meat as the main upsells.",
+        "target_customers": "Students and young professionals, office workers at lunch, gym-goers and health-minded customers; digital-first customers who order ahead.",
+        "competitive_advantages": [
+          "The best-known fast-casual brand among students and young professionals, right across from the campus",
+          "High restaurant-level margins: a lean kitchen, no table service and a short menu",
+          "A strong app, loyalty programme and pick-up shelf that capture a third of sales without a line"
+        ],
+        "competitive_weaknesses": [
+          "Service quality in this restaurant is rated below the brand's standard: dirty tables, items running out, slow lines",
+          "Only 33 seats, so lunch trade depends on take-away and pick-up",
+          "The campus empties in summer and over the winter break"
+        ],
+        "operating_challenges": [
+          "Keeping the line moving at the lunch peak with a crew sized for the whole day",
+          "Winning back customers who moved to the second Chipotle on Connecticut Avenue or to CAVA and sweetgreen"
+        ],
+        "operating_risks": [
+          "Beef, avocado and tariff-driven ingredient costs squeezing the margin",
+          "Street works on Pennsylvania Avenue and a quieter campus reducing walk-in trade"
+        ],
+        "operating_history": "2024 was a strong year for Chipotle nationally (comparable sales +7.4%, transactions +5.3%, menu prices +2.9% during the year and about 2% more in December); this restaurant entered 2025 with the brand's typical cost structure and a crew of about 17 full-time equivalents."
+      }
+    },
+    {
+      "id": "MCD-3",
+      "name": "Shake Shack (Dupont Circle)",
+      "district": "North",
+      "owner": "MCD-3",
+      "opened_month": 0,
+      "status": "open",
+      "price": 19.0,
+      "employees": 23,
+      "opening_hours": 14,
+      "cash": 495000.0,
+      "quality": 1.25,
+      "reputation": 1.0,
+      "awareness": {
+        "North": 0.95,
+        "East": 0.9,
+        "South": 0.85,
+        "West": 0.88,
+        "Central": 0.88
+      },
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 0.0,
+      "last_units": 0.0,
+      "last_profit": 0.0,
+      "cumulative_profit": 0.0,
+      "history": [],
+      "open_from": 10,
+      "awareness_baseline": {
+        "North": 0.95,
+        "East": 0.9,
+        "South": 0.85,
+        "West": 0.88,
+        "Central": 0.88
+      },
+      "economics": {
+        "food_cost_rate": 0.245,
+        "packaging_cost_rate": 0.037,
+        "other_operating_cost_rate": 0.123,
+        "occupancy_cost_per_month": 25359.0,
+        "meals_per_employee_per_day": 27.904,
+        "utility_cost_per_open_hour": 19.6,
+        "reference_price": 19.0,
+        "brand_appeal": 1.3963
+      },
+      "profile_id": "shake_shack_dupont",
+      "facts": {
+        "address": "1216 18th Street NW, Washington, DC 20036 (18th Street and Jefferson Place, just south of Dupont Circle)",
+        "format": "Shake Shack company-operated restaurant, counter service with kiosks, dining room and outdoor tables; delivery and app pick-up; no drive-thru",
+        "opened": "May 2011, Shake Shack's first restaurant in Washington, DC",
+        "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 2:00 Friday and Saturday",
+        "ratings_early_2025": "about 4.2 of 5 on map sites from about 3,000 reviews, 3.4 on Yelp, 4.4 on travel sites; reviewers praise the staff and the burgers and complain about prices and lunch waits"
+      },
+      "brand_public": {
+        "name": "Shake Shack (Dupont Circle)",
+        "archetype": "Premium 'fine casual' burger brand, company-operated unit",
+        "positioning": "A better burger: all-natural Angus beef, crinkle fries, frozen custard shakes and beer at a premium check, in a modern restaurant that people treat as a destination.",
+        "public_description": "The Dupont Circle Shake Shack at 18th Street and Jefferson Place was the brand's first Washington restaurant and remains one of its busiest in the city: lunch from the offices on M and L Street, evening and late-night trade from Dupont Circle's bars and apartments, and tourists at the weekend."
+      },
+      "brand": {
+        "name": "Shake Shack (Dupont Circle)",
+        "archetype": "Premium 'fine casual' burger brand, company-operated unit",
+        "positioning": "A better burger: all-natural Angus beef, crinkle fries, frozen custard shakes and beer at a premium check, in a modern restaurant that people treat as a destination.",
+        "public_description": "The Dupont Circle Shake Shack at 18th Street and Jefferson Place was the brand's first Washington restaurant and remains one of its busiest in the city: lunch from the offices on M and L Street, evening and late-night trade from Dupont Circle's bars and apartments, and tourists at the weekend.",
+        "history": "Shake Shack opened at 1216 18th Street in May 2011 in a former Fuddruckers; it now operates 329 company restaurants, seven of them in the District. In 2024 the average Shack sold 76,000 dollars a week (3.9 million a year); same-Shack sales rose 3.6% on price and mix while traffic fell 0.7%; the company's restaurant-level margin was 21.4% and more than a third of sales came through its app, kiosks and delivery partners. The restaurant extended its hours to midnight and to 2 a.m. at weekends.",
+        "business_philosophy": "'Stand for something good': premium ingredients and hospitality at a price above fast food, culinary innovation with limited-time menu items, and growth of restaurant-level margins through kiosks, labour scheduling and price increases taken a few percent at a time. Hospitality (the 'Shack team') is treated as the brand's edge.",
+        "product_positioning": "ShackBurgers, SmokeShack, Chicken Shack, crinkle-cut fries, frozen custard shakes and concretes, beer and wine; the highest average check of the four counter-service restaurants.",
+        "target_customers": "Young professionals, office workers who want a better lunch, evening and weekend diners, tourists and visitors; customers who pay for quality and atmosphere.",
+        "competitive_advantages": [
+          "The highest food quality and the strongest reputation among the five burger and bowl restaurants",
+          "Late hours and alcohol capture evening trade that the others do not serve",
+          "A destination brand: people come from other neighbourhoods and from out of town"
+        ],
+        "competitive_weaknesses": [
+          "The highest check of the counter-service restaurants and a brand that has been raising prices for two years while visits fell",
+          "The highest occupancy cost per month among the five (a premium corner site) and a large hourly crew",
+          "Dependent on evening, weekend and visitor trade, which falls first when the city is unsettled"
+        ],
+        "operating_challenges": [
+          "Keeping lunch queues short enough for office workers on a 45-minute break",
+          "Covering 16 opening hours a day without letting labour run above the brand's 28% of sales"
+        ],
+        "operating_risks": [
+          "Beef prices rising faster than the company's planned price increases",
+          "A fall in downtown visitors and tourism hitting evening and weekend sales"
+        ],
+        "operating_history": "2024 ended with same-Shack sales up 4.3% in the fourth quarter on price increases of about 4.5% in the restaurant, traffic slightly down, and a restaurant-level margin of 22.7%; the restaurant entered 2025 with the brand's plan for about 3% further price increases over the year."
+      }
+    },
+    {
+      "id": "MCD-4",
+      "name": "CAVA (1222 Connecticut Ave NW)",
+      "district": "North",
+      "owner": "MCD-4",
+      "opened_month": 0,
+      "status": "open",
+      "price": 15.5,
+      "employees": 17,
+      "opening_hours": 11,
+      "cash": 360000.0,
+      "quality": 1.18,
+      "reputation": 1.0,
+      "awareness": {
+        "North": 0.95,
+        "East": 0.9,
+        "South": 0.85,
+        "West": 0.88,
+        "Central": 0.9
+      },
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 0.0,
+      "last_units": 0.0,
+      "last_profit": 0.0,
+      "cumulative_profit": 0.0,
+      "history": [],
+      "open_from": 11,
+      "awareness_baseline": {
+        "North": 0.95,
+        "East": 0.9,
+        "South": 0.85,
+        "West": 0.88,
+        "Central": 0.9
+      },
+      "economics": {
+        "food_cost_rate": 0.255,
+        "packaging_cost_rate": 0.038,
+        "other_operating_cost_rate": 0.1,
+        "occupancy_cost_per_month": 17429.0,
+        "meals_per_employee_per_day": 37.529,
+        "utility_cost_per_open_hour": 18.1,
+        "reference_price": 15.5,
+        "brand_appeal": 1.1852
+      },
+      "profile_id": "cava_dupont",
+      "facts": {
+        "address": "1222 Connecticut Avenue NW, Washington, DC 20036 (Connecticut Avenue between M and N Street, south of Dupont Circle)",
+        "format": "CAVA company-operated restaurant, assembly line counter with an open kitchen, a digital pick-up area and about 40 seats; delivery through third-party apps",
+        "opened": "April 2016; used since 2019 as the brand's test kitchen for new menu items",
+        "opening_hours_2025": "10:30 or 10:45 to 22:00 every day (listings differ)",
+        "ratings_early_2025": "about 4.4 of 5 on map sites from about 700 reviews, 4.0 on Yelp, 4.5 on delivery apps; reviewers praise the food and complain about lunch queues and prices"
+      },
+      "brand_public": {
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "archetype": "Fast-growing Mediterranean fast-casual brand on its home ground, company-operated unit",
+        "positioning": "Mediterranean bowls and pitas built to order from a line of grilled proteins, dips, greens and grains, at a check a little below Chipotle's rivals and with a health halo.",
+        "public_description": "The CAVA on Connecticut Avenue just south of Dupont Circle is one of the brand's home-city restaurants and the one it uses to test new dishes: a long lunch line of office workers from the surrounding blocks, dinner from the apartments around the circle, and a large share of orders picked up from the digital shelf."
+      },
+      "brand": {
+        "name": "CAVA (1222 Connecticut Ave NW)",
+        "archetype": "Fast-growing Mediterranean fast-casual brand on its home ground, company-operated unit",
+        "positioning": "Mediterranean bowls and pitas built to order from a line of grilled proteins, dips, greens and grains, at a check a little below Chipotle's rivals and with a health halo.",
+        "public_description": "The CAVA on Connecticut Avenue just south of Dupont Circle is one of the brand's home-city restaurants and the one it uses to test new dishes: a long lunch line of office workers from the surrounding blocks, dinner from the apartments around the circle, and a large share of orders picked up from the digital shelf.",
+        "history": "CAVA started in the Washington suburbs in 2011 and keeps its headquarters in the District; the Connecticut Avenue restaurant opened in April 2016 and became the brand's test kitchen in 2019. CAVA operates all of its 367 restaurants itself; in 2024 the average restaurant sold 2.87 million dollars, same-restaurant sales rose 13.4% with 8.7% more guests, 36% of sales were digital and the restaurant-level margin was 25.0%. The company raised menu prices about 1.7% in January 2025 and said it would hold prices for the rest of the year.",
+        "business_philosophy": "Grow guest traffic rather than the check: keep prices nearly flat, invest in portions, staff wages and new dishes, use the loyalty app and the digital pick-up shelf to add visits, and treat each restaurant's throughput at the lunch peak as the number that matters.",
+        "product_positioning": "Build-your-own bowls and pitas with chicken, steak, falafel, lamb meatballs, dips and spreads, greens, grains and pita chips; lemonades and teas; a mid-range check with steak and extra proteins as the upsells.",
+        "target_customers": "Office workers at lunch, health-minded residents of Dupont Circle and the West End, students, and loyalty-app customers who order ahead; customers who want a lighter meal than a burger.",
+        "competitive_advantages": [
+          "A home-city brand with strong local awareness and a loyal lunch following",
+          "A reputation for food quality and a health halo that burgers and pizza cannot match",
+          "A low check for the quality, held nearly flat while rivals raised prices, and a growing loyalty programme"
+        ],
+        "competitive_weaknesses": [
+          "The lunch line is the whole business: a quiet office district empties the restaurant",
+          "Limited seating and a long queue at the peak turn some customers away",
+          "A second CAVA six blocks west on I Street and two sweetgreens nearby compete for the same customers"
+        ],
+        "operating_challenges": [
+          "Serving the lunch peak within about 90 minutes without losing customers to the queue",
+          "Holding the price promise while tariffs and steak push ingredient costs up"
+        ],
+        "operating_risks": [
+          "Fewer office workers downtown would hit the lunch trade that makes up most of sales",
+          "Street works around Dupont Circle changing foot traffic on Connecticut Avenue"
+        ],
+        "operating_history": "2024 was CAVA's strongest year (same-restaurant sales +13.4%, guest traffic +8.7%, restaurant-level margin 25.0%); this restaurant entered 2025 at the brand's average volume with its crew of about 16 full-time equivalents and a January price increase of 1.7%."
+      }
+    },
+    {
+      "id": "MCD-5",
+      "name": "Domino's Pizza (2029 K St NW)",
+      "district": "West",
+      "owner": "MCD-5",
+      "opened_month": 0,
+      "status": "open",
+      "price": 27.0,
+      "employees": 9,
+      "opening_hours": 14,
+      "cash": 172000.0,
+      "quality": 0.95,
+      "reputation": 1.0,
+      "awareness": {
+        "North": 0.85,
+        "East": 0.85,
+        "South": 0.9,
+        "West": 0.92,
+        "Central": 0.85
+      },
+      "marketing_this_month": 0.0,
+      "in_overdraft": false,
+      "last_revenue": 0.0,
+      "last_units": 0.0,
+      "last_profit": 0.0,
+      "cumulative_profit": 0.0,
+      "history": [],
+      "open_from": 10,
+      "awareness_baseline": {
+        "North": 0.85,
+        "East": 0.85,
+        "South": 0.9,
+        "West": 0.92,
+        "Central": 0.85
+      },
+      "economics": {
+        "food_cost_rate": 0.28,
+        "packaging_cost_rate": 0.04,
+        "other_operating_cost_rate": 0.15,
+        "occupancy_cost_per_month": 6881.0,
+        "meals_per_employee_per_day": 17.288,
+        "utility_cost_per_open_hour": 5.46,
+        "reference_price": 27.0,
+        "brand_appeal": 0.5698
+      },
+      "profile_id": "dominos_2029_k_st",
+      "facts": {
+        "address": "2029 K Street NW, Suite 2, Washington, DC 20006 (K Street between 20th and 21st, at the edge of the West End and the Golden Triangle)",
+        "format": "Domino's franchised delivery and carry-out store with a few seats; orders mostly online and by phone, delivered by drivers and bicycle couriers",
+        "opened": "before 2016 (exact year not published)",
+        "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 1:00 Friday and Saturday",
+        "ratings_early_2025": "about 1.8-2 of 5 on Yelp and local review sites from about 150 reviews, 4.0 on delivery apps; reviewers praise delivery speed and complain about cold pizza, service and prices"
+      },
+      "brand_public": {
+        "name": "Domino's Pizza (2029 K St NW)",
+        "archetype": "Delivery-first pizza chain, franchised unit",
+        "positioning": "Pizza, wings, sandwiches and desserts ordered online and delivered or carried out in minutes, with everyday deals (Mix and Match at 6.99 an item, 7.99 large carry-out pizzas) and a rewards programme.",
+        "public_description": "The Domino's on K Street serves the apartment towers and hotels of the West End, the campus to the south and the offices around it: evening and late-night delivery of pizza to homes, dorms and hotel rooms, lunch deliveries to offices, and carry-out customers who walk in from K Street."
+      },
+      "brand": {
+        "name": "Domino's Pizza (2029 K St NW)",
+        "archetype": "Delivery-first pizza chain, franchised unit",
+        "positioning": "Pizza, wings, sandwiches and desserts ordered online and delivered or carried out in minutes, with everyday deals (Mix and Match at 6.99 an item, 7.99 large carry-out pizzas) and a rewards programme.",
+        "public_description": "The Domino's on K Street serves the apartment towers and hotels of the West End, the campus to the south and the offices around it: evening and late-night delivery of pizza to homes, dorms and hotel rooms, lunch deliveries to offices, and carry-out customers who walk in from K Street.",
+        "history": "Domino's has run its downtown Washington stores through a local franchisee since the 1980s; 2029 K Street is one of nine Domino's in the District. More than 85% of Domino's US sales come through its app and website. In 2024 the average franchised Domino's in the United States sold 26,500 dollars a week (about 1.38 million a year), US same-store sales rose 3.2% with carry-out up 6.2% and delivery up 1.1%, and a franchised store in this sales band earned about 12% of sales before the owner's own costs.",
+        "business_philosophy": "Be the cheapest and fastest way to feed a group: national deals, a rewards programme, a 'fortressing' strategy of many small stores close together so that delivery is fast and cheap, and careful cost control in the store. Price increases are taken in small steps and deals are used to drive order counts.",
+        "product_positioning": "Pizzas, stuffed-crust and specialty pizzas, boneless chicken and wings, sandwiches, pasta, salads, bread sides and desserts; the highest average order among the five because one order feeds two or three people, but the lowest price per person.",
+        "target_customers": "Residents of the apartment towers, students in the dorms, hotel guests, office lunches ordered for groups, late-night customers; families and groups rather than individual diners.",
+        "competitive_advantages": [
+          "Delivery is the business: drivers and cyclists reach the whole area in minutes, which none of the other four offers themselves",
+          "The lowest price per person and the strongest deals, with a rewards programme that brings customers back",
+          "The lowest fixed costs of the five: a small store, a small crew and no dining room to fill"
+        ],
+        "competitive_weaknesses": [
+          "A poor local reputation: the lowest ratings of the five, with complaints about cold pizza and service",
+          "Almost no walk-in or lunch trade compared with the others; sales depend on the evening and on delivery apps",
+          "Thin margins after food, drivers, royalty and the advertising fund"
+        ],
+        "operating_challenges": [
+          "Keeping delivery times short with a small crew at the evening peak",
+          "Turning carry-out deals into profitable orders while cheese and dough costs move"
+        ],
+        "operating_risks": [
+          "Students leaving for the summer and hotel occupancy falling cut evening orders",
+          "Cheese prices and delivery labour rising faster than the deals allow"
+        ],
+        "operating_history": "2024 was a solid year for Domino's in the United States (same-store sales +3.2%, carry-out +6.2%, delivery +1.1%, driven by the rewards programme, national promotions and a new delivery partnership); this store entered 2025 at the brand's average volume with a crew of about 9 full-time equivalents, mostly drivers."
+      }
+    }
+  ],
+  "contracts": {},
+  "owner_exits": [],
+  "announcements": [],
+  "history": [],
+  "ledger_totals": {
+    "revenue": 0.0,
+    "variable_cost": 0.0,
+    "wages": 0.0,
+    "rent": 0.0,
+    "investment": 0.0,
+    "net_profit": 0.0
+  },
+  "population_accounting": {
+    "initial_total": 79100,
+    "exogenous_delta_cumulative": 0,
+    "environment_delta_cumulative": 0,
+    "baseline_demographics_delta_cumulative": 0,
+    "current_total": 79100
+  },
+  "owner_personas": {},
+  "owner_assignment": {
+    "mode": "neutral",
+    "rotation": 0,
+    "assignment": {},
+    "owner_profiles": null
+  }
+}

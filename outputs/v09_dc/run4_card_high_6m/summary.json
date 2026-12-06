@@ -1,0 +1,197 @@
+{
+  "version": "0.9.1",
+  "mode": "llm",
+  "env_kind": "hybrid_env",
+  "scenario": "dc_foggy_dupont_2025",
+  "status": "complete",
+  "seed": "",
+  "months": 6,
+  "segments": [
+    6
+  ],
+  "economic_index": 0.9685,
+  "final_total_population": 79100,
+  "population_by_district": {
+    "North": 9000,
+    "East": 19000,
+    "South": 18600,
+    "West": 14500,
+    "Central": 18000
+  },
+  "population_by_age": {
+    "age_0_4": 936,
+    "age_5_14": 1171,
+    "age_15_64": 71250,
+    "age_65_plus": 5743
+  },
+  "customer_equivalents": 74707.0,
+  "population_accounting": {
+    "initial_total": 79100,
+    "exogenous_delta_cumulative": 0,
+    "environment_delta_cumulative": 0,
+    "baseline_demographics_delta_cumulative": 0,
+    "current_total": 79100
+  },
+  "total_market_revenue_last_month": 1348680.89,
+  "ledger_totals": {
+    "revenue": 7801786.07,
+    "variable_cost": 3285396.73,
+    "wages": 2203474.24,
+    "rent": 576642.0,
+    "investment": 128000.0,
+    "net_profit": 1404488.8,
+    "utilities": 203784.3
+  },
+  "stores": [
+    {
+      "id": "MCD-1",
+      "status": "open",
+      "cash": 713981.14,
+      "price": 11.0,
+      "employees": 16,
+      "opening_hours": 19,
+      "quality": 1.0243,
+      "reputation": 1.0,
+      "cumulative_profit": 213981.14
+    },
+    {
+      "id": "MCD-2",
+      "status": "open",
+      "cash": 795178.64,
+      "price": 16.0,
+      "employees": 18,
+      "opening_hours": 14,
+      "quality": 1.1116,
+      "reputation": 1.0,
+      "cumulative_profit": 395178.64
+    },
+    {
+      "id": "MCD-3",
+      "status": "open",
+      "cash": 901300.81,
+      "price": 17.5,
+      "employees": 23,
+      "opening_hours": 17,
+      "quality": 1.2743,
+      "reputation": 1.0,
+      "cumulative_profit": 406300.81
+    },
+    {
+      "id": "MCD-4",
+      "status": "open",
+      "cash": 686582.4,
+      "price": 14.75,
+      "employees": 18,
+      "opening_hours": 14,
+      "quality": 1.2116,
+      "reputation": 1.0,
+      "cumulative_profit": 326582.4
+    },
+    {
+      "id": "MCD-5",
+      "status": "open",
+      "cash": 234445.81,
+      "price": 25.0,
+      "employees": 10,
+      "opening_hours": 13,
+      "quality": 0.9577,
+      "reputation": 1.0,
+      "cumulative_profit": 62445.81
+    }
+  ],
+  "owners": {
+    "MCD-1": {
+      "stores": [
+        "MCD-1"
+      ],
+      "cash": 713981.14,
+      "cumulative_profit": 213981.14
+    },
+    "MCD-2": {
+      "stores": [
+        "MCD-2"
+      ],
+      "cash": 795178.64,
+      "cumulative_profit": 395178.64
+    },
+    "MCD-3": {
+      "stores": [
+        "MCD-3"
+      ],
+      "cash": 901300.81,
+      "cumulative_profit": 406300.81
+    },
+    "MCD-4": {
+      "stores": [
+        "MCD-4"
+      ],
+      "cash": 686582.4,
+      "cumulative_profit": 326582.4
+    },
+    "MCD-5": {
+      "stores": [
+        "MCD-5"
+      ],
+      "cash": 234445.81,
+      "cumulative_profit": 62445.81
+    }
+  },
+  "contracts": {},
+  "owner_exits": [],
+  "counts": {
+    "proposals": 30,
+    "manual_proposals": 0,
+    "executed": 30,
+    "no_effect": 0,
+    "rejected_by_environment": 0,
+    "rejected_by_engine": 0,
+    "fallback_holds": 0,
+    "environment_fallbacks": 0,
+    "bankruptcies": 0,
+    "entries": 0,
+    "reflections": 30,
+    "reflection_failures": 0,
+    "card_updates": 30,
+    "plans_returned_for_detail": 14,
+    "vague_plans_submitted": 0,
+    "contracts_awarded": 0
+  },
+  "llm_stats": {
+    "role_model": {
+      "calls": 113,
+      "attempts": 113,
+      "successes": 113,
+      "failures": 0,
+      "prompt_tokens": 1343576,
+      "completion_tokens": 157713,
+      "latency_seconds": 3538.538,
+      "cached_tokens": 100845,
+      "reasoning_tokens": 112180,
+      "cost_usd_estimate": 4.072672,
+      "cost_usd_reported": 4.69388,
+      "budget_usd": 10.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "high"
+    },
+    "environment_model": {
+      "calls": 6,
+      "attempts": 6,
+      "successes": 6,
+      "failures": 0,
+      "prompt_tokens": 87586,
+      "completion_tokens": 20127,
+      "latency_seconds": 332.463,
+      "cached_tokens": 15265,
+      "reasoning_tokens": 7895,
+      "cost_usd_estimate": 0.347437,
+      "cost_usd_reported": 0.383589,
+      "budget_usd": 2.0,
+      "budget_exhausted": false,
+      "api": "chat_reasoning",
+      "reasoning_effort": "high"
+    }
+  },
+  "final_world_hash": "78a4f13b11edefe0fb9d28c653dd57e0c775cce33165be7de8254e5990acb3fa",
+  "disclaimer": "Synthetic toy simulation. Mock-mode results only verify the pipeline; they are not model-performance findings. No real McDonald's data is used."
+}

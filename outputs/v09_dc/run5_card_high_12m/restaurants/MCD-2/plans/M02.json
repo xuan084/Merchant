@@ -1,0 +1,58 @@
+{
+  "month": 2,
+  "proposal": {
+    "action": "hold",
+    "parameters": {},
+    "reasoning": "Read the working card and ledger; no decisions are due for review. Retain $17, 21 employees and 10:00–23:00. January generated $50,105 before one-off spending. Aggregate utilization was 67%, but noon approached capacity, arguing against either hiring or layoffs. All open dayparts contributed positively. Foggy Bottom awareness is already 97.85%, so do not automatically repeat advertising. Observe a full campus month before further changes.",
+    "expected_effect": "Avoid another $25,000 of one-off spending, build cash and cumulative profit, and retain peak-service protection. February demand and input costs will determine whether operating profit holds near January's $50,105.",
+    "action_type": "hold",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Holding current settings is admissible: $17 price, 21 employees and the existing 13-hour window comply with all limits and the 18-hour format maximum. No new spending is requested.",
+    "reason": "An explicit hold preserves current settings without new investment, publicity or staffing effects.",
+    "public_summary": "Chipotle maintains its price, staffing and opening hours without new spending.",
+    "effects": {
+      "price": null,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null
+    },
+    "effects_source": "structured_rules"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $17, 21 staff and 10-23; no ads or investment. Meals rose 2.2% to 15,671; sales reached $266,407. Operating costs were $212,923 versus $210,556 in M01; operating/net profit was $53,484 versus $50,105/$25,105. Reputation held at 1.0; all demand was served at 68.8% load. Foggy Bottom sales rose from $114,322 to $118,456 without new ads, but ad payback remains unproven. Further hiring is premature; the 10-11 band's $5,445 contribution still does not isolate the added hour's return.",
+    "ledger_review": [],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

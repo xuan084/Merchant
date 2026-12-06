@@ -1,0 +1,79 @@
+{
+  "month": 4,
+  "proposal": {
+    "action": "Lower the average check from $19 to $18 for a value-and-volume test, retaining the existing menu. Hire 2 full-time-equivalent employees, increasing headcount from 23 to 25 to support additional customers and peak-hour coverage. Keep daily opening at 10:00–02:00 the following morning, a 16-hour window.",
+    "parameters": {
+      "price": 18,
+      "hire": 2,
+      "open_from": 10,
+      "open_to": 2
+    },
+    "reasoning": "March earned $71,308, but customer count still trails McDonald's. Test a lower check as sentiment weakens. Noon already reached 122% of normal hourly capacity, so pair the price reduction with additional coverage. Earlier layoffs saved wages at lower demand; these hires support this growth test. Retain the overnight window, which contributed $2,169 before occupancy costs.",
+    "expected_effect": "Target approximately 20,000 meals while maintaining recurring profit after added wages. Compare customer growth, peak-hour capacity, reputation and profit before retaining the lower check and larger crew.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: $18 average check; two hires leave 25 employees and meet the hiring cash requirement; 10:00–02:00 next morning is 16 hours within the 20-hour format. Existing menu retained.",
+    "reason": "The lower price and two hires satisfy all limits; the unchanged overnight window is supported by the restaurant's format.",
+    "public_summary": "Shake Shack lowers its average check to $18, hires two employees and retains daily 10:00–02:00 service.",
+    "effects": {
+      "price": 18.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 2,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 2
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut $19→$18, raised staff 23→25 and kept 10:00–02:00. Meals rose 10.6% to 19,791; sales $356,232 (+$16,356). Wages $103,366 (+$8,173), variable costs $146,283 (+$7,675); utilities $9,408 and rent $25,359 unchanged. Net profit $71,816 (+$507); cash $710,080. Reputation stayed 1.0; load 86.8%, zero turnaways. Midnight–02:00 contributed $2,340 before rent. Volume grew but profit barely did. Paired price/staff changes and public-reported demand/rival changes prevent isolating either effect; equipment payback remains unproven.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 M1 investment raised quality from 1.25 to 1.2816; quality remained 1.2816 through M4 with no further investment. This confirms persistence, not financial payback. M4 net profit of $71,815.63 under a changed price and staffing level does not isolate the equipment's incremental earnings."
+      },
+      {
+        "id": "D02-1",
+        "verdict": "need_more_data",
+        "evidence": "M2's reduction to 23 staff saved $8,038 in wages without turnaways; M3 retained 23 at 85.19% load. M4 simultaneously restored 25 staff and cut the check to $18: meals reached 19,790.65, capacity rose 20,998.1→22,801.0, load was 86.8%, and turnaways remained zero. Wages rose about $8,173 to $103,366.08 while net profit rose only $507.44 to $71,815.63. The paired changes do not establish whether 23 staff remain sufficient at the lower price."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

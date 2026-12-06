@@ -1,0 +1,73 @@
+{
+  "month": 7,
+  "proposal": {
+    "action": "Lower the average check from $17 to $16.50 by adjusting prices on the existing menu. Retain all 25 full-time-equivalent employees and continue opening daily from 10:00 until 02:00 the following morning, a 16-hour window. Make no other changes this month.",
+    "parameters": {
+      "price": 16.5,
+      "open_from": 10,
+      "open_to": 2
+    },
+    "reasoning": "June's price reduction increased customers and profit, though stronger demand confounds attribution. Test a smaller further reduction as July loses Pride traffic and faces summer disruption. Retain 25 staff because aggregate headroom masks peak-hour bottlenecks. Avoid a deeper reduction as wages rise. Midnight–02:00 service contributed $2,638 before occupancy costs.",
+    "expected_effect": "Target 21,500–22,500 customers and $63,000–$76,000 profit, depending on July demand and input costs. Monitor hourly turnaways, service load and reputation before pursuing further volume growth.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $16.50 check is within limits; retaining 25 employees satisfies staffing bounds; 10:00–02:00 crosses midnight and lasts 16 hours, within the 20-hour format maximum. Night service is supported.",
+    "reason": "The lower check and retained overnight window are admissible; the price change receives no separate promotional bonus.",
+    "public_summary": "Shake Shack lowers its average check to $16.50, retaining 25 employees and daily 10:00–02:00 service.",
+    "effects": {
+      "price": 16.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 2
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut $17→$16.50; kept 25 staff, 10:00–02:00. Meals rose 1.7% to 21,803, but sales fell $4,782 to $359,744. Variable costs fell ~$1,977 to $148,740; wages rose ~$2,688 to $106,054; rent $25,359 and utilities $9,408 held. Net fell $5,492 to $70,183; cash $919,778. Reputation stayed 1.0; load 97.51%, 430 meals turned away. Midnight–02:00 contributed $2,564 before rent. Further cuts look unattractive near capacity; retain staff/late hours, investigate peaks. Public-reported weaker demand and rival cuts confound the price test.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "M1's $30,000 equipment investment raised quality from 1.25 to 1.2816. M7 quality remains 1.2816 with $0 additional investment, confirming persistence. M7 net profit of $70,183.47 versus M6's $75,675.58, with price and wage costs changing, does not isolate equipment earnings or establish payback."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

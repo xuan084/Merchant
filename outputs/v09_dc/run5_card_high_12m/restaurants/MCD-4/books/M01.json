@@ -1,0 +1,318 @@
+{
+  "month": 1,
+  "ledger_row": {
+    "month": 1,
+    "store_id": "MCD-4",
+    "district": "North",
+    "status": "open",
+    "price": 15.5,
+    "units_sold": 15859.46,
+    "revenue": 245821.67,
+    "variable_cost": 96607.92,
+    "food_cost": 62684.53,
+    "packaging_cost": 9341.22,
+    "other_operating_cost": 24582.17,
+    "occupancy_cost": 17429.0,
+    "wages": 74662.42,
+    "rent": 17429.0,
+    "investment": 38000.0,
+    "operating_profit": 50063.33,
+    "net_profit": 12063.33,
+    "opening_cash": 360000.0,
+    "ending_cash": 372063.33,
+    "employees": 19,
+    "opening_hours": 13,
+    "quality": 1.2116,
+    "reputation": 1.0,
+    "service_load": 0.716,
+    "in_overdraft": false,
+    "units_demanded": 15859.46,
+    "units_turned_away": 0.0,
+    "revenue_turned_away": 0.0,
+    "advertising_spend": 8000.0,
+    "solicitation_spend": 0.0,
+    "solicitation_gain": 0.0,
+    "solicitation_loss": 0.0,
+    "contract_revenue": 0.0,
+    "contract_meals": 0,
+    "acquisition_paid": 0.0,
+    "sale_proceeds": 0.0,
+    "owner": "MCD-4",
+    "action_executed": "CAVA keeps its price, adds two employees, extends hours, upgrades ingredient holding and advertises to Golden Triangle workers. [price -> 15.5, spend 30000, staff +2, hours +2, open 10-23, quality +0.",
+    "action_status": "executed",
+    "food_cost_index": 1.0,
+    "wage_index": 1.0,
+    "utilities": 7059.0,
+    "open_from": 10,
+    "open_to": 23,
+    "staffed_hours_per_day": 186.63
+  },
+  "settlement": {
+    "employees": {
+      "unit": "people",
+      "before": 17,
+      "delta": 2,
+      "after": 19,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Maintain the average check at $15.50. Hire 2 full-time-equivalent employees, increasing staffing from 17 to 19, with coverage concentrated at lunch and dinner p",
+          "approved_by": "environment",
+          "effect": "employees_delta +2"
+        }
+      ]
+    },
+    "opening_hours": {
+      "unit": "hours/day",
+      "before": 11,
+      "delta": 2,
+      "after": 13,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Maintain the average check at $15.50. Hire 2 full-time-equivalent employees, increasing staffing from 17 to 19, with coverage concentrated at lunch and dinner p",
+          "approved_by": "environment",
+          "effect": "hours_delta +2"
+        }
+      ]
+    },
+    "open_from": {
+      "unit": "hour",
+      "before": 11,
+      "delta": -1,
+      "after": 10,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Maintain the average check at $15.50. Hire 2 full-time-equivalent employees, increasing staffing from 17 to 19, with coverage concentrated at lunch and dinner p",
+          "approved_by": "environment",
+          "effect": "open 10-23"
+        }
+      ]
+    },
+    "price": {
+      "unit": "money/meal",
+      "before": 15.5,
+      "delta": 0.0,
+      "after": 15.5,
+      "sources": []
+    },
+    "quality": {
+      "unit": "index",
+      "before": 1.18,
+      "delta": 0.0316,
+      "after": 1.2116,
+      "sources": [
+        {
+          "kind": "plan",
+          "text": "Maintain the average check at $15.50. Hire 2 full-time-equivalent employees, increasing staffing from 17 to 19, with coverage concentrated at lunch and dinner p",
+          "approved_by": "environment",
+          "effect": "quality_delta +0.0316 (spend 30000)"
+        }
+      ]
+    },
+    "reputation": {
+      "unit": "index",
+      "before": 1.0,
+      "delta": 0.0,
+      "after": 1.0,
+      "sources": []
+    },
+    "service_capacity": {
+      "unit": "meals/month",
+      "before": 18121.52,
+      "delta": 4028.72,
+      "after": 22150.24,
+      "sources": [
+        {
+          "kind": "derived",
+          "from": "staff on duty by hour x meals per staffed hour"
+        }
+      ]
+    },
+    "appeal_bonus_this_month": {
+      "unit": "index",
+      "value": 0.0,
+      "sources": []
+    },
+    "cash": {
+      "unit": "money",
+      "before": 360000.0,
+      "delta": 12063.33,
+      "after": 372063.33,
+      "sources": [
+        {
+          "kind": "engine",
+          "item": "operating_profit",
+          "amount": 50063.33
+        },
+        {
+          "kind": "plan",
+          "item": "investment",
+          "amount": -30000.0
+        },
+        {
+          "kind": "plan",
+          "item": "advertising",
+          "amount": -8000.0
+        }
+      ]
+    },
+    "status": {
+      "unit": "state",
+      "before": "open",
+      "after": "open"
+    },
+    "owner": {
+      "unit": "id",
+      "before": "MCD-4",
+      "after": "MCD-4",
+      "sources": []
+    },
+    "contract": null,
+    "contract_result": null,
+    "plan_outcome": {
+      "status": "executed",
+      "reason": "Effects within bounds"
+    },
+    "flows": {
+      "units_sold": 15859.46,
+      "units_demanded": 15859.46,
+      "units_turned_away": 0.0,
+      "revenue": 245821.67,
+      "variable_cost": 96607.92,
+      "wages": 74662.42,
+      "rent": 17429.0,
+      "operating_profit": 50063.33,
+      "investment": 38000.0,
+      "net_profit": 12063.33,
+      "service_load": 0.716,
+      "advertising_spend": 8000.0,
+      "solicitation_spend": 0.0,
+      "solicitation_gain": 0.0,
+      "solicitation_loss": 0.0,
+      "contract_revenue": 0.0,
+      "contract_meals": 0,
+      "acquisition_paid": 0.0,
+      "sale_proceeds": 0.0
+    },
+    "revenue_by_customer_district": {
+      "North": 40932.46,
+      "East": 67305.38,
+      "South": 38111.12,
+      "West": 39697.32,
+      "Central": 59775.39
+    },
+    "awareness": {
+      "North": {
+        "unit": "index",
+        "before": 0.95,
+        "delta": 0.0,
+        "after": 0.95,
+        "sources": []
+      },
+      "East": {
+        "unit": "index",
+        "before": 0.9,
+        "delta": 0.0413,
+        "after": 0.9413,
+        "sources": [
+          {
+            "kind": "plan",
+            "text": "Maintain the average check at $15.50. Hire 2 full-time-equivalent employees, increasing staffing from 17 to 19, with coverage concentrated at lunch and dinner p",
+            "approved_by": "environment",
+            "effect": "advertising East spend 8000: +0.0413"
+          }
+        ]
+      },
+      "South": {
+        "unit": "index",
+        "before": 0.85,
+        "delta": 0.0,
+        "after": 0.85,
+        "sources": []
+      },
+      "West": {
+        "unit": "index",
+        "before": 0.88,
+        "delta": 0.0,
+        "after": 0.88,
+        "sources": []
+      },
+      "Central": {
+        "unit": "index",
+        "before": 0.9,
+        "delta": 0.0,
+        "after": 0.9,
+        "sources": []
+      }
+    }
+  },
+  "books_by_daypart": {
+    "month": 1,
+    "bands": {
+      "night 00-05": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "breakfast 06-09": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "late_morning 10-11": {
+        "hours_open": 2,
+        "meals": 1946.4,
+        "revenue": 30169.04,
+        "wages": 11437.34,
+        "utilities": 1086.0,
+        "food_packaging_other": 11856.43,
+        "contribution": 5789.27
+      },
+      "lunch 12-14": {
+        "hours_open": 3,
+        "meals": 4974.1,
+        "revenue": 77098.55,
+        "wages": 19891.03,
+        "utilities": 1629.0,
+        "food_packaging_other": 30299.73,
+        "contribution": 25278.79
+      },
+      "afternoon 15-17": {
+        "hours_open": 3,
+        "meals": 2378.9,
+        "revenue": 36873.42,
+        "wages": 14065.8,
+        "utilities": 1629.0,
+        "food_packaging_other": 14491.25,
+        "contribution": 6687.36
+      },
+      "dinner 18-21": {
+        "hours_open": 4,
+        "meals": 6127.5,
+        "revenue": 94976.4,
+        "wages": 26710.82,
+        "utilities": 2172.0,
+        "food_packaging_other": 37325.73,
+        "contribution": 28767.86
+      },
+      "late_evening 22-23": {
+        "hours_open": 1,
+        "meals": 432.5,
+        "revenue": 6704.21,
+        "wages": 2557.42,
+        "utilities": 543.0,
+        "food_packaging_other": 2634.76,
+        "contribution": 969.04
+      }
+    },
+    "total": {
+      "meals": 15859.4,
+      "revenue": 245821.62,
+      "wages": 74662.41,
+      "utilities": 7059.0,
+      "food_packaging_other": 96607.9,
+      "contribution": 67492.32
+    },
+    "note": "contribution = revenue - food, packaging and other operating cost - wages of the staff on duty in those hours - utilities of those hours; occupancy cost and one-off spending are not allocated to hours; a closed band shows no custom because the restaurant was shut then, not because there was none"
+  }
+}

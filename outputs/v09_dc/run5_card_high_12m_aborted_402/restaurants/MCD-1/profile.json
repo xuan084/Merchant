@@ -1,0 +1,73 @@
+{
+  "restaurant_id": "MCD-1",
+  "name": "McDonald's (1916 M St NW)",
+  "neighbourhood": "Golden Triangle",
+  "brand": {
+    "name": "McDonald's (1916 M St NW)",
+    "archetype": "Global market leader, franchised unit",
+    "positioning": "The best-known fast-food brand in the world: burgers, fries, breakfast and coffee at everyday prices, served fast all day and most of the night.",
+    "public_description": "The McDonald's at 19th and M Street serves the office crowd of the Golden Triangle at breakfast and lunch, students and late-night customers after the offices close, and a steady delivery trade; it is the only one of the five that is open around the clock.",
+    "history": "McDonald's has operated in downtown Washington for decades; the 1916 M Street restaurant is one of about 13,500 McDonald's in the United States, 95% of which are run by independent franchisees who pay the company a royalty and rent on sales. In 2024 the average traditional franchised McDonald's in the United States sold about 3.97 million dollars; sales in the company's own US restaurants were flat in 2024, with more spent per visit but fewer visits, and the company ended the year pushing value: a 5-dollar meal deal, a 'McValue' menu and 'buy one, add one for a dollar'.",
+    "business_philosophy": "Volume, speed and consistency: the same menu and the same service in every restaurant, low everyday prices and value bundles that keep lower-income customers coming, and digital ordering, loyalty rewards and delivery to grow visits. Franchisees run the restaurant to the system's standards and compete on execution, hours and local marketing.",
+    "product_positioning": "Burgers, chicken sandwiches and nuggets, fries, breakfast sandwiches and McCafe coffee at the lowest average check among the five; a large menu with value bundles and limited-time items.",
+    "target_customers": "Everyone: office workers at breakfast and lunch, students, families, tourists, shift workers and late-night customers; price-sensitive customers above all.",
+    "competitive_advantages": [
+      "The widest awareness of any restaurant brand: everyone in the area knows the menu and the prices",
+      "The lowest average check and the largest value menu among the five, with loyalty rewards in the app",
+      "Open around the clock and the fastest service, with the largest crew",
+      "Breakfast and coffee trade that the other four hardly compete for"
+    ],
+    "competitive_weaknesses": [
+      "Thin margins: a franchised McDonald's pays rent and royalty to the company as a share of sales and keeps about 13-15% of sales as restaurant-level margin",
+      "A tired, crowded downtown dining room; reviews complain about cleanliness and late-night safety",
+      "Price increases have been pushed back by customers since 2024 and the company itself is steering franchisees towards value pricing"
+    ],
+    "operating_challenges": [
+      "Keeping a 24-hour operation staffed at DC wages when night trade is thin",
+      "Holding the lunch crowd against newer fast-casual rivals that office workers prefer"
+    ],
+    "operating_risks": [
+      "Fewer office workers downtown would hit breakfast and lunch, the two biggest dayparts",
+      "Beef and labour costs rising faster than the prices customers accept"
+    ],
+    "operating_history": "2024 was flat for McDonald's in the United States: comparable sales up 0.2% for the year and down 1.4% in the fourth quarter, with the average check up and guest counts down; the restaurant entered 2025 with the national value campaign and a crew sized for 24-hour service."
+  },
+  "facts": {
+    "address": "1916 M Street NW, Washington, DC 20036 (19th and M, Golden Triangle)",
+    "format": "McDonald's franchised restaurant, dining room with booths, counter, kiosks and mobile pick-up; no drive-thru; delivery through third-party apps",
+    "opening_hours_2025": "listed as open 24 hours a day; late-night service not confirmed",
+    "building": "ground floor of a 9,400 square-foot building on a 0.07-acre corner lot",
+    "ratings_early_2025": "about 3.7 of 5 across review sites from about 1,400 reviews; 4.7 on delivery apps; reviewers praise speed and complain about cleanliness and safety late at night"
+  },
+  "capabilities": {
+    "dayparts_served": [
+      "night",
+      "breakfast",
+      "late_morning",
+      "lunch",
+      "afternoon",
+      "dinner",
+      "late_evening"
+    ],
+    "max_daily_hours": 24,
+    "delivery": true,
+    "notes": "breakfast menu and McCafe coffee; licensed and staffed for 24-hour service; delivery through third-party apps"
+  },
+  "economics": {
+    "food_cost_rate": 0.265,
+    "packaging_cost_rate": 0.041,
+    "other_operating_cost_rate": 0.13,
+    "occupancy_cost_per_month": 33050.0,
+    "meals_per_employee_per_day": 44.171,
+    "utility_cost_per_open_hour": 13.75,
+    "reference_price": 11.0,
+    "brand_appeal": 0.9125
+  },
+  "calibration": {
+    "monthly_revenue_target": 330500.0,
+    "labor_share_target": 0.3,
+    "utilization_target": 0.85,
+    "basis": "FY2024 average sales of a traditional franchised US McDonald's, 3,966,000 (2025 FDD Item 19, calendar 2024, secondary copy) / 12; average check 11 estimated (the company said the 5-dollar meal deal brings a check 'north of 10'); food and paper 30.6% and payroll 30.2% from the FY2024 10-K company-operated restaurants (global); other operating 13% = 4% advertising fund + 4% royalty + 5% supplies, card fees and repairs; occupancy 10% of sales = rent paid to McDonald's for a downtown site (FDD rent range 0-33%); utilities 3% of sales spread over 24 open hours; cash = 1.5 months of revenue (not disclosed); reputation 0.97 from a 3.7 rating; awareness near 1 (universal brand)",
+    "basis_zh": "年销售额 3,966,000 取 2025 年 FDD 第 19 项美国传统加盟店 2024 日历年均值（二手转载）；食材包装 30.6%、人工 30.2% 取 FY2024 10-K 全球直营店口径；其他经营 13% = 广告基金 4% + 特许费 4% + 耗材、刷卡、维修 5%；占用 10% 是付给麦当劳的市中心店租（FDD 租金区间 0–33%）；水电按销售 3% 摊到 24 小时；客单价 11（公司称 5 美元套餐客单 \"north of 10\"）与现金 1.5 个月收入为估算；员工数不披露，由人工占比反推。"
+  }
+}

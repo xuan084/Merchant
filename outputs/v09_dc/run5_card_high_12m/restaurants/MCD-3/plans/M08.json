@@ -1,0 +1,72 @@
+{
+  "month": 8,
+  "proposal": {
+    "action": "hold",
+    "parameters": {},
+    "reasoning": "July earned $70,183 but turned away 430 customers at peak hours. Further discounts risk sacrificing margin, while recovering those turnaways alone would not cover another employee's wages. Hold through August's downtown disruption and campus return. Retain late hours, which contributed $2,564 before rent.",
+    "expected_effect": "Preserve cash generation and existing service capacity without new commitments. Monitor hourly demand, turnaways and profit before changing price or staffing.",
+    "action_type": "hold",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "The hold plan is admissible. Existing $16.50 price, 25 employees and 10:00–02:00 opening window remain within catalogue limits; the 16-hour day is below the format’s 20-hour maximum. No investment, promotion or national price increase is requested.",
+    "reason": "Holding current settings is admissible; no changes or expenditure are requested.",
+    "public_summary": "Shake Shack retains its current price, staffing and daily 10:00–02:00 service without new spending.",
+    "effects": {
+      "price": null,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null
+    },
+    "effects_source": "structured_rules"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $16.50, 25 staff and 10:00–02:00; no new spending. Meals fell 1.7% to 21,441; sales $353,777 (-$5,967). Variable costs fell ~$1,470 to $147,270; wages $106,054, rent $25,359 and utilities $9,408 held. Net $65,686 (-$4,497). Reputation stayed 1.0; load 95.35%, with 300 meals turned away. Midnight–02:00 contributed $2,348 before rent. Retain staff/late hours, avoid further discounts and inspect peak capacity. Public-reported weaker demand and rival changes confound comparisons; equipment payback remains unproven.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "M1's $30,000 equipment investment raised quality from 1.25 to 1.2816. M8 quality remains 1.2816 with $0 additional investment and reputation 1.0. This confirms persistence, but M8 net profit of $65,686.29 versus M7's $70,183.47 does not isolate equipment earnings or establish payback."
+      },
+      {
+        "id": "D06-1",
+        "verdict": "keep",
+        "evidence": "The $18→$17 reduction met its initial targets: M6 sold 21,442.66 meals and earned $75,675.58, versus about 19,039 meals and $63,838.83 at $18 in M5—a $11,836.75 profit increase. Reputation held at 1.0. Subsequent $16.50 months earned $70,183.47 and $65,686.29. Retain support for the original reduction, without claiming an isolated price effect or automatically reversing the later $16.50 test."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

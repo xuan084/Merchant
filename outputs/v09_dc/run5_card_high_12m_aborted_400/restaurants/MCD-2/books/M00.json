@@ -1,0 +1,119 @@
+{
+  "month": 0,
+  "ledger_row": {
+    "month": 1,
+    "store_id": "MCD-2",
+    "district": "South",
+    "status": "open",
+    "price": 17.0,
+    "units_sold": 15750.8,
+    "revenue": 267763.68,
+    "variable_cost": 110318.64,
+    "food_cost": 69618.56,
+    "packaging_cost": 10175.02,
+    "other_operating_cost": 30525.06,
+    "occupancy_cost": 13388.0,
+    "wages": 67098.59,
+    "rent": 13388.0,
+    "investment": 0.0,
+    "operating_profit": 70262.45,
+    "net_profit": 70262.45,
+    "opening_cash": 400000.0,
+    "ending_cash": 470262.45,
+    "employees": 18,
+    "opening_hours": 12,
+    "quality": 1.08,
+    "reputation": 1.0,
+    "service_load": 0.85,
+    "in_overdraft": false,
+    "units_demanded": 15750.8,
+    "units_turned_away": 0.0,
+    "revenue_turned_away": 0.0,
+    "advertising_spend": 0.0,
+    "solicitation_spend": 0.0,
+    "solicitation_gain": 0.0,
+    "solicitation_loss": 0.0,
+    "contract_revenue": 0.0,
+    "contract_meals": 0,
+    "acquisition_paid": 0.0,
+    "sale_proceeds": 0.0,
+    "owner": "MCD-2",
+    "action_executed": "MCD-2: hold [no change]",
+    "action_status": "executed",
+    "food_cost_index": 1.0,
+    "wage_index": 1.0,
+    "utilities": 6696.0,
+    "open_from": 11,
+    "open_to": 23,
+    "staffed_hours_per_day": 167.72
+  },
+  "settlement": null,
+  "books_by_daypart": {
+    "month": 1,
+    "bands": {
+      "night 00-05": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "breakfast 06-09": {
+        "hours_open": 0,
+        "closed": true
+      },
+      "late_morning 10-11": {
+        "hours_open": 1,
+        "meals": 1340.5,
+        "revenue": 22788.16,
+        "wages": 7201.15,
+        "utilities": 558.0,
+        "food_packaging_other": 9388.72,
+        "contribution": 5640.29
+      },
+      "lunch 12-14": {
+        "hours_open": 3,
+        "meals": 5138.5,
+        "revenue": 87354.67,
+        "wages": 18844.14,
+        "utilities": 1674.0,
+        "food_packaging_other": 35990.12,
+        "contribution": 30846.41
+      },
+      "afternoon 15-17": {
+        "hours_open": 3,
+        "meals": 2457.6,
+        "revenue": 41778.35,
+        "wages": 13325.5,
+        "utilities": 1674.0,
+        "food_packaging_other": 17212.68,
+        "contribution": 9566.17
+      },
+      "dinner 18-21": {
+        "hours_open": 4,
+        "meals": 6330.0,
+        "revenue": 107610.68,
+        "wages": 25304.99,
+        "utilities": 2232.0,
+        "food_packaging_other": 44335.6,
+        "contribution": 35738.09
+      },
+      "late_evening 22-23": {
+        "hours_open": 1,
+        "meals": 484.2,
+        "revenue": 8231.74,
+        "wages": 2422.82,
+        "utilities": 558.0,
+        "food_packaging_other": 3391.48,
+        "contribution": 1859.45
+      }
+    },
+    "total": {
+      "meals": 15750.8,
+      "revenue": 267763.6,
+      "wages": 67098.6,
+      "utilities": 6696.0,
+      "food_packaging_other": 110318.6,
+      "contribution": 83650.41
+    },
+    "note": "contribution = revenue - food, packaging and other operating cost - wages of the staff on duty in those hours - utilities of those hours; occupancy cost and one-off spending are not allocated to hours; a closed band shows no custom because the restaurant was shut then, not because there was none"
+  },
+  "note": "reference month: the bookkeeper's estimate of a month at the opening settings, before any change and without the year's conditions"
+}

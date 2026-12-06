@@ -1,0 +1,68 @@
+{
+  "month": 2,
+  "proposal": {
+    "action": "Keep the average check at $19 and remain open daily from 10:00 to midnight. Lay off 2 full-time-equivalent employees, reducing staffing from 25 to 23. Make no other changes this month.",
+    "parameters": {
+      "price": 19,
+      "layoff": 2,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "January capacity utilization was 73.7%, with no turnaways. Reducing staffing by two saves labor while retaining overall headroom; deeper cuts risk noon congestion as office attendance recovers. Every open daypart contributed positively. Keep price and hours stable to evaluate the staffing change.",
+    "expected_effect": "Save approximately $8,000 in monthly wages at unchanged rates and retain roughly 20,400 meals of capacity. Improve profit and cash generation; monitor lunch congestion closely.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $19 is within price limits; two layoffs leave 23 employees within staffing limits; 10:00–24:00 is 14 hours against a 20-hour maximum. No spending requested.",
+    "reason": "Two layoffs comply with staffing limits; possible lunchtime congestion remains an operational risk rather than an admissibility failure.",
+    "public_summary": "Shake Shack keeps its price and hours and reduces staffing from 25 to 23.",
+    "effects": {
+      "price": 19.0,
+      "one_off_spend": 0.0,
+      "employees_delta": -2,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $19 and 10:00–24:00; cut staff 25→23. Meals rose 1.4% to 16,572; sales reached $314,869. Wages fell $8,038 to $92,445; food/other cost $127,522, utilities $8,232, rent $25,359. Operating profit rose to $61,311 from $50,645; net rose from $10,645 with no new one-offs. Reputation stayed 1.0; no customers turned away at 81.27% load. Late evening contributed $3,105 before rent. Provisionally retain 23 staff and current hours; changing demand and rivals prevent attributing sales growth to layoffs.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "month": 4,
+  "proposal": {
+    "action": "Test an $18.00 average check and extend daily service from 10:00 until 02:00 the following morning, using our existing late-night menu, pickup and delivery channels. Retain all 23 employees, hiring 0 people. Make no one-off expenditures this month. Track the added 01:00–02:00 hour's contribution after wages and utilities, alongside peak-hour turnaways and total operating profit.",
+    "parameters": {
+      "price": 18,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 2
+    },
+    "reasoning": "Reviewed the working card and ledger. Keep midnight–01:00 because March contribution was $1,683. Test the next night hour against its staffing and utility costs. March's lower check coincided with improved profit, although market recovery confounds attribution; another modest reduction targets weak sentiment. Monitor peak congestion closely rather than assume aggregate spare capacity prevents bottlenecks.",
+    "expected_effect": "Seek modest growth in meals and recurring profit while preserving cash. Expect the added hour to cover its wages and utilities. Reassess pricing if peak turnaways worsen enough to undermine the gain.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $18 is within price limits; 10:00–02:00 the following morning is 16 hours, within the 20-hour format maximum. The existing menu serves night trade; staffing and service channels remain unchanged.",
+    "reason": "The lower check and one-hour overnight extension fit the existing format without new spending or hiring.",
+    "public_summary": "Shake Shack lowers its average check to $18 and extends daily closing to 02:00.",
+    "effects": {
+      "price": 18.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 2
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut check $18.50→$18 and extended to 10:00–02:00; kept 23 staff, no one-offs. Meals rose 5.3% to 19,758; sales +2.4% to $355,653. Variable costs $146,045, wages $95,193, utilities $9,408, rent $25,359; operating/net profit $79,648 (+$2,222). Reputation held 1.0; load 95.55%, turnaways 306 versus 110. Midnight–02:00 contributed $2,579 before rent, but the added hour is not isolated. Keep midnight–01:00; investigate peak capacity before further discounts. Simultaneous price/hour changes and public-reported market shifts confound attribution.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "need_more_data",
+        "evidence": "The $20,000 investment raised quality from 1.25 to 1.2743; quality remains 1.2743 and reputation 1.0 in M4. Operating profit increased from $77,426.08 in M3 to $79,647.75, but price and hours also changed. The quality improvement persists; its incremental earnings and investment payback remain uniso"
+      },
+      {
+        "id": "D01-2",
+        "verdict": "drop",
+        "evidence": "The $5,000 campaign initially raised Dupont awareness from 0.9500 to 0.9642; without repeat spending it has faded to 0.9548, down from 0.9569 in M3. Dupont revenue rose from $57,081.16 to $57,927.17, but price and hours also changed. With no demonstrated incremental payback and 305.72 meals already "
+      },
+      {
+        "id": "D02-1",
+        "verdict": "keep",
+        "evidence": "Midnight–01:00 contributed $1,401 before rent in M2 and $1,683 in M3 after food/other costs, wages and utilities. M4's combined midnight–02:00 band served 613 meals and contributed $2,578.79 on $11,033.82 revenue. Prior isolated-hour results support retaining midnight–01:00; M4 does not separately e"
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

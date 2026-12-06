@@ -1,0 +1,76 @@
+{
+  "month": 4,
+  "proposal": {
+    "action": "Reduce staffing by 1 full-time-equivalent employee, from 21 to 20, as a cautious payroll-efficiency test. Keep the average check at $17 and the daily opening window at 10:00–23:00.",
+    "parameters": {
+      "layoff": 1,
+      "price": 17,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "reasoning": "Reviewed the working card and ledger. March's 71.4% aggregate load supports testing lower payroll, but noon demand slightly exceeded hourly capacity. Reduce staffing by only one and hold price and hours fixed. April crowds make larger cuts risky; assess hourly congestion, turnaways and reputation before further reductions.",
+    "expected_effect": "Save approximately $3,930 in monthly wages at unchanged rates. Seek higher profit while preserving sales and reputation; peak congestion could increase.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: reducing staffing by one leaves 20 employees, within both staffing limits; $17 is permitted; 10:00–23:00 is 13 hours within the 18-hour format.",
+    "reason": "The staffing reduction is admissible, but existing lunchtime congestion makes further hourly service pressure possible.",
+    "public_summary": "Chipotle reduces staffing from 21 to 20 while keeping its $17 average check and daily 10:00–23:00 opening window.",
+    "effects": {
+      "price": 17.0,
+      "one_off_spend": 0.0,
+      "employees_delta": -1,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Cut staff 21 to 20; held $17 and 10-23. Meals fell 1.8% to 15,964; sales fell ~$5,089 to $271,388. Operating costs fell ~$5,233 to $212,663, including wages down ~$3,930 to $78,592. Operating/net profit rose ~$143 to $58,724. Quality 1.1043 and reputation 1.0 held; no turnaways at 73.56% load. Keep 20 provisionally with peak monitoring; further cuts remain untested. Publicly reported demand weakness and rival price cuts confound sales attribution. The two-hour 10-11 contribution ($6,206.50) still does not isolate the added hour's return.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "M04's combined two-hour 10-11 band served 1,956.8 meals, generated $33,265.43 revenue and contributed $6,206.50, versus M03 contribution of $6,069.56. These figures do not isolate the added 10:00 hour; staffing also changed from 21 to 20. A comparable 11-23 trial is still needed to establish incremental profit."
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

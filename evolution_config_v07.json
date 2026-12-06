@@ -15,6 +15,7 @@
     "env_shocks": "scripted",
     "quality_mode": "diminishing",
     "feedback_mode": "basic",
+  "plan_detail": "specific",
     "disclosure": "hidden",
     "timeout": 300,
     "api_budget_usd": 2.0

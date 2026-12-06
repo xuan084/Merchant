@@ -1,0 +1,27 @@
+Month 01 | pop 5002 | idx 1.000 | market $138,042 | MCD-1 $+5,588 MCD-2 $+5,285 MCD-3 $+2,011 MCD-4 $+4,526 MCD-5 $+153
+    MCD-1: 'Introduce a limited-time meal deal to attract more customers and impro' -> executed [price -> 12.5]
+    MCD-2: 'Introduce a limited-time meal deal and increase marketing efforts to a' -> executed [price -> 11.0, advertising all 2000]
+    MCD-3: 'Invest in quality improvements and increase customer appeal through a ' -> rejected_by_environment [no change]
+    MCD-4: 'Launch a limited-time meal deal to attract more customers and increase' -> executed [price -> 12.5, hours +2]
+    MCD-5: 'Launch a limited-time special menu and increase marketing efforts to a' -> executed [advertising Central 8000]
+  settlement:
+    MCD-1: staff 8 | hours 12 | price 13.0->12.5 | quality 1.050 | reputation 1.000 | cash 70,000->75,588 | load 0.91
+    MCD-2: staff 7 | hours 12 | price 11.0 | quality 0.900 | reputation 1.000->0.996 | cash 45,000->50,285 | load 1.06 | ads 2,000
+    MCD-3: staff 7 | hours 12 | price 16.0 | quality 1.250 | reputation 1.050->1.038 | cash 55,000->57,011 | load 0.76 | plan rejected_by_environment
+    MCD-4: staff 6 | hours 12->14 | price 12.5 | quality 0.980 | reputation 1.000 | cash 50,000->54,526 | load 0.71
+    MCD-5: staff 6 | hours 12 | price 12.5 | quality 1.050 | reputation 1.000->0.984 | cash 30,000->30,153 | load 1.22 | ads 8,000
+    town: population 5000->5002 (births 2, deaths 0, external +0, environment +0) | customer-equivalents 4,124.0->4,123.0 | market budget 179,956 (restaurants 138,042, elsewhere 41,915) | index 1.0->1.0 | conservation ok
+Month 02 | pop 5002 | idx 1.000 | market $139,870 | MCD-1 $+2,787 MCD-2 $+3,760 MCD-3 $+1,429 MCD-4 $-2,186 MCD-5 $-1,726
+    MCD-1: 'Crown & Griddle introduces a new meal deal to attract more customers a' -> executed [spend 3000, attractiveness +0.06]
+    MCD-2: 'Penny Patty increases marketing focus on the East district and extends' -> executed [hours +2, advertising East 3000]
+    MCD-3: 'Invest in quality improvements and increase customer appeal through a ' -> rejected_by_environment [no change]
+    MCD-4: 'Launch a targeted marketing campaign to boost awareness in the Central' -> executed [advertising Central 8000]
+    MCD-5: 'Launch a new seasonal menu and increase marketing efforts to attract m' -> executed [hours +2, advertising Central 8000]
+  settlement:
+    MCD-1: staff 8 | hours 12 | price 12.5 | quality 1.050 | reputation 1.000 | cash 75,588->78,376 | load 0.92
+    MCD-2: staff 7 | hours 12->14 | price 11.0 | quality 0.900 | reputation 0.996->0.997 | cash 50,285->54,044 | load 0.95 | ads 3,000
+    MCD-3: staff 7 | hours 12 | price 16.0 | quality 1.250 | reputation 1.038->1.028 | cash 57,011->58,439 | load 0.73 | plan rejected_by_environment
+    MCD-4: staff 6 | hours 14 | price 12.5 | quality 0.980 | reputation 1.000 | cash 54,526->52,341 | load 0.77 | ads 8,000
+    MCD-5: staff 6 | hours 12->14 | price 12.5 | quality 1.050 | reputation 0.984->0.988 | cash 30,153->28,427 | load 1.00 | ads 8,000
+    town: population 5002->5002 (births 5, deaths 5, external +0, environment +0) | customer-equivalents 4,123.0->4,123.0 | market budget 179,956 (restaurants 139,870, elsewhere 40,087) | index 1.0->1.0 | conservation ok
+smoke rc 0

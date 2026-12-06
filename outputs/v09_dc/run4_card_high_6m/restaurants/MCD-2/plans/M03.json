@@ -1,0 +1,97 @@
+{
+  "month": 3,
+  "proposal": {
+    "action": "Keep the average check at $17 and retain all 18 employees, with zero hires. Extend daily service from 10:00–23:00 to 10:00–24:00, testing one additional late-evening hour with the existing menu and crew. Assess the added hour's sales, staffed-hour costs and contribution before deciding whether to retain it next month.",
+    "parameters": {
+      "price": 17,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "February's final open hour contributed $1,369 after variable costs, wages and utilities. Midnight closing offers a small, reversible growth test supported by warmer weather and late-March visitors. Aggregate load was 81.7% with no turnaways, supporting unchanged staffing. Retain existing training gains; their isolated return remains uncertain.",
+    "expected_effect": "Target 250–350 additional monthly meals and $500–$1,500 incremental operating profit if late-evening demand supports the extension. Preserve cash and evaluate the added hour using settled sales and costs.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "The retained $17 check and 18 employees are admissible. The proposed 10:00–24:00 window lasts 14 hours, below its 18-hour maximum, and serves existing menu dayparts. No spending is proposed.",
+    "reason": "The additional late-evening hour fits the existing format; its demand and staffing costs follow the hourly rules.",
+    "public_summary": "Chipotle extends daily closing to midnight while retaining its $17 average check and 18 employees.",
+    "effects": {
+      "price": 17.0,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $17/18 staff; extended closing from 23:00 to midnight, with no new spending. Meals 16,868.6; sales $286,766 (+5.7%). Food/other $119,002, wages $72,348 (+$1,615), utilities $7,812 (+$558), rent $13,388. Operating/net profit $74,216 (+8.9%); cash $569,024. Reputation stayed 1.0, quality 1.1116; load 84.43%, zero turnaways. Combined 22–24 contribution was $2,336 versus $1,369 for 22–23 in M2: encouraging, but not an isolated added-hour return. Retain midnight provisionally; no hiring case.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "keep",
+        "evidence": "Retain the 10:00 opening: the two-hour late-morning band's contribution after food/other, staffed wages and utilities rose from $7,200.46 in M1 to $7,624.19 in M2 and $8,270.18 in M3. M3 served 2,033.3 meals in that band. These pooled results support retention but do not isolate the added 10:00 hour"
+      },
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 M1 training investment raised quality from 1.08 to 1.1116, sustained through M3 without further spending; reputation remains 1.0. Operating profit was $64,677.49, $68,130.35 and $74,215.93 in M1–M3, but simultaneous advertising, hours changes and changing demand prevent attributing enoug"
+      },
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The $8,000 M1 Foggy Bottom campaign raised awareness from .9700 to .9824; without further ads it faded to .9787 in M2 and .9761 in M3. Local sales nevertheless rose from $118,719.57 to $121,171.22 to $124,246.90. Awareness lift is documented, but incremental sales and profit attributable to advertis"
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ],
+        "returned": [
+          "books/M00",
+          "books/M01",
+          "books/M02"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

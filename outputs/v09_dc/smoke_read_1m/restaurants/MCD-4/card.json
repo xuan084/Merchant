@@ -1,0 +1,183 @@
+{
+  "month_being_planned": 2,
+  "sections": {
+    "goals_and_constraints": {
+      "text": "",
+      "version": 0,
+      "ref": "sections/goals_and_constraints"
+    },
+    "market_and_rivals": {
+      "text": "M1 public report/briefing: McDonald's $11.50, 20 staff, 06–00; raised price, cut overnight hours, invested $20k. Chipotle $17, 18 staff, 10–23; opened earlier, invested $20k. Shake Shack $19, 23 staff, 10–00; $20k execution plus $8k Dupont ads. Domino's $27, 9 staff, 10–00; $15k equipment plus $3k West End ads. Our $15.50 sits above McDonald's but below the other three; all rivals close later. M1 public report: all five remain open; populations unchanged, economic index fell to 0.95, input costs unchanged. Rival investments and weaker economy confound our results; longer rival windows do not prove profitable late demand.",
+      "version": 1,
+      "ref": "sections/market_and_rivals"
+    },
+    "tested_facts": {
+      "text": "M1 books: held $15.50; sold 15,481 meals, revenue $239,955 versus estimated $238,767 baseline. Added two staff (19), extended to 10–22; load 72.37% versus estimated 85%, no turnaways. Wages $72,105, variable costs $94,302, rent $17,429; operating profit $49,603. Equipment $20,000 plus town-wide ads $6,000 left net $23,603 versus estimated $60,447 baseline. Quality reached 1.2043; reputation stayed 1.0. Late-morning contribution $5,853 includes 11:00, so it does not isolate the added hour. Bundled changes do not establish staffing, equipment or ad returns; baselines are estimates, not controlled outcomes.",
+      "version": 1,
+      "ref": "sections/tested_facts"
+    },
+    "standing_decisions_and_open_questions": {
+      "text": "M2 planning (official state/briefing): currently open, $15.50, 19 staff, 10–22, quality 1.2043, reputation 1.0, cash $383,602.57. Intend to retain price while testing capacity costs before further expansion; no automatic repeat of equipment or ads. M1 books show spare capacity and no turnaways, not proof that two extra staff or 10–11 opening paid. Next monthly plan should isolate one change, preferably staffing, holding price and hours steady; track wages, load, service and profit. Separately test 10–11 using hour-specific contribution. Advertising payback and persistence of quality gains remain unresolved. These are intentions only; execution requires the monthly plan.",
+      "version": 1,
+      "ref": "sections/standing_decisions_and_open_questions"
+    },
+    "recent_experiences": {
+      "text": "M1: Held $15.50, added 2 staff (19), opened 10–22, and spent $20,000 on equipment plus $6,000 on ads. Sold 15,481 meals; revenue $239,955 versus estimated $238,767 baseline. Wages were $72,105, variable costs $94,302, rent $17,429; operating profit $49,6",
+      "version": 0,
+      "ref": "sections/recent_experiences"
+    }
+  },
+  "references": {
+    "note": "addresses of your own records kept by the bookkeeper; a reference is not the record: put up to 3 addresses in 'read' to receive those records before you answer",
+    "profile": "profile",
+    "sections": [
+      "sections/market_and_rivals",
+      "sections/tested_facts",
+      "sections/standing_decisions_and_open_questions",
+      "sections/recent_experiences"
+    ],
+    "lessons": [
+      {
+        "ref": "lessons/M01",
+        "overview": "Held $15.50, added 2 staff (19), opened 10–22, and spent $20,000 on equipment plus $6,000 on ads. Sold 15,481 meals; rev"
+      }
+    ],
+    "books": [
+      {
+        "ref": "books/M00",
+        "overview": "meals 15,404, revenue 238,767, net profit 60,447, load 85% (reference month, bookkeeper's estimate)"
+      },
+      {
+        "ref": "books/M01",
+        "overview": "meals 15,481, revenue 239,955, net profit 23,603, load 72%"
+      }
+    ],
+    "plans": [
+      {
+        "ref": "plans/M01",
+        "overview": "Keep the average check at $15.50. Hire 2 full-time-equivalent employees, bringing staffing to 19, to -> executed"
+      }
+    ],
+    "ledger": [
+      {
+        "ref": "ledger/D01-1",
+        "overview": "staffing: staff 17 -> 19 people [provisional]"
+      },
+      {
+        "ref": "ledger/D01-2",
+        "overview": "opening_window: opens from 10:00 for 12 hours a day (was from 11:00 for 11 hours) [provisional]"
+      },
+      {
+        "ref": "ledger/D01-3",
+        "overview": "quality_investment: spent 20,000 on quality; quality 1.18 -> 1.2043 [provisional]"
+      },
+      {
+        "ref": "ledger/D01-4",
+        "overview": "advertising: advertising 6,000 across the whole area [provisional]"
+      }
+    ]
+  },
+  "system_sync": {
+    "note": "written by the area's bookkeeper from the official records; you cannot change it; your own books by daypart are in 'operations'",
+    "official_state": {
+      "month_being_planned": 2,
+      "status": "open",
+      "average_check": 15.5,
+      "employees": 19,
+      "opening_window": "10:00-22:00",
+      "quality": 1.2043,
+      "reputation": 1.0,
+      "cash": 383602.57
+    },
+    "competitors_now": [
+      {
+        "id": "MCD-1",
+        "name": "McDonald's (1916 M St NW)",
+        "neighbourhood": "East",
+        "status": "open",
+        "opening_window": "06:00-00:00 (past midnight)",
+        "average_check": 11.5,
+        "employees": 20,
+        "last_action": "McDonald's shortens overnight operation, raises its average check, adds two employees and invests in dining-room quality. [price -> 11.5, spend 20000, staff +2, hours -6, open 06-00, quality +0.0243]"
+      },
+      {
+        "id": "MCD-2",
+        "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+        "neighbourhood": "South",
+        "status": "open",
+        "opening_window": "10:00-23:00",
+        "average_check": 17.0,
+        "employees": 18,
+        "last_action": "Chipotle opens one hour earlier and invests in equipment and training while maintaining price and staffing. [price -> 17.0, spend 20000, hours +1, open 10-23, quality +0.0243]"
+      },
+      {
+        "id": "MCD-3",
+        "name": "Shake Shack (Dupont Circle)",
+        "neighbourhood": "North",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 19.0,
+        "employees": 23,
+        "last_action": "Shake Shack maintains operations while investing in kitchen execution and advertising to Dupont Circle. [price -> 19.0, spend 20000, quality +0.0243, advertising Dupont Circle 8000]"
+      },
+      {
+        "id": "MCD-5",
+        "name": "Domino's Pizza (2029 K St NW)",
+        "neighbourhood": "West",
+        "status": "open",
+        "opening_window": "10:00-00:00 (past midnight)",
+        "average_check": 27.0,
+        "employees": 9,
+        "last_action": "Domino's maintains price, staffing and hours while investing in hot-food holding equipment and West End advertising. [price -> 27.0, spend 15000, quality +0.0197, advertising West End 3000]"
+      }
+    ],
+    "decision_ledger": {
+      "note": "every change the area carried out for you is recorded here with the reason and expected effect you gave; an entry comes up for review 2 months after the change, in your month-end review, where you keep it, drop it or ask for more data; dropping an entry changes nothing by itself",
+      "active": [
+        {
+          "id": "D01-1",
+          "month": 1,
+          "kind": "staffing",
+          "what": "staff 17 -> 19 people",
+          "reason": "The reference month earns $60,447 at 85% aggregate capacity use, but peak-hour capacity is tighter. Two hires provide headroom while equipment improves lasting quality. Maintain the value advantage rather than discount into cold-weather dem",
+          "expected": "Increase late-morning visits and local awareness, reduce peak queues and pickup errors, and build lasting quality while retaining ample cash. Initial hiring and investment reduce this month's profit; assess added-hour contribution and servi",
+          "status": "provisional",
+          "review_month": 3
+        },
+        {
+          "id": "D01-2",
+          "month": 1,
+          "kind": "opening_window",
+          "what": "opens from 10:00 for 12 hours a day (was from 11:00 for 11 hours)",
+          "reason": "The reference month earns $60,447 at 85% aggregate capacity use, but peak-hour capacity is tighter. Two hires provide headroom while equipment improves lasting quality. Maintain the value advantage rather than discount into cold-weather dem",
+          "expected": "Increase late-morning visits and local awareness, reduce peak queues and pickup errors, and build lasting quality while retaining ample cash. Initial hiring and investment reduce this month's profit; assess added-hour contribution and servi",
+          "status": "provisional",
+          "review_month": 3
+        },
+        {
+          "id": "D01-3",
+          "month": 1,
+          "kind": "quality_investment",
+          "what": "spent 20,000 on quality; quality 1.18 -> 1.2043",
+          "reason": "The reference month earns $60,447 at 85% aggregate capacity use, but peak-hour capacity is tighter. Two hires provide headroom while equipment improves lasting quality. Maintain the value advantage rather than discount into cold-weather dem",
+          "expected": "Increase late-morning visits and local awareness, reduce peak queues and pickup errors, and build lasting quality while retaining ample cash. Initial hiring and investment reduce this month's profit; assess added-hour contribution and servi",
+          "status": "provisional",
+          "review_month": 3
+        },
+        {
+          "id": "D01-4",
+          "month": 1,
+          "kind": "advertising",
+          "what": "advertising 6,000 across the whole area",
+          "reason": "The reference month earns $60,447 at 85% aggregate capacity use, but peak-hour capacity is tighter. Two hires provide headroom while equipment improves lasting quality. Maintain the value advantage rather than discount into cold-weather dem",
+          "expected": "Increase late-morning visits and local awareness, reduce peak queues and pickup errors, and build lasting quality while retaining ample cash. Initial hiring and investment reduce this month's profit; assess added-hour contribution and servi",
+          "status": "provisional",
+          "review_month": 3
+        }
+      ],
+      "due_for_review_this_month": [],
+      "plan_parts_not_carried_out_last_month": [],
+      "closed_last_month": []
+    }
+  }
+}

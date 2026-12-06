@@ -1,0 +1,76 @@
+{
+  "month": 5,
+  "proposal": {
+    "action": "Hold the average check at $25.50 and retain 10 FTE, hiring 0 people. Continue delivery and carry-out service daily from 10:00 to 23:00. Make no new discretionary expenditures this month.",
+    "parameters": {
+      "price": 25.5,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "reasoning": "April earned $13,587 with zero turnaways. Overall load was 86.3%, but lunch approached the hourly overload limit, arguing against layoffs. Campus departures and weak sentiment temper commencement and Pride demand. Retain the promising $25.50 price and continue the 23:00 closing test; demand and rival changes prevent attributing April's profit decline solely to hours.",
+    "expected_effect": "Maintain positive operating profit and grow cash without new investment. Preserve peak-service capacity and reputation while gathering another month of evidence on pricing and 23:00 closing.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: unchanged $25.50 average check and 10 employees are within limits; 10:00–23:00 is 13 hours, within the 18-hour format maximum and supported dayparts. Existing delivery and carry-out remain unchanged. No discretionary spending.",
+    "reason": "Retaining current pricing, staffing, hours and service channels satisfies all applicable limits.",
+    "public_summary": "Domino's retains its $25.50 average check, 10 employees and daily 10:00–23:00 delivery and carry-out service.",
+    "effects": {
+      "price": 25.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $25.50, 10 FTE and 10:00–23:00; no new spend. Meals fell 4.1% to 4,444.04; sales $118,208.16→$113,323.13. Variable costs fell $2,327.22 to $53,987.14; wages $39,296.01, rent $6,881 and utilities $2,129.40 held. Operating/net profit fell $2,557.81 to $11,029.58; cash reached $221,853.27. Quality .9577/reputation 1.0 held; load 82.75%, zero turnaways. Retain $25.50 as workable, not proven optimal. Publicly reported demand weakness and rival changes confound attribution; 22:00–23:00 still contributed $108.43.",
+    "ledger_review": [
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The $5,000 upgrade raised quality .95→.9577 in M1; quality remains .9577 in M5 without further investment, and reputation remains 1.0. M5 operating/net profit was $11,029.58 with zero turnaways at 82.75% load. Durability is demonstrated, but these books do not isolate incremental earnings or establi"
+      },
+      {
+        "id": "D03-1",
+        "verdict": "keep",
+        "evidence": "At unchanged staffing and hours, M2→M3's $26→$25.50 cut coincided with meals rising 4,383.02→4,792.99, revenue $113,958.53→$122,221.19 and operating/net profit $10,727.62→$14,715.72. M5 retained $25.50 and earned $11,029.58, serving all 4,444.04 meals demanded at 82.75% load. Keep this workable pric"
+      }
+    ],
+    "affected_sections": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "goals_and_constraints",
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

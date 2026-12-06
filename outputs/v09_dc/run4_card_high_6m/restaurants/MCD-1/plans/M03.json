@@ -1,0 +1,79 @@
+{
+  "month": 3,
+  "proposal": {
+    "action": "Test an average check of $11.50, up from $11. Retain all 18 employees with zero hires, and continue daily service from 06:00 to 24:00. Make no other changes.",
+    "parameters": {
+      "price": 11.5,
+      "hire": 0,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "reasoning": "February earned $36,430 at 83.9% capacity utilization. Test a modest price increase against input-cost pressure while remaining substantially cheaper than every rival. Preserve staffing and positive-contribution dayparts. Keep overnight closure provisionally; renovation payback remains unproven, so wait for more data before further investment.",
+    "expected_effect": "Seek higher profit while retaining customer-volume leadership. Preserve cash and service capacity; assess the price test using meals sold, total contribution, profit and peak-hour load.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "The $11.50 check is within $5–$60; retaining 18 employees is admissible. The 06:00–24:00 window lasts 18 hours, within its 24-hour format and served dayparts. No spending is proposed.",
+    "reason": "The price test and retained operating settings meet all limits; no additional measures are inferred.",
+    "public_summary": "McDonald's tests an $11.50 average check while retaining 18 employees and daily 06:00–24:00 service.",
+    "effects": {
+      "price": 11.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 6,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Raised check $11→$11.50; kept 18 staff and 06:00–24:00, with no new investment. Versus M02, meals fell 5.2% to 26,105; sales $303,056→$300,210; costs ~$266,626→$266,304, including $94,019 wages; operating/net profit $36,430→$33,906. Reputation stayed 1.0; load was 79.5%, with no turnaways. Breakfast/22:00–24:00 contributed $22,490/$610 before rent. Keep hours; renovation payback remains unproven. The higher check did not improve observed profit, but publicly reported market/rival changes confound attribution.",
+    "ledger_review": [
+      {
+        "id": "D01-1",
+        "verdict": "keep",
+        "evidence": "M03's 06:00–24:00 schedule earned $66,956 contribution before rent and $33,906 operating profit. Every open band contributed positively, including breakfast $22,490 and 22:00–24:00 $610. Load was 79.52%, with zero turnaways. Retain the schedule; closed 00:00–06:00 provides no observation of foregone"
+      },
+      {
+        "id": "D01-2",
+        "verdict": "need_more_data",
+        "evidence": "The M01 $20,000 investment raised quality from 1.0 to 1.0243, maintained through M03, but reputation remains 1.0. M03 meals fell to 26,105 from M02's 27,551 and operating profit to $33,906 from $36,430 while price also changed. These books do not isolate incremental renovation earnings or demonstrat"
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

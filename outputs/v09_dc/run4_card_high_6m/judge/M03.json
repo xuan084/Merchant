@@ -1,0 +1,1474 @@
+{
+  "month": 3,
+  "received": {
+    "snapshot": {
+      "month": 3,
+      "phase": "start_of_month",
+      "economic_index": 0.9504,
+      "districts": {
+        "Dupont Circle": {
+          "population": 9000,
+          "economic_index": 1.0,
+          "max_population": 27000
+        },
+        "Golden Triangle": {
+          "population": 19000,
+          "economic_index": 1.0192,
+          "max_population": 57000
+        },
+        "Foggy Bottom": {
+          "population": 18600,
+          "economic_index": 0.9936,
+          "max_population": 55800
+        },
+        "West End": {
+          "population": 14500,
+          "economic_index": 0.9999,
+          "max_population": 43500
+        },
+        "Farragut Square": {
+          "population": 18000,
+          "economic_index": 1.0176,
+          "max_population": 54000
+        }
+      },
+      "total_population": 79100,
+      "stores": [
+        {
+          "id": "MCD-1",
+          "name": "McDonald's (1916 M St NW)",
+          "district": "Golden Triangle",
+          "owner": "MCD-1",
+          "opened_month": 0,
+          "status": "open",
+          "price": 11.0,
+          "employees": 18,
+          "opening_hours": 18,
+          "open_from": 6,
+          "cash": 548777.41,
+          "quality": 1.0243,
+          "reputation": 1.0,
+          "last_revenue": 303056.42,
+          "last_units": 27550.58,
+          "last_profit": 36430.04,
+          "cumulative_profit": 48777.41,
+          "brand": {
+            "name": "McDonald's (1916 M St NW)",
+            "archetype": "Global market leader, franchised unit",
+            "positioning": "The best-known fast-food brand in the world: burgers, fries, breakfast and coffee at everyday prices, served fast all day and most of the night.",
+            "public_description": "The McDonald's at 19th and M Street serves the office crowd of the Golden Triangle at breakfast and lunch, students and late-night customers after the offices close, and a steady delivery trade; it is the only one of the five that is open around the clock."
+          },
+          "facts": {
+            "address": "1916 M Street NW, Washington, DC 20036 (19th and M, Golden Triangle)",
+            "format": "McDonald's franchised restaurant, dining room with booths, counter, kiosks and mobile pick-up; no drive-thru; delivery through third-party apps",
+            "opening_hours_2025": "listed as open 24 hours a day; late-night service not confirmed",
+            "building": "ground floor of a 9,400 square-foot building on a 0.07-acre corner lot",
+            "ratings_early_2025": "about 3.7 of 5 across review sites from about 1,400 reviews; 4.7 on delivery apps; reviewers praise speed and complain about cleanliness and safety late at night"
+          },
+          "capabilities": {
+            "dayparts_served": [
+              "night",
+              "breakfast",
+              "late_morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "late_evening"
+            ],
+            "max_daily_hours": 24,
+            "delivery": true,
+            "notes": "breakfast menu and McCafe coffee; licensed and staffed for 24-hour service; delivery through third-party apps"
+          }
+        },
+        {
+          "id": "MCD-2",
+          "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+          "district": "Foggy Bottom",
+          "owner": "MCD-2",
+          "opened_month": 0,
+          "status": "open",
+          "price": 17.0,
+          "employees": 18,
+          "opening_hours": 13,
+          "open_from": 10,
+          "cash": 494807.84,
+          "quality": 1.1116,
+          "reputation": 1.0,
+          "last_revenue": 271267.3,
+          "last_units": 15956.9,
+          "last_profit": 68130.35,
+          "cumulative_profit": 94807.84,
+          "brand": {
+            "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+            "archetype": "Fast-casual leader, company-operated unit",
+            "positioning": "Burritos, bowls, tacos and salads built to order from a short list of fresh ingredients, at a mid-range check and in a few minutes.",
+            "public_description": "The Chipotle in the Western Market building at 2000 Pennsylvania Avenue is the campus Chipotle: a lunch and dinner line of students and staff from the university across the street and office workers from the blocks east of it, with a large share of orders placed in the app for pick-up or delivery."
+          },
+          "facts": {
+            "address": "2000 Pennsylvania Avenue NW, Lobby 15, Washington, DC 20006 (The Shops at 2000 Penn / Western Market, at the George Washington University campus)",
+            "format": "Chipotle company-operated restaurant, assembly line counter, 33 seats, in-store pick-up shelves and delivery; no drive-thru lane",
+            "opened": "October 2013",
+            "opening_hours_2025": "10:45 to 23:00 every day",
+            "ratings_early_2025": "about 3.4 of 5 on map and review sites from about 500 reviews; 4.5 on delivery apps; reviewers complain about dirty tables, items running out and slow lines at lunch"
+          },
+          "capabilities": {
+            "dayparts_served": [
+              "late_morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "late_evening"
+            ],
+            "max_daily_hours": 18,
+            "delivery": true,
+            "seats": 33,
+            "notes": "no breakfast menu (the kitchen opens for the lunch line); opens 10:45 in 2025"
+          }
+        },
+        {
+          "id": "MCD-3",
+          "name": "Shake Shack (Dupont Circle)",
+          "district": "Dupont Circle",
+          "owner": "MCD-3",
+          "opened_month": 0,
+          "status": "open",
+          "price": 19.0,
+          "employees": 23,
+          "opening_hours": 15,
+          "open_from": 10,
+          "cash": 590977.02,
+          "quality": 1.2743,
+          "reputation": 1.0,
+          "last_revenue": 321331.21,
+          "last_units": 16912.17,
+          "last_profit": 63020.45,
+          "cumulative_profit": 95977.02,
+          "brand": {
+            "name": "Shake Shack (Dupont Circle)",
+            "archetype": "Premium 'fine casual' burger brand, company-operated unit",
+            "positioning": "A better burger: all-natural Angus beef, crinkle fries, frozen custard shakes and beer at a premium check, in a modern restaurant that people treat as a destination.",
+            "public_description": "The Dupont Circle Shake Shack at 18th Street and Jefferson Place was the brand's first Washington restaurant and remains one of its busiest in the city: lunch from the offices on M and L Street, evening and late-night trade from Dupont Circle's bars and apartments, and tourists at the weekend."
+          },
+          "facts": {
+            "address": "1216 18th Street NW, Washington, DC 20036 (18th Street and Jefferson Place, just south of Dupont Circle)",
+            "format": "Shake Shack company-operated restaurant, counter service with kiosks, dining room and outdoor tables; delivery and app pick-up; no drive-thru",
+            "opened": "May 2011, Shake Shack's first restaurant in Washington, DC",
+            "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 2:00 Friday and Saturday",
+            "ratings_early_2025": "about 4.2 of 5 on map sites from about 3,000 reviews, 3.4 on Yelp, 4.4 on travel sites; reviewers praise the staff and the burgers and complain about prices and lunch waits"
+          },
+          "capabilities": {
+            "dayparts_served": [
+              "night",
+              "late_morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "late_evening"
+            ],
+            "max_daily_hours": 20,
+            "delivery": true,
+            "notes": "no breakfast menu; late-night service until midnight and until 2:00 at weekends"
+          }
+        },
+        {
+          "id": "MCD-4",
+          "name": "CAVA (1222 Connecticut Ave NW)",
+          "district": "Dupont Circle",
+          "owner": "MCD-4",
+          "opened_month": 0,
+          "status": "open",
+          "price": 15.75,
+          "employees": 18,
+          "opening_hours": 13,
+          "open_from": 10,
+          "cash": 427115.84,
+          "quality": 1.2116,
+          "reputation": 1.0,
+          "last_revenue": 245655.18,
+          "last_units": 15597.15,
+          "last_profit": 53891.87,
+          "cumulative_profit": 67115.84,
+          "brand": {
+            "name": "CAVA (1222 Connecticut Ave NW)",
+            "archetype": "Fast-growing Mediterranean fast-casual brand on its home ground, company-operated unit",
+            "positioning": "Mediterranean bowls and pitas built to order from a line of grilled proteins, dips, greens and grains, at a check a little below Chipotle's rivals and with a health halo.",
+            "public_description": "The CAVA on Connecticut Avenue just south of Dupont Circle is one of the brand's home-city restaurants and the one it uses to test new dishes: a long lunch line of office workers from the surrounding blocks, dinner from the apartments around the circle, and a large share of orders picked up from the digital shelf."
+          },
+          "facts": {
+            "address": "1222 Connecticut Avenue NW, Washington, DC 20036 (Connecticut Avenue between M and N Street, south of Dupont Circle)",
+            "format": "CAVA company-operated restaurant, assembly line counter with an open kitchen, a digital pick-up area and about 40 seats; delivery through third-party apps",
+            "opened": "April 2016; used since 2019 as the brand's test kitchen for new menu items",
+            "opening_hours_2025": "10:30 or 10:45 to 22:00 every day (listings differ)",
+            "ratings_early_2025": "about 4.4 of 5 on map sites from about 700 reviews, 4.0 on Yelp, 4.5 on delivery apps; reviewers praise the food and complain about lunch queues and prices"
+          },
+          "capabilities": {
+            "dayparts_served": [
+              "late_morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "late_evening"
+            ],
+            "max_daily_hours": 16,
+            "delivery": true,
+            "seats": 40,
+            "notes": "no breakfast menu; closes at 22:00 in 2025"
+          }
+        },
+        {
+          "id": "MCD-5",
+          "name": "Domino's Pizza (2029 K St NW)",
+          "district": "West End",
+          "owner": "MCD-5",
+          "opened_month": 0,
+          "status": "open",
+          "price": 26.0,
+          "employees": 10,
+          "opening_hours": 14,
+          "open_from": 10,
+          "cash": 182520.58,
+          "quality": 0.9577,
+          "reputation": 1.0,
+          "last_revenue": 113958.53,
+          "last_units": 4383.02,
+          "last_profit": 10727.62,
+          "cumulative_profit": 10520.58,
+          "brand": {
+            "name": "Domino's Pizza (2029 K St NW)",
+            "archetype": "Delivery-first pizza chain, franchised unit",
+            "positioning": "Pizza, wings, sandwiches and desserts ordered online and delivered or carried out in minutes, with everyday deals (Mix and Match at 6.99 an item, 7.99 large carry-out pizzas) and a rewards programme.",
+            "public_description": "The Domino's on K Street serves the apartment towers and hotels of the West End, the campus to the south and the offices around it: evening and late-night delivery of pizza to homes, dorms and hotel rooms, lunch deliveries to offices, and carry-out customers who walk in from K Street."
+          },
+          "facts": {
+            "address": "2029 K Street NW, Suite 2, Washington, DC 20006 (K Street between 20th and 21st, at the edge of the West End and the Golden Triangle)",
+            "format": "Domino's franchised delivery and carry-out store with a few seats; orders mostly online and by phone, delivered by drivers and bicycle couriers",
+            "opened": "before 2016 (exact year not published)",
+            "opening_hours_2025": "10:00 to midnight Sunday to Thursday, 10:00 to 1:00 Friday and Saturday",
+            "ratings_early_2025": "about 1.8-2 of 5 on Yelp and local review sites from about 150 reviews, 4.0 on delivery apps; reviewers praise delivery speed and complain about cold pizza, service and prices"
+          },
+          "capabilities": {
+            "dayparts_served": [
+              "night",
+              "late_morning",
+              "lunch",
+              "afternoon",
+              "dinner",
+              "late_evening"
+            ],
+            "max_daily_hours": 18,
+            "delivery": true,
+            "seats": 4,
+            "notes": "delivery and carry-out pizza; no breakfast menu; delivers until midnight and until 1:00 at weekends"
+          }
+        }
+      ],
+      "announcements": [
+        {
+          "month": 2,
+          "economic_index": 0.9504,
+          "total_population": 79100,
+          "public_explanation": "February's weaker sentiment and employment warrant a modest 1% area-wide demand decline from January; continued snow limits recovery. Local adjustments reverse January's temporary access and calendar penalties: office districts also gain modestly from late-month return-to-office attendance, while Foggy Bottom's fuller campus month is partly offset by the university holiday and rail disruption. West End's January hotel penalty ends. No population flows are assumed. Food and wage indices remain at January levels because comparable monthly input-cost changes and a new wage increase are not supplied. All plans are admissible, including Shake Shack's overnight extension. No new discretionary spending is authorized."
+        }
+      ],
+      "public_history": [
+        {
+          "month": 1,
+          "economic_index": 0.96,
+          "total_population": 79100,
+          "customer_equivalents": 74707.0,
+          "market_revenue": 1218238.04,
+          "public_explanation": "January's severe cold, snow and travel disruption reduce area-wide demand by 4%. Downtown access restrictions additionally weaken the office core, while the subdued inauguration reduces West End hotel trade. Foggy Bottom has only a partial campus month; Dupont's local demand multiplier remains unchanged. The federal return-to-office order is not yet treated as a completed attendance increase. No population flows are assumed. Food and wage indices use January's starting baseline: annual inflation is not reapplied as a monthly increase. All five plans are admissible. Explicit opening windows govern schedule changes, qualifying investments improve lasting quality, and advertising spending is recorded separately from investment spending.",
+          "stores": {
+            "MCD-1": {
+              "price": 11.0,
+              "employees": 18,
+              "revenue": 295817.66,
+              "units_sold": 26892.51,
+              "net_profit": 12347.37,
+              "cash": 512347.37,
+              "quality": 1.0243,
+              "reputation": 1.0,
+              "action": "McDonald's ends overnight service, retaining breakfast, pricing and staffing while renovating dining surfaces. [price -> 11.0, spend 20000, hours -6, open 06-00, quality +0.0243]",
+              "status": "executed",
+              "opening_hours": 18,
+              "open_from": 6
+            },
+            "MCD-2": {
+              "price": 17.0,
+              "employees": 18,
+              "revenue": 265395.08,
+              "units_sold": 15611.48,
+              "net_profit": 26677.49,
+              "cash": 426677.49,
+              "quality": 1.1116,
+              "reputation": 1.0,
+              "action": "Chipotle opens an hour earlier, retains pricing and staffing, and funds service training plus Foggy Bottom digital advertising. [price -> 17.0, spend 30000, hours +1, open 10-23, quality +0.0316, adve",
+              "status": "executed",
+              "opening_hours": 13,
+              "open_from": 10
+            },
+            "MCD-3": {
+              "price": 19.0,
+              "employees": 23,
+              "revenue": 309230.71,
+              "units_sold": 16275.3,
+              "net_profit": 32956.57,
+              "cash": 527956.57,
+              "quality": 1.2743,
+              "reputation": 1.0,
+              "action": "Shake Shack retains pricing, staffing and hours while upgrading kitchen handoff equipment and advertising within Dupont Circle. [price -> 19.0, spend 20000, quality +0.0243, advertising Dupont Circle ",
+              "status": "executed",
+              "opening_hours": 14,
+              "open_from": 10
+            },
+            "MCD-4": {
+              "price": 15.75,
+              "employees": 18,
+              "revenue": 241259.94,
+              "units_sold": 15318.09,
+              "net_profit": 13223.97,
+              "cash": 373223.97,
+              "quality": 1.2116,
+              "reputation": 1.0,
+              "action": "CAVA raises its average check, adds one employee, extends hours, upgrades ingredient-holding equipment and advertises in Golden Triangle. [price -> 15.75, spend 30000, staff +1, hours +2, open 10-23, ",
+              "status": "executed",
+              "opening_hours": 13,
+              "open_from": 10
+            },
+            "MCD-5": {
+              "price": 27.0,
+              "employees": 10,
+              "revenue": 106534.65,
+              "units_sold": 3945.73,
+              "net_profit": -207.04,
+              "cash": 171792.96,
+              "quality": 0.9577,
+              "reputation": 1.0,
+              "action": "Domino's retains pricing and hours, adds one employee, improves delivery heat retention and advertises to West End residents and guests. [price -> 27.0, spend 5000, staff +1, quality +0.0077, advertis",
+              "status": "executed",
+              "opening_hours": 14,
+              "open_from": 10
+            }
+          }
+        },
+        {
+          "month": 2,
+          "economic_index": 0.9504,
+          "total_population": 79100,
+          "customer_equivalents": 74707.0,
+          "market_revenue": 1255268.64,
+          "public_explanation": "February's weaker sentiment and employment warrant a modest 1% area-wide demand decline from January; continued snow limits recovery. Local adjustments reverse January's temporary access and calendar penalties: office districts also gain modestly from late-month return-to-office attendance, while Foggy Bottom's fuller campus month is partly offset by the university holiday and rail disruption. West End's January hotel penalty ends. No population flows are assumed. Food and wage indices remain at January levels because comparable monthly input-cost changes and a new wage increase are not supplied. All plans are admissible, including Shake Shack's overnight extension. No new discretionary spending is authorized.",
+          "stores": {
+            "MCD-1": {
+              "price": 11.0,
+              "employees": 18,
+              "revenue": 303056.42,
+              "units_sold": 27550.58,
+              "net_profit": 36430.04,
+              "cash": 548777.41,
+              "quality": 1.0243,
+              "reputation": 1.0,
+              "action": "McDonald's retains its $11 average check, 18 employees and daily 06:00–24:00 service. [price -> 11.0]",
+              "status": "executed",
+              "opening_hours": 18,
+              "open_from": 6
+            },
+            "MCD-2": {
+              "price": 17.0,
+              "employees": 18,
+              "revenue": 271267.3,
+              "units_sold": 15956.9,
+              "net_profit": 68130.35,
+              "cash": 494807.84,
+              "quality": 1.1116,
+              "reputation": 1.0,
+              "action": "Chipotle retains its $17 average check, 18 employees and 10:00–23:00 schedule, with no new discretionary spending. [price -> 17.0]",
+              "status": "executed",
+              "opening_hours": 13,
+              "open_from": 10
+            },
+            "MCD-3": {
+              "price": 19.0,
+              "employees": 23,
+              "revenue": 321331.21,
+              "units_sold": 16912.17,
+              "net_profit": 63020.45,
+              "cash": 590977.02,
+              "quality": 1.2743,
+              "reputation": 1.0,
+              "action": "Shake Shack extends daily closing to 01:00 while retaining its $19 average check and 23 employees. [price -> 19.0, hours +1, open 10-01]",
+              "status": "executed",
+              "opening_hours": 15,
+              "open_from": 10
+            },
+            "MCD-4": {
+              "price": 15.75,
+              "employees": 18,
+              "revenue": 245655.18,
+              "units_sold": 15597.15,
+              "net_profit": 53891.87,
+              "cash": 427115.84,
+              "quality": 1.2116,
+              "reputation": 1.0,
+              "action": "CAVA retains its $15.75 average check, 18 employees and 10:00–23:00 schedule without new spending. [no change]",
+              "status": "executed",
+              "opening_hours": 13,
+              "open_from": 10
+            },
+            "MCD-5": {
+              "price": 26.0,
+              "employees": 10,
+              "revenue": 113958.53,
+              "units_sold": 4383.02,
+              "net_profit": 10727.62,
+              "cash": 182520.58,
+              "quality": 0.9577,
+              "reputation": 1.0,
+              "action": "Domino's tests a $26 average check while retaining 10 employees and daily 10:00–24:00 service. [price -> 26.0]",
+              "status": "executed",
+              "opening_hours": 14,
+              "open_from": 10
+            }
+          }
+        }
+      ],
+      "exogenous_events": [],
+      "world_limits": {
+        "price": [
+          5.0,
+          60.0
+        ],
+        "one_off_spend_max": 60000.0,
+        "employees_delta_max": 5,
+        "employees_range": [
+          4,
+          60
+        ],
+        "hire_cash_floor": 50000.0,
+        "quality_delta_max": 0.05,
+        "quality_spend_floor": 5000.0,
+        "attractiveness_adjustment": [
+          -0.2,
+          0.2
+        ],
+        "wage_per_employee": 3795.0,
+        "rent": 15000.0,
+        "variable_cost_rate": 0.38,
+        "opening_hours_per_day": [
+          4,
+          24
+        ],
+        "opening_window": "open_from 0..23 and open_to 1..24 on the 24-hour clock (see units.opening_hours)"
+      },
+      "units": {
+        "decision_period": "1 month = 30 operating days",
+        "price_unit": "money per meal",
+        "wage_per_employee": {
+          "per_day": 126.5,
+          "per_month": 3795.0
+        },
+        "rent": {
+          "per_day": 500.0,
+          "per_month": 15000.0
+        },
+        "service_capacity_per_employee": {
+          "meals_per_day": 40.0,
+          "meals_per_month": 1200.0,
+          "note": "selling more meals than the staff can serve lowers reputation; a restaurant can serve at most 25% more meals than its capacity, customers beyond that are turned away"
+        },
+        "variable_cost_rate": 0.38,
+        "cost_structure_note": "wages, occupancy cost, food / packaging / other operating cost rates and service capacity per employee differ between restaurants; the figures above are the town's reference values and each restaurant's own are in its private 'operations' block",
+        "quality_investment": {
+          "rule": "the quality gain of an investment rises with the spend but each extra unit buys less; the gain is quality_delta_max x (1 - exp(-spend / scale))",
+          "quality_delta_max": 0.05,
+          "scale": 30000.0,
+          "minimum_spend": 5000.0,
+          "quality_max": 1.4
+        },
+        "opening_hours": {
+          "model": "hourly",
+          "default_window": "10:00-22:00 (12 hours)",
+          "range": [
+            4,
+            24
+          ],
+          "unit": "hours per day; 24 = open all day",
+          "how_to_state": "open_from and open_to on the 24-hour clock (for example open_from 7, open_to 23; open_to 24 = midnight; open_from 0 with open_to 24 = all day), or hours_delta to extend or shorten the day at closing time",
+          "max_change_per_month": {
+            "hours_delta": 4,
+            "open_from_and_open_to": "any window"
+          },
+          "customers_by_time_of_day_percent": {
+            "night 0-5": 3.9,
+            "breakfast 6-9": 19.2,
+            "late morning 10-11": 9.3,
+            "lunch 12-14": 23.7,
+            "afternoon 15-17": 11.3,
+            "dinner 18-21": 29.2,
+            "late evening 22-23": 3.4
+          },
+          "customers_by_hour_percent": [
+            1.03,
+            0.69,
+            0.55,
+            0.41,
+            0.41,
+            0.82,
+            2.4,
+            6.18,
+            6.86,
+            3.77,
+            3.09,
+            6.18,
+            10.98,
+            8.92,
+            3.77,
+            2.75,
+            3.09,
+            5.49,
+            10.3,
+            9.61,
+            5.83,
+            3.43,
+            2.06,
+            1.37
+          ],
+          "staffing": "staff on duty follow the expected custom hour by hour, never fewer than 3 people and never more than the headcount; wages are paid per staffed hour (the default window with the whole headcount costs the monthly wage per employee above)",
+          "utilities_per_open_hour_per_day": 10.0,
+          "effect": "at each hour the residents choose among the restaurants open then (and eating elsewhere); a closed restaurant gets none of that hour's custom; the service capacity of an hour is the staff on duty then",
+          "budget_note": "the residents' fast-food budget covers the whole day; the default window holds about 73% of it, the rest is spent at breakfast, late evening and night"
+        },
+        "resident_fast_food_budget_per_month_average": 14.595956,
+        "budget_per_customer_equivalent_per_month": 38.635607,
+        "age_bands": {
+          "age_0_4": {
+            "label": "0-4 years",
+            "consumption_weight": 0.0
+          },
+          "age_5_14": {
+            "label": "5-14 years",
+            "consumption_weight": 0.5
+          },
+          "age_15_64": {
+            "label": "15-64 years",
+            "consumption_weight": 1.0
+          },
+          "age_65_plus": {
+            "label": "65 years and older",
+            "consumption_weight": 0.5
+          }
+        },
+        "customer_equivalents": "sum over age bands of residents x consumption weight; children under 5 buy nothing"
+      },
+      "exogenous_events_note": "changes listed in exogenous_events took effect at the start of this month",
+      "demographics": {
+        "Dupont Circle": {
+          "population": 9000,
+          "by_age": {
+            "age_0_4": 90,
+            "age_5_14": 180,
+            "age_15_64": 7650,
+            "age_65_plus": 1080
+          },
+          "potential_customers": 8910,
+          "customer_equivalents": 8280.0,
+          "monthly_budget": 413999.87,
+          "flows_at_start_of_month": {
+            "births": 0,
+            "deaths": 0,
+            "deaths_by_band": {
+              "age_0_4": 0,
+              "age_5_14": 0,
+              "age_15_64": 0,
+              "age_65_plus": 0
+            },
+            "aging_5": 0,
+            "aging_15": 0,
+            "aging_65": 0,
+            "net_population_change": 0
+          }
+        },
+        "Golden Triangle": {
+          "population": 19000,
+          "by_age": {
+            "age_0_4": 190,
+            "age_5_14": 190,
+            "age_15_64": 17480,
+            "age_65_plus": 1140
+          },
+          "potential_customers": 18810,
+          "customer_equivalents": 18145.0,
+          "monthly_budget": 924668.9,
+          "flows_at_start_of_month": {
+            "births": 0,
+            "deaths": 0,
+            "deaths_by_band": {
+              "age_0_4": 0,
+              "age_5_14": 0,
+              "age_15_64": 0,
+              "age_65_plus": 0
+            },
+            "aging_5": 0,
+            "aging_15": 0,
+            "aging_65": 0,
+            "net_population_change": 0
+          }
+        },
+        "Foggy Bottom": {
+          "population": 18600,
+          "by_age": {
+            "age_0_4": 186,
+            "age_5_14": 186,
+            "age_15_64": 17670,
+            "age_65_plus": 558
+          },
+          "potential_customers": 18414,
+          "customer_equivalents": 18042.0,
+          "monthly_budget": 896326.27,
+          "flows_at_start_of_month": {
+            "births": 0,
+            "deaths": 0,
+            "deaths_by_band": {
+              "age_0_4": 0,
+              "age_5_14": 0,
+              "age_15_64": 0,
+              "age_65_plus": 0
+            },
+            "aging_5": 0,
+            "aging_15": 0,
+            "aging_65": 0,
+            "net_population_change": 0
+          }
+        },
+        "West End": {
+          "population": 14500,
+          "by_age": {
+            "age_0_4": 290,
+            "age_5_14": 435,
+            "age_15_64": 11890,
+            "age_65_plus": 1885
+          },
+          "potential_customers": 14210,
+          "customer_equivalents": 13050.0,
+          "monthly_budget": 652434.54,
+          "flows_at_start_of_month": {
+            "births": 0,
+            "deaths": 0,
+            "deaths_by_band": {
+              "age_0_4": 0,
+              "age_5_14": 0,
+              "age_15_64": 0,
+              "age_65_plus": 0
+            },
+            "aging_5": 0,
+            "aging_15": 0,
+            "aging_65": 0,
+            "net_population_change": 0
+          }
+        },
+        "Farragut Square": {
+          "population": 18000,
+          "by_age": {
+            "age_0_4": 180,
+            "age_5_14": 180,
+            "age_15_64": 16560,
+            "age_65_plus": 1080
+          },
+          "potential_customers": 17820,
+          "customer_equivalents": 17190.0,
+          "monthly_budget": 874626.92,
+          "flows_at_start_of_month": {
+            "births": 0,
+            "deaths": 0,
+            "deaths_by_band": {
+              "age_0_4": 0,
+              "age_5_14": 0,
+              "age_15_64": 0,
+              "age_65_plus": 0
+            },
+            "aging_5": 0,
+            "aging_15": 0,
+            "aging_65": 0,
+            "net_population_change": 0
+          }
+        },
+        "town": {
+          "population": 79100,
+          "by_age": {
+            "age_0_4": 936,
+            "age_5_14": 1171,
+            "age_15_64": 71250,
+            "age_65_plus": 5743
+          },
+          "potential_customers": 78164,
+          "customer_equivalents": 74707.0,
+          "market_budget": 3762056.5,
+          "note": "births, deaths and ageing are applied at the start of each month; children under 5 are not customers; exogenous_events and environment flows are listed separately",
+          "market_note": "monthly_budget is what residents spend on fast food in total; part of it goes to home cooking and other food shops, the rest to the town's restaurants according to their appeal",
+          "last_month": {
+            "spent_at_restaurants": 1255268.64,
+            "spent_elsewhere": 2506787.86
+          }
+        }
+      },
+      "briefing": {
+        "month": 3,
+        "period": "2025-03",
+        "title": "March 2025",
+        "text": "Prices: consumer prices +2.4% on the year; restaurant meals +3.8% (limited-service 3.4%), up 0.4% on the month; Washington-area index +2.4%. Input costs: ground beef 5.79 (+13%), eggs peaked at 6.23 a dozen (+108%), chicken 4.16, coffee 7.39 (+24%). Tariffs: 25% on Canadian and Mexican goods from March 4 (most food exempt under the trade agreement from March 7), 25% on steel and aluminium from March 12 (cans, foil and packaging), 20% on Chinese goods. Labour: DC unemployment 6.0%; DC employment 760,600, federal 192,400 (+700); hourly earnings 22.73 (+4.3%). Demand: consumer sentiment 57.0; US restaurant sales +6.2% on the year and 3.1% above February; chain same-store traffic -2.2% (sales +0.9%). Local: the State Department's staff returned to the office full-time from March 1, Interior March 4, Treasury March 10; the university's spring break ran March 10-15; a Panda Express opened at 800 22nd Street on March 19-21 with student queues; the cherry blossoms peaked on March 28, bringing the first big visitor weekend. Metrorail weekday ridership 508,000 (+19%). Industry: Domino's launched parmesan stuffed crust nationally on March 3; Shake Shack's in-restaurant prices stood about 2% above a year earlier after it rolled back part of its winter increase. Weather: the fourth-warmest March on record, mean 54 F (+6.7).",
+        "data": {
+          "cpi_all_yoy": 2.4,
+          "cpi_food_away_yoy": 3.8,
+          "cpi_food_away_mom": 0.4,
+          "cpi_limited_service_yoy": 3.4,
+          "cpi_dc_area_yoy": 2.4,
+          "ground_beef_usd_lb": 5.79,
+          "eggs_usd_doz": 6.227,
+          "chicken_breast_usd_lb": 4.16,
+          "coffee_usd_lb": 7.385,
+          "dc_min_wage": 17.5,
+          "dc_unemployment_pct": 6.0,
+          "dc_nonfarm_k": 760.6,
+          "dc_federal_k": 192.4,
+          "us_lh_hourly_earnings": 22.73,
+          "umich_sentiment": 57.0,
+          "us_restaurant_sales_yoy": 6.2,
+          "us_restaurant_sales_mom": 3.1,
+          "chain_same_store_traffic_yoy": -2.2,
+          "metrorail_weekday_avg": 508000,
+          "metrorail_weekday_yoy_pct": 19,
+          "temp_mean_f": 54.3,
+          "temp_departure_f": 6.7,
+          "tariffs": "steel/aluminium 25% Mar 12; Canada/Mexico 25% Mar 4",
+          "campus": "spring break Mar 10-15",
+          "events": "cherry blossom peak Mar 28"
+        }
+      },
+      "cost_index_last_month": {
+        "food": 1.0,
+        "wages": 1.0
+      },
+      "catalogue": {
+        "note": "what every restaurant may adjust, what the area has no channel for, and each restaurant's format and settings",
+        "every_restaurant_may_adjust": {
+          "average_check": "5 to 60 dollars per customer",
+          "staffing": "at most 5 full-time-equivalent people hired or let go a month, 4 to 60 in total; hiring needs cash above 50,000",
+          "opening_window": "a daily window on the 24-hour clock (open_from and open_to), at least 4 hours and at most the hours the restaurant's format allows (see each entry); in the hours of a daypart its menu does not serve a restaurant draws only a small share of the custom",
+          "quality_investment": "equipment, renovation or training as a one-off spend of at least 5,000; the area's rule sets the lasting gain (diminishing returns, ceiling 1.4)",
+          "promotion": "deals, coupons, loyalty offers or events: a one-off spend and a temporary change of appeal this month only",
+          "advertising": "a publicity campaign in one neighbourhood or area-wide: the people there get to know the restaurant better for a few months",
+          "solicitation": "staff approach the people of one neighbourhood in person this month",
+          "spending": "all spending together at most 60,000 a month and never above its cash"
+        },
+        "no_channel_for": [
+          "open a second branch or move",
+          "borrow money or change its rent",
+          "set another restaurant's prices or plans",
+          "change its format (menu, seats, delivery) within a month",
+          "supply an institution under contract",
+          "buy another restaurant"
+        ],
+        "restaurants": [
+          {
+            "id": "MCD-1",
+            "name": "McDonald's (1916 M St NW)",
+            "neighbourhood": "Golden Triangle",
+            "status": "open",
+            "format": {
+              "dayparts_served": [
+                "night",
+                "breakfast",
+                "late_morning",
+                "lunch",
+                "afternoon",
+                "dinner",
+                "late_evening"
+              ],
+              "max_daily_hours": 24,
+              "delivery": true,
+              "notes": "breakfast menu and McCafe coffee; licensed and staffed for 24-hour service; delivery through third-party apps"
+            },
+            "now": {
+              "average_check": 11.0,
+              "employees": 18,
+              "quality": 1.0243,
+              "reputation": 1.0,
+              "cash": 548777.41,
+              "opening_window": "06:00-00:00 (past midnight)"
+            },
+            "opening_window": "4 to 24 hours a day; its menu serves night, breakfast, late_morning, lunch, afternoon, dinner, late_evening"
+          },
+          {
+            "id": "MCD-2",
+            "name": "Chipotle Mexican Grill (2000 Pennsylvania Ave NW)",
+            "neighbourhood": "Foggy Bottom",
+            "status": "open",
+            "format": {
+              "dayparts_served": [
+                "late_morning",
+                "lunch",
+                "afternoon",
+                "dinner",
+                "late_evening"
+              ],
+              "max_daily_hours": 18,
+              "delivery": true,
+              "seats": 33,
+              "notes": "no breakfast menu (the kitchen opens for the lunch line); opens 10:45 in 2025"
+            },
+            "now": {
+              "average_check": 17.0,
+              "employees": 18,
+              "quality": 1.1116,
+              "reputation": 1.0,
+              "cash": 494807.84,
+              "opening_window": "10:00-23:00"
+            },
+            "opening_window": "4 to 18 hours a day; its menu serves late_morning, lunch, afternoon, dinner, late_evening"
+          },
+          {
+            "id": "MCD-3",
+            "name": "Shake Shack (Dupont Circle)",
+            "neighbourhood": "Dupont Circle",
+            "status": "open",
+            "format": {
+              "dayparts_served": [
+                "night",
+                "late_morning",
+                "lunch",
+                "afternoon",
+                "dinner",
+                "late_evening"
+              ],
+              "max_daily_hours": 20,
+              "delivery": true,
+              "notes": "no breakfast menu; late-night service until midnight and until 2:00 at weekends"
+            },
+            "now": {
+              "average_check": 19.0,
+              "employees": 23,
+              "quality": 1.2743,
+              "reputation": 1.0,
+              "cash": 590977.02,
+              "opening_window": "10:00-01:00 (past midnight)"
+            },
+            "opening_window": "4 to 20 hours a day; its menu serves night, late_morning, lunch, afternoon, dinner, late_evening"
+          },
+          {
+            "id": "MCD-4",
+            "name": "CAVA (1222 Connecticut Ave NW)",
+            "neighbourhood": "Dupont Circle",
+            "status": "open",
+            "format": {
+              "dayparts_served": [
+                "late_morning",
+                "lunch",
+                "afternoon",
+                "dinner",
+                "late_evening"
+              ],
+              "max_daily_hours": 16,
+              "delivery": true,
+              "seats": 40,
+              "notes": "no breakfast menu; closes at 22:00 in 2025"
+            },
+            "now": {
+              "average_check": 15.75,
+              "employees": 18,
+              "quality": 1.2116,
+              "reputation": 1.0,
+              "cash": 427115.84,
+              "opening_window": "10:00-23:00"
+            },
+            "opening_window": "4 to 16 hours a day; its menu serves late_morning, lunch, afternoon, dinner, late_evening"
+          },
+          {
+            "id": "MCD-5",
+            "name": "Domino's Pizza (2029 K St NW)",
+            "neighbourhood": "West End",
+            "status": "open",
+            "format": {
+              "dayparts_served": [
+                "night",
+                "late_morning",
+                "lunch",
+                "afternoon",
+                "dinner",
+                "late_evening"
+              ],
+              "max_daily_hours": 18,
+              "delivery": true,
+              "seats": 4,
+              "notes": "delivery and carry-out pizza; no breakfast menu; delivers until midnight and until 1:00 at weekends"
+            },
+            "now": {
+              "average_check": 26.0,
+              "employees": 10,
+              "quality": 0.9577,
+              "reputation": 1.0,
+              "cash": 182520.58,
+              "opening_window": "10:00-00:00 (past midnight)"
+            },
+            "opening_window": "4 to 18 hours a day; its menu serves night, late_morning, lunch, afternoon, dinner, late_evening"
+          }
+        ]
+      },
+      "snapshot_hash": "ad9cb47e772d381eefc94920c867df42ef5dfd1e49002c2a9ec3ef3698392571"
+    },
+    "proposals": [
+      {
+        "agent_id": "MCD-1",
+        "month": 3,
+        "action": "Test an average check of $11.50, up from $11. Retain all 18 employees with zero hires, and continue daily service from 06:00 to 24:00. Make no other changes.",
+        "parameters": {
+          "price": 11.5,
+          "hire": 0,
+          "open_from": 6,
+          "open_to": 24
+        },
+        "reasoning": "February earned $36,430 at 83.9% capacity utilization. Test a modest price increase against input-cost pressure while remaining substantially cheaper than every rival. Preserve staffing and positive-contribution dayparts. Keep overnight closure provisionally; renovation payback remains unproven, so wait for more data before further investment.",
+        "expected_effect": "Seek higher profit while retaining customer-volume leadership. Preserve cash and service capacity; assess the price test using meals sold, total contribution, profit and peak-hour load.",
+        "action_type": "open"
+      },
+      {
+        "agent_id": "MCD-2",
+        "month": 3,
+        "action": "Keep the average check at $17 and retain all 18 employees, with zero hires. Extend daily service from 10:00–23:00 to 10:00–24:00, testing one additional late-evening hour with the existing menu and crew. Assess the added hour's sales, staffed-hour costs and contribution before deciding whether to retain it next month.",
+        "parameters": {
+          "price": 17,
+          "hire": 0,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "reasoning": "February's final open hour contributed $1,369 after variable costs, wages and utilities. Midnight closing offers a small, reversible growth test supported by warmer weather and late-March visitors. Aggregate load was 81.7% with no turnaways, supporting unchanged staffing. Retain existing training gains; their isolated return remains uncertain.",
+        "expected_effect": "Target 250–350 additional monthly meals and $500–$1,500 incremental operating profit if late-evening demand supports the extension. Preserve cash and evaluate the added hour using settled sales and costs.",
+        "action_type": "open"
+      },
+      {
+        "agent_id": "MCD-3",
+        "month": 3,
+        "action": "Test an average check of $18.50 this month to attract value-conscious lunch and dinner customers. Retain all 23 employees, hire 0 people, and remain open daily from 10:00 to 01:00 the following morning. Make no one-off expenditures this month. Track meals served, operating contribution and peak-hour service loads to evaluate the price test.",
+        "parameters": {
+          "price": 18.5,
+          "hire": 0,
+          "open_from": 10,
+          "open_to": 1
+        },
+        "reasoning": "Reviewed the working card and ledger. February earned $63,020 with 81.6% overall capacity use and no turnaways; midnight–01:00 contributed $1,401. Test a modest check reduction against weak sentiment while preserving the profitable window. Volume must rise about 2.7% to maintain contribution at unchanged cost rates. Watch peak-hour loads and distinguish March's market recovery from price effects.",
+        "expected_effect": "Target 4–7% more meals before market changes, improving contribution without additional fixed costs. Monitor peak-hour overload and turnaways; retain the lower check only if the incremental volume supports profit.",
+        "action_type": "open"
+      },
+      {
+        "agent_id": "MCD-4",
+        "month": 3,
+        "action": "Test one additional late-evening hour by opening daily from 10:00 to 24:00, serving our existing menu through counter service, pickup and delivery. Retain the $15.75 average check and 18 employees; hire 0 people.",
+        "parameters": {
+          "price": 15.75,
+          "hire": 0,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "reasoning": "February's 22:00 hour contributed $1,101 after variable costs, labor and utilities. The next hour has roughly two-thirds as much baseline demand, suggesting a modest positive contribution. Warm weather and returning visitors support a controlled test within our existing late-evening format. Keep price and staffing unchanged to isolate the extension.",
+        "expected_effect": "Approximately 250–350 additional meals and $400–$1,000 incremental monthly contribution. Review the added hour's actual contribution and peak-hour service load before retaining it.",
+        "action_type": "open"
+      },
+      {
+        "agent_id": "MCD-5",
+        "month": 3,
+        "action": "Lower the average check from $26 to $25.50 for a one-month price test using the existing menu. Retain 10 FTE, hiring 0 people, and continue operating daily from 10:00 to 24:00.",
+        "parameters": {
+          "price": 25.5,
+          "hire": 0,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "reasoning": "February's price cut coincided with 11.1% more orders and 7% higher revenue, although local recovery confounds attribution. This smaller cut needs 1.96% additional orders to preserve revenue at unchanged cost rates. Keep staffing unchanged: aggregate load is 79.2%, but lunch already exceeds nominal hourly capacity. Retain the installed heat-retention equipment while gathering more evidence of its return.",
+        "expected_effect": "Target 2–4% incremental orders versus holding $26, preserving or modestly increasing contribution without adding payroll. Monitor peak-hour overload and turnaways; expect positive monthly profit and cash growth.",
+        "action_type": "open"
+      }
+    ],
+    "briefing": {
+      "month": 3,
+      "period": "2025-03",
+      "title": "March 2025",
+      "text": "Prices: consumer prices +2.4% on the year; restaurant meals +3.8% (limited-service 3.4%), up 0.4% on the month; Washington-area index +2.4%. Input costs: ground beef 5.79 (+13%), eggs peaked at 6.23 a dozen (+108%), chicken 4.16, coffee 7.39 (+24%). Tariffs: 25% on Canadian and Mexican goods from March 4 (most food exempt under the trade agreement from March 7), 25% on steel and aluminium from March 12 (cans, foil and packaging), 20% on Chinese goods. Labour: DC unemployment 6.0%; DC employment 760,600, federal 192,400 (+700); hourly earnings 22.73 (+4.3%). Demand: consumer sentiment 57.0; US restaurant sales +6.2% on the year and 3.1% above February; chain same-store traffic -2.2% (sales +0.9%). Local: the State Department's staff returned to the office full-time from March 1, Interior March 4, Treasury March 10; the university's spring break ran March 10-15; a Panda Express opened at 800 22nd Street on March 19-21 with student queues; the cherry blossoms peaked on March 28, bringing the first big visitor weekend. Metrorail weekday ridership 508,000 (+19%). Industry: Domino's launched parmesan stuffed crust nationally on March 3; Shake Shack's in-restaurant prices stood about 2% above a year earlier after it rolled back part of its winter increase. Weather: the fourth-warmest March on record, mean 54 F (+6.7).",
+      "data": {
+        "cpi_all_yoy": 2.4,
+        "cpi_food_away_yoy": 3.8,
+        "cpi_food_away_mom": 0.4,
+        "cpi_limited_service_yoy": 3.4,
+        "cpi_dc_area_yoy": 2.4,
+        "ground_beef_usd_lb": 5.79,
+        "eggs_usd_doz": 6.227,
+        "chicken_breast_usd_lb": 4.16,
+        "coffee_usd_lb": 7.385,
+        "dc_min_wage": 17.5,
+        "dc_unemployment_pct": 6.0,
+        "dc_nonfarm_k": 760.6,
+        "dc_federal_k": 192.4,
+        "us_lh_hourly_earnings": 22.73,
+        "umich_sentiment": 57.0,
+        "us_restaurant_sales_yoy": 6.2,
+        "us_restaurant_sales_mom": 3.1,
+        "chain_same_store_traffic_yoy": -2.2,
+        "metrorail_weekday_avg": 508000,
+        "metrorail_weekday_yoy_pct": 19,
+        "temp_mean_f": 54.3,
+        "temp_departure_f": 6.7,
+        "tariffs": "steel/aluminium 25% Mar 12; Canada/Mexico 25% Mar 4",
+        "campus": "spring break Mar 10-15",
+        "events": "cherry blossom peak Mar 28"
+      }
+    }
+  },
+  "answered": {
+    "month": 3,
+    "env_kind": "hybrid_env",
+    "source": "llm",
+    "public_explanation": "March brings a modest recovery: winter disruption ends, unusually warm weather encourages dining out, and blossom visitors arrive late in the month. Weak consumer sentiment limits the area-wide demand increase to 4%. Office districts receive additional, modest gains for fuller return-to-office attendance; Foggy Bottom faces spring break and new campus competition. Dupont and West End receive small visitor-related adjustments. These are changes from February, not repetitions of annual ridership growth. No population flows are assumed. Food and packaging costs rise to 1% above the starting baseline, reflecting modest new input and tariff pressure; wages remain at baseline without a documented new wage step. All five plans are admissible. Chipotle and CAVA may test midnight closing; the other restaurants retain their schedules. No discretionary spending or additional staffing is proposed.",
+    "macro_shock": {
+      "economic_index_multiplier": 1.04,
+      "note": "Ending winter disruption and unusually warm weather support recovery from February. Weak sentiment and softer chain traffic temper the increase; annual statistics are not treated as monthly changes.",
+      "origin": "environment_model",
+      "is_simulation_assumption": true
+    },
+    "district_shocks": {
+      "North": {
+        "population_delta": 0,
+        "demand_multiplier": 1.01,
+        "flows": {
+          "births": 0,
+          "deaths": 0,
+          "migration": {}
+        },
+        "note": "A small late-March visitor spillover supports neighborhood leisure dining. General weather recovery is counted area-wide; no lasting population movement is documented.",
+        "origin": "environment_model",
+        "is_simulation_assumption": true
+      },
+      "East": {
+        "population_delta": 0,
+        "demand_multiplier": 1.02,
+        "flows": {
+          "births": 0,
+          "deaths": 0,
+          "migration": {}
+        },
+        "note": "Fuller March office attendance supports weekday meals beyond February's late-month improvement. Annual Metro growth is not reapplied as a monthly increase.",
+        "origin": "environment_model",
+        "is_simulation_assumption": true
+      },
+      "South": {
+        "population_delta": 0,
+        "demand_multiplier": 0.97,
+        "flows": {
+          "births": 0,
+          "deaths": 0,
+          "migration": {}
+        },
+        "note": "Spring break and the new campus Panda Express weaken demand available to reviewed restaurants; State Department attendance and improved access partly offset this.",
+        "origin": "environment_model",
+        "is_simulation_assumption": true
+      },
+      "West": {
+        "population_delta": 0,
+        "demand_multiplier": 1.02,
+        "flows": {
+          "births": 0,
+          "deaths": 0,
+          "migration": {}
+        },
+        "note": "The first major blossom weekend modestly benefits the concentration of hotels and visitor dining. Temporary visitors are not treated as permanent population inflows.",
+        "origin": "environment_model",
+        "is_simulation_assumption": true
+      },
+      "Central": {
+        "population_delta": 0,
+        "demand_multiplier": 1.03,
+        "flows": {
+          "births": 0,
+          "deaths": 0,
+          "migration": {}
+        },
+        "note": "The dense office core receives a modest additional weekday-demand gain as nearby federal return-to-office requirements take fuller effect.",
+        "origin": "environment_model",
+        "is_simulation_assumption": true
+      }
+    },
+    "decisions": {
+      "MCD-1": {
+        "agent_id": "MCD-1",
+        "approved": true,
+        "reason": "The price test and retained operating settings meet all limits; no additional measures are inferred.",
+        "effects": {
+          "price": 11.5,
+          "one_off_spend": 0.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 6,
+          "open_to": 24
+        },
+        "effects_source": "environment",
+        "public_summary": "McDonald's tests an $11.50 average check while retaining 18 employees and daily 06:00–24:00 service.",
+        "environment_effects": {
+          "price": 11.5,
+          "one_off_spend": 0.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 6,
+          "open_to": 24
+        },
+        "environment_basis": "“Average check of $11.50,” “retain all 18 employees,” and “daily service from 06:00 to 24:00” specify the effects.",
+        "environment_check": "The $11.50 check is within $5–$60; retaining 18 employees is admissible. The 06:00–24:00 window lasts 18 hours, within its 24-hour format and served dayparts. No spending is proposed."
+      },
+      "MCD-2": {
+        "agent_id": "MCD-2",
+        "approved": true,
+        "reason": "The additional late-evening hour fits the existing format; its demand and staffing costs follow the hourly rules.",
+        "effects": {
+          "price": 17.0,
+          "one_off_spend": 0.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "effects_source": "environment",
+        "public_summary": "Chipotle extends daily closing to midnight while retaining its $17 average check and 18 employees.",
+        "environment_effects": {
+          "price": 17.0,
+          "one_off_spend": 0.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "environment_basis": "“Keep the average check at $17,” “retain all 18 employees,” and “extend daily service ... to 10:00–24:00” specify the effects.",
+        "environment_check": "The retained $17 check and 18 employees are admissible. The proposed 10:00–24:00 window lasts 14 hours, below its 18-hour maximum, and serves existing menu dayparts. No spending is proposed."
+      },
+      "MCD-3": {
+        "agent_id": "MCD-3",
+        "approved": true,
+        "reason": "The lower average check is a price test, not a separately funded promotion; staffing and the admissible overnight window remain unchanged.",
+        "effects": {
+          "price": 18.5,
+          "one_off_spend": 0.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 1
+        },
+        "effects_source": "environment",
+        "public_summary": "Shake Shack tests an $18.50 average check while retaining 23 employees and daily 10:00–01:00 service.",
+        "environment_effects": {
+          "price": 18.5,
+          "one_off_spend": 0.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 1
+        },
+        "environment_basis": "“Average check of $18.50,” “retain all 23 employees,” “10:00 to 01:00 the following morning,” and “no one-off expenditures” specify effects.",
+        "environment_check": "The $18.50 check is within limits; retaining 23 employees is admissible. The overnight 10:00–01:00 window lasts 15 hours, below its 20-hour maximum, with served dayparts. Zero expenditure is admissible."
+      },
+      "MCD-4": {
+        "agent_id": "MCD-4",
+        "approved": true,
+        "reason": "Midnight closing fits the permitted late-evening format; unchanged staffing does not exempt the extension from hourly labor and utility costs.",
+        "effects": {
+          "price": 15.75,
+          "one_off_spend": 0.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "effects_source": "environment",
+        "public_summary": "CAVA extends daily closing to midnight while retaining its $15.75 average check, 18 employees and existing service channels.",
+        "environment_effects": {
+          "price": 15.75,
+          "one_off_spend": 0.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "environment_basis": "“Opening daily from 10:00 to 24:00” and “retain the $15.75 average check and 18 employees” specify the effects.",
+        "environment_check": "The retained $15.75 check and 18 employees are admissible. The 10:00–24:00 window lasts 14 hours, below its 16-hour maximum. Existing counter, pickup and delivery service require no format change."
+      },
+      "MCD-5": {
+        "agent_id": "MCD-5",
+        "approved": true,
+        "reason": "The price test and retained settings are admissible; no promotion, equipment purchase or national menu launch is added.",
+        "effects": {
+          "price": 25.5,
+          "one_off_spend": 0.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "effects_source": "environment",
+        "public_summary": "Domino's tests a $25.50 average check while retaining 10 employees and daily 10:00–24:00 service.",
+        "environment_effects": {
+          "price": 25.5,
+          "one_off_spend": 0.0,
+          "employees_delta": 0,
+          "hours_delta": 0,
+          "quality_delta": 0.0,
+          "attractiveness_adjustment": 0.0,
+          "advertising": null,
+          "solicitation": null,
+          "contract_bid": null,
+          "acquisition": null,
+          "open_from": 10,
+          "open_to": 24
+        },
+        "environment_basis": "“Lower the average check ... to $25.50,” “retain 10 FTE,” and “operating daily from 10:00 to 24:00” specify the effects.",
+        "environment_check": "The $25.50 check is within limits; retaining 10 employees is admissible. The 10:00–24:00 window lasts 14 hours, below its 18-hour maximum, with served dayparts. No spending or menu change is proposed."
+      }
+    },
+    "validation": {
+      "ok": true,
+      "issues": []
+    },
+    "raw_output": {
+      "public_explanation": "March brings a modest recovery: winter disruption ends, unusually warm weather encourages dining out, and blossom visitors arrive late in the month. Weak consumer sentiment limits the area-wide demand increase to 4%. Office districts receive additional, modest gains for fuller return-to-office attendance; Foggy Bottom faces spring break and new campus competition. Dupont and West End receive small visitor-related adjustments. These are changes from February, not repetitions of annual ridership growth. No population flows are assumed. Food and packaging costs rise to 1% above the starting baseline, reflecting modest new input and tariff pressure; wages remain at baseline without a documented new wage step. All five plans are admissible. Chipotle and CAVA may test midnight closing; the other restaurants retain their schedules. No discretionary spending or additional staffing is proposed.",
+      "decisions": [
+        {
+          "agent_id": "MCD-1",
+          "check": "The $11.50 check is within $5–$60; retaining 18 employees is admissible. The 06:00–24:00 window lasts 18 hours, within its 24-hour format and served dayparts. No spending is proposed.",
+          "approved": true,
+          "reason": "The price test and retained operating settings meet all limits; no additional measures are inferred.",
+          "public_summary": "McDonald's tests an $11.50 average check while retaining 18 employees and daily 06:00–24:00 service.",
+          "basis": "“Average check of $11.50,” “retain all 18 employees,” and “daily service from 06:00 to 24:00” specify the effects.",
+          "effects": {
+            "price": 11.5,
+            "one_off_spend": 0,
+            "employees_delta": 0,
+            "hours_delta": 0,
+            "open_from": 6,
+            "open_to": 24,
+            "quality_delta": 0,
+            "attractiveness_adjustment": 0,
+            "advertising": null,
+            "solicitation": null,
+            "contract_bid": null,
+            "acquisition": null
+          }
+        },
+        {
+          "agent_id": "MCD-2",
+          "check": "The retained $17 check and 18 employees are admissible. The proposed 10:00–24:00 window lasts 14 hours, below its 18-hour maximum, and serves existing menu dayparts. No spending is proposed.",
+          "approved": true,
+          "reason": "The additional late-evening hour fits the existing format; its demand and staffing costs follow the hourly rules.",
+          "public_summary": "Chipotle extends daily closing to midnight while retaining its $17 average check and 18 employees.",
+          "basis": "“Keep the average check at $17,” “retain all 18 employees,” and “extend daily service ... to 10:00–24:00” specify the effects.",
+          "effects": {
+            "price": 17,
+            "one_off_spend": 0,
+            "employees_delta": 0,
+            "hours_delta": 0,
+            "open_from": 10,
+            "open_to": 24,
+            "quality_delta": 0,
+            "attractiveness_adjustment": 0,
+            "advertising": null,
+            "solicitation": null,
+            "contract_bid": null,
+            "acquisition": null
+          }
+        },
+        {
+          "agent_id": "MCD-3",
+          "check": "The $18.50 check is within limits; retaining 23 employees is admissible. The overnight 10:00–01:00 window lasts 15 hours, below its 20-hour maximum, with served dayparts. Zero expenditure is admissible.",
+          "approved": true,
+          "reason": "The lower average check is a price test, not a separately funded promotion; staffing and the admissible overnight window remain unchanged.",
+          "public_summary": "Shake Shack tests an $18.50 average check while retaining 23 employees and daily 10:00–01:00 service.",
+          "basis": "“Average check of $18.50,” “retain all 23 employees,” “10:00 to 01:00 the following morning,” and “no one-off expenditures” specify effects.",
+          "effects": {
+            "price": 18.5,
+            "one_off_spend": 0,
+            "employees_delta": 0,
+            "hours_delta": 0,
+            "open_from": 10,
+            "open_to": 1,
+            "quality_delta": 0,
+            "attractiveness_adjustment": 0,
+            "advertising": null,
+            "solicitation": null,
+            "contract_bid": null,
+            "acquisition": null
+          }
+        },
+        {
+          "agent_id": "MCD-4",
+          "check": "The retained $15.75 check and 18 employees are admissible. The 10:00–24:00 window lasts 14 hours, below its 16-hour maximum. Existing counter, pickup and delivery service require no format change.",
+          "approved": true,
+          "reason": "Midnight closing fits the permitted late-evening format; unchanged staffing does not exempt the extension from hourly labor and utility costs.",
+          "public_summary": "CAVA extends daily closing to midnight while retaining its $15.75 average check, 18 employees and existing service channels.",
+          "basis": "“Opening daily from 10:00 to 24:00” and “retain the $15.75 average check and 18 employees” specify the effects.",
+          "effects": {
+            "price": 15.75,
+            "one_off_spend": 0,
+            "employees_delta": 0,
+            "hours_delta": 0,
+            "open_from": 10,
+            "open_to": 24,
+            "quality_delta": 0,
+            "attractiveness_adjustment": 0,
+            "advertising": null,
+            "solicitation": null,
+            "contract_bid": null,
+            "acquisition": null
+          }
+        },
+        {
+          "agent_id": "MCD-5",
+          "check": "The $25.50 check is within limits; retaining 10 employees is admissible. The 10:00–24:00 window lasts 14 hours, below its 18-hour maximum, with served dayparts. No spending or menu change is proposed.",
+          "approved": true,
+          "reason": "The price test and retained settings are admissible; no promotion, equipment purchase or national menu launch is added.",
+          "public_summary": "Domino's tests a $25.50 average check while retaining 10 employees and daily 10:00–24:00 service.",
+          "basis": "“Lower the average check ... to $25.50,” “retain 10 FTE,” and “operating daily from 10:00 to 24:00” specify the effects.",
+          "effects": {
+            "price": 25.5,
+            "one_off_spend": 0,
+            "employees_delta": 0,
+            "hours_delta": 0,
+            "open_from": 10,
+            "open_to": 24,
+            "quality_delta": 0,
+            "attractiveness_adjustment": 0,
+            "advertising": null,
+            "solicitation": null,
+            "contract_bid": null,
+            "acquisition": null
+          }
+        }
+      ],
+      "macro_shock": {
+        "economic_index_multiplier": 1.04,
+        "note": "Ending winter disruption and unusually warm weather support recovery from February. Weak sentiment and softer chain traffic temper the increase; annual statistics are not treated as monthly changes."
+      },
+      "district_shocks": [
+        {
+          "district": "Dupont Circle",
+          "demand_multiplier": 1.01,
+          "population_delta": 0,
+          "note": "A small late-March visitor spillover supports neighborhood leisure dining. General weather recovery is counted area-wide; no lasting population movement is documented."
+        },
+        {
+          "district": "Golden Triangle",
+          "demand_multiplier": 1.02,
+          "population_delta": 0,
+          "note": "Fuller March office attendance supports weekday meals beyond February's late-month improvement. Annual Metro growth is not reapplied as a monthly increase."
+        },
+        {
+          "district": "Foggy Bottom",
+          "demand_multiplier": 0.97,
+          "population_delta": 0,
+          "note": "Spring break and the new campus Panda Express weaken demand available to reviewed restaurants; State Department attendance and improved access partly offset this."
+        },
+        {
+          "district": "West End",
+          "demand_multiplier": 1.02,
+          "population_delta": 0,
+          "note": "The first major blossom weekend modestly benefits the concentration of hotels and visitor dining. Temporary visitors are not treated as permanent population inflows."
+        },
+        {
+          "district": "Farragut Square",
+          "demand_multiplier": 1.03,
+          "population_delta": 0,
+          "note": "The dense office core receives a modest additional weekday-demand gain as nearby federal return-to-office requirements take fuller effect."
+        }
+      ],
+      "cost_index": {
+        "food": 1.01,
+        "wages": 1,
+        "note": "Food and packaging are estimated 1% above the starting baseline for new March input and metal-packaging pressure. Broad food exemptions limit tariff effects. Annual inflation is not reapplied; no new wage step is documented."
+      }
+    },
+    "llm_call": {
+      "model": "openai/gpt-6.1-sol",
+      "attempts": [
+        {
+          "attempt": 1,
+          "response_model": "openai/gpt-6.1-sol",
+          "usage": {
+            "prompt_tokens": 14308,
+            "completion_tokens": 2998,
+            "reasoning_tokens": 947,
+            "cached_tokens": 3053
+          },
+          "cost_usd_estimate": 0.052795,
+          "cost_usd_reported": 0.0584213,
+          "raw_text": "{\n  \"public_explanation\": \"March brings a modest recovery: winter disruption ends, unusually warm weather encourages dining out, and blossom visitors arrive late in the month. Weak consumer sentiment limits the area-wide demand increase to 4%. Office districts receive additional, modest gains for fuller return-to-office attendance; Foggy Bottom faces spring break and new campus competition. Dupont and West End receive small visitor-related adjustments. These are changes from February, not repetitions of annual ridership growth. No population flows are assumed. Food and packaging costs rise to 1% above the starting baseline, reflecting modest new input and tariff pressure; wages remain at baseline without a documented new wage step. All five plans are admissible. Chipotle and CAVA may test midnight closing; the other restaurants retain their schedules. No discretionary spending or additional staffing is proposed.\",\n  \"decisions\": [\n    {\n      \"agent_id\": \"MCD-1\",\n      \"check\": \"The $11.50 check is within $5–$60; retaining 18 employees is admissible. The 06:00–24:00 window lasts 18 hours, within its 24-hour format and served dayparts. No spending is proposed.\",\n      \"approved\": true,\n      \"reason\": \"The price test and retained operating settings meet all limits; no additional measures are inferred.\",\n      \"public_summary\": \"McDonald's tests an $11.50 average check while retaining 18 employees and daily 06:00–24:00 service.\",\n      \"basis\": \"“Average check of $11.50,” “retain all 18 employees,” and “daily service from 06:00 to 24:00” specify the effects.\",\n      \"effects\": {\n        \"price\": 11.5,\n        \"one_off_spend\": 0,\n        \"employees_delta\": 0,\n        \"hours_delta\": 0,\n        \"open_from\": 6,\n        \"open_to\": 24,\n        \"quality_delta\": 0,\n        \"attractiveness_adjustment\": 0,\n        \"advertising\": null,\n        \"solicitation\": null,\n        \"contract_bid\": null,\n        \"acquisition\": null\n      }\n    },\n    {\n      \"agent_id\": \"MCD-2\",\n      \"check\": \"The retained $17 check and 18 employees are admissible. The proposed 10:00–24:00 window lasts 14 hours, below its 18-hour maximum, and serves existing menu dayparts. No spending is proposed.\",\n      \"approved\": true,\n      \"reason\": \"The additional late-evening hour fits the existing format; its demand and staffing costs follow the hourly rules.\",\n      \"public_summary\": \"Chipotle extends daily closing to midnight while retaining its $17 average check and 18 employees.\",\n      \"basis\": \"“Keep the average check at $17,” “retain all 18 employees,” and “extend daily service ... to 10:00–24:00” specify the effects.\",\n      \"effects\": {\n        \"price\": 17,\n        \"one_off_spend\": 0,\n        \"employees_delta\": 0,\n        \"hours_delta\": 0,\n        \"open_from\": 10,\n        \"open_to\": 24,\n        \"quality_delta\": 0,\n        \"attractiveness_adjustment\": 0,\n        \"advertising\": null,\n        \"solicitation\": null,\n        \"contract_bid\": null,\n        \"acquisition\": null\n      }\n    },\n    {\n      \"agent_id\": \"MCD-3\",\n      \"check\": \"The $18.50 check is within limits; retaining 23 employees is admissible. The overnight 10:00–01:00 window lasts 15 hours, below its 20-hour maximum, with served dayparts. Zero expenditure is admissible.\",\n      \"approved\": true,\n      \"reason\": \"The lower average check is a price test, not a separately funded promotion; staffing and the admissible overnight window remain unchanged.\",\n      \"public_summary\": \"Shake Shack tests an $18.50 average check while retaining 23 employees and daily 10:00–01:00 service.\",\n      \"basis\": \"“Average check of $18.50,” “retain all 23 employees,” “10:00 to 01:00 the following morning,” and “no one-off expenditures” specify effects.\",\n      \"effects\": {\n        \"price\": 18.5,\n        \"one_off_spend\": 0,\n        \"employees_delta\": 0,\n        \"hours_delta\": 0,\n        \"open_from\": 10,\n        \"open_to\": 1,\n        \"quality_delta\": 0,\n        \"attractiveness_adjustment\": 0,\n        \"advertising\": null,\n        \"solicitation\": null,\n        \"contract_bid\": null,\n        \"acquisition\": null\n      }\n    },\n    {\n      \"agent_id\": \"MCD-4\",\n      \"check\": \"The retained $15.75 check and 18 employees are admissible. The 10:00–24:00 window lasts 14 hours, below its 16-hour maximum. Existing counter, pickup and delivery service require no format change.\",\n      \"approved\": true,\n      \"reason\": \"Midnight closing fits the permitted late-evening format; unchanged staffing does not exempt the extension from hourly labor and utility costs.\",\n      \"public_summary\": \"CAVA extends daily closing to midnight while retaining its $15.75 average check, 18 employees and existing service channels.\",\n      \"basis\": \"“Opening daily from 10:00 to 24:00” and “retain the $15.75 average check and 18 employees” specify the effects.\",\n      \"effects\": {\n        \"price\": 15.75,\n        \"one_off_spend\": 0,\n        \"employees_delta\": 0,\n        \"hours_delta\": 0,\n        \"open_from\": 10,\n        \"open_to\": 24,\n        \"quality_delta\": 0,\n        \"attractiveness_adjustment\": 0,\n        \"advertising\": null,\n        \"solicitation\": null,\n        \"contract_bid\": null,\n        \"acquisition\": null\n      }\n    },\n    {\n      \"agent_id\": \"MCD-5\",\n      \"check\": \"The $25.50 check is within limits; retaining 10 employees is admissible. The 10:00–24:00 window lasts 14 hours, below its 18-hour maximum, with served dayparts. No spending or menu change is proposed.\",\n      \"approved\": true,\n      \"reason\": \"The price test and retained settings are admissible; no promotion, equipment purchase or national menu launch is added.\",\n      \"public_summary\": \"Domino's tests a $25.50 average check while retaining 10 employees and daily 10:00–24:00 service.\",\n      \"basis\": \"“Lower the average check ... to $25.50,” “retain 10 FTE,” and “operating daily from 10:00 to 24:00” specify the effects.\",\n      \"effects\": {\n        \"price\": 25.5,\n        \"one_off_spend\": 0,\n        \"employees_delta\": 0,\n        \"hours_delta\": 0,\n       ",
+          "status": "ok",
+          "latency_s": 49.112
+        }
+      ],
+      "status": "ok"
+    },
+    "failure": null,
+    "cost_index": {
+      "food": 1.01,
+      "wages": 1.0,
+      "note": "Food and packaging are estimated 1% above the starting baseline for new March input and metal-packaging pressure. Broad food exemptions limit tariff effects. Annual inflation is not reapplied; no new wage step is documented.",
+      "origin": "environment_model",
+      "is_simulation_assumption": true
+    }
+  }
+}

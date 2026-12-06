@@ -1,0 +1,792 @@
+month,entity,field,unit,before,delta,after,sources
+1,MCD-1,employees,people,18,3,21,kind=plan; text=Introduce a value menu and extend opening hours to capture more of the late-night trade.; approved_by=environment; effect=employees_delta +3
+1,MCD-1,opening_hours,hours/day,24,0,24,
+1,MCD-1,open_from,hour,0,0,0,
+1,MCD-1,price,money/meal,11.0,-1.0,10.0,kind=plan; text=Introduce a value menu and extend opening hours to capture more of the late-night trade.; approved_by=environment; effect=price -> 10.0
+1,MCD-1,quality,index,1.0,0.0406,1.0406,kind=plan; text=Introduce a value menu and extend opening hours to capture more of the late-night trade.; approved_by=environment; effect=quality_delta +0.0406 (spend 50000)
+1,MCD-1,reputation,index,1.0,0.0,1.0,
+1,MCD-1,service_capacity,meals/month,35347.68,5542.05,40889.73,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-1,cash,money,500000.0,6561.62,506561.62,kind=engine; item=operating_profit; amount=56561.62 | kind=plan; item=investment; amount=-50000.0
+1,MCD-2,employees,people,18,0,18,
+1,MCD-2,opening_hours,hours/day,12,0,12,
+1,MCD-2,open_from,hour,11,0,11,
+1,MCD-2,price,money/meal,17.0,0.0,17.0,
+1,MCD-2,quality,index,1.08,0.0,1.08,
+1,MCD-2,reputation,index,1.0,0.0,1.0,
+1,MCD-2,service_capacity,meals/month,18529.29,0.0,18529.29,
+1,MCD-2,cash,money,400000.0,58117.49,458117.49,kind=engine; item=operating_profit; amount=58117.49
+1,MCD-3,employees,people,23,0,23,
+1,MCD-3,opening_hours,hours/day,14,2,16,kind=plan; text=Introduce a limited-time menu item and extend evening hours to attract more customers during the cold winter months.; approved_by=environment; effect=hours_delta +2
+1,MCD-3,open_from,hour,10,0,10,kind=plan; text=Introduce a limited-time menu item and extend evening hours to attract more customers during the cold winter months.; approved_by=environment; effect=open 10-02
+1,MCD-3,price,money/meal,19.0,2.0,21.0,kind=plan; text=Introduce a limited-time menu item and extend evening hours to attract more customers during the cold winter months.; approved_by=environment; effect=price -> 21.0
+1,MCD-3,quality,index,1.25,0.0368,1.2868,kind=plan; text=Introduce a limited-time menu item and extend evening hours to attract more customers during the cold winter months.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+1,MCD-3,reputation,index,1.0,0.0,1.0,
+1,MCD-3,service_capacity,meals/month,20391.91,606.19,20998.1,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-3,cash,money,495000.0,1985.34,496985.34,kind=engine; item=operating_profit; amount=41985.34 | kind=plan; item=investment; amount=-40000.0
+1,MCD-4,employees,people,17,0,17,
+1,MCD-4,opening_hours,hours/day,11,0,11,
+1,MCD-4,open_from,hour,11,0,11,
+1,MCD-4,price,money/meal,15.5,-1.0,14.5,kind=plan; text=Introduce a limited-time offer to boost customer traffic and enhance our reputation during the cold and busy winter months.; approved_by=environment; effect=price -> 14.5
+1,MCD-4,quality,index,1.18,0.0,1.18,
+1,MCD-4,reputation,index,1.0,0.0,1.0,
+1,MCD-4,service_capacity,meals/month,18121.52,0.0,18121.52,
+1,MCD-4,cash,money,360000.0,48593.91,408593.91,kind=engine; item=operating_profit; amount=68593.91 | kind=plan; item=investment; amount=-20000.0
+1,MCD-5,employees,people,9,0,9,
+1,MCD-5,opening_hours,hours/day,14,-1,13,kind=plan; text=Introduce a limited-time offer to boost sales and improve reputation; approved_by=environment; effect=hours_delta -1
+1,MCD-5,open_from,hour,10,0,10,kind=plan; text=Introduce a limited-time offer to boost sales and improve reputation; approved_by=environment; effect=open 10-23
+1,MCD-5,price,money/meal,27.0,-5.0,22.0,kind=plan; text=Introduce a limited-time offer to boost sales and improve reputation; approved_by=environment; effect=price -> 22.0
+1,MCD-5,quality,index,0.95,0.0,0.95,
+1,MCD-5,reputation,index,1.0,-0.0278,0.9722,"kind=engine; rule=service load 1.37: above 1.0 the reputation falls, below 1.0 it recovers"
+1,MCD-5,service_capacity,meals/month,4997.34,-164.02,4833.32,kind=derived; from=staff on duty by hour x meals per staffed hour
+1,MCD-5,cash,money,172000.0,1092.96,173092.96,kind=engine; item=operating_profit; amount=21092.96 | kind=plan; item=investment; amount=-20000.0
+1,town,economic_index,index,1.0,-0.04,0.96,kind=environment; effect=macro multiplier 0.96
+1,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+1,North,population,people,9000,0,9000,
+1,North,potential_customers,people,8910,0,8910,
+1,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+1,North,district_index,index,1.0,0.0,1.0,
+1,East,population,people,19000,0,19000,
+1,East,potential_customers,people,18810,0,18810,
+1,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+1,East,district_index,index,1.0,-0.02,0.98,kind=environment; effect=demand multiplier 0.98
+1,South,population,people,18600,0,18600,
+1,South,potential_customers,people,18414,0,18414,
+1,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+1,South,district_index,index,1.0,0.03,1.03,kind=environment; effect=demand multiplier 1.03
+1,West,population,people,14500,0,14500,
+1,West,potential_customers,people,14210,0,14210,
+1,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+1,West,district_index,index,1.0,-0.01,0.99,kind=environment; effect=demand multiplier 0.99
+1,Central,population,people,18000,0,18000,
+1,Central,potential_customers,people,17820,0,17820,
+1,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+1,Central,district_index,index,1.0,-0.03,0.97,kind=environment; effect=demand multiplier 0.97
+2,MCD-1,employees,people,21,3,24,"kind=plan; text=McDonald's introduces a new breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.; approved_by=environment; effect=employees_delta +3"
+2,MCD-1,opening_hours,hours/day,24,0,24,
+2,MCD-1,open_from,hour,0,0,0,
+2,MCD-1,price,money/meal,10.0,0.0,10.0,
+2,MCD-1,quality,index,1.0406,0.0406,1.0812,"kind=plan; text=McDonald's introduces a new breakfast menu, extends its opening hours, and invests in staff training to improve service and customer satisfaction.; approved_by=environment; effect=quality_delta +0.0406 (spend 50000)"
+2,MCD-1,reputation,index,1.0,0.0,1.0,
+2,MCD-1,service_capacity,meals/month,40889.73,5574.16,46463.89,kind=derived; from=staff on duty by hour x meals per staffed hour
+2,MCD-1,cash,money,506561.62,-2878.61,503683.01,kind=engine; item=operating_profit; amount=47121.39 | kind=plan; item=investment; amount=-50000.0
+2,MCD-2,employees,people,18,0,18,
+2,MCD-2,opening_hours,hours/day,12,0,12,
+2,MCD-2,open_from,hour,11,0,11,
+2,MCD-2,price,money/meal,17.0,0.0,17.0,
+2,MCD-2,quality,index,1.08,0.0,1.08,
+2,MCD-2,reputation,index,1.0,0.0,1.0,
+2,MCD-2,service_capacity,meals/month,18529.29,0.0,18529.29,
+2,MCD-2,cash,money,458117.49,54691.68,512809.17,kind=engine; item=operating_profit; amount=54691.68
+2,MCD-3,employees,people,23,0,23,
+2,MCD-3,opening_hours,hours/day,16,0,16,
+2,MCD-3,open_from,hour,10,0,10,
+2,MCD-3,price,money/meal,21.0,0.0,21.0,
+2,MCD-3,quality,index,1.2868,0.0368,1.3236,kind=plan; text=Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the cold winter months.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+2,MCD-3,reputation,index,1.0,0.0,1.0,
+2,MCD-3,service_capacity,meals/month,20998.1,0.0,20998.1,
+2,MCD-3,cash,money,496985.34,4039.39,501024.73,kind=engine; item=operating_profit; amount=44039.39 | kind=plan; item=investment; amount=-40000.0
+2,MCD-4,employees,people,17,0,17,
+2,MCD-4,opening_hours,hours/day,11,1,12,kind=plan; text=CAVA introduces a limited-time value menu and extends its opening hours to capture more of the evening trade.; approved_by=environment; effect=hours_delta +1
+2,MCD-4,open_from,hour,11,0,11,kind=plan; text=CAVA introduces a limited-time value menu and extends its opening hours to capture more of the evening trade.; approved_by=environment; effect=open 11-23
+2,MCD-4,price,money/meal,14.5,0.0,14.5,
+2,MCD-4,quality,index,1.18,0.0,1.18,
+2,MCD-4,reputation,index,1.0,0.0,1.0,
+2,MCD-4,service_capacity,meals/month,18121.52,678.85,18800.37,kind=derived; from=staff on duty by hour x meals per staffed hour
+2,MCD-4,cash,money,408593.91,48354.26,456948.17,kind=engine; item=operating_profit; amount=68354.26 | kind=plan; item=investment; amount=-20000.0
+2,MCD-5,employees,people,9,2,11,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=employees_delta +2"
+2,MCD-5,opening_hours,hours/day,13,0,13,
+2,MCD-5,open_from,hour,10,0,10,
+2,MCD-5,price,money/meal,22.0,-3.0,19.0,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=price -> 19.0"
+2,MCD-5,quality,index,0.95,0.0406,0.9906,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=quality_delta +0.0406 (spend 50000)"
+2,MCD-5,reputation,index,0.9722,-0.0367,0.9355,"kind=engine; rule=service load 1.58: above 1.0 the reputation falls, below 1.0 it recovers"
+2,MCD-5,service_capacity,meals/month,4833.32,1074.07,5907.39,kind=derived; from=staff on duty by hour x meals per staffed hour
+2,MCD-5,cash,money,173092.96,-28814.89,144278.07,kind=engine; item=operating_profit; amount=21185.11 | kind=plan; item=investment; amount=-50000.0
+2,town,economic_index,index,0.96,-0.0096,0.9504,kind=environment; effect=macro multiplier 0.99
+2,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+2,North,population,people,9000,0,9000,
+2,North,potential_customers,people,8910,0,8910,
+2,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+2,North,district_index,index,1.0,0.0,1.0,
+2,East,population,people,19000,0,19000,
+2,East,potential_customers,people,18810,0,18810,
+2,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+2,East,district_index,index,0.98,0.0392,1.0192,kind=environment; effect=demand multiplier 1.04
+2,South,population,people,18600,0,18600,
+2,South,potential_customers,people,18414,0,18414,
+2,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+2,South,district_index,index,1.03,0.0,1.03,
+2,West,population,people,14500,0,14500,
+2,West,potential_customers,people,14210,0,14210,
+2,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+2,West,district_index,index,0.99,0.0099,0.9999,kind=environment; effect=demand multiplier 1.01
+2,Central,population,people,18000,0,18000,
+2,Central,potential_customers,people,17820,0,17820,
+2,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+2,Central,district_index,index,0.97,0.0485,1.0185,kind=environment; effect=demand multiplier 1.05
+3,MCD-1,employees,people,24,0,24,
+3,MCD-1,opening_hours,hours/day,24,0,24,
+3,MCD-1,open_from,hour,0,0,0,
+3,MCD-1,price,money/meal,10.0,0.0,10.0,
+3,MCD-1,quality,index,1.0812,0.0,1.0812,
+3,MCD-1,reputation,index,1.0,0.0,1.0,
+3,MCD-1,service_capacity,meals/month,46463.89,0.0,46463.89,
+3,MCD-1,cash,money,503683.01,36381.8,540064.81,kind=engine; item=operating_profit; amount=36381.8
+3,MCD-2,employees,people,18,2,20,"kind=plan; text=Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture mor; approved_by=environment; effect=employees_delta +2"
+3,MCD-2,opening_hours,hours/day,12,1,13,"kind=plan; text=Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture mor; approved_by=environment; effect=hours_delta +1"
+3,MCD-2,open_from,hour,11,-1,10,"kind=plan; text=Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture mor; approved_by=environment; effect=open 10-23"
+3,MCD-2,price,money/meal,17.0,-1.5,15.5,"kind=plan; text=Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture mor; approved_by=environment; effect=price -> 15.5"
+3,MCD-2,quality,index,1.08,0.0243,1.1043,"kind=plan; text=Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture mor; approved_by=environment; effect=quality_delta +0.0243 (spend 20000)"
+3,MCD-2,reputation,index,1.0,0.0,1.0,
+3,MCD-2,service_capacity,meals/month,18529.29,3173.91,21703.2,kind=derived; from=staff on duty by hour x meals per staffed hour
+3,MCD-2,cash,money,512809.17,60402.8,573211.97,kind=engine; item=operating_profit; amount=82402.8 | kind=plan; item=investment; amount=-20000.0 | kind=plan; item=advertising; amount=-2000.0
+3,MCD-2,awareness_North,index,0.85,0.0039,0.8539,"kind=plan; text=Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture mor; approved_by=environment; effect=advertising all spend 2000: +0.0039"
+3,MCD-2,awareness_East,index,0.9,0.0026,0.9026,"kind=plan; text=Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture mor; approved_by=environment; effect=advertising all spend 2000: +0.0026"
+3,MCD-2,awareness_South,index,0.97,0.0008,0.9708,"kind=plan; text=Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture mor; approved_by=environment; effect=advertising all spend 2000: +0.0008"
+3,MCD-2,awareness_West,index,0.9,0.0026,0.9026,"kind=plan; text=Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture mor; approved_by=environment; effect=advertising all spend 2000: +0.0026"
+3,MCD-2,awareness_Central,index,0.88,0.0032,0.8832,"kind=plan; text=Introduce a limited-time offer to attract more customers during the lunch rush and improve our reputation, while also extending our opening hours to capture mor; approved_by=environment; effect=advertising all spend 2000: +0.0032"
+3,MCD-3,employees,people,23,0,23,
+3,MCD-3,opening_hours,hours/day,16,0,16,
+3,MCD-3,open_from,hour,10,0,10,
+3,MCD-3,price,money/meal,21.0,0.0,21.0,
+3,MCD-3,quality,index,1.3236,0.0368,1.3604,kind=plan; text=Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the cold winter months.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+3,MCD-3,reputation,index,1.0,0.0,1.0,
+3,MCD-3,service_capacity,meals/month,20998.1,0.0,20998.1,
+3,MCD-3,cash,money,501024.73,5902.9,506927.63,kind=engine; item=operating_profit; amount=45902.9 | kind=plan; item=investment; amount=-40000.0
+3,MCD-4,employees,people,17,0,17,
+3,MCD-4,opening_hours,hours/day,12,0,12,
+3,MCD-4,open_from,hour,11,0,11,
+3,MCD-4,price,money/meal,14.5,0.0,14.5,
+3,MCD-4,quality,index,1.18,0.0316,1.2116,"kind=plan; text=CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+3,MCD-4,reputation,index,1.0,-0.002,0.998,"kind=engine; rule=service load 1.03: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-4,service_capacity,meals/month,18800.37,0.0,18800.37,
+3,MCD-4,cash,money,456948.17,43509.78,500457.95,kind=engine; item=operating_profit; amount=73509.78 | kind=plan; item=investment; amount=-30000.0
+3,MCD-5,employees,people,11,2,13,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=employees_delta +2"
+3,MCD-5,opening_hours,hours/day,13,0,13,
+3,MCD-5,open_from,hour,10,0,10,
+3,MCD-5,price,money/meal,19.0,0.0,19.0,
+3,MCD-5,quality,index,0.9906,0.0406,1.0312,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=quality_delta +0.0406 (spend 50000)"
+3,MCD-5,reputation,index,0.9355,-0.0118,0.9237,"kind=engine; rule=service load 1.37: above 1.0 the reputation falls, below 1.0 it recovers"
+3,MCD-5,service_capacity,meals/month,5907.39,1074.07,6981.46,kind=derived; from=staff on duty by hour x meals per staffed hour
+3,MCD-5,cash,money,144278.07,-30445.9,113832.17,kind=engine; item=operating_profit; amount=19554.1 | kind=plan; item=investment; amount=-50000.0
+3,town,economic_index,index,0.9504,0.0285,0.9789,kind=environment; effect=macro multiplier 1.03
+3,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+3,North,population,people,9000,0,9000,
+3,North,potential_customers,people,8910,0,8910,
+3,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+3,North,district_index,index,1.0,0.02,1.02,kind=environment; effect=demand multiplier 1.02
+3,East,population,people,19000,0,19000,
+3,East,potential_customers,people,18810,0,18810,
+3,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+3,East,district_index,index,1.0192,0.0255,1.0447,kind=environment; effect=demand multiplier 1.025
+3,South,population,people,18600,0,18600,
+3,South,potential_customers,people,18414,0,18414,
+3,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+3,South,district_index,index,1.03,-0.0103,1.0197,kind=environment; effect=demand multiplier 0.99
+3,West,population,people,14500,0,14500,
+3,West,potential_customers,people,14210,0,14210,
+3,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+3,West,district_index,index,0.9999,0.015,1.0149,kind=environment; effect=demand multiplier 1.015
+3,Central,population,people,18000,0,18000,
+3,Central,potential_customers,people,17820,0,17820,
+3,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+3,Central,district_index,index,1.0185,0.0306,1.0491,kind=environment; effect=demand multiplier 1.03
+4,MCD-1,employees,people,24,0,24,
+4,MCD-1,opening_hours,hours/day,24,0,24,
+4,MCD-1,open_from,hour,0,0,0,
+4,MCD-1,price,money/meal,10.0,0.0,10.0,
+4,MCD-1,quality,index,1.0812,0.0,1.0812,
+4,MCD-1,reputation,index,1.0,0.0,1.0,
+4,MCD-1,service_capacity,meals/month,46463.89,0.0,46463.89,
+4,MCD-1,cash,money,540064.81,35384.43,575449.24,kind=engine; item=operating_profit; amount=35384.43
+4,MCD-2,employees,people,20,2,22,"kind=plan; text=Chipotle lowers its average check, extends its opening hours, hires two employees, funds quality improvements, and runs a lunch-time promotion to attract more c; approved_by=environment; effect=employees_delta +2"
+4,MCD-2,opening_hours,hours/day,13,0,13,
+4,MCD-2,open_from,hour,10,0,10,
+4,MCD-2,price,money/meal,15.5,0.0,15.5,
+4,MCD-2,quality,index,1.1043,0.0226,1.1269,"kind=plan; text=Chipotle lowers its average check, extends its opening hours, hires two employees, funds quality improvements, and runs a lunch-time promotion to attract more c; approved_by=environment; effect=quality_delta +0.0226 (spend 18000)"
+4,MCD-2,reputation,index,1.0,0.0,1.0,
+4,MCD-2,service_capacity,meals/month,21703.2,2170.32,23873.52,kind=derived; from=staff on duty by hour x meals per staffed hour
+4,MCD-2,cash,money,573211.97,58616.0,631827.97,kind=engine; item=operating_profit; amount=78616.0 | kind=plan; item=investment; amount=-18000.0 | kind=plan; item=advertising; amount=-2000.0
+4,MCD-2,awareness_North,index,0.8539,-0.0012,0.8527,kind=engine; rule=awareness fades toward its initial level; effect=-0.0012
+4,MCD-2,awareness_East,index,0.9026,-0.0008,0.9018,kind=engine; rule=awareness fades toward its initial level; effect=-0.0008
+4,MCD-2,awareness_South,index,0.9708,0.0035,0.9743,"kind=engine; rule=awareness fades toward its initial level; effect=-0.0002 | kind=plan; text=Chipotle lowers its average check, extends its opening hours, hires two employees, funds quality improvements, and runs a lunch-time promotion to attract more c; approved_by=environment; effect=advertising S"
+4,MCD-2,awareness_West,index,0.9026,-0.0008,0.9018,kind=engine; rule=awareness fades toward its initial level; effect=-0.0008
+4,MCD-2,awareness_Central,index,0.8832,-0.001,0.8822,kind=engine; rule=awareness fades toward its initial level; effect=-0.001
+4,MCD-3,employees,people,23,0,23,
+4,MCD-3,opening_hours,hours/day,16,0,16,
+4,MCD-3,open_from,hour,10,0,10,
+4,MCD-3,price,money/meal,21.0,0.0,21.0,
+4,MCD-3,quality,index,1.3604,0.0368,1.3972,kind=plan; text=Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+4,MCD-3,reputation,index,1.0,0.0,1.0,
+4,MCD-3,service_capacity,meals/month,20998.1,0.0,20998.1,
+4,MCD-3,cash,money,506927.63,9598.77,516526.4,kind=engine; item=operating_profit; amount=49598.77 | kind=plan; item=investment; amount=-40000.0
+4,MCD-4,employees,people,17,0,17,
+4,MCD-4,opening_hours,hours/day,12,0,12,
+4,MCD-4,open_from,hour,11,0,11,
+4,MCD-4,price,money/meal,14.5,0.0,14.5,
+4,MCD-4,quality,index,1.2116,0.0316,1.2432,"kind=plan; text=CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+4,MCD-4,reputation,index,0.998,-0.0032,0.9948,"kind=engine; rule=service load 1.05: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-4,service_capacity,meals/month,18800.37,0.0,18800.37,
+4,MCD-4,cash,money,500457.95,44867.59,545325.54,kind=engine; item=operating_profit; amount=74867.59 | kind=plan; item=investment; amount=-30000.0
+4,MCD-5,employees,people,13,2,15,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=employees_delta +2"
+4,MCD-5,opening_hours,hours/day,13,0,13,
+4,MCD-5,open_from,hour,10,0,10,
+4,MCD-5,price,money/meal,19.0,0.0,19.0,
+4,MCD-5,quality,index,1.0312,0.0406,1.0718,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=quality_delta +0.0406 (spend 50000)"
+4,MCD-5,reputation,index,0.9237,0.0024,0.9261,"kind=engine; rule=service load 1.22: above 1.0 the reputation falls, below 1.0 it recovers"
+4,MCD-5,service_capacity,meals/month,6981.46,1074.07,8055.53,kind=derived; from=staff on duty by hour x meals per staffed hour
+4,MCD-5,cash,money,113832.17,-32255.3,81576.87,kind=engine; item=operating_profit; amount=17744.7 | kind=plan; item=investment; amount=-50000.0
+4,town,economic_index,index,0.9789,0.0,0.9789,
+4,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+4,North,population,people,9000,0,9000,
+4,North,potential_customers,people,8910,0,8910,
+4,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+4,North,district_index,index,1.02,0.0102,1.0302,kind=environment; effect=demand multiplier 1.01
+4,East,population,people,19000,0,19000,
+4,East,potential_customers,people,18810,0,18810,
+4,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+4,East,district_index,index,1.0447,0.0,1.0447,
+4,South,population,people,18600,0,18600,
+4,South,potential_customers,people,18414,0,18414,
+4,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+4,South,district_index,index,1.0197,0.0204,1.0401,kind=environment; effect=demand multiplier 1.02
+4,West,population,people,14500,0,14500,
+4,West,potential_customers,people,14210,0,14210,
+4,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+4,West,district_index,index,1.0149,0.0101,1.025,kind=environment; effect=demand multiplier 1.01
+4,Central,population,people,18000,0,18000,
+4,Central,potential_customers,people,17820,0,17820,
+4,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+4,Central,district_index,index,1.0491,0.0,1.0491,
+5,MCD-1,employees,people,24,0,24,
+5,MCD-1,opening_hours,hours/day,24,0,24,
+5,MCD-1,open_from,hour,0,0,0,
+5,MCD-1,price,money/meal,10.0,0.0,10.0,
+5,MCD-1,quality,index,1.0812,0.0,1.0812,
+5,MCD-1,reputation,index,1.0,0.0,1.0,
+5,MCD-1,service_capacity,meals/month,46463.89,0.0,46463.89,
+5,MCD-1,cash,money,575449.24,29663.18,605112.42,kind=engine; item=operating_profit; amount=29663.18
+5,MCD-2,employees,people,22,2,24,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=employees_delta +2"
+5,MCD-2,opening_hours,hours/day,13,0,13,
+5,MCD-2,open_from,hour,10,0,10,
+5,MCD-2,price,money/meal,15.5,0.0,15.5,
+5,MCD-2,quality,index,1.1269,0.0207,1.1476,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=quality_delta +0.0207 (spend 16000)"
+5,MCD-2,reputation,index,1.0,0.0,1.0,
+5,MCD-2,service_capacity,meals/month,23873.52,2170.32,26043.84,kind=derived; from=staff on duty by hour x meals per staffed hour
+5,MCD-2,cash,money,631827.97,46838.84,678666.81,kind=engine; item=operating_profit; amount=64838.84 | kind=plan; item=investment; amount=-16000.0 | kind=plan; item=advertising; amount=-2000.0
+5,MCD-2,awareness_North,index,0.8527,-0.0008,0.8519,kind=engine; rule=awareness fades toward its initial level; effect=-0.0008
+5,MCD-2,awareness_East,index,0.9018,-0.0005,0.9013,kind=engine; rule=awareness fades toward its initial level; effect=-0.0005
+5,MCD-2,awareness_South,index,0.9743,0.0021,0.9764,"kind=engine; rule=awareness fades toward its initial level; effect=-0.0013 | kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=advertising South spend 2000: +0."
+5,MCD-2,awareness_West,index,0.9018,-0.0005,0.9013,kind=engine; rule=awareness fades toward its initial level; effect=-0.0005
+5,MCD-2,awareness_Central,index,0.8822,-0.0007,0.8815,kind=engine; rule=awareness fades toward its initial level; effect=-0.0007
+5,MCD-3,employees,people,23,0,23,
+5,MCD-3,opening_hours,hours/day,16,0,16,
+5,MCD-3,open_from,hour,10,0,10,
+5,MCD-3,price,money/meal,21.0,0.0,21.0,
+5,MCD-3,quality,index,1.3972,0.0028,1.4,kind=plan; text=Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+5,MCD-3,reputation,index,1.0,0.0,1.0,
+5,MCD-3,service_capacity,meals/month,20998.1,0.0,20998.1,
+5,MCD-3,cash,money,516526.4,5446.46,521972.86,kind=engine; item=operating_profit; amount=45446.46 | kind=plan; item=investment; amount=-40000.0
+5,MCD-4,employees,people,17,0,17,
+5,MCD-4,opening_hours,hours/day,12,0,12,
+5,MCD-4,open_from,hour,11,0,11,
+5,MCD-4,price,money/meal,14.5,0.0,14.5,
+5,MCD-4,quality,index,1.2432,0.0316,1.2748,"kind=plan; text=CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+5,MCD-4,reputation,index,0.9948,-0.0021,0.9927,"kind=engine; rule=service load 1.05: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-4,service_capacity,meals/month,18800.37,0.0,18800.37,
+5,MCD-4,cash,money,545325.54,44492.96,589818.5,kind=engine; item=operating_profit; amount=74492.96 | kind=plan; item=investment; amount=-30000.0
+5,MCD-5,employees,people,15,2,17,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=employees_delta +2"
+5,MCD-5,opening_hours,hours/day,13,0,13,
+5,MCD-5,open_from,hour,10,0,10,
+5,MCD-5,price,money/meal,19.0,0.0,19.0,
+5,MCD-5,quality,index,1.0718,0.0406,1.1124,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=quality_delta +0.0406 (spend 50000)"
+5,MCD-5,reputation,index,0.9261,0.0119,0.938,"kind=engine; rule=service load 1.09: above 1.0 the reputation falls, below 1.0 it recovers"
+5,MCD-5,service_capacity,meals/month,8055.53,1074.07,9129.6,kind=derived; from=staff on duty by hour x meals per staffed hour
+5,MCD-5,cash,money,81576.87,-34338.61,47238.26,kind=engine; item=operating_profit; amount=15661.39 | kind=plan; item=investment; amount=-50000.0
+5,town,economic_index,index,0.9789,-0.0098,0.9691,kind=environment; effect=macro multiplier 0.99
+5,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+5,North,population,people,9000,0,9000,
+5,North,potential_customers,people,8910,0,8910,
+5,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+5,North,district_index,index,1.0302,0.0206,1.0508,kind=environment; effect=demand multiplier 1.02
+5,East,population,people,19000,0,19000,
+5,East,potential_customers,people,18810,0,18810,
+5,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+5,East,district_index,index,1.0447,-0.0104,1.0343,kind=environment; effect=demand multiplier 0.99
+5,South,population,people,18600,0,18600,
+5,South,potential_customers,people,18414,0,18414,
+5,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+5,South,district_index,index,1.0401,-0.052,0.9881,kind=environment; effect=demand multiplier 0.95
+5,West,population,people,14500,0,14500,
+5,West,potential_customers,people,14210,0,14210,
+5,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+5,West,district_index,index,1.025,0.0,1.025,
+5,Central,population,people,18000,0,18000,
+5,Central,potential_customers,people,17820,0,17820,
+5,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+5,Central,district_index,index,1.0491,-0.0105,1.0386,kind=environment; effect=demand multiplier 0.99
+6,MCD-1,employees,people,24,0,24,
+6,MCD-1,opening_hours,hours/day,24,0,24,
+6,MCD-1,open_from,hour,0,0,0,
+6,MCD-1,price,money/meal,10.0,0.0,10.0,
+6,MCD-1,quality,index,1.0812,0.0,1.0812,
+6,MCD-1,reputation,index,1.0,0.0,1.0,
+6,MCD-1,service_capacity,meals/month,46463.89,0.0,46463.89,
+6,MCD-1,cash,money,605112.42,30009.21,635121.63,kind=engine; item=operating_profit; amount=30009.21
+6,MCD-2,employees,people,24,2,26,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=employees_delta +2"
+6,MCD-2,opening_hours,hours/day,13,0,13,
+6,MCD-2,open_from,hour,10,0,10,
+6,MCD-2,price,money/meal,15.5,0.0,15.5,
+6,MCD-2,quality,index,1.1476,0.0153,1.1629,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=quality_delta +0.0153 (spend 11000)"
+6,MCD-2,reputation,index,1.0,0.0,1.0,
+6,MCD-2,service_capacity,meals/month,26043.84,2170.32,28214.16,kind=derived; from=staff on duty by hour x meals per staffed hour
+6,MCD-2,cash,money,678666.81,44041.16,722707.97,kind=engine; item=operating_profit; amount=55041.16 | kind=plan; item=investment; amount=-11000.0
+6,MCD-2,awareness_North,index,0.8519,-0.0006,0.8513,kind=engine; rule=awareness fades toward its initial level; effect=-0.0006
+6,MCD-2,awareness_East,index,0.9013,-0.0004,0.9009,kind=engine; rule=awareness fades toward its initial level; effect=-0.0004
+6,MCD-2,awareness_South,index,0.9764,-0.0019,0.9745,kind=engine; rule=awareness fades toward its initial level; effect=-0.0019
+6,MCD-2,awareness_West,index,0.9013,-0.0004,0.9009,kind=engine; rule=awareness fades toward its initial level; effect=-0.0004
+6,MCD-2,awareness_Central,index,0.8815,-0.0005,0.881,kind=engine; rule=awareness fades toward its initial level; effect=-0.0005
+6,MCD-3,employees,people,23,0,23,
+6,MCD-3,opening_hours,hours/day,16,0,16,
+6,MCD-3,open_from,hour,10,0,10,
+6,MCD-3,price,money/meal,21.0,0.0,21.0,
+6,MCD-3,quality,index,1.4,0.0,1.4,kind=plan; text=Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+6,MCD-3,reputation,index,1.0,0.0,1.0,
+6,MCD-3,service_capacity,meals/month,20998.1,0.0,20998.1,
+6,MCD-3,cash,money,521972.86,6419.5,528392.36,kind=engine; item=operating_profit; amount=46419.5 | kind=plan; item=investment; amount=-40000.0
+6,MCD-4,employees,people,17,0,17,
+6,MCD-4,opening_hours,hours/day,12,0,12,
+6,MCD-4,open_from,hour,11,0,11,
+6,MCD-4,price,money/meal,14.5,0.0,14.5,
+6,MCD-4,quality,index,1.2748,0.0316,1.3064,"kind=plan; text=CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+6,MCD-4,reputation,index,0.9927,-0.0042,0.9885,"kind=engine; rule=service load 1.08: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-4,service_capacity,meals/month,18800.37,0.0,18800.37,
+6,MCD-4,cash,money,589818.5,46900.02,636718.52,kind=engine; item=operating_profit; amount=76900.02 | kind=plan; item=investment; amount=-30000.0
+6,MCD-5,employees,people,17,0,17,
+6,MCD-5,opening_hours,hours/day,13,0,13,
+6,MCD-5,open_from,hour,10,0,10,
+6,MCD-5,price,money/meal,19.0,0.0,19.0,
+6,MCD-5,quality,index,1.1124,0.0,1.1124,
+6,MCD-5,reputation,index,0.938,0.0133,0.9513,"kind=engine; rule=service load 1.03: above 1.0 the reputation falls, below 1.0 it recovers"
+6,MCD-5,service_capacity,meals/month,9129.6,0.0,9129.6,
+6,MCD-5,cash,money,47238.26,12083.49,59321.75,kind=engine; item=operating_profit; amount=12083.49
+6,town,economic_index,index,0.9691,0.0097,0.9788,kind=environment; effect=macro multiplier 1.01
+6,town,customer_equivalents,customer-equivalents,74707.0,0.0,74707.0,
+6,North,population,people,9000,0,9000,
+6,North,potential_customers,people,8910,0,8910,
+6,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+6,North,district_index,index,1.0508,0.021,1.0718,kind=environment; effect=demand multiplier 1.02
+6,East,population,people,19000,0,19000,
+6,East,potential_customers,people,18810,0,18810,
+6,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+6,East,district_index,index,1.0343,0.0,1.0343,
+6,South,population,people,18600,0,18600,
+6,South,potential_customers,people,18414,0,18414,
+6,South,customer_equivalents,customer-equivalents,18042.0,0.0,18042.0,
+6,South,district_index,index,0.9881,-0.0395,0.9486,kind=environment; effect=demand multiplier 0.96
+6,West,population,people,14500,0,14500,
+6,West,potential_customers,people,14210,0,14210,
+6,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+6,West,district_index,index,1.025,0.0103,1.0353,kind=environment; effect=demand multiplier 1.01
+6,Central,population,people,18000,0,18000,
+6,Central,potential_customers,people,17820,0,17820,
+6,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+6,Central,district_index,index,1.0386,0.0,1.0386,
+7,MCD-1,employees,people,24,0,24,
+7,MCD-1,opening_hours,hours/day,24,0,24,
+7,MCD-1,open_from,hour,0,0,0,
+7,MCD-1,price,money/meal,10.0,0.0,10.0,
+7,MCD-1,quality,index,1.0812,0.0,1.0812,
+7,MCD-1,reputation,index,1.0,0.0,1.0,
+7,MCD-1,service_capacity,meals/month,46463.89,0.0,46463.89,
+7,MCD-1,cash,money,635121.63,18175.27,653296.9,kind=engine; item=operating_profit; amount=18175.27
+7,MCD-2,employees,people,26,2,28,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=employees_delta +2"
+7,MCD-2,opening_hours,hours/day,13,0,13,
+7,MCD-2,open_from,hour,10,0,10,
+7,MCD-2,price,money/meal,15.5,0.0,15.5,
+7,MCD-2,quality,index,1.1629,0.0153,1.1782,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=quality_delta +0.0153 (spend 11000)"
+7,MCD-2,reputation,index,1.0,0.0,1.0,
+7,MCD-2,service_capacity,meals/month,28214.16,2170.32,30384.48,kind=derived; from=staff on duty by hour x meals per staffed hour
+7,MCD-2,cash,money,722707.97,27167.29,749875.26,kind=engine; item=operating_profit; amount=38167.29 | kind=plan; item=investment; amount=-11000.0
+7,MCD-2,awareness_North,index,0.8513,-0.0004,0.8509,kind=engine; rule=awareness fades toward its initial level; effect=-0.0004
+7,MCD-2,awareness_East,index,0.9009,-0.0003,0.9006,kind=engine; rule=awareness fades toward its initial level; effect=-0.0003
+7,MCD-2,awareness_South,index,0.9745,-0.0014,0.9731,kind=engine; rule=awareness fades toward its initial level; effect=-0.0014
+7,MCD-2,awareness_West,index,0.9009,-0.0003,0.9006,kind=engine; rule=awareness fades toward its initial level; effect=-0.0003
+7,MCD-2,awareness_Central,index,0.881,-0.0003,0.8807,kind=engine; rule=awareness fades toward its initial level; effect=-0.0003
+7,MCD-3,employees,people,23,0,23,
+7,MCD-3,opening_hours,hours/day,16,0,16,
+7,MCD-3,open_from,hour,10,0,10,
+7,MCD-3,price,money/meal,21.0,0.0,21.0,
+7,MCD-3,quality,index,1.4,0.0,1.4,kind=plan; text=Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+7,MCD-3,reputation,index,1.0,0.0,1.0,
+7,MCD-3,service_capacity,meals/month,20998.1,0.0,20998.1,
+7,MCD-3,cash,money,528392.36,-4483.53,523908.83,kind=engine; item=operating_profit; amount=35516.47 | kind=plan; item=investment; amount=-40000.0
+7,MCD-4,employees,people,17,0,17,
+7,MCD-4,opening_hours,hours/day,12,0,12,
+7,MCD-4,open_from,hour,11,0,11,
+7,MCD-4,price,money/meal,14.5,0.0,14.5,
+7,MCD-4,quality,index,1.3064,0.0316,1.338,"kind=plan; text=CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+7,MCD-4,reputation,index,0.9885,-0.0008,0.9877,"kind=engine; rule=service load 1.05: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-4,service_capacity,meals/month,18800.37,0.0,18800.37,
+7,MCD-4,cash,money,636718.52,42310.87,679029.39,kind=engine; item=operating_profit; amount=72310.87 | kind=plan; item=investment; amount=-30000.0
+7,MCD-5,employees,people,17,2,19,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=employees_delta +2"
+7,MCD-5,opening_hours,hours/day,13,0,13,
+7,MCD-5,open_from,hour,10,0,10,
+7,MCD-5,price,money/meal,19.0,-0.5,18.5,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=price -> 18.5"
+7,MCD-5,quality,index,1.1124,0.0406,1.153,"kind=plan; text=Domino's introduces a limited-time value meal promotion, extends opening hours, and invests in staff training to improve service and reputation.; approved_by=environment; effect=quality_delta +0.0406 (spend 50000)"
+7,MCD-5,reputation,index,0.9513,0.0078,0.9591,"kind=engine; rule=service load 1.06: above 1.0 the reputation falls, below 1.0 it recovers"
+7,MCD-5,service_capacity,meals/month,9129.6,1074.07,10203.67,kind=derived; from=staff on duty by hour x meals per staffed hour
+7,MCD-5,cash,money,59321.75,-38307.39,21014.36,kind=engine; item=operating_profit; amount=11692.61 | kind=plan; item=investment; amount=-50000.0
+7,town,economic_index,index,0.9788,-0.0098,0.969,kind=environment; effect=macro multiplier 0.99
+7,town,customer_equivalents,customer-equivalents,74707.0,-250.0,74457.0,
+7,North,population,people,9000,0,9000,
+7,North,potential_customers,people,8910,0,8910,
+7,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+7,North,district_index,index,1.0718,-0.0643,1.0075,kind=environment; effect=demand multiplier 0.94
+7,East,population,people,19000,0,19000,
+7,East,potential_customers,people,18810,0,18810,
+7,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+7,East,district_index,index,1.0343,-0.0103,1.024,kind=environment; effect=demand multiplier 0.99
+7,South,population,people,18600,-250,18350,"kind=environment; flows={'migration_environment': {'age_15_64': -250}, 'births_environment': 0, 'deaths_environment': 0}"
+7,South,potential_customers,people,18414,-250,18164,
+7,South,customer_equivalents,customer-equivalents,18042.0,-250.0,17792.0,
+7,South,district_index,index,0.9486,-0.0285,0.9201,kind=environment; effect=demand multiplier 0.97
+7,West,population,people,14500,0,14500,
+7,West,potential_customers,people,14210,0,14210,
+7,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+7,West,district_index,index,1.0353,-0.0207,1.0146,kind=environment; effect=demand multiplier 0.98
+7,Central,population,people,18000,0,18000,
+7,Central,potential_customers,people,17820,0,17820,
+7,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+7,Central,district_index,index,1.0386,-0.0104,1.0282,kind=environment; effect=demand multiplier 0.99
+8,MCD-1,employees,people,24,0,24,
+8,MCD-1,opening_hours,hours/day,24,0,24,
+8,MCD-1,open_from,hour,0,0,0,
+8,MCD-1,price,money/meal,10.0,0.0,10.0,
+8,MCD-1,quality,index,1.0812,0.0,1.0812,
+8,MCD-1,reputation,index,1.0,0.0,1.0,
+8,MCD-1,service_capacity,meals/month,46463.89,0.0,46463.89,
+8,MCD-1,cash,money,653296.9,13371.97,666668.87,kind=engine; item=operating_profit; amount=13371.97
+8,MCD-2,employees,people,28,2,30,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=employees_delta +2"
+8,MCD-2,opening_hours,hours/day,13,0,13,
+8,MCD-2,open_from,hour,10,0,10,
+8,MCD-2,price,money/meal,15.5,0.0,15.5,
+8,MCD-2,quality,index,1.1782,0.0153,1.1935,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=quality_delta +0.0153 (spend 11000)"
+8,MCD-2,reputation,index,1.0,0.0,1.0,
+8,MCD-2,service_capacity,meals/month,30384.48,2170.32,32554.8,kind=derived; from=staff on duty by hour x meals per staffed hour
+8,MCD-2,cash,money,749875.26,20257.14,770132.4,kind=engine; item=operating_profit; amount=31257.14 | kind=plan; item=investment; amount=-11000.0
+8,MCD-2,awareness_North,index,0.8509,-0.0003,0.8506,kind=engine; rule=awareness fades toward its initial level; effect=-0.0003
+8,MCD-2,awareness_East,index,0.9006,-0.0002,0.9004,kind=engine; rule=awareness fades toward its initial level; effect=-0.0002
+8,MCD-2,awareness_South,index,0.9731,-0.0009,0.9722,kind=engine; rule=awareness fades toward its initial level; effect=-0.0009
+8,MCD-2,awareness_West,index,0.9006,-0.0002,0.9004,kind=engine; rule=awareness fades toward its initial level; effect=-0.0002
+8,MCD-2,awareness_Central,index,0.8807,-0.0002,0.8805,kind=engine; rule=awareness fades toward its initial level; effect=-0.0002
+8,MCD-3,employees,people,23,0,23,
+8,MCD-3,opening_hours,hours/day,16,0,16,
+8,MCD-3,open_from,hour,10,0,10,
+8,MCD-3,price,money/meal,21.0,0.0,21.0,
+8,MCD-3,quality,index,1.4,0.0,1.4,kind=plan; text=Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+8,MCD-3,reputation,index,1.0,0.0,1.0,
+8,MCD-3,service_capacity,meals/month,20998.1,0.0,20998.1,
+8,MCD-3,cash,money,523908.83,-8512.63,515396.2,kind=engine; item=operating_profit; amount=31487.37 | kind=plan; item=investment; amount=-40000.0
+8,MCD-4,employees,people,17,0,17,
+8,MCD-4,opening_hours,hours/day,12,0,12,
+8,MCD-4,open_from,hour,11,0,11,
+8,MCD-4,price,money/meal,14.5,0.0,14.5,
+8,MCD-4,quality,index,1.338,0.0316,1.3696,"kind=plan; text=CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+8,MCD-4,reputation,index,0.9877,-0.0012,0.9865,"kind=engine; rule=service load 1.06: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-4,service_capacity,meals/month,18800.37,0.0,18800.37,
+8,MCD-4,cash,money,679029.39,41460.35,720489.74,kind=engine; item=operating_profit; amount=71460.35 | kind=plan; item=investment; amount=-30000.0
+8,MCD-5,employees,people,19,0,19,
+8,MCD-5,opening_hours,hours/day,13,0,13,
+8,MCD-5,open_from,hour,10,0,10,
+8,MCD-5,price,money/meal,18.5,0.0,18.5,
+8,MCD-5,quality,index,1.153,0.0,1.153,
+8,MCD-5,reputation,index,0.9591,0.0102,0.9693,"kind=engine; rule=service load 0.98: above 1.0 the reputation falls, below 1.0 it recovers"
+8,MCD-5,service_capacity,meals/month,10203.67,0.0,10203.67,
+8,MCD-5,cash,money,21014.36,5772.76,26787.12,kind=engine; item=operating_profit; amount=5772.76
+8,town,economic_index,index,0.969,-0.0194,0.9496,kind=environment; effect=macro multiplier 0.98
+8,town,customer_equivalents,customer-equivalents,74457.0,300.0,74757.0,
+8,North,population,people,9000,0,9000,
+8,North,potential_customers,people,8910,0,8910,
+8,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+8,North,district_index,index,1.0075,0.0,1.0075,
+8,East,population,people,19000,0,19000,
+8,East,potential_customers,people,18810,0,18810,
+8,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+8,East,district_index,index,1.024,0.0,1.024,
+8,South,population,people,18350,300,18650,"kind=environment; flows={'migration_environment': {'age_15_64': 300}, 'births_environment': 0, 'deaths_environment': 0}"
+8,South,potential_customers,people,18164,300,18464,
+8,South,customer_equivalents,customer-equivalents,17792.0,300.0,18092.0,
+8,South,district_index,index,0.9201,0.046,0.9661,kind=environment; effect=demand multiplier 1.05
+8,West,population,people,14500,0,14500,
+8,West,potential_customers,people,14210,0,14210,
+8,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+8,West,district_index,index,1.0146,0.0,1.0146,
+8,Central,population,people,18000,0,18000,
+8,Central,potential_customers,people,17820,0,17820,
+8,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+8,Central,district_index,index,1.0282,-0.0206,1.0076,kind=environment; effect=demand multiplier 0.98
+9,MCD-1,employees,people,24,0,24,
+9,MCD-1,opening_hours,hours/day,24,0,24,
+9,MCD-1,open_from,hour,0,0,0,
+9,MCD-1,price,money/meal,10.0,0.0,10.0,
+9,MCD-1,quality,index,1.0812,0.0,1.0812,
+9,MCD-1,reputation,index,1.0,0.0,1.0,
+9,MCD-1,service_capacity,meals/month,46463.89,0.0,46463.89,
+9,MCD-1,cash,money,666668.87,15510.26,682179.13,kind=engine; item=operating_profit; amount=15510.26
+9,MCD-2,employees,people,30,2,32,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=employees_delta +2"
+9,MCD-2,opening_hours,hours/day,13,0,13,
+9,MCD-2,open_from,hour,10,0,10,
+9,MCD-2,price,money/meal,15.5,0.0,15.5,
+9,MCD-2,quality,index,1.1935,0.0153,1.2088,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=quality_delta +0.0153 (spend 11000)"
+9,MCD-2,reputation,index,1.0,0.0,1.0,
+9,MCD-2,service_capacity,meals/month,32554.8,2170.32,34725.12,kind=derived; from=staff on duty by hour x meals per staffed hour
+9,MCD-2,cash,money,770132.4,18050.92,788183.32,kind=engine; item=operating_profit; amount=29050.92 | kind=plan; item=investment; amount=-11000.0
+9,MCD-2,awareness_North,index,0.8506,-0.0002,0.8504,kind=engine; rule=awareness fades toward its initial level; effect=-0.0002
+9,MCD-2,awareness_East,index,0.9004,-0.0001,0.9003,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+9,MCD-2,awareness_South,index,0.9722,-0.0007,0.9715,kind=engine; rule=awareness fades toward its initial level; effect=-0.0007
+9,MCD-2,awareness_West,index,0.9004,-0.0001,0.9003,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+9,MCD-2,awareness_Central,index,0.8805,-0.0002,0.8803,kind=engine; rule=awareness fades toward its initial level; effect=-0.0002
+9,MCD-3,employees,people,23,0,23,
+9,MCD-3,opening_hours,hours/day,16,0,16,
+9,MCD-3,open_from,hour,10,0,10,
+9,MCD-3,price,money/meal,21.0,0.0,21.0,
+9,MCD-3,quality,index,1.4,0.0,1.4,kind=plan; text=Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+9,MCD-3,reputation,index,1.0,0.0,1.0,
+9,MCD-3,service_capacity,meals/month,20998.1,0.0,20998.1,
+9,MCD-3,cash,money,515396.2,-7408.57,507987.63,kind=engine; item=operating_profit; amount=32591.43 | kind=plan; item=investment; amount=-40000.0
+9,MCD-4,employees,people,17,0,17,
+9,MCD-4,opening_hours,hours/day,12,0,12,
+9,MCD-4,open_from,hour,11,0,11,
+9,MCD-4,price,money/meal,14.5,0.0,14.5,
+9,MCD-4,quality,index,1.3696,0.0304,1.4,"kind=plan; text=CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+9,MCD-4,reputation,index,0.9865,-0.0031,0.9834,"kind=engine; rule=service load 1.09: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-4,service_capacity,meals/month,18800.37,0.0,18800.37,
+9,MCD-4,cash,money,720489.74,44110.07,764599.81,kind=engine; item=operating_profit; amount=74110.07 | kind=plan; item=investment; amount=-30000.0
+9,MCD-5,employees,people,19,0,19,
+9,MCD-5,opening_hours,hours/day,13,0,13,
+9,MCD-5,open_from,hour,10,0,10,
+9,MCD-5,price,money/meal,18.5,0.0,18.5,
+9,MCD-5,quality,index,1.153,0.0,1.153,
+9,MCD-5,reputation,index,0.9693,0.0076,0.9769,"kind=engine; rule=service load 1.00: above 1.0 the reputation falls, below 1.0 it recovers"
+9,MCD-5,service_capacity,meals/month,10203.67,0.0,10203.67,
+9,MCD-5,cash,money,26787.12,7165.27,33952.39,kind=engine; item=operating_profit; amount=7165.27
+9,town,economic_index,index,0.9496,0.0,0.9496,
+9,town,customer_equivalents,customer-equivalents,74757.0,200.0,74957.0,
+9,North,population,people,9000,0,9000,
+9,North,potential_customers,people,8910,0,8910,
+9,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+9,North,district_index,index,1.0075,-0.0151,0.9924,kind=environment; effect=demand multiplier 0.985
+9,East,population,people,19000,0,19000,
+9,East,potential_customers,people,18810,0,18810,
+9,East,customer_equivalents,customer-equivalents,18145.0,0.0,18145.0,
+9,East,district_index,index,1.024,0.0102,1.0342,kind=environment; effect=demand multiplier 1.01
+9,South,population,people,18650,200,18850,"kind=environment; flows={'migration_environment': {'age_15_64': 200}, 'births_environment': 0, 'deaths_environment': 0}"
+9,South,potential_customers,people,18464,200,18664,
+9,South,customer_equivalents,customer-equivalents,18092.0,200.0,18292.0,
+9,South,district_index,index,0.9661,0.0386,1.0047,kind=environment; effect=demand multiplier 1.04
+9,West,population,people,14500,0,14500,
+9,West,potential_customers,people,14210,0,14210,
+9,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+9,West,district_index,index,1.0146,0.0,1.0146,
+9,Central,population,people,18000,0,18000,
+9,Central,potential_customers,people,17820,0,17820,
+9,Central,customer_equivalents,customer-equivalents,17190.0,0.0,17190.0,
+9,Central,district_index,index,1.0076,0.0101,1.0177,kind=environment; effect=demand multiplier 1.01
+10,MCD-1,employees,people,24,0,24,
+10,MCD-1,opening_hours,hours/day,24,0,24,
+10,MCD-1,open_from,hour,0,0,0,
+10,MCD-1,price,money/meal,10.0,0.0,10.0,
+10,MCD-1,quality,index,1.0812,0.0,1.0812,
+10,MCD-1,reputation,index,1.0,0.0,1.0,
+10,MCD-1,service_capacity,meals/month,46463.89,0.0,46463.89,
+10,MCD-1,cash,money,682179.13,-9491.7,672687.43,kind=engine; item=operating_profit; amount=-9491.7
+10,MCD-2,employees,people,32,2,34,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=employees_delta +2"
+10,MCD-2,opening_hours,hours/day,13,0,13,
+10,MCD-2,open_from,hour,10,0,10,
+10,MCD-2,price,money/meal,15.5,0.0,15.5,
+10,MCD-2,quality,index,1.2088,0.0153,1.2241,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=quality_delta +0.0153 (spend 11000)"
+10,MCD-2,reputation,index,1.0,0.0,1.0,
+10,MCD-2,service_capacity,meals/month,34725.12,2170.32,36895.44,kind=derived; from=staff on duty by hour x meals per staffed hour
+10,MCD-2,cash,money,788183.32,-10188.09,777995.23,kind=engine; item=operating_profit; amount=811.91 | kind=plan; item=investment; amount=-11000.0
+10,MCD-2,awareness_North,index,0.8504,-0.0001,0.8503,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+10,MCD-2,awareness_East,index,0.9003,-0.0001,0.9002,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+10,MCD-2,awareness_South,index,0.9715,-0.0005,0.971,kind=engine; rule=awareness fades toward its initial level; effect=-0.0005
+10,MCD-2,awareness_West,index,0.9003,-0.0001,0.9002,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+10,MCD-2,awareness_Central,index,0.8803,-0.0001,0.8802,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+10,MCD-3,employees,people,23,0,23,
+10,MCD-3,opening_hours,hours/day,16,0,16,
+10,MCD-3,open_from,hour,10,0,10,
+10,MCD-3,price,money/meal,21.0,0.0,21.0,
+10,MCD-3,quality,index,1.4,0.0,1.4,kind=plan; text=Shake Shack introduces a limited-time menu item and extends evening hours to attract more customers during the warm spring months.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+10,MCD-3,reputation,index,1.0,0.0,1.0,
+10,MCD-3,service_capacity,meals/month,20998.1,0.0,20998.1,
+10,MCD-3,cash,money,507987.63,-27864.6,480123.03,kind=engine; item=operating_profit; amount=12135.4 | kind=plan; item=investment; amount=-40000.0
+10,MCD-4,employees,people,17,0,17,
+10,MCD-4,opening_hours,hours/day,12,0,12,
+10,MCD-4,open_from,hour,11,0,11,
+10,MCD-4,price,money/meal,14.5,0.0,14.5,
+10,MCD-4,quality,index,1.4,0.0,1.4,"kind=plan; text=CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+10,MCD-4,reputation,index,0.9834,0.0042,0.9876,"kind=engine; rule=service load 0.95: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-4,service_capacity,meals/month,18800.37,0.0,18800.37,
+10,MCD-4,cash,money,764599.81,30207.08,794806.89,kind=engine; item=operating_profit; amount=60207.08 | kind=plan; item=investment; amount=-30000.0
+10,MCD-5,employees,people,19,0,19,
+10,MCD-5,opening_hours,hours/day,13,0,13,
+10,MCD-5,open_from,hour,10,0,10,
+10,MCD-5,price,money/meal,18.5,0.0,18.5,
+10,MCD-5,quality,index,1.153,0.0,1.153,
+10,MCD-5,reputation,index,0.9769,0.0058,0.9827,"kind=engine; rule=service load 0.89: above 1.0 the reputation falls, below 1.0 it recovers"
+10,MCD-5,service_capacity,meals/month,10203.67,0.0,10203.67,
+10,MCD-5,cash,money,33952.39,-1128.84,32823.55,kind=engine; item=operating_profit; amount=-1128.84
+10,town,economic_index,index,0.9496,-0.076,0.8736,kind=environment; effect=macro multiplier 0.92
+10,town,customer_equivalents,customer-equivalents,74957.0,-550.0,74407.0,
+10,North,population,people,9000,0,9000,
+10,North,potential_customers,people,8910,0,8910,
+10,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+10,North,district_index,index,0.9924,0.0,0.9924,
+10,East,population,people,19000,-200,18800,"kind=environment; flows={'migration_environment': {'age_15_64': -200}, 'births_environment': 0, 'deaths_environment': 0}"
+10,East,potential_customers,people,18810,-200,18610,
+10,East,customer_equivalents,customer-equivalents,18145.0,-200.0,17945.0,
+10,East,district_index,index,1.0342,-0.0517,0.9825,kind=environment; effect=demand multiplier 0.95
+10,South,population,people,18850,-100,18750,"kind=environment; flows={'migration_environment': {'age_15_64': -100}, 'births_environment': 0, 'deaths_environment': 0}"
+10,South,potential_customers,people,18664,-100,18564,
+10,South,customer_equivalents,customer-equivalents,18292.0,-100.0,18192.0,
+10,South,district_index,index,1.0047,-0.0301,0.9746,kind=environment; effect=demand multiplier 0.97
+10,West,population,people,14500,0,14500,
+10,West,potential_customers,people,14210,0,14210,
+10,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+10,West,district_index,index,1.0146,-0.0101,1.0045,kind=environment; effect=demand multiplier 0.99
+10,Central,population,people,18000,-250,17750,"kind=environment; flows={'migration_environment': {'age_15_64': -250}, 'births_environment': 0, 'deaths_environment': 0}"
+10,Central,potential_customers,people,17820,-250,17570,
+10,Central,customer_equivalents,customer-equivalents,17190.0,-250.0,16940.0,
+10,Central,district_index,index,1.0177,-0.0814,0.9363,kind=environment; effect=demand multiplier 0.92
+11,MCD-1,employees,people,24,0,24,
+11,MCD-1,opening_hours,hours/day,24,0,24,
+11,MCD-1,open_from,hour,0,0,0,
+11,MCD-1,price,money/meal,10.0,0.0,10.0,
+11,MCD-1,quality,index,1.0812,0.0,1.0812,
+11,MCD-1,reputation,index,1.0,0.0,1.0,
+11,MCD-1,service_capacity,meals/month,46463.89,0.0,46463.89,
+11,MCD-1,cash,money,672687.43,-332.82,672354.61,kind=engine; item=operating_profit; amount=-332.82
+11,MCD-2,employees,people,34,2,36,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=employees_delta +2"
+11,MCD-2,opening_hours,hours/day,13,0,13,
+11,MCD-2,open_from,hour,10,0,10,
+11,MCD-2,price,money/meal,15.5,0.0,15.5,
+11,MCD-2,quality,index,1.2241,0.0153,1.2394,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=quality_delta +0.0153 (spend 11000)"
+11,MCD-2,reputation,index,1.0,0.0,1.0,
+11,MCD-2,service_capacity,meals/month,36895.44,2170.32,39065.76,kind=derived; from=staff on duty by hour x meals per staffed hour
+11,MCD-2,cash,money,777995.23,-10938.42,767056.81,kind=engine; item=operating_profit; amount=2061.58 | kind=plan; item=investment; amount=-11000.0 | kind=plan; item=advertising; amount=-2000.0
+11,MCD-2,awareness_North,index,0.8503,-0.0001,0.8502,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+11,MCD-2,awareness_East,index,0.9002,-0.0001,0.9001,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+11,MCD-2,awareness_South,index,0.971,0.0034,0.9744,"kind=engine; rule=awareness fades toward its initial level; effect=-0.0003 | kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=advertising South spend 2000: +0."
+11,MCD-2,awareness_West,index,0.9002,-0.0001,0.9001,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+11,MCD-2,awareness_Central,index,0.8802,-0.0001,0.8801,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+11,MCD-3,employees,people,23,0,23,
+11,MCD-3,opening_hours,hours/day,16,1,17,kind=plan; text=Introduce a limited-time premium burger and extend evening hours to attract more customers during the holiday season.; approved_by=environment; effect=hours_delta +1
+11,MCD-3,open_from,hour,10,0,10,kind=plan; text=Introduce a limited-time premium burger and extend evening hours to attract more customers during the holiday season.; approved_by=environment; effect=open 10-03
+11,MCD-3,price,money/meal,21.0,1.5,22.5,kind=plan; text=Introduce a limited-time premium burger and extend evening hours to attract more customers during the holiday season.; approved_by=environment; effect=price -> 22.5
+11,MCD-3,quality,index,1.4,0.0,1.4,kind=plan; text=Introduce a limited-time premium burger and extend evening hours to attract more customers during the holiday season.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+11,MCD-3,reputation,index,1.0,0.0,1.0,
+11,MCD-3,service_capacity,meals/month,20998.1,264.75,21262.85,kind=derived; from=staff on duty by hour x meals per staffed hour
+11,MCD-3,cash,money,480123.03,-33544.92,446578.11,kind=engine; item=operating_profit; amount=6455.08 | kind=plan; item=investment; amount=-40000.0
+11,MCD-4,employees,people,17,0,17,
+11,MCD-4,opening_hours,hours/day,12,0,12,
+11,MCD-4,open_from,hour,11,0,11,
+11,MCD-4,price,money/meal,14.5,0.0,14.5,
+11,MCD-4,quality,index,1.4,0.0,1.4,"kind=plan; text=CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+11,MCD-4,reputation,index,0.9876,0.0026,0.9902,"kind=engine; rule=service load 1.01: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-4,service_capacity,meals/month,18800.37,0.0,18800.37,
+11,MCD-4,cash,money,794806.89,36858.16,831665.05,kind=engine; item=operating_profit; amount=66858.16 | kind=plan; item=investment; amount=-30000.0
+11,MCD-5,employees,people,19,0,19,
+11,MCD-5,opening_hours,hours/day,13,0,13,
+11,MCD-5,open_from,hour,10,0,10,
+11,MCD-5,price,money/meal,18.5,0.0,18.5,
+11,MCD-5,quality,index,1.153,0.0,1.153,
+11,MCD-5,reputation,index,0.9827,0.0043,0.987,"kind=engine; rule=service load 0.94: above 1.0 the reputation falls, below 1.0 it recovers"
+11,MCD-5,service_capacity,meals/month,10203.67,0.0,10203.67,
+11,MCD-5,cash,money,32823.55,2958.29,35781.84,kind=engine; item=operating_profit; amount=2958.29
+11,town,economic_index,index,0.8736,0.0349,0.9085,kind=environment; effect=macro multiplier 1.04
+11,town,customer_equivalents,customer-equivalents,74407.0,0.0,74407.0,
+11,North,population,people,9000,0,9000,
+11,North,potential_customers,people,8910,0,8910,
+11,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+11,North,district_index,index,0.9924,0.0149,1.0073,kind=environment; effect=demand multiplier 1.015
+11,East,population,people,18800,0,18800,
+11,East,potential_customers,people,18610,0,18610,
+11,East,customer_equivalents,customer-equivalents,17945.0,0.0,17945.0,
+11,East,district_index,index,0.9825,0.0147,0.9972,kind=environment; effect=demand multiplier 1.015
+11,South,population,people,18750,0,18750,
+11,South,potential_customers,people,18564,0,18564,
+11,South,customer_equivalents,customer-equivalents,18192.0,0.0,18192.0,
+11,South,district_index,index,0.9746,-0.0195,0.9551,kind=environment; effect=demand multiplier 0.98
+11,West,population,people,14500,0,14500,
+11,West,potential_customers,people,14210,0,14210,
+11,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+11,West,district_index,index,1.0045,0.0,1.0045,
+11,Central,population,people,17750,0,17750,
+11,Central,potential_customers,people,17570,0,17570,
+11,Central,customer_equivalents,customer-equivalents,16940.0,0.0,16940.0,
+11,Central,district_index,index,0.9363,0.0281,0.9644,kind=environment; effect=demand multiplier 1.03
+12,MCD-1,employees,people,24,2,26,"kind=plan; text=Introduce a limited-time premium burger promotion, invest in staff training, and extend opening hours to capture late-night traffic.; approved_by=environment; effect=employees_delta +2"
+12,MCD-1,opening_hours,hours/day,24,0,24,
+12,MCD-1,open_from,hour,0,0,0,
+12,MCD-1,price,money/meal,10.0,1.0,11.0,"kind=plan; text=Introduce a limited-time premium burger promotion, invest in staff training, and extend opening hours to capture late-night traffic.; approved_by=environment; effect=price -> 11.0"
+12,MCD-1,quality,index,1.0812,0.0432,1.1244,"kind=plan; text=Introduce a limited-time premium burger promotion, invest in staff training, and extend opening hours to capture late-night traffic.; approved_by=environment; effect=quality_delta +0.0432 (spend 60000)"
+12,MCD-1,reputation,index,1.0,0.0,1.0,
+12,MCD-1,service_capacity,meals/month,46463.89,3732.3,50196.19,kind=derived; from=staff on duty by hour x meals per staffed hour
+12,MCD-1,cash,money,672354.61,-80957.85,591396.76,kind=engine; item=operating_profit; amount=-20957.85 | kind=plan; item=investment; amount=-60000.0
+12,MCD-2,employees,people,36,2,38,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=employees_delta +2"
+12,MCD-2,opening_hours,hours/day,13,0,13,
+12,MCD-2,open_from,hour,10,0,10,
+12,MCD-2,price,money/meal,15.5,0.0,15.5,
+12,MCD-2,quality,index,1.2394,0.0153,1.2547,"kind=plan; text=Chipotle introduces a limited-time lunch promotion, funds quality improvements, and extends its opening hours to capture more evening trade.; approved_by=environment; effect=quality_delta +0.0153 (spend 11000)"
+12,MCD-2,reputation,index,1.0,0.0,1.0,
+12,MCD-2,service_capacity,meals/month,39065.76,2170.32,41236.08,kind=derived; from=staff on duty by hour x meals per staffed hour
+12,MCD-2,cash,money,767056.81,-24196.79,742860.02,kind=engine; item=operating_profit; amount=-13196.79 | kind=plan; item=investment; amount=-11000.0
+12,MCD-2,awareness_North,index,0.8502,-0.0001,0.8501,kind=engine; rule=awareness fades toward its initial level; effect=-0.0001
+12,MCD-2,awareness_South,index,0.9744,-0.0013,0.9731,kind=engine; rule=awareness fades toward its initial level; effect=-0.0013
+12,MCD-3,employees,people,23,0,23,
+12,MCD-3,opening_hours,hours/day,17,0,17,
+12,MCD-3,open_from,hour,10,0,10,
+12,MCD-3,price,money/meal,22.5,0.0,22.5,
+12,MCD-3,quality,index,1.4,0.0,1.4,kind=plan; text=Introduce a limited-time premium burger and extend evening hours to attract more customers during the holiday season.; approved_by=environment; effect=quality_delta +0.0368 (spend 40000)
+12,MCD-3,reputation,index,1.0,0.0,1.0,
+12,MCD-3,service_capacity,meals/month,21262.85,0.0,21262.85,
+12,MCD-3,cash,money,446578.11,-39149.68,407428.43,kind=engine; item=operating_profit; amount=850.32 | kind=plan; item=investment; amount=-40000.0
+12,MCD-4,employees,people,17,0,17,
+12,MCD-4,opening_hours,hours/day,12,0,12,
+12,MCD-4,open_from,hour,11,0,11,
+12,MCD-4,price,money/meal,14.5,0.0,14.5,
+12,MCD-4,quality,index,1.4,0.0,1.4,"kind=plan; text=CAVA introduces a new limited-time menu promotion and extends its opening hours to capture more evening trade, while also investing in staff training to improve; approved_by=environment; effect=quality_delta +0.0316 (spend 30000)"
+12,MCD-4,reputation,index,0.9902,0.0025,0.9927,"kind=engine; rule=service load 0.97: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-4,service_capacity,meals/month,18800.37,0.0,18800.37,
+12,MCD-4,cash,money,831665.05,32623.25,864288.3,kind=engine; item=operating_profit; amount=62623.25 | kind=plan; item=investment; amount=-30000.0
+12,MCD-5,employees,people,19,0,19,
+12,MCD-5,opening_hours,hours/day,13,0,13,
+12,MCD-5,open_from,hour,10,0,10,
+12,MCD-5,price,money/meal,18.5,0.0,18.5,
+12,MCD-5,quality,index,1.153,0.0,1.153,
+12,MCD-5,reputation,index,0.987,0.0032,0.9902,"kind=engine; rule=service load 0.90: above 1.0 the reputation falls, below 1.0 it recovers"
+12,MCD-5,service_capacity,meals/month,10203.67,0.0,10203.67,
+12,MCD-5,cash,money,35781.84,133.1,35914.94,kind=engine; item=operating_profit; amount=133.1
+12,town,economic_index,index,0.9085,-0.0182,0.8903,kind=environment; effect=macro multiplier 0.98
+12,town,customer_equivalents,customer-equivalents,74407.0,0.0,74407.0,
+12,North,population,people,9000,0,9000,
+12,North,potential_customers,people,8910,0,8910,
+12,North,customer_equivalents,customer-equivalents,8280.0,0.0,8280.0,
+12,North,district_index,index,1.0073,0.0,1.0073,
+12,East,population,people,18800,0,18800,
+12,East,potential_customers,people,18610,0,18610,
+12,East,customer_equivalents,customer-equivalents,17945.0,0.0,17945.0,
+12,East,district_index,index,0.9972,-0.0199,0.9773,kind=environment; effect=demand multiplier 0.98
+12,South,population,people,18750,0,18750,
+12,South,potential_customers,people,18564,0,18564,
+12,South,customer_equivalents,customer-equivalents,18192.0,0.0,18192.0,
+12,South,district_index,index,0.9551,-0.0573,0.8978,kind=environment; effect=demand multiplier 0.94
+12,West,population,people,14500,0,14500,
+12,West,potential_customers,people,14210,0,14210,
+12,West,customer_equivalents,customer-equivalents,13050.0,0.0,13050.0,
+12,West,district_index,index,1.0045,0.0,1.0045,
+12,Central,population,people,17750,0,17750,
+12,Central,potential_customers,people,17570,0,17570,
+12,Central,customer_equivalents,customer-equivalents,16940.0,0.0,16940.0,
+12,Central,district_index,index,0.9644,-0.0193,0.9451,kind=environment; effect=demand multiplier 0.98

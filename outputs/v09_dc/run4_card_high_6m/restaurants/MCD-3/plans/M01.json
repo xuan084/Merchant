@@ -1,0 +1,75 @@
+{
+  "month": 1,
+  "proposal": {
+    "action": "Keep the average check at $19, retain all 23 employees with no hiring or layoffs, and remain open daily from 10:00 to 24:00. Invest $20,000 in a kitchen-pass equipment upgrade comprising temperature-controlled holding equipment and organized order-handoff racks to improve food temperature and order accuracy. Spend $5,000 on digital advertising targeted to Dupont Circle residents and hotel guests, ",
+    "parameters": {
+      "price": 19,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24,
+      "quality_investment": 20000,
+      "advertising": 5000
+    },
+    "reasoning": "The reference month is profitable, but lunch is already close to hourly capacity despite 85% overall utilization, so retain staff. January's cold and disrupted travel favor targeting nearby residents and hotel guests through existing pickup and delivery. Improve lasting quality early without discounting the premium brand or extending into unproven overnight hours.",
+    "expected_effect": "Improve food consistency and local awareness while protecting lunch service and margins. Aim to remain profitable after the $25,000 investment and advertising spend; use January's actual hourly loads to guide staffing and hours next month.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: unchanged $19 average check, 23 employees and 10:00-24:00 operation. The 14-hour window fits the 20-hour format and served dayparts. Holding equipment and handoff racks qualify as investment without changing format. Dupont Circle digital advertising is supported; combined spending of $25,000 is affordable and within limits.",
+    "reason": "Equipment directly addresses temperature and accuracy; the local advertising and unchanged operating settings satisfy all limits.",
+    "public_summary": "Shake Shack retains pricing, staffing and hours while upgrading kitchen handoff equipment and advertising within Dupont Circle.",
+    "effects": {
+      "price": 19.0,
+      "one_off_spend": 20000.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0243,
+      "attractiveness_adjustment": 0.0,
+      "advertising": {
+        "spend": 5000.0,
+        "district": "North"
+      },
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $19, 23 staff and 10:00–24:00; spent $20,000 on handoff equipment and $5,000 on Dupont ads. Meals/sales fell 6.1% versus the estimated reference to 16,275/$309,231. Variable costs were $125,238; wages, rent and utilities stayed $126,036. Operating profit was $57,957; net $32,957 versus $69,927 reference. Quality rose 1.25→1.2743, reputation stayed 1.0 and Dupont awareness rose .95→.9642. Load was 79.81%; none turned away. Keep hours provisionally: 22:00–24:00 contributed $2,554 before rent/one-offs. Ad/equipment sales payback is unproven.",
+    "ledger_review": [],
+    "affected_sections": [
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": [
+      {
+        "requested": [
+          "books/M00"
+        ],
+        "returned": [
+          "books/M00"
+        ]
+      }
+    ]
+  },
+  "card_update": {
+    "sections_written": [
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

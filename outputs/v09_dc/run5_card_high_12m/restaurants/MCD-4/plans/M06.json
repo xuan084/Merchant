@@ -1,0 +1,84 @@
+{
+  "month": 6,
+  "proposal": {
+    "action": "Maintain the average check at $14.50. Retain all 18 full-time-equivalent employees, hiring 0. Maintain daily opening from 10:00 to 24:00. Make no one-off expenditures this month.",
+    "parameters": {
+      "price": 14.5,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "reasoning": "Card and ledger reviewed. Keep value pricing provisionally: May meals rose 4.1% and profit reached $66,349, though demand and rival changes confound attribution. Hourly books imply roughly $1,200 contribution from 23:00–24:00, supporting midnight closing. Installed equipment's quality gain persists, but incremental ROI remains unresolved. Noon already reaches the service ceiling, so avoid further price cuts or staffing reductions during June's events.",
+    "expected_effect": "Preserve cash and profitability without new commitments. Target approximately 19,000–20,000 meals and $65,000–$73,000 profit, conditional on demand and input costs; monitor peak-hour turnaways and reputation.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    },
+    "specificity": {
+      "ok": true,
+      "returned": 1,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "Admissible: unchanged $14.50 average check; 18 employees with zero hiring; 10:00–24:00 opening, 14 hours within the 16-hour format maximum and served dayparts. Zero expenditure is consistent with the plan. No new quality investment or promotional measure is requested.",
+    "reason": "Maintaining current price, staffing and hours is admissible; no additional spending or promotional effects are warranted.",
+    "public_summary": "CAVA retains its $14.50 average check, 18 employees and daily 10:00–24:00 service without new spending.",
+    "effects": {
+      "price": 14.5,
+      "one_off_spend": 0.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0,
+      "attractiveness_adjustment": 0.0,
+      "advertising": null,
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 24
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Held $14.50, 18 staff and 10:00–24:00 with no one-off spending. Meals fell 0.2% to 18,745; sales fell ~$565 to $271,797. Total costs rose ~$571 to $206,585; wages stayed $72,348. Operating/net profit fell $1,136 to $65,213; cash reached $688,153. Reputation stayed 1.0, with zero turnaways at 87.3% load. Retain staffing and provisionally $14.50; this month gives no clear case for further cuts. Quality persists, but upgrade payback and midnight's incremental profit remain unproven.",
+    "ledger_review": [
+      {
+        "id": "D01-3",
+        "verdict": "need_more_data",
+        "evidence": "The $30,000 upgrade raised quality from 1.18 to 1.2116; M6 quality remained 1.2116 with $0 new investment and reputation 1.0. Operating/net profit was $65,212.89, down from M5's $66,348.63. Persistence is established, but these profits do not isolate the upgrade's incremental return or payback."
+      },
+      {
+        "id": "D03-1",
+        "verdict": "need_more_data",
+        "evidence": "M6's combined 22:00–24:00 band served 904.6 meals, generating $13,116.26 revenue and $2,722.25 contribution before rent after $5,269.98 food/other costs, $4,038.03 wages and $1,086 utilities. This supports late service overall, but does not isolate 23:00–24:00 or establish the targeted $500–$1,500 incremental profit."
+      },
+      {
+        "id": "D04-1",
+        "verdict": "keep",
+        "evidence": "The initial reduction to $15 met its M4 targets: approximately 18,051 meals versus 18,000–18,500 sought, and $65,392.58 profit versus $62,000–$69,000 sought, with no turnaways and reputation 1.0. M6 at the subsequent $14.50 check delivered 18,744.65 meals and $65,212.89 profit. Retain the initial reduction rather than restore $15.50; this does not establish a causal price benefit or settle the separate $14.50 test."
+      }
+    ],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}

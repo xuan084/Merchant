@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -54,7 +55,7 @@ def check_role(ep: dict, timeout: float) -> dict:
         if not out["model_listed"]:
             out["error"] = f"model {ep['model']!r} is not served at this endpoint (served: {ids})"
     except (HTTPError, URLError, OSError, town.LLMCallError, ValueError, KeyError) as e:
-        out["error"] = f"{type(e).__name__}: {str(e)[:300]}"
+        out["error"] = redact(f"{type(e).__name__}: {str(e)[:300]}")
     return out
 
 
@@ -63,34 +64,24 @@ def check_env(ep: dict, timeout: float, effort: str) -> dict:
            "local": ep["local"], "key_source": ep["key_source"], "api": ep["api"], "ok": False}
     try:
         t0 = time.perf_counter()
-        if ep["api"] == "responses":
-            client = town.OpenAIResponses(ep["model"], ep["base_url"], ep["api_key"], timeout, 0, reasoning_effort=effort,
-                                          max_output_tokens=200, schema={"type": "object", "properties": {"ok": {"type": "boolean"},
-                                                                                                           "model_family": {"type": "string"}},
-                                                                         "required": ["ok", "model_family"], "additionalProperties": False},
-                                          schema_name="connection_check")
-            payload = client.payload("Answer the user's request. Reply with JSON only.",
-                                     {"instruction": "set ok to true and model_family to the name of the model you are"})
-            req = Request(client.base_url + "/responses", data=json.dumps(payload).encode("utf-8"),
-                          headers={"Content-Type": "application/json", "Authorization": "Bearer " + client.api_key}, method="POST")
-            with urlopen(req, timeout=timeout) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            text, usage, problem = client.extract(body)
-            out["responded_model"] = body.get("model")
-            out["response_status"] = body.get("status")
-            out["usage"] = usage
-            out["cost_usd_estimate"] = town.estimate_cost_usd(ep["model"], usage)
-            out["answer"] = town.find_json(text)
-            out["problem"] = problem
-            out["model_matches"] = str(body.get("model", "")).startswith(ep["model"])
-        else:
-            client = town.OpenAICompatible(ep["model"], ep["base_url"], ep["api_key"], timeout, 0, temperature=0.0, max_tokens=40)
-            parsed, rec = client.json("Reply with JSON only.", {"instruction": "reply with the JSON object {\"ok\": true}"},
-                                      context={"role": "connection_check"})
-            out["answer"], out["usage"] = parsed, rec["attempts"][-1].get("usage")
-            out["model_matches"] = True
+        client = town.build_env_client(ep, timeout, 0, effort, 400, None)
+        if getattr(client, "strict_schema", False):
+            client.schema = {"type": "object", "properties": {"ok": {"type": "boolean"}, "model_family": {"type": "string"}},
+                             "required": ["ok", "model_family"], "additionalProperties": False}
+            client.schema_name = "connection_check"
+        parsed, rec = client.json("Answer the user's request. Reply with JSON only.",
+                                  {"instruction": "set ok to true and model_family to the name of the model you are"},
+                                  context={"role": "connection_check"})
+        att = rec["attempts"][-1]
+        out["answer"], out["usage"] = parsed, att.get("usage")
+        out["responded_model"] = att.get("response_model")
+        out["cost_usd_estimate"] = att.get("cost_usd_estimate", town.estimate_cost_usd(ep["model"], att.get("usage")))
+        if att.get("cost_usd_reported") is not None:
+            out["cost_usd_reported"] = att["cost_usd_reported"]
+        wanted = ep["model"].split("/")[-1]
+        out["model_matches"] = (out["responded_model"] is None and ep["local"]) or wanted in str(out["responded_model"] or "")
         out["latency_s"] = round(time.perf_counter() - t0, 2)
-        out["ok"] = bool(out.get("model_matches")) and isinstance(out.get("answer"), dict) and not out.get("problem")
+        out["ok"] = bool(out.get("model_matches")) and isinstance(out.get("answer"), dict)
         if not out.get("model_matches"):
             out["error"] = f"the endpoint answered with model {out.get('responded_model')!r}, not {ep['model']!r}"
     except HTTPError as e:
@@ -99,16 +90,24 @@ def check_env(ep: dict, timeout: float, effort: str) -> dict:
             body = e.read().decode("utf-8", "replace")[:300]
         except Exception:  # noqa: BLE001
             pass
-        out["error"] = f"HTTP {e.code}: {e.reason} {body}".strip()
+        out["error"] = redact(f"HTTP {e.code}: {e.reason} {body}".strip())
     except (URLError, OSError, town.LLMCallError, ValueError, KeyError) as e:
-        out["error"] = f"{type(e).__name__}: {str(e)[:300]}"
+        out["error"] = redact(f"{type(e).__name__}: {str(e)[:300]}")
     return out
+
+
+KEY_PATTERN = re.compile(r"sk-[A-Za-z0-9_\-*]{6,}")
+
+
+def redact(text: str) -> str:
+    """Servers echo (masked) keys in error bodies; never let even a masked key into a report."""
+    return KEY_PATTERN.sub("sk-[redacted]", text)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--role-model", default="Qwen/Qwen3-8B")
-    ap.add_argument("--env-model", default="gpt-6.1-sol")
+    ap.add_argument("--env-model", default=None, help="default: ENV_MODEL (process or saved user variable)")
     ap.add_argument("--role-base-url", default=None)
     ap.add_argument("--env-base-url", default=None)
     ap.add_argument("--env-api", choices=list(town.ENV_APIS), default=None)

@@ -1,0 +1,68 @@
+{
+  "month": 1,
+  "proposal": {
+    "action": "Keep the average check at $17 and retain the existing 18 employees, with no hiring or layoffs. Open daily from 10:00 to 23:00, adding one late-morning hour without introducing breakfast. Invest $30,000 in crew training focused on peak-hour line speed, ingredient-replenishment planning, food safety and consistent table cleaning. Spend $8,000 on digital advertising targeted only to Foggy Bottom, pro",
+    "parameters": {
+      "price": 17,
+      "hire": 0,
+      "open_from": 10,
+      "open_to": 23,
+      "quality_investment": 30000,
+      "advertising": 8000
+    },
+    "reasoning": "The reference month earns about $70,262 at 85% aggregate capacity use. January's disrupted travel and partial campus calendar argue against immediate hiring or discounting. Training addresses documented service weaknesses, local advertising builds repeat awareness, and the extra hour captures a supported daypart. Preserve the current price while obtaining actual demand and hourly-load evidence.",
+    "expected_effect": "Improve service consistency and lasting quality, attract nearby pickup customers, and capture additional late-morning sales. Aim to remain profitable after the $38,000 investment while retaining cash and testing whether staffing needs expansion.",
+    "action_type": "open",
+    "source": "llm",
+    "validation": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "decision": {
+    "approved": true,
+    "environment_check": "All measures admissible: $17 average check, unchanged 18 employees, and 10:00-23:00 operation lasting 13 hours within the 18-hour format. The added hour serves late morning, not breakfast. Training qualifies as investment; Foggy Bottom digital advertising qualifies as publicity. Combined spending of $38,000 is within cash and monthly limits.",
+    "reason": "Supported late-morning hours, targeted publicity and qualifying training fit the format and combined spending limit.",
+    "public_summary": "Chipotle opens an hour earlier, retains pricing and staffing, and funds service training plus Foggy Bottom digital advertising.",
+    "effects": {
+      "price": 17.0,
+      "one_off_spend": 30000.0,
+      "employees_delta": 0,
+      "hours_delta": 0,
+      "quality_delta": 0.0316,
+      "attractiveness_adjustment": 0.0,
+      "advertising": {
+        "spend": 8000.0,
+        "district": "South"
+      },
+      "solicitation": null,
+      "contract_bid": null,
+      "acquisition": null,
+      "open_from": 10,
+      "open_to": 23
+    },
+    "effects_source": "environment"
+  },
+  "outcome": {
+    "status": "executed",
+    "reason": "Effects within bounds",
+    "notes": []
+  },
+  "review": {
+    "lesson": "Kept $17/18 staff, opened 10–23, spent $30k on training and $8k on Foggy Bottom ads. Sold 15,611 meals; sales $265,395 (-0.9% vs estimated baseline). Wages $70,733, food/other $109,343, utilities $7,254 and rent $13,388 left operating profit $64,677 and net $26,677 (baseline estimate $70,262). Quality rose 1.08→1.1116; reputation stayed 1.0. Load 79.92%, no turnaways; Foggy Bottom sales $118,720 and awareness .97→.9824. Spare capacity argues against hiring now; added-hour and ad returns remain unisolated.",
+    "ledger_review": [],
+    "affected_sections": [
+      "market_and_rivals",
+      "tested_facts",
+      "standing_decisions_and_open_questions"
+    ],
+    "reads": []
+  },
+  "card_update": {
+    "sections_written": [
+      "market_and_rivals",
+      "standing_decisions_and_open_questions",
+      "tested_facts"
+    ]
+  }
+}
